@@ -61,6 +61,8 @@ dias_cifra_repetida       <- 30
 # Todos los candidatos, se junten o no, quedan en revision_duplicados.csv.
 cuerpos_minimos_repetidos <- 3
 salida_revision <- here("outputs", "revision_duplicados.csv")
+# A qué hallazgo quedó cada nota (sin texto); lo usa 07b para la plantilla.
+salida_nota_hallazgo <- here("data", "processed", "nota_hallazgo.csv")
 
 # Cifras que leyó Claude (modelo D, 04b).
 # Con TRUE, en las notas que Claude leyó:
@@ -274,6 +276,12 @@ revision_dup <- bind_rows(
               fecha, n_notas, n_medios = NA_integer_, num_fosas, num_cuerpos, se_juntan)
 )
 write_csv(revision_dup, salida_revision)
+
+# A qué hallazgo quedó cada nota (medio, id y fuente; sin texto ni liga)
+notas %>%
+  left_join(hallazgos_claves, by = c("clave_lugar", "numero")) %>%
+  select(medio, id, fuente, id_hallazgo) %>%
+  write_csv(salida_nota_hallazgo)
 
 # ---- Revisión ----
 message("Notas que cuentan un hallazgo: ", nrow(notas))

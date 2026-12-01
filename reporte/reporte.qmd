@@ -2166,9 +2166,19 @@ tibble::tribble(
 
 El filtro de relevancia está hecho para no perder hallazgos, aunque deje pasar ruido. Por ejemplo, de las notas que solo dicen "exterminio", apenas el `r round(pct_exterminio)`% cuentan un hallazgo, porque casi siempre lo mencionan como contexto. Ese ruido se limpia después, con la regla de 03 y con Claude. La regla de 3 días también aguanta: la cifra cambia poco si la ventana es de 2 o de 5 días.
 
+```{r}
+#| label: etiquetado-manual
+# Resultados del etiquetado manual (07, sección 1d). Si el equipo todavía no
+# llena los archivos, la tabla viene vacía y el texto dice "pendiente".
+val_etiq <- read_csv(here("outputs", "validacion_etiquetado_manual.csv"), show_col_types = FALSE)
+etiq_lista <- nrow(val_etiq) > 0
+# Recibe el nombre de una cifra; regresa su fila de la tabla.
+de_etiq <- function(cifra) val_etiq[val_etiq$cifra == cifra, ]
+```
+
 ::: {.callout-note}
-## Etiquetado manual pendiente
-Dos variables que usamos no tenían todavía una etiqueta hecha a mano para medirlas: si la nota de verdad habla de fosas y si reporta un hallazgo concreto. Armamos una plantilla con 100 notas al azar (`07b_plantilla_etiquetado.R`) que estamos leyendo y etiquetando. Cuando esté lista, `07_validacion.R` medirá con ella el filtro, la regla de 03 y los modelos D y E.
+## Etiquetado manual
+Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqueta hecha a mano: si una nota reporta un hallazgo concreto, y qué tan bien encuentra D a los colectivos en notas que no son de la base. Para medirlas sacamos al azar 100 notas de los siete medios: 40 que descartó la regla de 03, 30 que descartó el modelo D y 30 que sí se contaron (una por hallazgo). Las repartimos en cuatro archivos de 25, uno por integrante, sin decir de qué grupo salió cada nota ni qué contestó el modelo, para que eso no influya. `r if (etiq_lista) paste0("Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: cuando el equipo llene los archivos, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
 :::
 
 ::: {.callout-caution}

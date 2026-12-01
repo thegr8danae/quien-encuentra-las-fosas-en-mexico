@@ -7,7 +7,8 @@
 #           data/processed/notas_claude.csv y notas_opus.csv (04b: modelos D y E)
 #           data/processed/prueba_ml_clasico.csv    (04c: modelos clásicos de ML)
 #           data/processed/notas_clasificadas.csv   (04: todas las notas)
-#           data/raw/etiquetas/etiquetado_manual.csv (07b, llenada a mano por el equipo)
+#           data/raw/etiquetas/etiquetado_1.csv a _4.csv (07b, llenados a mano por el equipo)
+#           data/processed/etiquetado_muestra.csv (07b: de qué grupo salió cada nota)
 #           data/raw/reportajes/hallazgos_reportajes_2024_2026.csv
 #           data/processed/pcdf_estatal_2024_2025.csv y pcdf_desde_2024.csv (01a)
 #           data/final/hallazgos_mapa.csv            (06: todos los hallazgos)
@@ -34,8 +35,11 @@
 #    logística) y los clásicos de 04c (árbol, random forest, XGBoost, glmnet
 #    tuneado y stacking), con la curva ROC del modelo C, como en la sesión 15.
 # 1c. Fosas, cuerpos y fecha de la regex de 03 y de D y E contra la base.
-# 1d. Etiquetado manual: si el equipo ya llenó la plantilla de 07b, mide el
-#    filtro de 02, la regla de 03 y los modelos en esas notas.
+# 1d. Etiquetado manual: cuando el equipo llene los archivos de 07b, mide
+#    cuántos hallazgos reales tiran la regla de 03 y el modelo D, la
+#    sensibilidad de D en notas del scraper (y con ella vuelve a corregir el %
+#    de colectivos) y qué tanto coinciden fosas, cuerpos y fecha. Si están
+#    vacíos, deja la salida vacía y el reporte dice "pendiente".
 # 1e. Pregunta sí/no "colectivo" en las 123 notas del mismo hallazgo, con
 #    intervalos del 95% (bootstrap agrupado por hallazgo); D contra A con
 #    McNemar; y la corrección del % de colectivos del scraper por lo que el
@@ -81,7 +85,9 @@ version_claude    <- "v1"
 # Modelos clásicos de ML (04c) y etiquetado manual (07b)
 archivo_ml        <- here("data", "processed", "prueba_ml_clasico.csv")
 archivo_notas_clas <- here("data", "processed", "notas_clasificadas.csv")
-archivo_etiquetado <- here("data", "raw", "etiquetas", "etiquetado_manual.csv")
+# Etiquetado manual (07b): 4 archivos de 25 notas y la clave con el grupo de cada nota
+dir_etiquetas     <- here("data", "raw", "etiquetas")
+archivo_muestra_etiq <- here("data", "processed", "etiquetado_muestra.csv")
 salida_etiquetado <- here("outputs", "validacion_etiquetado_manual.csv")
 salida_cifras     <- here("outputs", "validacion_cifras.csv")
 # Sección 1e: bootstrap agrupado por hallazgo
@@ -387,74 +393,91 @@ write_csv(validacion_cifras, salida_cifras)
 message("== 1c. Fosas, cuerpos y fecha contra la base (hecha a mano) ==")
 print(validacion_cifras, n = Inf)
 
-# ---- 1d. Etiquetado manual (plantilla de 07b) ----
-# Solo cuenta las notas donde el equipo ya llenó cuenta_hallazgo. A las
-# columnas que llenó el equipo se les pone "real_" adelante para no
-# confundirlas con lo que predijo cada modelo.
+# ---- 1d. Etiquetado manual (muestra de 07b) ----
+# Se leen los 4 archivos del equipo y se les pega el grupo de cada nota (la
+# clave de 07b). Solo cuentan las notas donde ya se llenó reporta_hallazgo.
+# Las columnas que llenó el equipo llevan "real_" adelante para no
+# confundirlas con lo que dijo cada modelo.
+archivos_etiq <- list.files(dir_etiquetas, pattern = "^etiquetado_[1-4][.]csv$", full.names = TRUE)
 etiquetas <- tibble()
-if (file.exists(archivo_etiquetado)) {
-  etiquetas <- read_csv(archivo_etiquetado, col_types = cols(.default = col_character())) %>%
-    filter(!is.na(cuenta_hallazgo)) %>%
-    rename_with(~ paste0("real_", .x), c(habla_de_fosas, cuenta_hallazgo, quien_encontro,
-                                         respuesta_autoridad, num_fosas, num_cuerpos))
+if (length(archivos_etiq) > 0 && file.exists(archivo_muestra_etiq)) {
+  etiquetas <- bind_rows(lapply(archivos_etiq, read_csv,
+                                col_types = cols(.default = col_character()))) %>%
+    filter(!is.na(reporta_hallazgo)) %>%
+    rename_with(~ paste0("real_", .x), c(reporta_hallazgo, quien_encontro, respuesta_autoridad,
+                                         num_fosas, num_cuerpos, fecha_hallazgo, municipio)) %>%
+    left_join(read_csv(archivo_muestra_etiq, col_types = cols(.default = col_character())) %>%
+                select(id_etiqueta, medio, grupo, id), by = c("id_etiqueta", "medio"))
 }
+# La salida siempre tiene las mismas columnas; vacía quiere decir "pendiente".
+validacion_etiquetado <- tibble(cifra = character(), notas = integer(), aciertos = integer(),
+                                valor = numeric(), li = numeric(), ls = numeric(),
+                                extrapolado = numeric())
 if (nrow(etiquetas) == 0) {
-  message("== 1d. Etiquetado manual: la plantilla todavía no tiene etiquetas. ",
-          "Correr 07b y llenar data/raw/etiquetas/etiquetado_manual.csv ==")
+  message("== 1d. Etiquetado manual: pendiente (los archivos de 07b siguen vacíos) ==")
 } else {
-  # Lo que dijo cada modelo en esas notas. La regla de 03 (menciona_hallazgo)
-  # y D y E dicen TRUE/FALSE; se pasan a "si"/"no" como la plantilla.
-  si_no <- function(x) if_else(is.na(x), NA_character_, if_else(x == "TRUE", "si", "no"))
+  notas_et <- read_csv(archivo_notas_clas, col_types = cols(.default = col_character()))
   revisadas <- etiquetas %>%
-    left_join(read_csv(archivo_notas_clas, col_types = cols(.default = col_character())) %>%
-                select(medio, id, menciona_hallazgo, num_fosas, num_cuerpos, quien_a, respuesta_a),
+    left_join(notas_et %>% select(medio, id, num_fosas, num_cuerpos, fecha_hallazgo),
               by = c("medio", "id")) %>%
-    left_join(claude, by = c("medio", "id")) %>%
-    left_join(opus, by = c("medio", "id")) %>%
-    mutate(cuenta_03 = si_no(menciona_hallazgo), cuenta_d = si_no(cuenta_hallazgo_d),
-           cuenta_e = si_no(cuenta_hallazgo_e))
+    left_join(claude, by = c("medio", "id"))
+  medios_et <- notas_et %>% filter(fuente != "x")
+  total_03 <- sum(medios_et$menciona_hallazgo == "FALSE")
+  total_d  <- sum(medios_et$menciona_hallazgo == "TRUE" & medios_et$cuenta_hallazgo_d %in% "FALSE")
 
-  # Cada fila compara una etiqueta real con lo que predijo un modelo.
-  comparaciones <- tibble::tribble(
-    ~variable,             ~modelo,     ~real,                     ~predicho,
-    "cuenta_hallazgo",     "regla 03",  "real_cuenta_hallazgo",    "cuenta_03",
-    "cuenta_hallazgo",     "D",         "real_cuenta_hallazgo",    "cuenta_d",
-    "cuenta_hallazgo",     "E",         "real_cuenta_hallazgo",    "cuenta_e",
-    "quien_encontro",      "A",         "real_quien_encontro",     "quien_a",
-    "quien_encontro",      "D",         "real_quien_encontro",     "quien_d",
-    "quien_encontro",      "E",         "real_quien_encontro",     "quien_e",
-    "respuesta_autoridad", "A",         "real_respuesta_autoridad", "respuesta_a",
-    "respuesta_autoridad", "D",         "real_respuesta_autoridad", "respuesta_d",
-    "respuesta_autoridad", "E",         "real_respuesta_autoridad", "respuesta_e",
-    "num_fosas",           "regex 03",  "real_num_fosas",          "num_fosas",
-    "num_fosas",           "D",         "real_num_fosas",          "num_fosas_d",
-    "num_fosas",           "E",         "real_num_fosas",          "num_fosas_e",
-    "num_cuerpos",         "regex 03",  "real_num_cuerpos",        "num_cuerpos",
-    "num_cuerpos",         "D",         "real_num_cuerpos",        "num_cuerpos_d",
-    "num_cuerpos",         "E",         "real_num_cuerpos",        "num_cuerpos_e"
-  )
-  # Solo cuentan las notas con etiqueta en esa variable. Si el modelo no
-  # contestó (NA), cuenta como error: coalesce() lo cambia por "".
-  filas_etiq <- lapply(seq_len(nrow(comparaciones)), function(i) {
-    real     <- revisadas[[comparaciones$real[i]]]
-    predicho <- coalesce(revisadas[[comparaciones$predicho[i]]], "")
-    con_dato <- !is.na(real) & real != ""
-    tibble(variable = comparaciones$variable[i], modelo = comparaciones$modelo[i],
-           notas = sum(con_dato), aciertos = sum(real[con_dato] == predicho[con_dato]),
-           exactitud = round(aciertos / max(1, notas), 2))
-  })
+  # Recibe: cuántos aciertos hubo y en cuántas notas, y opcionalmente el total
+  #         de notas al que se extrapola.
+  # Regresa: una fila con la proporción, su intervalo del 95% (binom.test(),
+  #          el intervalo exacto para una proporción) y la extrapolación.
+  proporcion <- function(cifra, aciertos, notas, total = NA) {
+    if (notas == 0) return(tibble(cifra = cifra, notas = 0L, aciertos = 0L, valor = NA_real_,
+                                  li = NA_real_, ls = NA_real_, extrapolado = NA_real_))
+    intervalo <- binom.test(aciertos, notas)$conf.int
+    tibble(cifra = cifra, notas = as.integer(notas), aciertos = as.integer(aciertos),
+           valor = aciertos / notas, li = intervalo[1], ls = intervalo[2],
+           extrapolado = round(total * aciertos / notas))
+  }
+  g03 <- revisadas %>% filter(grupo == "descartada_regla_03")
+  gd  <- revisadas %>% filter(grupo == "descartada_modelo_d")
+  # Sensibilidad de D en notas del scraper: notas que sí reportan un hallazgo,
+  # con quién encontró etiquetado y que D leyó. Real "colectivo" = colectivo o conjunto.
+  sens <- revisadas %>%
+    filter(real_reporta_hallazgo == "si", !is.na(real_quien_encontro), !is.na(quien_d),
+           real_quien_encontro %in% c("colectivo", "conjunto"))
+  fila_sens <- proporcion("sensibilidad_d_scraper",
+                          sum(sens$quien_d %in% c("colectivo", "conjunto")), nrow(sens))
+  # Con esa sensibilidad se vuelve a corregir el % de colectivos del scraper.
+  mapa_et <- read_csv(archivo_mapa, col_types = cols(.default = col_character()))
+  pct_scraper_et <- mean(mapa_et$quien_encontro[mapa_et$fuente == "scraper"] %in% c("colectivo", "conjunto"))
+  fila_corr <- tibble(cifra = "pct_scraper_corregido_con_scraper", notas = fila_sens$notas,
+                      aciertos = NA_integer_, valor = min(1, pct_scraper_et / fila_sens$valor),
+                      li = min(1, pct_scraper_et / fila_sens$ls), ls = min(1, pct_scraper_et / fila_sens$li),
+                      extrapolado = NA_real_)
+  # Fosas, cuerpos y fecha: misma cifra (o 3 días o menos en la fecha),
+  # contra D y contra la regex de 03, en las notas con cifra etiquetada.
+  coincide <- function(cifra, real, predicho, dias = FALSE) {
+    con_dato <- !is.na(real)
+    ok <- if (dias) abs(as.numeric(as.Date(predicho[con_dato]) - as.Date(real[con_dato]))) <= 3
+          else predicho[con_dato] == real[con_dato]
+    proporcion(cifra, sum(coalesce(ok, FALSE)), sum(con_dato))
+  }
   validacion_etiquetado <- bind_rows(
-    tibble(variable = "habla_de_fosas", modelo = "filtro 02",
-           notas = sum(!is.na(revisadas$real_habla_de_fosas)),
-           aciertos = sum(revisadas$real_habla_de_fosas == "si", na.rm = TRUE)) %>%
-      mutate(exactitud = round(aciertos / max(1, notas), 2)),
-    do.call(rbind, filas_etiq)
-  )
-  write_csv(validacion_etiquetado, salida_etiquetado)
+    proporcion("hallazgos_reales_que_tira_la_regla_03", sum(g03$real_reporta_hallazgo == "si"),
+               nrow(g03), total_03),
+    proporcion("hallazgos_reales_que_tira_el_modelo_d", sum(gd$real_reporta_hallazgo == "si"),
+               nrow(gd), total_d),
+    fila_sens, fila_corr,
+    coincide("num_fosas_d", revisadas$real_num_fosas, revisadas$num_fosas_d),
+    coincide("num_fosas_regex_03", revisadas$real_num_fosas, revisadas$num_fosas),
+    coincide("num_cuerpos_d", revisadas$real_num_cuerpos, revisadas$num_cuerpos_d),
+    coincide("num_cuerpos_regex_03", revisadas$real_num_cuerpos, revisadas$num_cuerpos),
+    coincide("fecha_hallazgo_d_3_dias", revisadas$real_fecha_hallazgo, revisadas$fecha_hallazgo_d, dias = TRUE)
+  ) %>%
+    mutate(across(c(valor, li, ls), ~ round(.x, 3)))
   message("== 1d. Etiquetado manual: ", nrow(etiquetas), " notas etiquetadas ==")
-  message("(habla_de_fosas: de las notas que dejó pasar 02, cuántas sí tratan de fosas)")
   print(validacion_etiquetado, n = Inf)
 }
+write_csv(validacion_etiquetado, salida_etiquetado)
 
 # ---- 1e. Colectivo sí/no en las notas del mismo hallazgo, con intervalos ----
 # La prueba más grande son las notas de los siete medios que cuentan un
