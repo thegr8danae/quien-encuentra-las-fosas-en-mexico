@@ -1,0 +1,35 @@
+cifra,valor_profe,valor_nuestro,coincide
+Colectivos en la base,171 de 262,171 de 262,sí
+Colectivos en el scraper,150 de 418,150 de 418,sí
+Colectivos en total,321 de 680,321 de 680,sí
+Notas de prueba (mismo hallazgo),123,123,sí
+Hallazgos de los que vienen esas notas,56,56,sí
+Quién: aciertos de D,75,75,sí
+Quién: aciertos de A,65,65,sí
+Quién: McNemar p,0.089,0.089,sí
+Respuesta: aciertos de D,78,78,sí
+Respuesta: aciertos de A,61,61,sí
+Respuesta: McNemar p,0.012,0.012,sí
+D binaria: precisión,75 de 75,75 de 75,sí
+D binaria: sensibilidad,75 de 95,75 de 95,sí
+D binaria: exactitud,103 de 123,103 de 123,sí
+D: respuestas negativas encontradas,12 de 31,12 de 31,sí
+Michoacán: hallazgos en la base (% colectivos),12 (58%),12 (58%),sí
+Michoacán: hallazgos en el scraper (% colectivos),86 (12%),86 (12%),sí
+Baja California: hallazgos en la base,20,20,sí
+Baja California: hallazgos en total,140,140,sí
+Hallazgos del scraper en 2 o más medios,21 de 418,21 de 418,sí
+Notas que descarta la regla de 03,1103,1103,sí
+Notas que descarta cuenta_hallazgo de D,113,113,sí
+Posts que descarta cuenta_hallazgo de D,470,470,sí
+Teuchitlán: notas en un solo hallazgo,102,102,sí
+CDMX sin municipio: notas en un solo hallazgo,41,41,sí
+Crematorio de Ciudad Juárez: hallazgos con 386 cuerpos,3,3,sí
+Cuerpos en el scraper,8441,8441,sí
+Cuerpos en la base,1391,1391,sí
+Iztapalapa: mayor cifra de cuerpos en un hallazgo,2700,2700,sí
+Segundo revisor: filas confirmadas,43 de 50,43 de 50,sí
+Modelo C: exactitud en validación cruzada,0.757,0.757,sí
+Modelo C: AUC en validación cruzada (lo que dice el reporte),0.76,0.76,sí
+Exactitud de contestar siempre sí,0.786,0.786,sí
+Notas en el tópico T02,468 de 1925,468 de 1925,sí
