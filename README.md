@@ -77,6 +77,7 @@ El catálogo de municipios del INEGI (con su centroide), el contorno de los muni
 ## Cómo correrlo
 
 1. Abrir `reto-fosas.Rproj` en RStudio. Las rutas usan `here()`.
+   - `renv.lock` guarda la versión de cada paquete con la que corrió el proyecto (203 paquetes, R 4.6.1). En otra computadora, `renv::restore()` instala esas mismas versiones. El proyecto no activa renv solo: lo registramos con `renv::snapshot(type = "implicit")` para no reinstalar nada aquí.
 2. Instalar los paquetes:
    - `install.packages(c("httr", "jsonlite", "dplyr", "readr", "tidyr", "stringr", "here", "sf", "ggplot2", "leaflet", "classInt", "plotly", "DT", "ellmer", "quarto"))`. DT hace las tablas del reporte que se ordenan con un clic.
    - Para el NLP (04, 04c y 08): `install.packages(c("tidyverse", "tidymodels", "textrecipes", "themis", "glmnet", "stopwords", "SnowballC", "tm", "tidytext", "topicmodels", "udpipe", "ranger", "xgboost", "stacks"))`.
