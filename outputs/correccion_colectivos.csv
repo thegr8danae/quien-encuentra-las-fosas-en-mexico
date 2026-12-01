@@ -1,8 +1,8 @@
 cifra,valor,li,ls,medida_en
 pct_base,0.653,NA,NA,notas del mismo hallazgo que la base (prueba de 04)
-pct_scraper_observado,0.359,NA,NA,notas del mismo hallazgo que la base (prueba de 04)
+pct_scraper_observado,0.361,NA,NA,notas del mismo hallazgo que la base (prueba de 04)
 sensibilidad_d,0.789,0.633,0.933,notas del mismo hallazgo que la base (prueba de 04)
-pct_scraper_corregido,0.455,0.385,0.567,notas del mismo hallazgo que la base (prueba de 04)
-diferencia_base_scraper,0.294,NA,NA,notas del mismo hallazgo que la base (prueba de 04)
-explica_modelo,0.096,0.026,0.208,notas del mismo hallazgo que la base (prueba de 04)
-explica_fuente,0.198,0.086,0.268,notas del mismo hallazgo que la base (prueba de 04)
+pct_scraper_corregido,0.457,0.387,0.57,notas del mismo hallazgo que la base (prueba de 04)
+diferencia_base_scraper,0.292,NA,NA,notas del mismo hallazgo que la base (prueba de 04)
+explica_modelo,0.096,0.026,0.209,notas del mismo hallazgo que la base (prueba de 04)
+explica_fuente,0.196,0.083,0.266,notas del mismo hallazgo que la base (prueba de 04)

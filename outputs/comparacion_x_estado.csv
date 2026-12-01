@@ -1,29 +1,29 @@
 estado,antes,despues_en_cifras,confirmados_por_x,solo_x,despues_con_solo_x,cambio
-Guanajuato,35,30,4,140,170,135
-Jalisco,31,27,6,128,155,124
-Puebla,5,5,0,129,134,129
-Veracruz de Ignacio de la Llave,16,14,5,88,102,86
+Guanajuato,35,30,4,146,176,141
+Jalisco,31,27,6,132,159,128
+Puebla,5,5,0,135,140,135
+Veracruz de Ignacio de la Llave,16,14,5,91,105,89
 México,9,9,1,59,68,59
-Chihuahua,23,21,3,53,74,51
-Tabasco,10,10,1,53,63,53
+Tabasco,10,10,1,55,65,55
+Chihuahua,23,20,3,52,72,49
+Sonora,88,78,8,45,123,35
 Baja California Sur,33,29,6,46,75,42
-Sonora,88,78,8,44,122,34
+Sinaloa,81,69,11,29,98,17
 Ciudad de México,22,19,5,34,53,31
 Colima,6,6,0,39,45,39
-Sinaloa,81,69,11,28,97,16
 Quintana Roo,5,5,0,32,37,32
 Tamaulipas,30,29,2,29,58,28
-Baja California,145,140,8,18,158,13
+Baja California,145,139,8,18,157,12
 Chiapas,11,11,0,24,35,24
 Hidalgo,1,1,0,24,25,24
+Durango,2,2,0,23,25,23
 Guerrero,16,12,2,21,33,17
-Durango,2,2,0,22,24,22
 Zacatecas,15,15,1,20,35,20
 Tlaxcala,2,2,0,16,18,16
 Nuevo León,6,6,0,14,20,14
 Aguascalientes,5,5,0,12,17,12
 Michoacán de Ocampo,113,98,6,5,103,-10
-Oaxaca,5,4,1,9,13,8
+Oaxaca,5,4,1,10,14,9
 Querétaro,4,4,0,10,14,10
 Yucatán,2,2,0,10,12,10
 Coahuila de Zaragoza,15,12,2,7,19,4

@@ -1,0 +1,90 @@
+estado,fuente,antes,despues,cambio
+TOTAL,Base revisada,262,262,0
+TOTAL,Scraper,418,416,-2
+TOTAL,Solo X,1128,1152,24
+Aguascalientes,Base revisada,5,5,0
+Aguascalientes,Solo X,12,12,0
+Baja California,Base revisada,20,20,0
+Baja California,Scraper,120,119,-1
+Baja California,Solo X,18,18,0
+Baja California Sur,Base revisada,13,13,0
+Baja California Sur,Scraper,16,16,0
+Baja California Sur,Solo X,46,46,0
+Campeche,Base revisada,1,1,0
+Chiapas,Base revisada,9,9,0
+Chiapas,Scraper,2,2,0
+Chiapas,Solo X,24,24,0
+Chihuahua,Base revisada,13,13,0
+Chihuahua,Scraper,8,7,-1
+Chihuahua,Solo X,53,52,-1
+Ciudad de México,Base revisada,7,7,0
+Ciudad de México,Scraper,12,12,0
+Ciudad de México,Solo X,34,34,0
+Coahuila de Zaragoza,Base revisada,7,7,0
+Coahuila de Zaragoza,Scraper,5,5,0
+Coahuila de Zaragoza,Solo X,7,7,0
+Colima,Base revisada,5,5,0
+Colima,Scraper,1,1,0
+Colima,Solo X,39,39,0
+Durango,Base revisada,2,2,0
+Durango,Solo X,22,23,1
+Guanajuato,Base revisada,21,21,0
+Guanajuato,Scraper,9,9,0
+Guanajuato,Solo X,140,146,6
+Guerrero,Base revisada,4,4,0
+Guerrero,Scraper,8,8,0
+Guerrero,Solo X,21,21,0
+Hidalgo,Base revisada,1,1,0
+Hidalgo,Solo X,24,24,0
+Jalisco,Base revisada,16,16,0
+Jalisco,Scraper,11,11,0
+Jalisco,Solo X,128,132,4
+Michoacán de Ocampo,Base revisada,12,12,0
+Michoacán de Ocampo,Scraper,86,86,0
+Michoacán de Ocampo,Solo X,5,5,0
+Morelos,Base revisada,2,2,0
+Morelos,Scraper,3,3,0
+Morelos,Solo X,7,7,0
+México,Base revisada,6,6,0
+México,Scraper,3,3,0
+México,Solo X,59,59,0
+Nayarit,Base revisada,2,2,0
+Nayarit,Scraper,1,1,0
+Nayarit,Solo X,4,4,0
+Nuevo León,Base revisada,5,5,0
+Nuevo León,Scraper,1,1,0
+Nuevo León,Solo X,14,14,0
+Oaxaca,Base revisada,2,2,0
+Oaxaca,Scraper,2,2,0
+Oaxaca,Solo X,9,10,1
+Puebla,Base revisada,3,3,0
+Puebla,Scraper,2,2,0
+Puebla,Solo X,129,135,6
+Querétaro,Base revisada,4,4,0
+Querétaro,Solo X,10,10,0
+Quintana Roo,Base revisada,5,5,0
+Quintana Roo,Solo X,32,32,0
+San Luis Potosí,Base revisada,6,6,0
+San Luis Potosí,Solo X,3,3,0
+Sinaloa,Base revisada,14,14,0
+Sinaloa,Scraper,55,55,0
+Sinaloa,Solo X,28,29,1
+Sonora,Base revisada,25,25,0
+Sonora,Scraper,53,53,0
+Sonora,Solo X,44,45,1
+Tabasco,Base revisada,8,8,0
+Tabasco,Scraper,2,2,0
+Tabasco,Solo X,53,55,2
+Tamaulipas,Base revisada,21,21,0
+Tamaulipas,Scraper,8,8,0
+Tamaulipas,Solo X,29,29,0
+Tlaxcala,Base revisada,2,2,0
+Tlaxcala,Solo X,16,16,0
+Veracruz de Ignacio de la Llave,Base revisada,6,6,0
+Veracruz de Ignacio de la Llave,Scraper,8,8,0
+Veracruz de Ignacio de la Llave,Solo X,88,91,3
+Yucatán,Base revisada,2,2,0
+Yucatán,Solo X,10,10,0
+Zacatecas,Base revisada,13,13,0
+Zacatecas,Scraper,2,2,0
+Zacatecas,Solo X,20,20,0

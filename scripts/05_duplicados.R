@@ -8,8 +8,22 @@
 # estado. Regla: mismo cve_ent + municipio (clave) y fechas a 3 días o menos =
 # mismo hallazgo. Las notas se ordenan por fecha y se encadenan: si un sitio
 # sale en la prensa cada 2 o 3 días durante semanas, queda en una sola fila con
-# la cifra más reciente. Las notas sin municipio se juntan por estado con la
-# misma regla.
+# la cifra más reciente. Las notas sin municipio se juntan por estado, pero sin
+# encadenar: una nota entra al grupo solo si está a 3 días o menos de la
+# primera nota del grupo.
+# Después, dos hallazgos del mismo municipio, a 30 días o menos y con las
+# mismas fosas y los mismos cuerpos (mayores que cero) se juntan en uno: son
+# el mismo sitio contado dos veces (el crematorio de Ciudad Juárez salía tres
+# veces con 386 cuerpos).
+#
+# Para revisar a mano: outputs/revision_duplicados.csv trae los 15 hallazgos
+# con más notas y los pares con cifras repetidas (sin ligas; las ligas de
+# cada hallazgo están en data/processed/hallazgos.csv, que no se publica).
+#
+# num_cuerpos NO es confiable: muchas notas dan cifras acumuladas de varios
+# días o de toda una zona (un registro de Iztapalapa decía 2,700 cuerpos).
+# Se queda aquí solo como referencia; 06 no la pasa a data/final y nada de lo
+# que se publica la usa.
 #
 # Se guardan n_medios y las ligas de todas las notas del hallazgo (la
 # Plataforma Ciudadana de Fosas exige al menos dos medios; aquí se puede
@@ -39,6 +53,14 @@ library(here)
 archivo_entrada <- here("data", "processed", "notas_clasificadas.csv")
 archivo_salida  <- here("data", "processed", "hallazgos.csv")
 dias_maximos    <- 3    # notas a 3 días o menos = mismo hallazgo
+# Cifras repetidas: mismo municipio, 30 días o menos, mismas fosas y cuerpos
+dias_cifra_repetida       <- 30
+# Solo se juntan cifras de 3 cuerpos o más: con 1 o 2 cuerpos la cifra se
+# repite muy seguido en ciudades grandes (Tijuana, Culiacán, Morelia) y casi
+# siempre son hallazgos distintos. Con 1 cuerpo se habrían juntado 16 así.
+# Todos los candidatos, se junten o no, quedan en revision_duplicados.csv.
+cuerpos_minimos_repetidos <- 3
+salida_revision <- here("outputs", "revision_duplicados.csv")
 
 # Cifras que leyó Claude (modelo D, 04b).
 # Con TRUE, en las notas que Claude leyó:
@@ -65,6 +87,25 @@ mas_frecuente <- function(x, ignorar) {
 
 # Recibe: un vector de números ya ordenado por fecha (puede traer NA).
 # Regresa: el último que no es NA: la cifra acumulada más reciente. NA si no hay.
+# Recibe: fechas ya ordenadas de un mismo lugar y la ventana en días.
+# Regresa: el número de grupo de cada fecha. A diferencia de la cadena, el
+#          grupo se mide desde su PRIMERA fecha: si una fecha queda a más de
+#          `dias` de la primera, empieza un grupo nuevo. Así no se encadenan
+#          semanas de notas sin municipio en un solo hallazgo.
+ventana_fija <- function(fechas, dias) {
+  grupo  <- integer(length(fechas))
+  inicio <- fechas[1]
+  actual <- 1L
+  for (i in seq_along(fechas)) {
+    if (as.numeric(fechas[i] - inicio) > dias) {
+      actual <- actual + 1L
+      inicio <- fechas[i]
+    }
+    grupo[i] <- actual
+  }
+  grupo
+}
+
 ultimo_valor <- function(x) {
   x <- x[!is.na(x)]
   if (length(x) == 0) return(NA_integer_)
@@ -115,16 +156,54 @@ notas <- notas %>%
   mutate(clave_lugar = if_else(is.na(cve_mun), paste0(cve_ent, "-sin-municipio"), cve_mun))
 
 # ---- Agrupar notas del mismo hallazgo ----
-# Dentro de cada lugar, ordenadas por fecha: lag() trae la fecha de la nota
-# anterior; si pasaron más de 3 días (o es la primera), empieza un hallazgo
-# nuevo. cumsum() va numerando: 1, 1, 1, 2, 2, 3...
+# Con municipio (cadena): dentro de cada lugar, ordenadas por fecha, lag()
+# trae la fecha de la nota anterior; si pasaron más de 3 días (o es la
+# primera), empieza un hallazgo nuevo. cumsum() va numerando: 1, 1, 2, 2, 3...
+# Sin municipio (ventana fija): ventana_fija() mide desde la primera nota del
+# grupo, para no juntar semanas de notas de todo un estado.
 notas <- notas %>%
   arrange(clave_lugar, fecha_hallazgo, fecha, medio, id) %>%
   group_by(clave_lugar) %>%
   mutate(dias_desde_anterior = as.numeric(fecha_hallazgo - lag(fecha_hallazgo)),
          empieza_nuevo       = is.na(dias_desde_anterior) | dias_desde_anterior > dias_maximos,
-         numero              = cumsum(empieza_nuevo)) %>%
+         numero              = if (is.na(first(cve_mun))) ventana_fija(fecha_hallazgo, dias_maximos)
+                               else cumsum(empieza_nuevo)) %>%
   ungroup()
+
+# ---- Juntar cifras repetidas ----
+# Primero, un resumen chico de cada grupo: municipio, primera fecha y la
+# última cifra de fosas y de cuerpos que dieron sus notas.
+previos <- notas %>%
+  group_by(clave_lugar, numero) %>%
+  summarise(cve_mun = first(cve_mun), estado = first(estado), municipio = first(municipio),
+            fecha = min(fecha_hallazgo), num_fosas = ultimo_valor(num_fosas),
+            num_cuerpos = ultimo_valor(num_cuerpos), n_notas = n(), .groups = "drop")
+
+# Candidatos: mismo municipio, mismas fosas (las dos vacías también cuentan
+# como iguales) y mismos cuerpos, mayores que cero. Ordenados por fecha, si un
+# hallazgo está a 30 días o menos del anterior con la misma cifra, se le une;
+# first(numero) le da el número del primero de su bloque.
+candidatos <- previos %>%
+  filter(!is.na(cve_mun), coalesce(num_cuerpos, 0L) > 0) %>%
+  arrange(cve_mun, num_fosas, num_cuerpos, fecha) %>%
+  group_by(cve_mun, num_fosas, num_cuerpos) %>%
+  mutate(dias_desde_anterior = as.numeric(fecha - lag(fecha)),
+         bloque = cumsum(is.na(dias_desde_anterior) | dias_desde_anterior > dias_cifra_repetida)) %>%
+  group_by(cve_mun, num_fosas, num_cuerpos, bloque) %>%
+  filter(n() > 1) %>%
+  mutate(numero_final = first(numero),
+         se_juntan = num_cuerpos >= cuerpos_minimos_repetidos) %>%
+  ungroup()
+uniones <- candidatos %>% filter(se_juntan) %>% select(clave_lugar, numero, numero_final)
+
+notas_antes_de_unir <- notas
+notas <- notas %>%
+  left_join(uniones, by = c("clave_lugar", "numero")) %>%
+  mutate(numero_original = numero, numero = coalesce(numero_final, numero)) %>%
+  select(-numero_final)
+message("Cifras repetidas: ", nrow(candidatos), " hallazgos candidatos | se juntan ",
+        sum(uniones$numero != uniones$numero_final), " en otro (cuerpos >= ",
+        cuerpos_minimos_repetidos, ")")
 
 # ---- Una fila por hallazgo ----
 # Fecha: la primera. Cifras: la más reciente que se reportó. Quién encontró y
@@ -164,7 +243,10 @@ hallazgos <- notas %>%
   arrange(fecha_hallazgo, cve_ent, clave_lugar) %>%
   mutate(id_hallazgo = sprintf("N%04d", row_number()),   # N0001, N0002...
          anio        = as.integer(format(fecha_hallazgo, "%Y")),
-         mes         = as.integer(format(fecha_hallazgo, "%m"))) %>%
+         mes         = as.integer(format(fecha_hallazgo, "%m")))
+# Clave de grupo de cada hallazgo, para la revisión de duplicados.
+hallazgos_claves <- hallazgos %>% select(clave_lugar, numero, id_hallazgo)
+hallazgos <- hallazgos %>%
   select(id_hallazgo, fecha_hallazgo, anio, mes, fecha_tipo, fecha_publicacion,
          cve_ent, estado, cve_mun, municipio, tipo_sitio, num_fosas, num_cuerpos,
          fosas_bajo, fosas_alto,
@@ -173,6 +255,25 @@ hallazgos <- notas %>%
 
 # ---- Guardar ----
 write_csv(hallazgos, archivo_salida)
+
+# ---- Para revisar a mano ----
+# Los 15 hallazgos con más notas y los candidatos de cifras repetidas, con el
+# id final de cada uno (sin ligas). id_final sale de unir cada grupo previo
+# con el hallazgo al que terminó perteneciendo.
+id_de_grupo <- notas %>%
+  distinct(clave_lugar, numero_original, numero) %>%
+  left_join(hallazgos_claves, by = c("clave_lugar", "numero"))
+revision_dup <- bind_rows(
+  hallazgos %>%
+    slice_max(n_notas, n = 15, with_ties = FALSE) %>%
+    transmute(motivo = "15 con más notas", id_hallazgo, estado, municipio,
+              fecha = fecha_hallazgo, n_notas, n_medios, num_fosas, num_cuerpos, se_juntan = NA),
+  candidatos %>%
+    left_join(id_de_grupo, by = c("clave_lugar", "numero" = "numero_original")) %>%
+    transmute(motivo = "cifras repetidas a 30 días o menos", id_hallazgo, estado, municipio,
+              fecha, n_notas, n_medios = NA_integer_, num_fosas, num_cuerpos, se_juntan)
+)
+write_csv(revision_dup, salida_revision)
 
 # ---- Revisión ----
 message("Notas que cuentan un hallazgo: ", nrow(notas))

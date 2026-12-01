@@ -1,0 +1,56 @@
+motivo,id_hallazgo,estado,municipio,fecha,n_notas,n_medios,num_fosas,num_cuerpos,se_juntan
+15 con más notas,N0656,Jalisco,Teuchitlán,2025-03-05,102,7,3,0,NA
+15 con más notas,N1236,Sinaloa,Concordia,2026-02-03,54,4,1,1,NA
+15 con más notas,N0181,Ciudad de México,NA,2024-04-30,41,1,1,0,NA
+15 con más notas,N0182,Ciudad de México,Iztapalapa,2024-04-30,34,3,NA,2700,NA
+15 con más notas,N0874,Jalisco,Zapopan,2025-06-26,31,2,2,223,NA
+15 con más notas,N0671,Tamaulipas,Reynosa,2025-03-10,23,3,14,NA,NA
+15 con más notas,N0183,Ciudad de México,Tláhuac,2024-04-30,21,3,1,0,NA
+15 con más notas,N0872,Chihuahua,Juárez,2025-06-26,19,4,NA,383,NA
+15 con más notas,N0767,Sinaloa,Culiacán,2025-04-22,17,2,7,12,NA
+15 con más notas,N0538,Chiapas,NA,2024-12-28,16,0,25,31,NA
+15 con más notas,N0539,Chiapas,La Concordia,2024-12-28,16,3,25,31,NA
+15 con más notas,N1245,Sinaloa,NA,2026-02-07,15,0,4,1,NA
+15 con más notas,N0570,Chihuahua,Casas Grandes,2025-01-15,14,5,38,72,NA
+15 con más notas,N0137,Jalisco,El Salto,2024-03-24,13,1,7,27,NA
+15 con más notas,N0913,Sonora,Hermosillo,2025-07-11,13,3,3,2,NA
+cifras repetidas a 30 días o menos,N0438,Baja California,Tijuana,2024-10-16,9,NA,1,1,FALSE
+cifras repetidas a 30 días o menos,N0461,Baja California,Tijuana,2024-11-03,6,NA,1,1,FALSE
+cifras repetidas a 30 días o menos,N1091,Baja California,Tijuana,2025-10-23,3,NA,1,1,FALSE
+cifras repetidas a 30 días o menos,N1099,Baja California,Tijuana,2025-10-29,1,NA,1,1,FALSE
+cifras repetidas a 30 días o menos,N0300,Baja California,Tijuana,2024-07-15,6,NA,1,6,TRUE
+cifras repetidas a 30 días o menos,N0300,Baja California,Tijuana,2024-08-09,4,NA,1,6,TRUE
+cifras repetidas a 30 días o menos,N0254,Baja California,Tijuana,2024-06-09,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0291,Baja California,Tijuana,2024-07-07,2,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0823,Baja California,Tijuana,2025-05-25,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0840,Baja California,Tijuana,2025-06-03,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1026,Baja California,Tijuana,2025-09-17,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1079,Baja California,Tijuana,2025-10-13,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1103,Baja California,Tijuana,2025-11-02,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1165,Baja California,Tijuana,2025-12-28,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1200,Baja California,Tijuana,2026-01-14,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0498,Baja California,Tijuana,2024-11-28,1,NA,NA,2,FALSE
+cifras repetidas a 30 días o menos,N0509,Baja California,Tijuana,2024-12-06,3,NA,NA,2,FALSE
+cifras repetidas a 30 días o menos,N0697,Baja California,Playas de Rosarito,2025-03-17,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0753,Baja California,Playas de Rosarito,2025-04-16,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0570,Chihuahua,Casas Grandes,2025-01-15,3,NA,38,72,TRUE
+cifras repetidas a 30 días o menos,N0570,Chihuahua,Casas Grandes,2025-01-21,11,NA,38,72,TRUE
+cifras repetidas a 30 días o menos,N0872,Chihuahua,Juárez,2025-06-26,18,NA,NA,383,TRUE
+cifras repetidas a 30 días o menos,N0872,Chihuahua,Juárez,2025-07-08,1,NA,NA,383,TRUE
+cifras repetidas a 30 días o menos,N0923,Chihuahua,Juárez,2025-07-20,1,NA,NA,386,TRUE
+cifras repetidas a 30 días o menos,N0923,Chihuahua,Juárez,2025-08-02,5,NA,NA,386,TRUE
+cifras repetidas a 30 días o menos,N0923,Chihuahua,Juárez,2025-08-26,1,NA,NA,386,TRUE
+cifras repetidas a 30 días o menos,N0964,Michoacán de Ocampo,Apatzingán,2025-08-12,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0972,Michoacán de Ocampo,Apatzingán,2025-08-18,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1478,Michoacán de Ocampo,Apatzingán,2026-06-20,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1504,Michoacán de Ocampo,Apatzingán,2026-07-01,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N1518,Michoacán de Ocampo,Apatzingán,2026-07-09,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0147,Michoacán de Ocampo,Morelia,2024-04-05,2,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0164,Michoacán de Ocampo,Morelia,2024-04-19,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0826,Sinaloa,Culiacán,2025-05-28,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0869,Sinaloa,Culiacán,2025-06-23,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0880,Sinaloa,Culiacán,2025-06-28,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0956,Sinaloa,Culiacán,2025-08-06,2,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0993,Sinaloa,Culiacán,2025-09-02,1,NA,NA,1,FALSE
+cifras repetidas a 30 días o menos,N0328,Sonora,Hermosillo,2024-08-03,1,NA,1,1,FALSE
+cifras repetidas a 30 días o menos,N0341,Sonora,Hermosillo,2024-08-11,1,NA,1,1,FALSE

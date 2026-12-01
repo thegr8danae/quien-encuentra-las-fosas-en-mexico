@@ -754,7 +754,24 @@ criterios$terminos <- do.call(rbind, lapply(seq_along(terminos_relevancia), func
 # 6.4 Ventana de la regla "mismo hallazgo" (05: mismo municipio y 3 días o
 # menos). Se repite la misma agrupación de 05 con otras ventanas para ver
 # cuánto cambia el número de hallazgos del scraper. Igual que en 05: la fecha
-# es la que leyó D si es creíble, y las notas sin municipio se juntan por estado.
+# es la que leyó D si es creíble; con municipio las notas se encadenan, y sin
+# municipio se juntan por estado con una ventana fija desde la primera nota.
+# No incluye el paso de cifras repetidas de 05 (junta unos 5 hallazgos).
+# Recibe: fechas ordenadas y la ventana en días. Regresa: el número de grupo,
+# midiendo cada grupo desde su primera fecha (igual que ventana_fija() en 05).
+ventana_fija <- function(fechas, dias) {
+  grupo  <- integer(length(fechas))
+  inicio <- fechas[1]
+  actual <- 1L
+  for (i in seq_along(fechas)) {
+    if (as.numeric(fechas[i] - inicio) > dias) {
+      actual <- actual + 1L
+      inicio <- fechas[i]
+    }
+    grupo[i] <- actual
+  }
+  grupo
+}
 para_agrupar <- cuentan_d %>%
   filter(!is.na(cve_ent)) %>%
   mutate(fecha_d   = as.Date(fecha_hallazgo_d, format = "%Y-%m-%d"),
@@ -766,11 +783,12 @@ para_agrupar <- cuentan_d %>%
 criterios$ventana <- do.call(rbind, lapply(ventanas_dias, function(d) {
   grupos <- para_agrupar %>%
     group_by(lugar) %>%
-    mutate(nuevo = is.na(lag(fecha_h)) | as.numeric(fecha_h - lag(fecha_h)) > d) %>%
+    mutate(cadena = cumsum(is.na(lag(fecha_h)) | as.numeric(fecha_h - lag(fecha_h)) > d),
+           numero = if (is.na(first(cve_mun))) ventana_fija(fecha_h, d) else cadena) %>%
     ungroup()
   tibble(criterio = "Regla de mismo hallazgo (05)",
          indicador = paste0("Hallazgos del scraper con ventana de ", d, " días"),
-         valor = sum(grupos$nuevo))
+         valor = nrow(distinct(grupos, lugar, numero)))
 }))
 
 criterios_revision <- bind_rows(lapply(criterios, function(x) mutate(x, valor = as.character(valor))))

@@ -29,6 +29,9 @@
 #     scraper que Claude revisó (05c) y que no traen el nombre de una víctima. Las demás no se publican.
 #   - Fosas: fosas_bajo y fosas_alto siguen
 #     la regla de la Plataforma (05), para comparar fosas con fosas.
+#   - Cuerpos: no se pasan a data/final. La cifra de cuerpos de las notas no
+#     es confiable (mezcla cifras acumuladas de varios días o de toda una
+#     zona), así que se queda solo en data/processed/hallazgos.csv.
 #   - Pistas de X: veredicto_modelo y confianza_modelo vienen del triage con
 #     Claude (05b). Solo sirven para ordenar las pistas; no las meten a las cifras.
 #   - X (01d): lo que viene de X no se mezcla con los hallazgos verificados a
@@ -202,7 +205,7 @@ todos <- bind_rows(base_comun, nuevos_comun) %>%
   left_join(estados, by = "cve_ent") %>%
   left_join(municipios %>% select(cve_mun, municipio = nom_mun, lon, lat), by = "cve_mun") %>%
   select(id_hallazgo, fuente, fecha_hallazgo, anio, mes, cve_ent, estado, cve_mun,
-         municipio, lon, lat, tipo_sitio, num_fosas, num_cuerpos, quien_encontro,
+         municipio, lon, lat, tipo_sitio, num_fosas, quien_encontro,
          respuesta_autoridad, n_medios, liga, alerta_calidad, verificacion, tipo_fuente,
          fosas_bajo, fosas_alto, veredicto_modelo, confianza_modelo) %>%
   arrange(fecha_hallazgo, id_hallazgo)
@@ -218,14 +221,14 @@ por_mes_x <- todos %>%
   count(cve_ent, anio, mes, name = "hallazgos_solo_x")
 
 # 1. Conteos por estado y mes. sum() de TRUE/FALSE cuenta los TRUE.
-#    Fosas y cuerpos: suma de los hallazgos que dan cifra (vacío = no reportado).
+#    Fosas: suma de los hallazgos que dan cifra (vacío = no reportado). Los
+#    cuerpos no se suman: la cifra no es confiable (ver arriba).
 por_mes <- cifras %>%
   group_by(cve_ent, anio, mes) %>%
   summarise(hallazgos                    = n(),
             hallazgos_base               = sum(fuente == "base_reportajes"),
             hallazgos_scraper            = sum(fuente == "scraper"),
             fosas                        = sum(num_fosas, na.rm = TRUE),
-            cuerpos                      = sum(num_cuerpos, na.rm = TRUE),
             hallazgos_colectivo          = sum(quien_encontro %in% quien_colectivo),
             hallazgos_quien_no_dicho     = sum(quien_encontro == "no_especificado"),
             hallazgos_respuesta_negativa = sum(respuesta_autoridad %in% respuesta_negativa),
@@ -257,7 +260,7 @@ panel <- rejilla %>%
   left_join(estados, by = "cve_ent") %>%
   left_join(por_mes, by = c("cve_ent", "anio", "mes")) %>%
   left_join(por_mes_x, by = c("cve_ent", "anio", "mes")) %>%
-  mutate(across(c(hallazgos, hallazgos_base, hallazgos_scraper, fosas, cuerpos,
+  mutate(across(c(hallazgos, hallazgos_base, hallazgos_scraper, fosas,
                   hallazgos_colectivo, hallazgos_quien_no_dicho,
                   hallazgos_respuesta_negativa, hallazgos_solo_x), ~ coalesce(.x, 0L))) %>%
   mutate(pct_colectivos         = if_else(hallazgos > 0, round(100 * hallazgos_colectivo / hallazgos, 1), NA_real_),
@@ -274,7 +277,7 @@ panel <- rejilla %>%
          fosas_muestra_alto       = coalesce(fosas_muestra_alto, 0L),
          fiscalia_cero_con_prensa = fosas_fiscalia_estatal == 0 & fosas_prensa_bajo > 0) %>%
   select(cve_ent, estado, anio, mes, periodo, hallazgos, hallazgos_base,
-         hallazgos_scraper, fosas, cuerpos, hallazgos_colectivo, pct_colectivos,
+         hallazgos_scraper, fosas, hallazgos_colectivo, pct_colectivos,
          hallazgos_quien_no_dicho, hallazgos_respuesta_negativa,
          pct_respuesta_negativa, hallazgos_muestra_anio, fosas_muestra_anio,
          fosas_fiscalia_estatal, fosas_fgr, fosas_prensa_bajo, fosas_prensa_alto,
