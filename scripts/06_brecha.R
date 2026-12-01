@@ -210,6 +210,36 @@ todos <- bind_rows(base_comun, nuevos_comun) %>%
          fosas_bajo, fosas_alto, veredicto_modelo, confianza_modelo) %>%
   arrange(fecha_hallazgo, id_hallazgo)
 
+# ---- Validaciones del mapa ----
+# Si algo de esto falla, el script se detiene antes de guardar.
+#   - cada hallazgo tiene un id distinto;
+#   - nada es de antes de 2024;
+#   - base + scraper = total de las cifras (sin solo X);
+#   - los porcentajes de cada categoría suman 100;
+#   - no hay columnas de nombres, texto o ligas sin revisar, ni coordenadas
+#     que no sean el centroide del municipio (lon y lat deben ser
+#     exactamente las del catálogo del INEGI).
+en_cifras <- todos %>% filter(fuente != "x")
+centroides <- todos %>%
+  left_join(municipios %>% select(cve_mun, lon_inegi = lon, lat_inegi = lat), by = "cve_mun")
+stopifnot(
+  "Hay un id_hallazgo repetido" = !anyDuplicated(todos$id_hallazgo),
+  "Hay un hallazgo antes de 2024" = all(todos$fecha_hallazgo >= fecha_inicio),
+  "Base + scraper no da el total" =
+    sum(en_cifras$fuente == "base_reportajes") + sum(en_cifras$fuente == "scraper") == nrow(en_cifras),
+  "Los porcentajes de quién encontró no suman 100" =
+    abs(sum(100 * prop.table(table(en_cifras$quien_encontro))) - 100) < 1e-9,
+  "Los porcentajes de la respuesta no suman 100" =
+    abs(sum(100 * prop.table(table(en_cifras$respuesta_autoridad))) - 100) < 1e-9,
+  "El mapa trae columnas de nombres, texto o ligas sin revisar" =
+    !any(str_detect(names(todos), "texto|titulo|nombre|victima|link|url|cuerpo")),
+  "El mapa trae coordenadas que no son el centroide del municipio" =
+    all((is.na(centroides$lon) & is.na(centroides$lon_inegi)) |
+          (centroides$lon == centroides$lon_inegi & centroides$lat == centroides$lat_inegi), na.rm = FALSE),
+  "El mapa trae otras columnas de coordenadas" =
+    !any(str_detect(setdiff(names(todos), c("lon", "lat")), "^(lat|lon|coord|x_|y_)"))
+)
+
 write_csv(todos, archivo_mapa)
 
 # ---- Panel entidad × mes ----
@@ -285,6 +315,12 @@ panel <- rejilla %>%
          respuesta_fiscalia_documentada, hallazgos_solo_x,
          fosas_muestra_bajo, fosas_muestra_alto) %>%
   arrange(cve_ent, anio, mes)
+
+# El panel tampoco puede traer nombres, texto, ligas, cuerpos ni coordenadas.
+stopifnot(
+  "El panel trae columnas que no se publican" =
+    !any(str_detect(names(panel), "texto|titulo|nombre|victima|link|url|liga|cuerpo|^lon$|^lat$"))
+)
 
 write_csv(panel, archivo_panel)
 

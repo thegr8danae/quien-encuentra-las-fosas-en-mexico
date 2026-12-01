@@ -255,6 +255,16 @@ hallazgos <- hallazgos %>%
          quien_encontro, respuesta_autoridad, n_notas, n_medios, n_cuentas_x,
          verificacion, tipo_fuente, medios, urls)
 
+# ---- Validaciones ----
+# Si algo de esto falla, el script se detiene antes de guardar. Aquí todavía
+# puede haber hallazgos de 2023 (fecha_minima); 06 deja solo desde 2024.
+stopifnot(
+  "Hay un id_hallazgo repetido" = !anyDuplicated(hallazgos$id_hallazgo),
+  "Hay un hallazgo antes de la fecha mínima" = all(hallazgos$fecha_hallazgo >= fecha_minima),
+  "La salida trae columnas de texto o nombres" =
+    !any(c("texto", "texto_min", "titulo", "nombre") %in% names(hallazgos))
+)
+
 # ---- Guardar ----
 write_csv(hallazgos, archivo_salida)
 
