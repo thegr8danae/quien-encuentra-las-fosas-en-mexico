@@ -40,6 +40,9 @@ library(here)
 # ---- Parámetros ----
 archivo_notas    <- here("data", "processed", "notas_clasificadas.csv")
 archivo_lemas    <- here("data", "processed", "notas_lemas.csv")
+# Errores de udpipe que se corrigen (dos columnas: lema_malo y lema_bueno).
+# Se edita a mano: si aparece otro error, se agrega una fila.
+archivo_correcciones <- here("data", "raw", "correcciones_lemas.csv")
 dir_udpipe       <- here("data", "raw", "udpipe")     # el modelo de udpipe (29 MB)
 archivo_topicos  <- here("outputs", "texto_topicos_por_nota.csv")
 archivo_palabras <- here("outputs", "texto_palabras_por_topico.csv")
@@ -63,12 +66,13 @@ palabras_vacias_extra <- c("ser", "haber", "estar", "tener", "hacer", "decir",
 # nota (salían como lo "más distintivo" en el TF-IDF):
 #   - aviso de republicación: "Este material puede ser libremente reproducido,
 #     siempre y cuando se respete el crédito... sobre las lógicas de la
-#     desaparición" -> "reproducido", "respeter", "lógica"
+#     desaparición" -> "reproducido", "lógica". (udpipe lematizaba "respete"
+#     como "respeter"; ahora se corrige a "respetar" y cuenta como esa palabra.)
 #   - créditos y biografías: "Foto de portada", "Laboratorio de Estudios...",
 #     "divulgación científica"
 #   - hashtags: "#MediosAliados", "#AlianzaTerritorial"; "alio" es un error del
 #     lematizador
-palabras_plantilla <- c("reproducido", "respeter", "lógica", "portada", "estudios",
+palabras_plantilla <- c("reproducido", "lógica", "portada", "estudios",
                         "divulgación", "mediosaliados", "alianzaterritorial", "alio")
 
 # Por ética: palabras que pueden ser un nombre de pila ("Dolores") o que van
@@ -82,6 +86,14 @@ palabras_nombre <- c("dolores", "doña")
 min_notas  <- 10
 max_parte  <- 0.5
 
+# TF-IDF por medio: una palabra entra solo si sale en 5 notas o más de ese
+# medio (si no, la sube una sola nota larga), y no entran los nombres
+# propios que udpipe dejó pasar como sustantivo: si la palabra aparece con
+# mayúscula a mitad de oración más de la mitad de las veces, es un nombre.
+min_notas_medio   <- 5
+parte_mayusculas  <- 0.5
+
+# El número de tópicos se revisa aparte, en 08b_numero_topicos.R.
 # Números de tópicos que se prueban y semilla para que todo salga igual
 valores_k <- c(4, 6, 8, 10, 12)
 semilla   <- 2026
@@ -138,15 +150,27 @@ if (nrow(pendientes) > 0) {
   write_csv(lemas, archivo_lemas)
 }
 
+# ---- Corregir lemas ----
+# udpipe se equivoca con algunas palabras: a "fosas" le pone "foso" (unas
+# 2,000 veces), a "narcofosa" le pone "narcofoso" y divide "clandestina" y
+# "clandestino", así que "fosa clandestina" salía como dos bigramas. La caché
+# (notas_lemas.csv) guarda lo que dio udpipe tal cual; aquí, justo después de
+# leerla, cada lema_malo se cambia por su lema_bueno. left_join() trae la
+# corrección de cada lema (NA si no tiene) y coalesce() se queda con la
+# corrección o, si no hay, con el lema original.
+correcciones <- read_csv(archivo_correcciones, col_types = cols(.default = col_character()))
+lemas <- lemas %>%
+  left_join(correcciones, by = c("lema" = "lema_malo")) %>%
+  mutate(lema = coalesce(lema_bueno, lema)) %>%
+  select(-lema_bueno)
+
 # ---- Limpiar las palabras ----
-# udpipe se equivoca con "fosas" y le pone el lema "foso" (1,957 veces), así
-# que se corrige a "fosa". Después se quitan: stopwords de la clase (tm), las extra, las
-# de plantilla, las que pueden ser nombres, palabras de menos de 3 letras y lo
-# que no sean solo letras (números, símbolos). Solo notas que siguen en la base.
+# Se quitan: stopwords de la clase (tm), las extra, las de plantilla, las que
+# pueden ser nombres, palabras de menos de 3 letras y lo que no sean solo
+# letras (números, símbolos). Solo notas que siguen en la base.
 stopwords_es <- tm::stopwords(kind = "es")
 
 palabras <- lemas %>%
-  mutate(lema = if_else(lema == "foso", "fosa", lema)) %>%
   filter(doc %in% notas$doc,
          !lema %in% stopwords_es,
          !lema %in% palabras_vacias_extra,
@@ -225,10 +249,44 @@ ggsave(file.path(dir_figuras, "texto_02_bigramas.png"), grafica_bigramas,
 # ---- 3. TF-IDF por medio ----
 # Como en la sesión 13: cada medio es un "documento". bind_tf_idf() da peso
 # alto a las palabras frecuentes en un medio y raras en los demás.
-tfidf_medio <- palabras %>%
+# Antes se quedaban arriba palabras de una sola nota larga ("software") y
+# algunos nombres. Ahora:
+#   1. una palabra solo cuenta en un medio si sale en 5 notas o más de él;
+#   2. de las 25 con más peso en cada medio se quitan las que parecen nombre
+#      propio (ver mayusculas()), y se quedan las 10 primeras.
+notas_por_medio <- palabras %>%
+  distinct(medio, doc, lema) %>%
+  count(medio, lema, name = "notas_medio")
+candidatas <- palabras %>%
   semi_join(vocabulario, by = "lema") %>%
   count(medio, lema) %>%
   bind_tf_idf(term = lema, document = medio, n = n) %>%
+  left_join(notas_por_medio, by = c("medio", "lema")) %>%
+  filter(notas_medio >= min_notas_medio) %>%
+  group_by(medio) %>%
+  slice_max(tf_idf, n = 25, with_ties = FALSE) %>%
+  ungroup()
+
+# Recibe: una palabra en minúsculas y los textos originales de las notas.
+# Regresa: qué parte de sus apariciones va con mayúscula sin estar al inicio
+#          de una oración (más de la mitad = se usa como nombre propio).
+# Regex: (?<![.!?¿¡]\\s) = que lo de antes no sea fin de oración y un espacio;
+#        \\b...\\b = la palabra completa. "Debate" a mitad de oración cuenta
+#        como mayúscula; "Debate" después de un punto, no.
+mayusculas <- function(palabra, textos) {
+  con_mayuscula <- str_c(str_to_upper(str_sub(palabra, 1, 1)), str_sub(palabra, 2))
+  n_mayuscula <- sum(str_count(textos, str_c("(?<![.!?¿¡]\\s)\\b", con_mayuscula, "\\b")))
+  n_minuscula <- sum(str_count(textos, str_c("\\b", palabra, "\\b")))
+  n_mayuscula / max(1, n_mayuscula + n_minuscula)
+}
+textos_medios <- notas %>% filter(fuente != "x") %>% pull(texto)
+revisar <- distinct(candidatas, lema)
+revisar$parte_mayuscula <- sapply(revisar$lema, mayusculas, textos = textos_medios)
+nombres_propios <- revisar %>% filter(parte_mayuscula > parte_mayusculas) %>% pull(lema)
+message("TF-IDF: se quitan por parecer nombre propio: ", str_c(nombres_propios, collapse = ", "))
+
+tfidf_medio <- candidatas %>%
+  filter(!lema %in% nombres_propios) %>%
   group_by(medio) %>%
   slice_max(tf_idf, n = 10, with_ties = FALSE) %>%
   ungroup()

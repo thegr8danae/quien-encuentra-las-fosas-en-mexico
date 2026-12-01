@@ -1,12 +1,11 @@
 bigrama,notas
-resto humano,1597
-fosa clandestina,807
-fosa clandestino,485
-localizar resto,248
+resto humano,1599
+fosa clandestina,1284
+localizar resto,252
 hallazgo resto,223
+localizar fosa,223
 hallar resto,212
-crematorio clandestino,202
-localizar fosa,163
+crematorio clandestina,202
 hallazgo fosa,153
 bolsa resto,149
 hallazgo cuerpo,129
@@ -14,3 +13,4 @@ cuerpo fosa,120
 encontrar resto,119
 fiscalía general,117
 hallar fosa,113
+humano localizar,104

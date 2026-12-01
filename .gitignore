@@ -4,7 +4,10 @@
 .Rproj.user/
 # Datos originales: no se suben. Traen el texto completo de notas y posts,
 # ligas sin revisar, la plantilla de etiquetado y archivos pesados.
-data/raw/
+# La única excepción es la tabla de correcciones de lemas de 08, que no
+# trae datos de nadie.
+data/raw/*
+!data/raw/correcciones_lemas.csv
 # Notas y posts con texto completo (y las respuestas por nota)
 data/processed/notas*.csv
 # Hallazgos del scraper: traen ligas sin revisar (pueden traer nombres)
