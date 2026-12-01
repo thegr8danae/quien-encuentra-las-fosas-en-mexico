@@ -82,6 +82,19 @@ n_total     <- nrow(hallazgos)
 n_base      <- sum(hallazgos$fuente == "base_reportajes")
 n_scraper   <- sum(hallazgos$fuente == "scraper")
 pct_colect  <- round(100 * mean(hallazgos$quien_encontro %in% c("colectivo", "conjunto")))
+# Quién encontró, por fuente. En la base revisada lo anotamos a mano; en los
+# hallazgos del scraper lo decidió el modelo, que deja pasar algunos
+# colectivos, así que esa cifra es un mínimo. El total mezclado (pct_colect)
+# depende de cuántas notas se bajen de cada fuente.
+es_col  <- hallazgos$quien_encontro %in% c("colectivo", "conjunto")
+es_aut  <- hallazgos$quien_encontro == "autoridad"
+de_base <- hallazgos$fuente == "base_reportajes"
+n_colect_base      <- sum(es_col & de_base)
+n_colect_scraper   <- sum(es_col & !de_base)
+pct_colect_base    <- round(100 * mean(es_col[de_base]))
+pct_colect_scraper <- round(100 * mean(es_col[!de_base]))
+pct_aut_base       <- round(100 * mean(es_aut[de_base]))
+pct_aut_scraper    <- round(100 * mean(es_aut[!de_base]))
 pct_nodicho <- round(100 * mean(hallazgos$quien_encontro == "no_especificado"))
 pct_negat   <- round(100 * mean(hallazgos$respuesta_autoridad %in% negativas))
 ultimo      <- max(hallazgos$fecha_hallazgo)
@@ -225,8 +238,8 @@ Del 1 de enero de 2024 al `r format(ultimo, "%d/%m/%Y")` reunimos `r n_base` hal
 ::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
 ::: {.tarjeta .t-naranja}
 <i class="bi bi-people-fill icono"></i>
-[`r pct_colect`%]{.numero}
-[los hicieron colectivos de familias buscadoras, solos o con la autoridad]{.etiqueta}
+[`r pct_colect_base`%]{.numero}
+[de los hallazgos de la base revisada a mano los hicieron colectivos de familias, solos o con la autoridad. En los que clasificó el modelo son al menos el `r pct_colect_scraper`%]{.etiqueta}
 :::
 :::
 
@@ -648,32 +661,39 @@ La línea ciruela es la tendencia, una regresión lineal de los hallazgos de cad
 ## <i class="bi bi-people-fill"></i> Quién encuentra las fosas
 
 ::: {.destacado}
-[`r pct_colect`%]{.grande} de los hallazgos de la muestra los hicieron colectivos de familias buscadoras, solos o en búsquedas junto con la autoridad.
+En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgos los hicieron colectivos de familias buscadoras, solos o junto con la autoridad. En los hallazgos que salieron de las notas que leyó el modelo son al menos el [`r pct_colect_scraper`%]{.grande}.
 :::
+
+Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo, y el modelo deja pasar algunos colectivos (ver "Qué tan bien funciona"), así que su cifra es un mínimo. Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
 
 ::: {.panel-tabset}
 
 #### Total
 
+Cada panel es una fuente y suma 100%. La base la revisamos a mano; en las notas de los siete medios decidió el modelo; lo que solo salió en X va aparte y no entra a las cifras.
+
 ```{r}
 #| label: quien
-# Dos paneles en la misma gráfica (facet_wrap): la muestra y, aparte, lo que
-# solo aparece en X. Cada panel suma 100%.
-quien <- bind_rows(hallazgos %>% mutate(fuente_txt = nombre_muestra),
+# Tres paneles en la misma gráfica (facet_wrap): la base revisada, las notas
+# que leyó el modelo y, aparte, lo que solo aparece en X.
+nombre_base_q   <- "Base revisada a mano"
+nombre_modelo_q <- "Notas que leyó el modelo"
+quien <- bind_rows(hallazgos %>% mutate(fuente_txt = if_else(fuente == "base_reportajes",
+                                                             nombre_base_q, nombre_modelo_q)),
                    solo_x %>% mutate(fuente_txt = nombre_x)) %>%
   mutate(grupo = factor(grupo_quien(quien_encontro), levels = names(colores_quien)),
-         fuente_txt = factor(fuente_txt, levels = c(nombre_muestra, nombre_x))) %>%
+         fuente_txt = factor(fuente_txt, levels = c(nombre_base_q, nombre_modelo_q, nombre_x))) %>%
   count(fuente_txt, grupo) %>%
   group_by(fuente_txt) %>%
   mutate(pct = round(100 * n / sum(n))) %>%
   ungroup() %>%
   mutate(texto = paste0("<b>", grupo, "</b><br>", fuente_txt, "<br>", n, " hallazgos (", pct, "%)"))
 
-# Orden de mayor a menor según la muestra. En una barra horizontal el último
-# nivel del factor queda arriba, por eso se ordena de menor a mayor.
-# El mismo orden se usa en el panel de X y en la gráfica por año.
+# Orden de mayor a menor según la base revisada. En una barra horizontal el
+# último nivel del factor queda arriba, por eso se ordena de menor a mayor.
+# El mismo orden se usa en los otros paneles y en la gráfica por año.
 orden_quien <- quien %>%
-  filter(fuente_txt == nombre_muestra) %>%
+  filter(fuente_txt == nombre_base_q) %>%
   arrange(pct) %>%
   pull(grupo) %>%
   as.character()
@@ -684,35 +704,60 @@ grafica_quien <- ggplot(quien, aes(x = pct, y = factor(grupo, levels = orden_qui
   geom_text(aes(x = pct + 7, label = paste0(pct, "%")), size = 4.5, color = "#22202b") +
   scale_fill_manual(values = colores_quien) +
   scale_x_continuous(limits = c(0, 85)) +
-  facet_wrap(~ fuente_txt) +
+  facet_wrap(~ fuente_txt, ncol = 3) +
   labs(x = "% de los hallazgos", y = NULL)
 interactiva(grafica_quien, alto = 340) %>% layout(showlegend = FALSE)
 ```
 
 #### Por estado
 
-Qué parte de los hallazgos de cada estado hicieron los colectivos, de mayor a menor. Solo aparecen los estados con 10 hallazgos o más, para que un porcentaje no dependa de dos o tres casos.
+Qué parte de los hallazgos de cada estado hicieron los colectivos, de mayor a menor. Solo aparecen los estados con 10 hallazgos o más, para que un porcentaje no dependa de dos o tres casos. Junto al nombre va cuántos hallazgos tiene el estado. Ojo: en cada estado cambia mucho qué parte viene de la base revisada y qué parte del modelo, y el modelo deja pasar colectivos; la tabla de abajo lo separa.
 
 ```{r}
 #| label: quien-estado
 # Recibe todos los hallazgos de la muestra; agrupa por estado y se queda con
 # los que tienen 10 o más. reorder() ordena las barras por el porcentaje.
+# pct_base y pct_modelo_col separan el % de colectivos por fuente; ifelse()
+# deja NA cuando el estado no tiene hallazgos de esa fuente.
 colectivos_estado <- hallazgos %>%
   group_by(estado) %>%
   summarise(hallazgos = n(),
+            de_base = sum(fuente == "base_reportajes"),
+            de_modelo = sum(fuente == "scraper"),
+            pct_modelo = round(100 * de_modelo / hallazgos),
             colectivos = sum(quien_encontro %in% c("colectivo", "conjunto")),
-            pct = round(100 * colectivos / hallazgos)) %>%
+            pct = round(100 * colectivos / hallazgos),
+            pct_base = ifelse(de_base > 0, round(100 * mean(quien_encontro[fuente == "base_reportajes"] %in%
+                                                              c("colectivo", "conjunto"))), NA),
+            pct_modelo_col = ifelse(de_modelo > 0, round(100 * mean(quien_encontro[fuente == "scraper"] %in%
+                                                                     c("colectivo", "conjunto"))), NA)) %>%
   filter(hallazgos >= 10) %>%
-  mutate(texto = paste0("<b>", estado, "</b><br>", colectivos, " de ", hallazgos,
-                        " hallazgos (", pct, "%) los hicieron colectivos"))
+  mutate(etiqueta = paste0(estado, " (", hallazgos, ")"),
+         texto = paste0("<b>", estado, "</b><br>", colectivos, " de ", hallazgos,
+                        " hallazgos (", pct, "%) los hicieron colectivos<br>",
+                        pct_modelo, "% de los hallazgos vienen del modelo"))
+mich <- colectivos_estado %>% filter(str_detect(estado, "Michoac"))
 
 grafica_colect_estado <- ggplot(colectivos_estado,
-                                aes(x = pct, y = reorder(estado, pct), text = texto)) +
+                                aes(x = pct, y = reorder(etiqueta, pct), text = texto)) +
   geom_col(fill = "#eb6834", width = 0.7) +
   geom_text(aes(x = pct + 6, label = paste0(pct, "%")), size = 4, color = "#22202b") +
   scale_x_continuous(limits = c(0, 105)) +
   labs(x = "% de los hallazgos del estado que hicieron colectivos", y = NULL)
 interactiva(grafica_colect_estado, alto = 26 * nrow(colectivos_estado) + 90)
+```
+
+Un ejemplo de por qué hay que separar las fuentes: en Michoacán, `r mich$pct_modelo`% de sus `r mich$hallazgos` hallazgos vienen del modelo. En su base revisada los colectivos son el `r mich$pct_base`%, y en lo que leyó el modelo, el `r mich$pct_modelo_col`%. El `r mich$pct`% del estado depende más de esa mezcla que de quién busca ahí.
+
+```{r}
+#| label: quien-estado-tabla
+# La misma información en tabla, con el % de colectivos por fuente.
+colectivos_estado %>%
+  arrange(desc(hallazgos)) %>%
+  transmute(Estado = estado, Hallazgos = hallazgos, `De la base` = de_base,
+            `Del modelo` = de_modelo, `% del modelo` = pct_modelo, `% colectivos (total)` = pct,
+            `% colectivos en la base` = coalesce(as.character(pct_base), "-"),
+            `% colectivos en el modelo` = coalesce(as.character(pct_modelo_col), "-"))
 ```
 
 #### Por año y fuente
@@ -1799,7 +1844,7 @@ Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo
 ::: {.g-col-12 .g-col-md-6}
 ::: {.tarjeta .t-naranja}
 <i class="bi bi-people-fill icono"></i>
-**¿Quién?** Los colectivos de familias buscadoras hicieron el `r pct_colect`% de los hallazgos, solos o con la autoridad, casi el doble que la autoridad por su cuenta (`r pct_autoridad`%). En `r juntar(estados_colect_alto$estado)` pasan del 70%. En `r juntar(estados_colect_bajo$estado)` son menos del 25%, y ahí la prensa local cuenta sobre todo hallazgos de la policía o de vecinos.
+**¿Quién?** En la base que revisamos a mano, los colectivos de familias buscadoras hicieron el `r pct_colect_base`% de los hallazgos, solos o con la autoridad, contra `r pct_aut_base`% de la autoridad por su cuenta. En las notas que leyó el modelo son al menos el `r pct_colect_scraper`% (la autoridad sola, `r pct_aut_scraper`%). Juntas dan `r pct_colect`%, pero ese total depende de cuántas notas bajemos de cada fuente. Por estado hay mucha diferencia, aunque en parte se explica por cuánto viene del modelo en cada uno (ver "Por estado").
 :::
 :::
 
@@ -1850,7 +1895,7 @@ top_municipios <- hallazgos %>%
 
 Estos datos no sirven solo para describir el problema. Estas son algunas cosas que se pueden hacer con ellos, pensando en quién los podría usar.
 
-**Para Global Fund for Women y quienes apoyan a los colectivos.** El mapa dice dónde las familias cargan con la búsqueda: en `r juntar(estados_colect_alto$estado)` más del 70% de los hallazgos los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$pct_neg, "%)"))`, además, una parte alta de los hallazgos tuvo una respuesta negativa de la autoridad. Ahí es donde más sentido tiene apoyar con acompañamiento legal, medidas de seguridad para las buscadoras, equipo y apoyo psicológico.
+**Para Global Fund for Women y quienes apoyan a los colectivos.** El mapa da pistas de dónde las familias cargan con la búsqueda: en `r juntar(paste0(estados_colect_alto$estado, " (", estados_colect_alto$hallazgos, " hallazgos, ", estados_colect_alto$pct_modelo, "% del modelo)"))` más del 70% de los hallazgos los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$pct_neg, "%)"))`, además, una parte alta de los hallazgos tuvo una respuesta negativa de la autoridad. Ahí es donde más sentido tiene apoyar con acompañamiento legal, medidas de seguridad para las buscadoras, equipo y apoyo psicológico.
 
 **Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales dijeron no haber encontrado fosas mientras la prensa sí registró, entre ellas `r juntar(head(fisc_cero$estado, 5))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
 
