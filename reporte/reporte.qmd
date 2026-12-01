@@ -141,6 +141,17 @@ pct_top5     <- round(100 * sum(top_estados$n) / n_total)
 # Hallazgos del scraper que salieron en dos o más de nuestros medios (la
 # Plataforma pide al menos dos para contar una fosa de prensa).
 n_2medios <- sum(hallazgos$fuente == "scraper" & coalesce(hallazgos$n_medios, 0) >= 2)
+
+# Reglas de los scripts que se citan en el texto. Son parámetros, no
+# resultados: si se cambian en el script, hay que cambiarlos aquí también.
+dias_ventana          <- 3     # 05_duplicados.R: dias_maximos
+dias_cifra_repetida   <- 30    # 05_duplicados.R: dias_cifra_repetida
+cuerpos_min_repetidos <- 3     # 05_duplicados.R: cuerpos_minimos_repetidos
+repeticiones_boot     <- 1000  # 07_validacion.R: repeticiones_boot
+# El crematorio de Ciudad Juárez (clave 08037) en 2025: cuántos hallazgos
+# quedan después de juntar los que repiten cifras.
+n_juarez <- sum(hallazgos$cve_mun %in% "08037" & hallazgos$tipo_sitio %in% "crematorio_clandestino" &
+                format(hallazgos$fecha_hallazgo, "%Y") == "2025")
 pct_nodicho <- round(100 * mean(hallazgos$quien_encontro == "no_especificado"))
 pct_negat   <- round(100 * mean(hallazgos$respuesta_autoridad %in% negativas))
 ultimo      <- max(hallazgos$fecha_hallazgo)
@@ -717,7 +728,7 @@ En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgo
 
 Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo D. Cuando D dice que fue un colectivo, casi siempre acierta, pero se le escapan algunos: en nuestra prueba encontró `r sens_d`% de los colectivos (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%). Por eso el `r pct_colect_scraper`% que observamos es un mínimo. Si lo corregimos por lo que se le escapa (dividirlo entre ese `r sens_d`%), llega a `r pct_colect_corr`% (intervalo: `r pct_colect_corr_li`% a `r pct_colect_corr_ls`%). Damos el rango entre las dos cifras, no una cifra nueva.
 
-Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con 100 notas del scraper que estamos etiquetando a mano.
+Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con las notas del scraper que estamos etiquetando a mano (ver "Etiquetado manual" en la Metodología).
 
 Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
 
@@ -1243,6 +1254,22 @@ base_si_prueba  <- round(mean(read_csv(here("data", "processed", "prueba_modelo_
                                        show_col_types = FALSE)$colectivo_real == "si"), 2)
 val_cifras      <- read_csv(here("outputs", "validacion_cifras.csv"), show_col_types = FALSE)
 k_final <- n_distinct(palabras_topico$topic)
+# Revisión del número de tópicos (08b): métricas de ldatuning para cada k y
+# estabilidad de los tópicos de k = 12 con tres semillas.
+metricas_k <- read_csv(here("outputs", "texto_09_metricas_k.csv"), show_col_types = FALSE)
+estab_k    <- read_csv(here("outputs", "texto_10_estabilidad_k12.csv"), show_col_types = FALSE)
+mejor_k    <- c(CaoJuan2009 = metricas_k$topics[which.min(metricas_k$CaoJuan2009)],
+                Arun2010    = metricas_k$topics[which.min(metricas_k$Arun2010)],
+                Deveaud2014 = metricas_k$topics[which.max(metricas_k$Deveaud2014)])
+n_semillas <- n_distinct(estab_k$semilla) + 1
+n_estables <- n_distinct(estab_k$topico[estab_k$se_repite])
+# Recibe una palabra; regresa el tópico donde pesa más ("T05"), para citarlo en
+# el texto sin escribir el número a mano.
+t_de <- function(palabra) {
+  fila <- palabras_topico %>% filter(term == palabra) %>% slice_max(beta, n = 1, with_ties = FALSE)
+  sprintf("T%02d", fila$topic)
+}
+min_notas_medio <- 5   # 08_analisis_texto.R: una palabra entra al TF-IDF si el medio la usa en 5 notas o más
 
 # Posts de X, analizados aparte en 08 (mismas cuentas, sin mezclarse)
 frecuentes_x     <- read_csv(here("outputs", "texto_01b_palabras_frecuentes_x.csv"), show_col_types = FALSE)
@@ -1251,7 +1278,7 @@ topicos_fuente   <- read_csv(here("outputs", "texto_08_topicos_por_fuente.csv"),
 nombres_conjunto <- c("Notas de medios" = color_muestra, "Posts de X" = color_x)
 ```
 
-Primero llevamos cada palabra a su forma de diccionario (su lema) con udpipe, para que "hallaron" cuente como "hallar" y "fosas" como "fosa". Luego contamos en cuántas notas aparece cada palabra y cada par de palabras seguidas (bigramas).
+Primero llevamos cada palabra a su forma de diccionario (su lema) con udpipe, para que "hallaron" cuente como "hallar" y "fosas" como "fosa". udpipe se equivoca con algunas palabras: deja "foso" en lugar de "fosa" o separa "clandestina" de "clandestino". Esas las corregimos con una lista hecha a mano (`data/raw/correcciones_lemas.csv`), para que "fosa clandestina" cuente como un solo par. Por eso en los posts de X sale "crematorio clandestina": es el mismo lema para las dos formas. Luego contamos en cuántas notas aparece cada palabra y cada par de palabras seguidas (bigramas).
 
 ::: {.panel-tabset}
 
@@ -1318,7 +1345,7 @@ interactiva(grafica_tfidf, alto = 660)
 
 ::: {.callout-tip collapse="true"}
 ## ¿Qué es el TF-IDF?
-Le da más peso a las palabras que un medio usa mucho y los demás casi no. Así se ve el vocabulario de cada medio y el sesgo que trae a la muestra: La Voz de Michoacán escribe en tono de nota roja, Zeta desde la frontera, y Pie de Página o Zona Docs desde la memoria y los derechos humanos.
+Le da más peso a las palabras que un medio usa mucho y los demás casi no. Para que no lo dominen palabras sueltas, solo cuentan las que el medio usa en `r min_notas_medio` notas o más, y quitamos las que casi siempre se escriben con mayúscula a media frase, que suelen ser nombres propios. Así se ve el vocabulario de cada medio y el sesgo que trae a la muestra: La Voz de Michoacán escribe en tono de nota roja, Zeta desde la frontera, y Pie de Página o Zona Docs desde la memoria y los derechos humanos.
 :::
 
 ### Tópicos (LDA)
@@ -1327,7 +1354,7 @@ El modelado de tópicos (LDA) busca grupos de palabras que suelen aparecer junta
 
 ::: {.callout-important}
 ## ¿Por qué usamos modelado de tópicos?
-Los modelos de clasificación responden preguntas que nosotros definimos de antemano, como quién encontró el sitio. El modelado de tópicos hace otra cosa: sin que nadie etiquete nada (por eso se le llama no supervisado), nos dice de qué hablan las `r format(n_notas, big.mark = ",")` notas. Eso nos sirvió para tres cosas. Primero, para ver qué tipo de nota domina en cada estado y en cada medio, porque no es lo mismo una muestra hecha de nota roja que una de notas sobre búsquedas de familias. Segundo, para detectar casos que acaparan la cobertura, como Rancho Izaguirre, Ayotzinapa o los mineros de Concordia, que pueden inflar un estado o un mes. Y tercero, para comparar si los posts de X hablan de lo mismo que los medios.
+Los modelos de clasificación responden preguntas que nosotros definimos de antemano, como quién encontró el sitio. El modelado de tópicos hace otra cosa: sin que nadie etiquete nada (por eso se le llama no supervisado), nos dice de qué hablan las `r format(n_notas, big.mark = ",")` notas. Eso nos sirvió para tres cosas. Primero, para ver qué tipo de nota domina en cada estado y en cada medio, porque no es lo mismo una muestra hecha de nota roja que una de notas sobre búsquedas de familias. Segundo, para detectar casos que acaparan la cobertura, como Rancho Izaguirre o Ayotzinapa, que pueden inflar un estado o un mes. Y tercero, para comparar si los posts de X hablan de lo mismo que los medios.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -1347,36 +1374,36 @@ Hay que tomar en cuenta que LDA no entiende las palabras, solo ve cuáles salen 
 
 ```{r}
 #| label: texto-interpretacion
-# Interpretación de cada tópico, escrita a mano el 20 de noviembre de 2026
+# Interpretación de cada tópico, escrita a mano el 1 de diciembre de 2026
 # leyendo sus palabras (beta) y los títulos de sus notas más típicas (gamma
 # más alta). "firma" son sus 3 palabras principales ese día: si 08 se vuelve
 # a correr y cambian, la tabla avisa que hay que revisar la interpretación.
 interpretacion <- tibble::tribble(
   ~topic, ~firma, ~nombre, ~por_que,
-  1,  "periodista, medio, saber", "Periodismo bajo amenaza y falsas ofertas de trabajo",
-      "Notas sobre periodistas asesinados o amenazados y sobre el reclutamiento con ofertas de empleo falsas. Se juntan porque comparten «trabajo», «medio», «pagar». Es el tópico más chico.",
-  2,  "colonia, localizar, hombre", "Nota roja local",
-      "Notas policiacas cortas de Zeta Tijuana y La Voz de Michoacán: homicidios y hallazgos del día, por colonia. Es el tópico más grande porque esos dos medios publican muchas notas breves.",
-  3,  "gobierno, registro, dato", "Cifras, registros y política pública",
-      "Notas sobre el número de personas desaparecidas, los registros oficiales y lo que dicen gobiernos y candidatos.",
-  4,  "grupo, criminal, policía", "Crimen organizado y justicia penal",
-      "Cárteles, detenciones, sentencias y operativos de seguridad. Zeta Tijuana es el medio que más lo trae.",
-  5,  "forense, identificación, clandestina", "Búsqueda en campo e identificación forense",
-      "Restos encontrados en excavaciones, identificaciones y crisis forense. Domina en Sonora y Sinaloa (Proyecto Puente).",
-  6,  "minero, zona, agua", "Caso de los mineros de Concordia y territorio",
-      "Lo arma un solo caso de 2026 con muchas notas: la desaparición de trabajadores de una mina en Concordia, Sinaloa, y el hallazgo de sus cuerpos en fosas de El Verde. Ver la explicación abajo.",
-  7,  "rancho, prenda, exterminio", "Rancho Izaguirre (Teuchitlán, Jalisco)",
-      "El hallazgo de marzo de 2025 en Teuchitlán: prendas, zapatos, campo de adiestramiento y exterminio. Casi todas sus notas son de 2025 y de Jalisco.",
-  8,  "vida, país, tiempo", "Crónica, cultura y memoria",
-      "Columnas, ensayos y crónicas sobre memoria y violencia. Tiene poco que ver con hallazgos concretos: junta notas que solo mencionan una fosa de paso.",
-  9,  "normalista, estudiante, informe", "Ayotzinapa",
-      "El caso de los 43 normalistas: aniversarios, informes y avances de la investigación. Sobre todo en Guerrero y en 2024 (10 años).",
-  10, "forzado, violencia, derecho", "Desaparición forzada y derechos humanos",
-      "Informes de la ONU, la «guerra sucia» y crímenes de lesa humanidad. Usa vocabulario de derechos humanos internacional.",
-  11, "hijo, buscar, madre", "Madres buscadoras: testimonios y marchas",
-      "Historias de madres que buscan a sus hijos, marchas del 10 de mayo y jornadas de búsqueda. Es la voz de las familias.",
-  12, "familia, familiar, gobierno", "Instituciones de búsqueda y crisis forense",
-      "Comisiones de búsqueda, fiscalías, nombramientos y escándalos como el crematorio de Ciudad Juárez con cientos de cuerpos."
+  1,  "rancho, reclutamiento, prenda", "Rancho Izaguirre (Teuchitlán, Jalisco)",
+      "El hallazgo de marzo de 2025 en Teuchitlán y lo que siguió: prendas, campos de adiestramiento y reclutamiento con ofertas de trabajo falsas. Casi todas sus notas son de 2025.",
+  2,  "zona, realizar, óseo", "Hallazgos en campo: restos y predios",
+      "Notas sobre un hallazgo concreto: restos óseos en un predio o una zona, quién los encontró y qué confirmó la fiscalía. Lo escriben sobre todo Zeta Tijuana, Proyecto Puente y La Voz de Michoacán.",
+  3,  "violencia, derecho, forzado", "Desaparición forzada y derechos humanos",
+      "Informes sobre la «guerra sucia», comisiones de la verdad y crímenes de Estado. Usa vocabulario de derechos humanos.",
+  4,  "forense, identificación, información", "Crisis forense e identificación",
+      "Cuerpos sin identificar, fosas comunes, registros y bases de datos forenses. Casi la mitad de sus notas son de Revista Espejo.",
+  5,  "colonia, hombre, homicidio", "Nota roja local",
+      "Notas policiacas cortas: homicidios, ataques y restos encontrados en una colonia. Es el tópico más grande porque Zeta Tijuana y La Voz de Michoacán publican muchas notas breves.",
+  6,  "violencia, familia, mujer", "Crónica, cultura y memoria",
+      "Ensayos, crónicas y presentaciones de libros sobre memoria y resistencia. Tiene poco que ver con hallazgos concretos: junta notas que solo mencionan una fosa de paso. Zona Docs es el medio que más lo trae.",
+  7,  "periodista, medio, llegar", "Periodismo bajo amenaza",
+      "Periodistas asesinados o amenazados y regiones donde informar es peligroso. Es el tópico más chico.",
+  8,  "estudiante, gobierno, presidente", "Ayotzinapa y justicia penal",
+      "El caso de los 43 normalistas y otros procesos penales: informes de gobierno, juicios a exfuncionarios y la búsqueda de la verdad.",
+  9,  "gobierno, familia, forzado", "Cifras, leyes e instituciones",
+      "Cifras nacionales de personas desaparecidas, leyes, registros y comisiones de búsqueda, y lo que dicen el gobierno, los candidatos y organismos como la ONU.",
+  10, "hijo, familia, madre", "Madres buscadoras y familias",
+      "Historias de madres y familias que buscan, y lo que pasa después de encontrar. Aquí quedó buena parte de las notas de los mineros desaparecidos en Concordia, Sinaloa.",
+  11, "agua, grupo, criminal", "Crimen organizado y territorio",
+      "Control del territorio por el crimen organizado, migrantes y droga. También junta notas de medio ambiente (agua, cenotes) que usan «fosa» o «exterminio» en otro sentido.",
+  12, "saber, pasar, llevar", "Testimonios e investigaciones largas",
+      "Reportajes largos contados con testimonios: qué pasó, quién se los llevó, qué hizo la policía. Son pocas notas, de Revista Espejo, Zona Docs y A dónde van los desaparecidos."
 )
 
 # Firma actual (3 palabras con beta más alta) y datos de cada tópico: notas
@@ -1399,30 +1426,39 @@ topicos_sin_cambio <- all(interpretacion$firma == firma_actual$firma_hoy[match(i
 # Si los tópicos cambiaron desde que se escribió la interpretación, avisa.
 if (!topicos_sin_cambio) {
   cat("::: {.callout-warning}\n## Los tópicos cambiaron\n",
-      "Se volvió a correr 08 y las palabras de algunos tópicos ya no son las del 20 de noviembre de 2026. ",
+      "Se volvió a correr 08 y las palabras de algunos tópicos ya no son las del 1 de diciembre de 2026. ",
       "Hay que revisar los nombres y explicaciones de esta tabla.\n:::\n")
 }
 ```
 
 ```{r}
 #| label: texto-interpretacion-tabla
+# Si se repite con otras semillas (08b). Se cruza por sus 4 palabras
+# principales y no por el número, por si 08 y 08b se corrieron en días distintos.
+estable_topico <- palabras_topico %>%
+  group_by(topic) %>%
+  slice_max(beta, n = 4, with_ties = FALSE) %>%
+  summarise(palabras = paste(term, collapse = ", ")) %>%
+  left_join(estab_k %>% distinct(palabras, se_repite), by = "palabras")
 interpretacion %>%
   left_join(firma_actual, by = "topic") %>%
   left_join(datos_topico, by = "topic") %>%
+  left_join(estable_topico, by = "topic") %>%
   transmute(`Tópico` = sprintf("T%02d", topic),
             Nombre = nombre,
             `Palabras principales` = firma_hoy,
             `Notas` = notas,
             `Dónde y cuándo más` = paste0(estado_top, ", ", anio_top),
+            `¿Se repite con otras semillas?` = case_when(se_repite ~ "Sí", !se_repite ~ "No", TRUE ~ "Sin revisar"),
             `Por qué salió` = por_que)
 ```
 
 ::: {.callout-note}
-## ¿Por qué salió el T06 y por qué los tópicos se dividieron así?
+## ¿Qué pasó con el caso de Concordia y por qué los tópicos se dividieron así?
 
-Las palabras principales del T06 son *minero, zona, agua, trabajador, comunidad, empresa, mina* y *carretera*. Al leer sus notas vimos que casi todas vienen de un mismo caso. A principios de 2026 desaparecieron trabajadores de una mina en Concordia, Sinaloa, y en febrero la FGR encontró cuerpos en fosas de El Verde, en el mismo municipio. Después vinieron semanas de identificaciones, marchas en Sonora y notas sobre el control del crimen organizado en la sierra. Revista Espejo, un medio de Sinaloa, lo cubrió casi a diario, y por eso el tópico se concentra en Sinaloa y en 2026. Como esas notas usan palabras que casi ninguna otra usa (minero, mina, empresa), el modelo les dio un tópico propio. El resto del T06 son notas sobre el territorio, como una crónica del Ajusco en la Ciudad de México o un bulevar de Culiacán donde tiraban cuerpos.
+Antes de corregir los lemas y de sumar las notas de noviembre de 2026, el caso de los mineros de Concordia tenía su propio tópico. A principios de 2026 desaparecieron trabajadores de una mina en Concordia, Sinaloa, y en febrero la FGR encontró cuerpos en fosas del mismo municipio. Revista Espejo lo cubrió casi a diario. Al volver a correr el modelo, esas notas se repartieron: la parte más grande quedó en el de madres buscadoras y familias (`r t_de("minero")`), donde "minero" está entre las palabras principales, y otra casi igual en el de crimen organizado y territorio (`r t_de("agua")`). Un tópico de caso existe mientras ese caso tenga muchas notas con palabras propias, y algunos tópicos cambian con los datos y con la semilla (ver "Cómo se eligió k").
 
-En general salieron dos tipos de tópicos. Unos son de caso: el T06 (Concordia), el T07 (Rancho Izaguirre) y el T09 (Ayotzinapa) se formaron porque un solo hecho tuvo muchas notas con vocabulario propio. Los demás tienen que ver con la forma de escribir de cada medio: La Voz de Michoacán y Zeta escriben sobre todo nota roja (T02), Proyecto Puente cubre la búsqueda en campo (T05), y Zona Docs y Pie de Página escriben desde la memoria y las familias (T08 y T11). Esto nos confirma que la muestra no es neutral, porque lo que sabemos de cada estado depende mucho de qué medio lo cubre.
+En general salieron dos tipos de tópicos. Unos son de caso: el `r t_de("rancho")` (Rancho Izaguirre) y el `r t_de("normalista")` (Ayotzinapa) se formaron porque un solo hecho tuvo muchas notas con vocabulario propio. Los demás tienen que ver con la forma de escribir de cada medio. Zeta Tijuana y La Voz de Michoacán escriben sobre todo nota roja (`r t_de("colonia")`), y con Proyecto Puente cuentan los hallazgos en campo (`r t_de("óseo")`). Revista Espejo escribe mucho de identificación forense (`r t_de("identificación")`) y Zona Docs desde la memoria (`r t_de("memoria")`). Esto nos confirma que la muestra no es neutral, porque lo que sabemos de cada estado depende mucho de qué medio lo cubre.
 :::
 
 #### Palabras de cada tópico
@@ -1515,6 +1551,36 @@ grafica_perplejidad <- perplejidad %>%
   labs(x = "Número de tópicos (k)", y = "Perplejidad (menor es mejor)")
 interactiva(grafica_perplejidad, alto = 360) %>% layout(showlegend = FALSE)
 ```
+
+La perplejidad mide qué tan bien predice el modelo notas que no vio (menor es mejor). Baja cada vez que agregamos tópicos, así que sola no dice dónde parar. Por eso revisamos dos cosas más con `08b_numero_topicos.R`.
+
+Primero, tres métricas del paquete ldatuning, calculadas para k de `r min(metricas_k$topics)` a `r max(metricas_k$topics)`. CaoJuan2009 y Arun2010 miden qué tanto se parecen los tópicos entre sí (menor es mejor), y Deveaud2014, qué tan distintos son (mayor es mejor). Ninguna marca su mejor valor cerca de `r k_final`: CaoJuan2009 sale mejor con k = `r mejor_k[["CaoJuan2009"]]`, y Arun2010 y Deveaud2014 siguen mejorando hasta k = `r max(mejor_k[c("Arun2010", "Deveaud2014")])`, el máximo que probamos. Es decir, las métricas piden más tópicos.
+
+```{r}
+#| label: texto-metricas-k
+# Cada métrica pasa a una escala de 0 a 1 (su peor valor queda en 0 y el
+# mejor en 1) para que las tres quepan en el mismo eje y "arriba" sea mejor.
+grafica_metricas_k <- metricas_k %>%
+  pivot_longer(-topics, names_to = "metrica", values_to = "valor") %>%
+  group_by(metrica) %>%
+  mutate(escala = (valor - min(valor)) / (max(valor) - min(valor)),
+         escala = if_else(metrica == "Deveaud2014", escala, 1 - escala),
+         texto = paste0("<b>", metrica, "</b><br>k = ", topics, "<br>Valor: ", signif(valor, 3))) %>%
+  ungroup() %>%
+  ggplot(aes(x = topics, y = escala, color = metrica, group = metrica, text = texto)) +
+  geom_vline(xintercept = k_final, linetype = "dashed", color = "grey55") +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = c("CaoJuan2009" = "#2a78d6", "Arun2010" = "#eb6834", "Deveaud2014" = "#1a7f6e"), name = NULL) +
+  scale_x_continuous(breaks = metricas_k$topics) +
+  labs(x = "Número de tópicos (k); la línea punteada es el que usamos", y = "Mejor arriba (escala de 0 a 1)")
+interactiva(grafica_metricas_k, alto = 380) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.12))
+```
+
+Segundo, la estabilidad. LDA depende de dónde empieza, así que entrenamos k = `r k_final` con `r n_semillas` semillas distintas y vimos si cada tópico vuelve a salir. Decimos que se repite si comparte al menos la mitad de sus 10 palabras principales con algún tópico de cada una de las otras corridas. Se repiten `r n_estables` de `r k_final`; la tabla de interpretación dice cuáles.
+
+Nos quedamos con `r k_final` tópicos porque se pueden leer y nombrar, no porque las métricas lo pidan. Con más tópicos cada uno tendría menos notas y sería más difícil explicarlo. Los tópicos que no se repiten hay que leerlos con más cuidado: pueden cambiar si se vuelve a correr el modelo con otras notas.
 
 #### Tabla
 
@@ -1643,7 +1709,7 @@ tibble::tribble(
 
 Antes de correr el modelo D pusimos una regla: solo iba a reemplazar al diccionario (A) si le ganaba en tres cosas, que son quién encontró el sitio, qué hizo la autoridad y, sobre todo, encontrar las respuestas negativas. En las `r val_d_vs_a$notas[1]` notas del mismo hallazgo, D gana con claridad en la respuesta de la autoridad: acierta `r dva("respuesta", "aciertos_d")` contra `r dva("respuesta", "aciertos_a")` (McNemar, p = `r dva("respuesta", "mcnemar_p")`). En quién encontró el sitio la ventaja va en la misma dirección, `r dva("quien", "aciertos_d")` contra `r dva("quien", "aciertos_a")`, pero no alcanza a ser significativa con una prueba tan pequeña (p = `r dva("quien", "mcnemar_p")`; contando por hallazgo, la diferencia va de `r round(100 * dva("quien", "li"))` a `r round(100 * dva("quien", "ls"))` puntos). En las negativas encontró `r val_neg_d$aciertos` de `r val_neg_d$negativas_reales`, contra `r negativas_a$aciertos` del diccionario. McNemar compara a los dos modelos en las mismas notas, usando solo las notas donde uno acierta y el otro no; un p menor a 0.05 quiere decir que la diferencia difícilmente es suerte. Como lee la nota completa, ve respuestas negativas que el diccionario no alcanza a ver, y cuando el texto no dice algo contesta "no lo dice" en lugar de adivinar. En las pocas notas que D no leyó usamos la respuesta de A. Clasificar todas las notas y posts con D costó unos 3 dólares.
 
-En la pregunta de sí o no (¿lo encontró un colectivo?), en las `r val_binaria$notas[1]` notas del mismo hallazgo, D casi nunca se equivoca cuando dice que sí: su precisión es `r round(100 * bin_d("precision"))`%. Pero no encuentra todos: su sensibilidad es `r sens_d`% (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%), y su exactitud, `r round(100 * bin_d("exactitud"))`%. Los intervalos salen de sortear hallazgos completos 1,000 veces (bootstrap agrupado), porque varias notas cuentan el mismo hallazgo y no son independientes. Esa sensibilidad es la que usamos para dar el rango del % de colectivos del scraper (ver "Quién encuentra las fosas").
+En la pregunta de sí o no (¿lo encontró un colectivo?), en las `r val_binaria$notas[1]` notas del mismo hallazgo, D casi nunca se equivoca cuando dice que sí: su precisión es `r round(100 * bin_d("precision"))`%. Pero no encuentra todos: su sensibilidad es `r sens_d`% (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%), y su exactitud, `r round(100 * bin_d("exactitud"))`%. Los intervalos salen de sortear hallazgos completos `r format(repeticiones_boot, big.mark = ",")` veces (bootstrap agrupado), porque varias notas cuentan el mismo hallazgo y no son independientes. Esa sensibilidad es la que usamos para dar el rango del % de colectivos del scraper (ver "Quién encuentra las fosas").
 
 Como referencia de cuánto coinciden dos personas: un segundo revisor comparó `r n_revisadas` filas de la base contra sus fuentes y estuvo de acuerdo en `r n_confirmadas` (`r pct_confirmadas`%); en las otras hubo que corregir algo. No podemos calcular un kappa, que es la medida usual de acuerdo entre dos etiquetadores, porque el segundo revisor solo marcó si cada fila estaba bien o no, sin poner sus propias etiquetas de quién encontró el sitio ni de la respuesta de la autoridad.
 
@@ -1836,7 +1902,7 @@ ml_comp %>%
   arrange(desc(`Exactitud balanceada`))
 ```
 
-En la prueba, ninguno supera la exactitud de contestar siempre que sí (`r base_si_prueba`), y ninguno se acerca a D. Algunos sacan una exactitud balanceada un poco mayor que la de C, pero con 41 notas de prueba esa diferencia es de muy pocas notas. La regresión regularizada y el random forest salieron bien en la validación cruzada y mal en la prueba: tenemos solo 99 notas para entrenar, que después de balancear quedan en unas 40, y con tan pocas los modelos aprenden detalles de esas notas que no se repiten en otras. El ensamble terminó usando solo la regresión regularizada y casi siempre dice que sí. Las raíces que más usa el random forest son `r juntar(paste0('"', head(ml_import$raiz, 4), '"'))`. Con más notas etiquetadas estos modelos podrían mejorar; por ahora quedan como comparación, igual que C.
+En la prueba, ninguno supera la exactitud de contestar siempre que sí (`r base_si_prueba`), y ninguno se acerca a D. Algunos sacan una exactitud balanceada un poco mayor que la de C, pero con `r ml_comp$notas[1]` notas de prueba esa diferencia es de muy pocas notas. La regresión regularizada y el random forest salieron bien en la validación cruzada y mal en la prueba: tenemos solo 99 notas para entrenar, que después de balancear quedan en unas 40, y con tan pocas los modelos aprenden detalles de esas notas que no se repiten en otras. El ensamble terminó usando solo la regresión regularizada y casi siempre dice que sí. Las raíces que más usa el random forest son `r juntar(paste0('"', head(ml_import$raiz, 4), '"'))`. Con más notas etiquetadas estos modelos podrían mejorar; por ahora quedan como comparación, igual que C.
 
 #### Tablas
 
@@ -1934,7 +2000,7 @@ Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo
 
 :::
 
-Más allá de los números, nos quedamos con cuatro ideas. La primera es que no hay un registro oficial en el que se pueda confiar: el nacional dejó de publicarse, y para 2025 las fiscalías estatales reportaron `r sum(pcdf$fosas_fiscalia_estatal[pcdf$anio == 2025])` fosas, la FGR `r sum(pcdf$fosas_fgr[pcdf$anio == 2025])` y la prensa entre `r sum(pcdf$fosas_prensa_bajo[pcdf$anio == 2025])` y `r sum(pcdf$fosas_prensa_alto[pcdf$anio == 2025])`. La segunda es que las familias están haciendo una parte muy grande de un trabajo que le toca al Estado. La tercera es que la prensa no cubre todo igual: se concentra en casos muy sonados, como Rancho Izaguirre, Ayotzinapa o Concordia, y cada medio cuenta los hallazgos desde su propia mirada. La cuarta es que el texto de las notas sí se puede convertir en datos útiles. Con un modelo de lenguaje clasificamos casi 4,000 notas y posts por unos 3 dólares, y contando fosas con la misma regla que la Plataforma nos salieron `r sum(fosas_muestra_2025$fosas_m_bajo)` a `r sum(fosas_muestra_2025$fosas_m_alto)` fosas en 2025, muy cerca de su cifra de prensa.
+Más allá de los números, nos quedamos con cuatro ideas. La primera es que no hay un registro oficial en el que se pueda confiar: el nacional dejó de publicarse, y para 2025 las fiscalías estatales reportaron `r sum(pcdf$fosas_fiscalia_estatal[pcdf$anio == 2025])` fosas, la FGR `r sum(pcdf$fosas_fgr[pcdf$anio == 2025])` y la prensa entre `r sum(pcdf$fosas_prensa_bajo[pcdf$anio == 2025])` y `r sum(pcdf$fosas_prensa_alto[pcdf$anio == 2025])`. La segunda es que las familias están haciendo una parte muy grande de un trabajo que le toca al Estado. La tercera es que la prensa no cubre todo igual: se concentra en casos muy sonados, como Rancho Izaguirre o Ayotzinapa, y cada medio cuenta los hallazgos desde su propia mirada. La cuarta es que el texto de las notas sí se puede convertir en datos útiles. Con un modelo de lenguaje clasificamos casi 4,000 notas y posts por unos 3 dólares, y contando fosas con la misma regla que la Plataforma nos salieron `r sum(fosas_muestra_2025$fosas_m_bajo)` a `r sum(fosas_muestra_2025$fosas_m_alto)` fosas en 2025, muy cerca de su cifra de prensa.
 
 ## <i class="bi bi-lightbulb-fill"></i> Recomendaciones
 
@@ -2061,7 +2127,7 @@ Las ligas y las limitaciones de cada fuente están en `data/raw/reportajes/fuent
 
 Primero, con expresiones regulares (regex) sacamos de cada nota el estado, el municipio, la fecha, las cifras y el tipo de sitio. Después, un modelo de texto decide quién encontró el sitio y qué hizo la autoridad. Probamos cinco: un diccionario de regex (A), un modelo de lenguaje chico que corre en nuestra computadora (B, gemma3:4b con Ollama), una regresión logística entrenada con las notas que etiquetamos (C), Claude Sonnet 5.5 por la API de Anthropic (D) y Claude Opus 5.5 por la misma API (E). También probamos los modelos clásicos de la sesión 20 (árbol, random forest, XGBoost y un ensamble). Las cifras usan el modelo D y, en las pocas notas que no leyó, el A.
 
-El modelo D también nos dice si la nota de verdad reporta un hallazgo concreto (las que no, por ejemplo columnas de opinión o notas de aniversario, se quitan), la fecha del hallazgo y cuántas fosas y cuerpos menciona. Con eso contamos las fosas igual que la Plataforma: la menor y la mayor cifra que dan las notas, y una fosa cuando no dicen cuántas. Al final, las notas del mismo municipio con 3 días o menos de diferencia se juntan en un solo hallazgo, y los que ya estaban en la base revisada no se cuentan dos veces. Las notas sin municipio se juntan por estado, pero solo si están a 3 días o menos de la primera nota del grupo, para no encadenar semanas de notas de todo un estado. Y si dos hallazgos del mismo municipio, a 30 días o menos, repiten la misma cifra de fosas y de cuerpos (3 o más), los contamos como uno: así pasaba con el crematorio de Ciudad Juárez, que salía tres veces. No publicamos el número de cuerpos: las notas mezclan cifras acumuladas de varios días o de toda una zona, así que no es confiable.
+El modelo D también nos dice si la nota de verdad reporta un hallazgo concreto (las que no, por ejemplo columnas de opinión o notas de aniversario, se quitan), la fecha del hallazgo y cuántas fosas y cuerpos menciona. Con eso contamos las fosas igual que la Plataforma: la menor y la mayor cifra que dan las notas, y una fosa cuando no dicen cuántas. Al final, las notas del mismo municipio con 3 días o menos de diferencia se juntan en un solo hallazgo, y los que ya estaban en la base revisada no se cuentan dos veces. Las notas sin municipio se juntan por estado, pero solo si están a `r dias_ventana` días o menos de la primera nota del grupo, para no encadenar semanas de notas de todo un estado. Y si dos hallazgos del mismo municipio, a `r dias_cifra_repetida` días o menos, repiten la misma cifra de fosas y de cuerpos (`r cuerpos_min_repetidos` o más), los contamos como uno. Esa regla no alcanza para todo: el crematorio de Ciudad Juárez todavía sale como `r n_juarez` hallazgos, porque sus notas no dan la misma cifra ni la misma fecha. Lo vamos a revisar a mano. No publicamos el número de cuerpos: las notas mezclan cifras acumuladas de varios días o de toda una zona, así que no es confiable.
 
 Claude también hizo tres revisiones que íbamos a hacer a mano: ordenó las pistas que solo vienen de X, revisó que las ligas de las notas no trajeran el nombre de una víctima antes de publicarlas, y revisó otra vez los posts de X para tapar nombres que se le hubieran escapado a la limpieza.
 
@@ -2172,13 +2238,18 @@ El filtro de relevancia está hecho para no perder hallazgos, aunque deje pasar 
 # llena los archivos, la tabla viene vacía y el texto dice "pendiente".
 val_etiq <- read_csv(here("outputs", "validacion_etiquetado_manual.csv"), show_col_types = FALSE)
 etiq_lista <- nrow(val_etiq) > 0
+# Cuántas notas hay de cada grupo y en cuántos archivos (07b).
+muestra_etiq <- read_csv(here("data", "processed", "etiquetado_muestra.csv"), show_col_types = FALSE)
+etiq_n       <- nrow(muestra_etiq)
+etiq_grupo   <- function(g) sum(muestra_etiq$grupo == g)
+etiq_partes  <- n_distinct(muestra_etiq$parte)
 # Recibe el nombre de una cifra; regresa su fila de la tabla.
 de_etiq <- function(cifra) val_etiq[val_etiq$cifra == cifra, ]
 ```
 
 ::: {.callout-note}
 ## Etiquetado manual
-Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqueta hecha a mano: si una nota reporta un hallazgo concreto, y qué tan bien encuentra D a los colectivos en notas que no son de la base. Para medirlas sacamos al azar 100 notas de los siete medios: 40 que descartó la regla de 03, 30 que descartó el modelo D y 30 que sí se contaron (una por hallazgo). Las repartimos en cuatro archivos de 25, uno por integrante, sin decir de qué grupo salió cada nota ni qué contestó el modelo, para que eso no influya. `r if (etiq_lista) paste0("Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: cuando el equipo llene los archivos, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
+Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqueta hecha a mano: si una nota reporta un hallazgo concreto, y qué tan bien encuentra D a los colectivos en notas que no son de la base. Para medirlas sacamos al azar `r etiq_n` notas de los siete medios: `r etiq_grupo("descartada_regla_03")` que descartó la regla de 03, `r etiq_grupo("descartada_modelo_d")` que descartó el modelo D y `r etiq_grupo("aceptada")` que sí se contaron (una por hallazgo). Las repartimos en `r etiq_partes` archivos de `r etiq_n / etiq_partes`, uno por integrante, sin decir de qué grupo salió cada nota ni qué contestó el modelo, para que eso no influya. `r if (etiq_lista) paste0("Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: cuando el equipo llene los archivos, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
 :::
 
 ::: {.callout-caution}

@@ -443,8 +443,9 @@ El modelo de texto del reto. Clasifica quién encontró cada sitio y qué hizo l
    - Receta (`recipe()`), en este orden:
      - `step_mutate()` pasa a minúsculas y quita números, acentos y puntuación;
      - `step_tokenize()` separa en palabras;
-     - `step_stopwords()` quita las stopwords de `tm`;
+     - `step_stopwords()` quita las stopwords de `tm` (sin acentos, igual que el texto) y los días de la semana y los meses;
      - `step_stem()` deja la raíz ("encontraron" queda como "encontr");
+     - un segundo `step_stopwords(keep = TRUE)` deja solo las raíces de palabras que udpipe reconoció como sustantivo, adjetivo o verbo en 08 (`notas_lemas.csv`). Así salen los nombres propios, como "juan". Si 08 no se ha corrido, este paso no se hace;
      - `step_tokenfilter()` se queda con las 500 palabras más frecuentes que salen al menos 3 veces;
      - `step_tfidf()` convierte cada nota en 500 columnas de TF-IDF;
      - `step_downsample()` (themis) balancea las clases, porque 79% de las notas son "si". Sin balanceo, el modelo decía "si" al 88% de las notas.
@@ -492,45 +493,45 @@ Se quedó el modelo A (`modelo_final <- "A"`):
 - En quién encontró, B pone "colectivo" casi siempre. Casi nunca reconoce "autoridad" (1 de 20) y nunca "conjunto".
 - A cubre las 1,925 notas. B solo las que alcanzó a clasificar.
 
-#### Resultado del modelo C (12 de noviembre de 2026)
+#### Resultado del modelo C (1 de diciembre de 2026)
 
-Pregunta sí/no "¿lo encontró un colectivo?". Prueba en 41 notas, 32 de ellas de colectivos:
+Pregunta sí/no "¿lo encontró un colectivo?". Prueba en 41 notas, 32 de ellas de colectivos. Desde el 1 de diciembre de 2026 el vocabulario de C ya no trae días, meses ni nombres propios (antes "miercol" y "juan" estaban entre las raíces con más peso). Con el vocabulario anterior, C sacaba 0.72 de exactitud balanceada y 0.82 de AUC en la prueba:
 
 | Modelo | Exactitud | Exactitud balanceada | Sensibilidad | Especificidad | Precisión | AUC |
 | --- | --- | --- | --- | --- | --- | --- |
 | A (regex) | 0.68 | 0.72 | 0.66 | 0.78 | 0.91 | - |
 | B (LLM, 41 notas desde el 20/11) | 0.68 | 0.56 | 0.78 | 0.33 | 0.81 | - |
-| C (regresión logística) | 0.76 | 0.72 | 0.78 | 0.67 | 0.89 | 0.82 |
+| C (regresión logística) | 0.68 | 0.56 | 0.78 | 0.33 | 0.81 | 0.65 |
 
 En la validación cruzada (5 pliegues por hallazgo), C saca:
 
 | Métrica | C | Si dijera siempre "sí" |
 | --- | --- | --- |
-| Exactitud | 0.757 (± 0.035) | 0.786 |
-| Exactitud balanceada | 0.665 (± 0.057) | 0.5 |
-| AUC | 0.757 (± 0.035) | 0.5 |
-| Sensibilidad | 0.764 | 1 |
-| Especificidad | 0.567 (± 0.152) | 0 |
+| Exactitud | 0.761 (± 0.042) | 0.786 |
+| Exactitud balanceada | 0.689 (± 0.082) | 0.5 |
+| AUC | 0.679 (± 0.169) | 0.5 |
+| Sensibilidad | 0.791 | 1 |
+| Especificidad | 0.588 (± 0.167) | 0 |
 
 Cómo leer estos resultados:
 
-- C ordena las notas mejor que el azar (AUC de 0.76 a 0.82). Iguala a A en exactitud balanceada y le gana a B, que casi nunca dice "no".
+- C ordena las notas un poco mejor que el azar (AUC de 0.68 en la validación cruzada y 0.65 en la prueba), pero no acierta más que decir siempre "sí". Por eso lo presentamos como un resultado negativo. En la prueba queda abajo de A en exactitud balanceada (0.56 contra 0.72) y saca lo mismo que B.
 - Su exactitud no le gana a decir siempre "sí", porque casi todas las notas etiquetadas son de colectivos. Por eso la métrica que importa es la exactitud balanceada.
-- Hay mucha variación entre pliegues: el AUC va de 0.67 a 0.85, y la especificidad de 0 a 0.83, según el pedazo de prueba. Con pocas notas, la suerte pesa.
-- Que la exactitud y el AUC salgan iguales (0.757) es coincidencia: los 5 pliegues tienen valores distintos y sus promedios coinciden en tres decimales.
-- El balanceo con *downsampling* toma notas al azar, así que otra semilla da resultados algo distintos. En una prueba aparte salió exactitud balanceada de 0.68 y AUC de 0.77.
+- Hay mucha variación entre pliegues: el error estándar del AUC y el de la especificidad son de 0.17. Con pocas notas, la suerte pesa.
+- Con el vocabulario anterior, la exactitud y el AUC de la validación cruzada salían iguales (0.757) por coincidencia: los 5 pliegues tenían valores distintos y sus promedios coincidían en tres decimales.
+- El balanceo con *downsampling* toma notas al azar, así que otra semilla da resultados algo distintos.
 - La mayoría de las etiquetas son aproximadas (`mismo_hallazgo`).
 - C solo contesta sí/no, mientras que A da las cinco categorías de quién y las siete de la respuesta de la autoridad. Por eso la columna final sigue siendo A. C queda como comparación y como base para cuando haya más notas etiquetadas.
-- C marca como de colectivo 507 de las 844 notas que cuentan un hallazgo.
+- C marca como de colectivo 551 de las 864 notas que cuentan un hallazgo.
 
 #### Peso de cada palabra y `USAR_LLM` (20 de noviembre de 2026)
 
 Son dos cambios que no mueven ningún resultado:
 
-1. Después de entrenar el modelo C final, `tidy(ajuste_final_c)` saca el coeficiente de cada raíz de palabra. glmnet modela el segundo nivel de la variable ("no"), así que se le cambia el signo: positivo sube la probabilidad de colectivo. Se guarda en `outputs/modelo_c_coeficientes.csv` (85 raíces con peso distinto de cero) y la revisión imprime las 8 de cada lado.
-   - Suben: "colect" (colectivo) y "calcin" (calcinados).
-   - Bajan: "herman" (hermano o hermana), "tortur" (tortura) y "autor" (autoridad).
-   - También salen raíces sin relación con el tema, como "miercol" o "segund". Es señal de que, con unas 140 notas, el modelo aprende detalles de su conjunto de entrenamiento.
+1. Después de entrenar el modelo C final, `tidy(ajuste_final_c)` saca el coeficiente de cada raíz de palabra. glmnet modela el segundo nivel de la variable ("no"), así que se le cambia el signo: positivo sube la probabilidad de colectivo. Se guarda en `outputs/modelo_c_coeficientes.csv` y la revisión imprime las 8 de cada lado. Con el vocabulario del 1 de diciembre de 2026 son 92 raíces con peso distinto de cero.
+   - Suben: "busc" (buscar, buscadora), "colect" (colectivo) y "anonim" (denuncia anónima).
+   - Bajan: "forens" (forense), "cuerp" (cuerpo) y "federal", de notas donde la autoridad lleva el caso.
+   - También salen raíces sin relación con el tema, como "gran", "parec" o "segund". Es señal de que, con unas 140 notas, el modelo aprende detalles de su conjunto de entrenamiento.
 2. `usar_llm` se lee de la variable de entorno `USAR_LLM` (por defecto `TRUE`). Con `USAR_LLM=FALSE` el script corre sin llamar al LLM y reutiliza las respuestas guardadas.
 
 Así lo corrimos esta vez. Los cinco archivos de 04 (`notas_clasificadas.csv`, `prueba_modelo.csv`, `prueba_modelo_c.csv`, `prueba_modelo_c_x.csv` y `modelo_c_validacion_cruzada.csv`) salieron idénticos byte por byte (md5).
@@ -598,7 +599,7 @@ La hace 07, y la regla se fijó antes de correrlo:
 | Otra nota del mismo hallazgo (123) | 53% / 49% / 61% | 50% / 57% / 63% | 8 / 5 / 12 de 31 (D con 80% de precisión) |
 | Posts de X (294) | 39% / 46% / 52% | 12% / 65% / 33% | 1 / 7 / 8 de 53 |
 
-- En la pregunta sí/no "¿colectivo?" (41 notas), D saca 0.84 de exactitud balanceada, contra 0.72 de A y C y 0.56 de B.
+- En la pregunta sí/no "¿colectivo?" (41 notas), D saca 0.84 de exactitud balanceada, contra 0.72 de A y 0.56 de B y C.
 - En la respuesta de los posts de X, B parece ganar solo porque casi siempre dice "acudió y procesó", que coincide con la etiqueta heredada del hallazgo. D contesta "no lo dice" cuando el post no lo dice, que es lo correcto, pero la prueba se lo cuenta como error porque la etiqueta es del hallazgo y no del post.
 - De los 3,942 textos, D dice que el 13% de las notas y el 15% de los posts no reportan un hallazgo concreto (opinión, aniversarios, cifras generales). 05 los quita.
 
@@ -666,22 +667,22 @@ Los modelos clásicos de machine learning de la sesión 20, con la misma pregunt
 
 Paquetes nuevos: `ranger`, `xgboost` y `stacks`, los de la sesión 20 (se instalaron de CRAN). Corrimos el script dos veces y sus cinco salidas salieron idénticas (md5). Tarda un minuto.
 
-#### Resultado (30 de noviembre de 2026)
+#### Resultado (1 de diciembre de 2026)
 
-En las mismas 41 notas de prueba (32 de colectivo y 9 que no):
+Desde el 1 de diciembre de 2026, 04c usa el mismo vocabulario que C, sin días, meses ni nombres propios. En las mismas 41 notas de prueba (32 de colectivo y 9 que no):
 
 | Modelo | AUC en validación cruzada | Exactitud | Exactitud balanceada | Sensibilidad | Especificidad | AUC en prueba |
 | --- | --- | --- | --- | --- | --- | --- |
 | Árbol de decisión | 0.49 | 0.71 | 0.61 | 0.78 | 0.44 | 0.61 |
-| Random forest | 0.83 | 0.63 | 0.61 | 0.66 | 0.56 | 0.54 |
-| XGBoost | 0.60 | 0.27 | 0.49 | 0.09 | 0.89 | 0.50 |
-| glmnet tuneado | 0.87 | 0.68 | 0.56 | 0.78 | 0.33 | 0.65 |
-| Stacking | - | 0.73 | 0.47 | 0.94 | 0.00 | 0.63 |
-| C (regresión logística, de 04) | 0.76 | 0.76 | 0.72 | 0.78 | 0.67 | 0.82 |
+| Random forest | 0.79 | 0.56 | 0.56 | 0.56 | 0.56 | 0.57 |
+| XGBoost | 0.55 | 0.29 | 0.55 | 0.09 | 1.00 | 0.44 |
+| glmnet tuneado | 0.86 | 0.71 | 0.61 | 0.78 | 0.44 | 0.63 |
+| Stacking | - | 0.71 | 0.45 | 0.91 | 0.00 | 0.57 |
+| C (regresión logística, de 04) | 0.68 | 0.68 | 0.56 | 0.78 | 0.33 | 0.65 |
 
-- Ninguno le gana al modelo C, y ninguno se acerca a D. (El AUC de C en validación cruzada es con todas sus notas; el de los clásicos, solo con las de entrenamiento.) El stack quedó solo con glmnet y casi siempre dice "sí", así que no reconoce ninguna nota que no sea de colectivo.
-- El random forest y glmnet salen bien en la validación cruzada (AUC de 0.83 y 0.87) y mal en la prueba. Con 99 notas para entrenar, y unas 40 después de balancear, los árboles aprenden detalles de esas notas que no se repiten en otras. La sesión 20 lo advertía: el modelo más complejo no siempre gana.
-- Las raíces que más usa el random forest son "servici", "forens", "victim" y "medic", de notas donde la autoridad lleva el caso (el servicio médico forense) y no de colectivos. Luego salen raíces sin relación con el tema, como "ener" (enero) o "deb" (deber): con tan pocas notas, el modelo se aprende detalles.
+- Ninguno acierta más que decir siempre "sí" (0.78 en estas 41 notas), y ninguno se acerca a D. El árbol y glmnet sacan un poco más que C en exactitud balanceada (0.61 contra 0.56), pero con 41 notas esa diferencia es de un par de notas. (El AUC de C en validación cruzada es con todas sus notas; el de los clásicos, solo con las de entrenamiento.) El stack quedó solo con glmnet y casi siempre dice "sí", así que no reconoce ninguna nota que no sea de colectivo.
+- El random forest y glmnet salen bien en la validación cruzada (AUC de 0.79 y 0.86) y mal en la prueba. Con 99 notas para entrenar, y unas 40 después de balancear, los árboles aprenden detalles de esas notas que no se repiten en otras. La sesión 20 lo advertía: el modelo más complejo no siempre gana.
+- Las raíces que más usa el random forest son "cuerp", "colect", "forens" y "buscador": cuerpos y forense en notas donde la autoridad lleva el caso, colectivo y buscadora en las de colectivos. Ya no salen meses como "ener" (enero).
 - Con más notas etiquetadas estos modelos podrían mejorar. Por ahora quedan como comparación, igual que C.
 
 #### Cómo lo programamos (vibe coding)
@@ -948,14 +949,19 @@ Revisa que los resultados tengan sentido. No es parte de la corrida mensual.
 
 ### 07b_plantilla_etiquetado.R
 
-Arma la plantilla del etiquetado manual. Lo pidió la retroalimentación del 30 de noviembre de 2026: cada variable Y que usamos tiene que tener una etiqueta hecha a mano para medirla, y `cuenta_hallazgo` y `habla_de_fosas` no la tenían.
+Arma la muestra del etiquetado manual. La primera versión (30 de noviembre de 2026) sacaba 100 notas al azar de todas; la retroalimentación del 1 de diciembre pidió medir los filtros y la sensibilidad de D en notas del scraper, así que ahora la muestra sale de tres grupos.
 
-1. Lee `notas_clasificadas.csv` y se queda con las notas de los siete medios que no están en la prueba (esas ya tienen la etiqueta de la base).
-2. Saca 100 al azar con `set.seed(2026)` y `slice_sample()`. Son notas que pasaron el filtro de 02, cuenten o no un hallazgo, para medir también cuántas no sirven.
-3. Guarda `data/raw/etiquetas/etiquetado_manual.csv` con medio, id, fecha, liga y las columnas por llenar vacías. Si el archivo ya existe NO lo toca, para no borrar lo que el equipo ya llenó.
-4. Revisión: notas por medio, cuántas ya tienen etiqueta y una muestra de 5 sin liga.
+1. Lee `notas_clasificadas.csv` (solo los siete medios), `nota_hallazgo.csv` (de 05: a qué hallazgo quedó cada nota) y `hallazgos_mapa.csv` (los hallazgos del scraper que quedaron).
+2. Con `set.seed(2026)` saca:
+   - 40 notas que descartó la regla de 03 (`menciona_hallazgo = FALSE`, hay 1,103);
+   - 30 notas que descartó D (`cuenta_hallazgo_d = FALSE`, hay 113);
+   - 30 notas que sí se contaron: primero sortea 30 hallazgos del scraper y después una nota de cada uno, para no repetir caso.
+3. Revuelve las 100 (`slice_sample(prop = 1)`), les pone un id (E001 a E100) y las reparte en 4 archivos de 25, uno por integrante: `data/raw/etiquetas/etiquetado_1.csv` a `etiquetado_4.csv`.
+4. Cada archivo trae id, medio, fecha de publicación, título y liga, y las columnas vacías por llenar. No dice de qué grupo salió la nota ni qué contestó el modelo, para que eso no influya al etiquetar.
+5. La clave (id, archivo, grupo, medio e id de la nota) se guarda aparte en `data/processed/etiquetado_muestra.csv`. 07 la usa para saber el grupo de cada nota.
+6. Si los archivos ya existen, no los toca. Revisión: notas por archivo y grupo, por medio, NA y una muestra de 5 sin título ni liga.
 
-La plantilla va en data/raw porque lo que escribe el equipo es un dato original, y no se sube a GitHub porque trae las ligas de las notas. Salieron 100 notas: 31 de Zeta Tijuana, 17 de Revista Espejo, 16 de Proyecto Puente, 14 de La Voz de Michoacán, 10 de Zona Docs, 6 de Pie de Página y 6 de A dónde van los desaparecidos.
+Salieron 26 notas de Zeta Tijuana, 23 de Revista Espejo, 20 de La Voz de Michoacán, 17 de Proyecto Puente, 8 de Zona Docs, 4 de A dónde van los desaparecidos y 2 de Pie de Página. La plantilla anterior (`etiquetado_manual.csv`) sigue en la carpeta, pero 07 ya no la lee.
 
 #### Cómo llenarla
 
@@ -963,32 +969,34 @@ Se abre en Excel. Por cada fila se lee la nota en su liga y se llenan estas colu
 
 | Columna | Qué poner |
 | --- | --- |
-| `habla_de_fosas` | `si` si la nota trata de fosas clandestinas o restos humanos; `no` si solo usa la palabra en otro sentido (una fosa séptica, una columna sin hallazgo, otro país) |
-| `cuenta_hallazgo` | `si` si reporta el hallazgo de un sitio concreto, con lugar o fecha; `no` si es opinión, aniversario, cifras generales, marcha o juicio |
-| `quien_encontro` | Solo si `cuenta_hallazgo` es `si`. Una categoría de `data/raw/reportajes/diccionario.csv`: `colectivo`, `conjunto`, `autoridad`, `ciudadano_denuncia` o `no_especificado` |
-| `respuesta_autoridad` | Solo si `cuenta_hallazgo` es `si`: `acudio_proceso`, `acudio_con_retraso`, `no_acudio`, `colectivo_proceso_solo`, `amenazas_criminalizacion`, `minimizo_nego` o `no_especificado` |
+| `reporta_hallazgo` | `si` si reporta el hallazgo de un sitio concreto, con lugar o fecha; `no` si es opinión, aniversario, cifras generales, marcha, juicio o si no trata de fosas |
+| `quien_encontro` | Solo si `reporta_hallazgo` es `si`. Una categoría de `data/raw/reportajes/diccionario.csv`: `colectivo`, `conjunto`, `autoridad`, `ciudadano_denuncia` o `no_especificado` |
+| `respuesta_autoridad` | Solo si `reporta_hallazgo` es `si`: `acudio_proceso`, `acudio_con_retraso`, `no_acudio`, `colectivo_proceso_solo`, `amenazas_criminalizacion`, `minimizo_nego` o `no_especificado` |
 | `num_fosas`, `num_cuerpos` | El número que dice la nota; vacío si no lo dice |
 | `fecha_hallazgo` | AAAA-MM-DD si la nota permite saberla; vacío si no |
+| `municipio` | El nombre del municipio, si la nota lo dice |
 | `comentario` | Dudas. Sin nombres de víctimas |
 
-Reglas: usar exactamente las palabras de las categorías (sin acentos ni mayúsculas), no adivinar lo que la nota no dice, y si hay varios hallazgos, etiquetar el principal (el del título). Conviene que dos personas etiqueten las mismas 20 notas para ver si coinciden. Cuando esté lista, se corre 07 y la sección 1d da los resultados.
+Reglas: usar exactamente las palabras de las categorías (sin acentos ni mayúsculas), no adivinar lo que la nota no dice, y si hay varios hallazgos, etiquetar el principal (el del título). Cuando estén listos los cuatro archivos, se corre 07 y la sección 1d da los resultados; el reporte los muestra solo.
 
 ### 08_analisis_texto.R
 
-Análisis de texto (NLP) de las 1,925 notas: de qué hablan y qué temas aparecen. Sigue las sesiones 13 (lematización y TF-IDF) y 17 (modelado de tópicos). No es parte de la corrida mensual.
+Análisis de texto (NLP) de las notas de los siete medios (1,967 el 1 de diciembre de 2026): de qué hablan y qué temas aparecen. Sigue las sesiones 13 (lematización y TF-IDF) y 17 (modelado de tópicos). No es parte de la corrida mensual.
 
 1. Parámetros arriba del script:
    - las rutas;
    - los tipos de palabra que se conservan (`NOUN`, `ADJ`, `VERB`);
    - las palabras vacías extra ("ser", "señalar", "año"…);
    - el filtro de frecuencia: al menos 10 notas y no más de la mitad;
+   - para el TF-IDF, el mínimo de notas del medio donde sale una palabra (`min_notas_medio`, 5) y la parte de veces con mayúscula a media frase a partir de la cual se toma como nombre propio (`parte_mayusculas`, la mitad);
+   - el archivo de correcciones de lemas (`data/raw/correcciones_lemas.csv`);
    - los valores de k que se prueban (4, 6, 8, 10 y 12) y la semilla;
    - el tamaño del lote para lematizar (200).
 2. Lematizar con udpipe. El modelo de español se baja una vez a `data/raw/udpipe/`. Un `for` recorre las notas de 200 en 200, y `udpipe_annotate()` + `as.data.frame()` da una fila por palabra con su lema ("hallaron" queda como "hallar") y su tipo.
    - Solo se quedan sustantivos, adjetivos y verbos. Quitar los nombres propios (`PROPN`) es una decisión ética: así ningún nombre de víctima llega a las gráficas.
    - El resultado se guarda en `notas_lemas.csv` y funciona como caché: la siguiente vez solo se lematizan las notas nuevas. La primera vez tarda unos 25 minutos.
 3. Limpiar:
-   - Corrige "foso": udpipe lematiza "fosas" como "foso" (1,957 veces), así que se cambia a "fosa".
+   - Corrige lemas que udpipe deja mal, con `data/raw/correcciones_lemas.csv` (dos columnas: `lema_malo` y `lema_bueno`). Se aplica justo después de leer la caché, con `left_join()` y `coalesce()`. Desde el 1 de diciembre de 2026 corrige "foso" (udpipe lematiza "fosas" como "foso"), "narcofoso", "clandestino" (para que "fosa clandestina" sea un solo bigrama), "localizado", "reitero", "periciales" y "respeter". Efecto secundario: "crematorio clandestino" sale como "crematorio clandestina". Para corregir otro lema basta con agregar una fila al archivo, que es el único de `data/raw/` que se sube al repositorio.
    - Quita palabras. Salen:
      - las stopwords de `tm` y las palabras vacías extra;
      - las palabras de plantilla (`palabras_plantilla`). Son textos que los medios pegan a muchas notas: el aviso "Este material puede ser libremente reproducido… sobre las lógicas de la desaparición", que se repite en 4 medios; "Foto de portada"; biografías; y hashtags como #MediosAliados. En la primera corrida dominaban el TF-IDF;
@@ -998,10 +1006,12 @@ Análisis de texto (NLP) de las 1,925 notas: de qué hablan y qué temas aparece
 4. Frecuencias y bigramas. En las notas que cuentan un hallazgo:
    - las 20 palabras que salen en más notas;
    - los 15 pares de palabras seguidas más comunes. `lead()` trae la palabra siguiente dentro de la misma oración.
-5. TF-IDF por medio. Cada medio es un "documento" y `bind_tf_idf()` da las 10 palabras que más distinguen a cada uno. Sirve para ver el sesgo de cada fuente.
+5. TF-IDF por medio. Cada medio es un "documento" y `bind_tf_idf()` da las 10 palabras que más distinguen a cada uno. Sirve para ver el sesgo de cada fuente. Desde el 1 de diciembre de 2026:
+   - solo entran las palabras que el medio usa en 5 notas o más, para que no lo dominen palabras sueltas;
+   - de las 25 con más TF-IDF de cada medio se quitan las que, en el texto original, van con mayúscula a media frase en más de la mitad de las veces: suelen ser nombres propios. `mayusculas()` lo mide con una regex que no cuenta la primera palabra después de un punto. En la corrida del 1 de diciembre se quitaron "batallón", "columnista", "tomo", "huerta", "marina", "cuesta", "semefos", "hindú" y "semanario".
 6. Tópicos con LDA:
    - Matriz: `cast_dtm()` arma la matriz documento-término.
-   - Número de tópicos: se elige con la perplejidad. Se entrena `LDA()` con el 80% de las notas para cada k y se mide `perplexity()` en el 20% que no vio. Gana el k con la perplejidad más baja. Ojo: la perplejidad baja siempre al subir k (de 1,810 con k = 4 a 1,594 con k = 12), así que el elegido es el más alto que se probó. No probamos más de 12 porque con más tópicos ya no se pueden leer ni nombrar.
+   - Número de tópicos: se elige con la perplejidad. Se entrena `LDA()` con el 80% de las notas para cada k y se mide `perplexity()` en el 20% que no vio. Gana el k con la perplejidad más baja. Ojo: la perplejidad baja siempre al subir k (de 1,767 con k = 4 a 1,610 con k = 12 en la corrida del 1 de diciembre de 2026), así que el elegido es el más alto que se probó. Las métricas de ldatuning y la estabilidad están en 08b. No probamos más de 12 porque con más tópicos ya no se pueden leer ni nombrar.
    - Modelo final: se entrena con todas las notas.
    - Palabras de cada tópico: `tidy(matrix = "beta")` da la probabilidad de cada palabra en cada tópico. La etiqueta de cada tópico se arma sola con sus 4 palabras principales. El número lleva dos dígitos (T01…T12) para que las gráficas no pongan T10 antes de T2.
    - Tópico de cada nota: `tidy(matrix = "gamma")` da la mezcla de tópicos de cada nota, y el tópico dominante es el de mayor gamma.
@@ -1010,7 +1020,7 @@ Análisis de texto (NLP) de las 1,925 notas: de qué hablan y qué temas aparece
    - Una gráfica de barras apiladas muestra el peso de cada tópico por año.
 8. Posts de X, aparte (sección 6, desde el 20 de noviembre de 2026):
    - Lematización: también se lematizan los posts de X; quedan en la misma caché.
-   - Secciones 2 a 5: usan solo las notas de medios (`filter(fuente != "x")`), así que las palabras, el TF-IDF y los 12 tópicos no cambian. El vocabulario sigue en 5,587 palabras.
+   - Secciones 2 a 5: usan solo las notas de medios (`filter(fuente != "x")`), así que las palabras, el TF-IDF y los 12 tópicos no cambian por X.
    - La sección 6 hace lo mismo para los posts de X que cuentan un hallazgo:
      - palabras y bigramas más frecuentes (`texto_01b_palabras_frecuentes_x.csv`, `texto_02b_bigramas_x.csv`);
      - en qué tópico cae cada post. `posterior()` usa el modelo LDA ya entrenado, sin volver a entrenarlo; probamos que empata las palabras por su nombre.
@@ -1018,34 +1028,36 @@ Análisis de texto (NLP) de las 1,925 notas: de qué hablan y qué temas aparece
    - De X se quitan "[nombre]", "[cuenta]" e "[iniciales]", que puso 01d.
 9. Guardar y revisar. Guarda 7 figuras `outputs/figuras/texto_*.png`, `outputs/texto_palabras_por_topico.csv`, `outputs/texto_topicos_por_nota.csv` y los datos de cada gráfica (`outputs/texto_0*.csv`), todo sin texto ni ligas. El reporte dibuja las gráficas interactivas con esos CSV. Imprime notas analizadas, la tabla de perplejidad, las etiquetas, las notas por tópico, NA y una muestra de 5.
 
-#### Resultado (12 de noviembre de 2026)
+#### Resultado (1 de diciembre de 2026)
 
-Son 1,925 notas, 806,578 palabras conservadas y un vocabulario de 5,587 palabras después del filtro.
+Son 1,967 notas y un vocabulario de 5,641 palabras después del filtro. Los tópicos cambiaron respecto a la corrida del 12 de noviembre de 2026, por dos razones: las 42 notas de noviembre de 2026, que la corrida anterior no tenía, y las correcciones de lemas. De los 12 tópicos anteriores, 10 tienen pareja en los nuevos (comparten 5 o más de sus 10 palabras), pero todos cambiaron de número. El de los mineros de Concordia y el de familias frente a comisiones desaparecieron, y salieron uno de hallazgos en campo y otro de testimonios.
 
-- Palabras y bigramas: las palabras más frecuentes en las notas de hallazgo son "resto", "fiscalía", "encontrar", "hallazgo", "persona" y "colectivo". Los bigramas más comunes son "fiscalía general", "resto humano", "persona desaparecido", "resto óseo" y "colectivo búsqueda".
+- Palabras y bigramas: las palabras más frecuentes en las notas de hallazgo son "resto", "localizar", "fiscalía", "encontrar", "hallazgo" y "persona". Los bigramas más comunes son "fiscalía general", "resto humano", "fosa clandestina" (ya como un solo par), "persona desaparecido" y "resto óseo".
 - TF-IDF por medio. Muestra el sesgo de cada fuente:
   - La Voz de Michoacán escribe en tono de nota roja ("putrefacto", "cerril", "balear", "finado");
   - Zeta, de la frontera ("bajacaliforniano", "visa", "narcomenudista");
-  - Pie de Página y Zona Docs, de memoria y derechos ("normalista", "contrainsurgencia", "espionaje");
-  - Revista Espejo, de Sinaloa ("sindicatura", "narcoguerra").
-- 12 tópicos. Los nombres de cada tópico los pusimos al leer sus palabras principales:
+  - Pie de Página, A dónde van los desaparecidos y Zona Docs, de memoria y derechos ("normalista", "contrainsurgencia", "guerrillero");
+  - Revista Espejo, de Sinaloa ("sindicatura", "narcoguerra");
+  - Proyecto Puente, de la búsqueda en Sonora ("sonorense", "hielera", "canino").
+- 12 tópicos. Los nombres los pusimos al leer sus palabras principales y los títulos de sus notas más típicas. "Se repite" dice si el tópico vuelve a salir con otras dos semillas (ver 08b):
 
-| Tópico | Palabras principales | Lo que parece ser | Notas donde domina |
-| --- | --- | --- | --- |
-| T02 | colonia, localizar, hombre, vida | Nota corta de hallazgo (nota roja) | 468 |
-| T05 | forense, identificación, clandestina, identificar | Identificación forense | 241 |
-| T12 | familia, familiar, gobierno, realizar | Familias frente a comisiones y gobierno | 231 |
-| T11 | hijo, buscar, madre, familia | Madres buscadoras | 184 |
-| T03 | gobierno, registro, dato, cifra | Registros y cifras oficiales | 159 |
-| T04 | grupo, criminal, policía, seguridad | Crimen organizado y seguridad | 154 |
-| T08 | vida, país, tiempo, historia | Crónica y memoria | 135 |
-| T06 | minero, zona, agua, trabajador | Minería, agua y territorio | 117 |
-| T10 | forzado, violencia, derecho, informe | Desaparición forzada y derechos | 88 |
-| T07 | rancho, prenda, exterminio, sitio | Campos de exterminio y reclutamiento | 82 |
-| T09 | normalista, estudiante, informe, militar | Ayotzinapa | 47 |
-| T01 | periodista, medio, saber, llegar | Periodistas | 19 |
+| Tópico | Palabras principales | Nombre | Notas donde domina | Se repite |
+| --- | --- | --- | --- | --- |
+| T05 | colonia, hombre, homicidio, municipio | Nota roja local | 488 | Sí |
+| T02 | zona, realizar, óseo, predio | Hallazgos en campo: restos y predios | 381 | Sí |
+| T09 | gobierno, familia, forzado, nacional | Cifras, leyes e instituciones | 223 | No |
+| T10 | hijo, familia, madre, buscar | Madres buscadoras y familias | 189 | Sí |
+| T06 | violencia, familia, mujer, vida | Crónica, cultura y memoria | 151 | No |
+| T01 | rancho, reclutamiento, prenda, exterminio | Rancho Izaguirre | 123 | No |
+| T08 | estudiante, gobierno, presidente, normalista | Ayotzinapa y justicia penal | 114 | Sí |
+| T11 | agua, grupo, criminal, crimen | Crimen organizado y territorio | 104 | No |
+| T04 | forense, identificación, información, registro | Crisis forense e identificación | 81 | Sí |
+| T03 | violencia, derecho, forzado, grupo | Desaparición forzada y derechos humanos | 72 | Sí |
+| T12 | saber, pasar, llevar, policía | Testimonios e investigaciones largas | 23 | No |
+| T07 | periodista, medio, llegar, saber | Periodismo bajo amenaza | 18 | Sí |
 
-- Mapa de calor de tópicos por estado. En Michoacán y Baja California dominan las notas cortas de hallazgo (T02). En Sonora domina la identificación forense (T05), en Guerrero Ayotzinapa (T09) y en Chihuahua las familias frente al gobierno (T12). En Jalisco pesan más que en otros estados los campos de exterminio (T07).
+- Las notas de los mineros de Concordia quedaron sobre todo en T10, donde "minero" está entre las palabras principales, y en T11.
+- Mapa de calor de tópicos por estado. En Baja California, Baja California Sur, Michoacán y Sinaloa domina la nota roja (T05). En Sonora, Chihuahua y Tamaulipas, los hallazgos en campo (T02). En Jalisco pesa más Rancho Izaguirre (T01), en Guerrero Ayotzinapa (T08), y en Ciudad de México y Coahuila las madres buscadoras (T10).
 - Ética. En ninguna figura sale un nombre de persona. Los nombres propios se quitan con udpipe, y "dolores" y "doña", a mano. Las únicas palabras de lugar que quedan son gentilicios y nombres de colonias.
 - Si se vuelve a correr: LDA es sensible. Con otras notas, otro k u otra semilla, los tópicos cambian de número y de contenido. Las etiquetas se arman solas, pero los nombres de esta tabla hay que revisarlos a mano.
 
@@ -1067,6 +1079,20 @@ Hace las seis imágenes fijas de la presentación final (27 de noviembre de 2026
 6. Revisión. Cuenta los PNG guardados, su peso y cuántos hallazgos de la muestra se usaron, y recuerda que es una muestra, no un censo.
 
 La presentación misma no está en la carpeta: son 18 diapositivas con notas del orador, que se descargan como PowerPoint. Si los datos cambian, se corre 09 y se cambian las imágenes y las cifras de la presentación a mano, con `reporte/guion_presentacion.md` como guía.
+
+### 08b_numero_topicos.R
+
+Revisa si k = 12 tópicos tiene sustento (retroalimentación del 1 de diciembre de 2026). No cambia nada de 08; solo guarda evidencia. Tarda más de una hora, así que no es parte de la corrida mensual.
+
+1. Arma la misma matriz documento-término de 08, desde la caché de lemas y con las mismas correcciones y filtros (si cambia la limpieza en 08, hay que cambiarla aquí).
+2. `FindTopicsNumber()` (paquete ldatuning) entrena un LDA para cada k de 4 a 20, repartidos en 6 procesos de R, y calcula tres métricas: CaoJuan2009 y Arun2010 (menor es mejor) y Deveaud2014 (mayor es mejor). Guarda `outputs/texto_09_metricas_k.csv` y la gráfica `outputs/figuras/texto_09_metricas_k.png`, con cada métrica reescalada de 0 a 1.
+3. Estabilidad: entrena k = 12 con tres semillas a la vez (`makeCluster()` + `parLapply()`) y empareja cada tópico de la corrida de 08 con el tópico de cada otra corrida con el que comparte más de sus 10 palabras principales. Un tópico se repite si comparte 5 o más en las dos. Guarda `outputs/texto_10_estabilidad_k12.csv`.
+
+ldatuning ya no está en CRAN para R 4.6; se instaló de su archivo histórico (`ldatuning_1.0.2.tar.gz`) junto con su dependencia Rmpfr.
+
+### 10_revision_retro.R
+
+Revisa, con los datos que ya teníamos, las 34 cifras que citó el profesor en la retroalimentación del 1 de diciembre de 2026, antes de cambiar nada. Guarda `outputs/revision_retro.csv` con la cifra, el valor del profesor, el nuestro y si coincide. Las 34 coincidieron. En el modelo C, la exactitud y el AUC en validación cruzada valían las dos 0.757: el profesor citó la exactitud y el reporte el AUC, y las dos eran correctas. Si se vuelve a correr después de los cambios, las cifras de duplicados ya no coinciden, y es lo esperado.
 
 ### 00_actualizar_mes.R
 
@@ -1338,10 +1364,25 @@ Pidió cinco cosas. Esto es lo que se usó y dónde quedó cada una:
    - `cuenta_hallazgo` y `habla_de_fosas` no tenían etiqueta. 07b arma una plantilla de 100 notas para etiquetarlas a mano, y 07 la evalúa cuando esté llena (sección 1d). Falta llenarla (ver Pendientes).
 2. Revisar los criterios de investigación. Sección nueva "Criterios de investigación" en este documento y en la Metodología del reporte. 07 los revisa con cifras (sección 6, `outputs/criterios_revision.csv`): periodo, cuántas notas deja pasar cada paso, qué tan útil es cada término del filtro y qué pasa con la regla de 3 días si se cambia la ventana. Los criterios aguantan; lo que falta medir a mano es el filtro de 02.
 3. Los costos: todavía no se hacen. Quedan en Pendientes.
-4. Un modelo clásico de machine learning con vibe coding, como en clase. Script nuevo `04c_ml_clasico.R` (árbol, random forest, XGBoost, glmnet y stacking), con el prompt que usamos y lo que corregimos en la sección de 04c. Ninguno le gana al modelo C. En el reporte está en la pestaña "Modelos clásicos (sesión 20)".
+4. Un modelo clásico de machine learning con vibe coding, como en clase. Script nuevo `04c_ml_clasico.R` (árbol, random forest, XGBoost, glmnet y stacking), con el prompt que usamos y lo que corregimos en la sección de 04c. Ninguno le ganaba al modelo C; con el vocabulario del 1 de diciembre de 2026, ninguno acierta más que decir siempre "sí". En el reporte está en la pestaña "Modelos clásicos (sesión 20)".
 5. Correr el modelo con Opus 5.5, con un máximo de USD 30. 04b corre ahora el modelo E (Claude Opus 5.5) con un tope de gasto que detiene el script antes de pasarse. Costó USD 6.67. No cumplió la regla para reemplazar a D, así que queda como comparación (ver 04b).
 
 Otros cambios: el reporte se volvió a generar, y en el README se agregaron 04c, 07b, el modelo E y los paquetes nuevos (`ranger`, `xgboost` y `stacks`). La plantilla de etiquetado (`data/raw/etiquetas/`) quedó en `.gitignore` porque trae ligas. La presentación se rehízo en 14 diapositivas, para 15 minutos, con lo nuevo (de dónde salen los datos, de la nota al hallazgo, variables Y y X, los diez modelos, qué tan confiables son los resultados y las fiscalías que dijeron cero). Va como anexo, fuera del proyecto. El guion no se actualizó.
+
+### Retroalimentación del 1 de diciembre de 2026
+
+Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados, lemas y tópicos, y armar el etiquetado manual. Lo trabajamos en once bloques, cada uno con su commit en el repositorio local. El detalle, con las cifras de antes y después, está en `outputs/cambios_retro.md`. En resumen:
+
+1. Antes de cambiar nada, `10_revision_retro.R` revisó las 34 cifras de la retroalimentación. Todas coinciden.
+2. "Quién encontró" se da por fuente: 65% de colectivos en la base revisada y de 36% a 46% en las notas que leyó el modelo. El 47% queda solo como total mezclado.
+3. 07 calcula la métrica binaria de A, D y E con intervalos (bootstrap agrupado por hallazgo), compara D con A con McNemar y corrige el % de colectivos del scraper por la sensibilidad de D.
+4. Se cambió "le ganó en las tres", se agregaron advertencias de cobertura, el límite del modelo B, el segundo revisor y el modelo C sin días, meses ni nombres propios (ahora es un resultado negativo).
+5. 05 ya no encadena notas sin municipio, junta hallazgos con las mismas cifras (3 cuerpos o más) y saca los cuerpos de lo que se publica. Quedan 678 hallazgos.
+6. 08 corrige errores de lemas (`data/raw/correcciones_lemas.csv`) y quita nombres propios y palabras raras del TF-IDF.
+7. `08b_numero_topicos.R` revisa si k = 12 tiene sustento.
+8. 07b arma 100 notas para etiquetar en cuatro archivos, y 07 ya tiene el código para evaluarlas.
+9. 05 y 06 tienen validaciones con `stopifnot()`.
+10. El guion tiene las frases nuevas y `reporte/cambios_presentacion.md` dice qué cambiar en cada diapositiva.
 
 ### Archivos de outputs/
 
@@ -1349,10 +1390,13 @@ Otros cambios: el reporte se volvió a generar, y en el README se agregaron 04c,
 
 - El modelo C (04): `modelo_c_coeficientes.csv`, el peso de cada raíz de palabra.
 - Los modelos clásicos (04c): `ml_clasico_validacion_cruzada.csv`, `ml_clasico_comparacion.csv`, `ml_clasico_pesos_stack.csv` y `ml_clasico_importancia.csv`.
-- La validación (07): `validacion_modelo.csv`, `validacion_negativas.csv`, `validacion_modelo_c.csv`, `validacion_cifras.csv`, `validacion_estados.csv`, `criterios_revision.csv`, `modelo_c_curva_roc.csv`, `figuras/estados_muestra_vs_plataforma.png` y `figuras/modelo_c_curva_roc.png`. Cuando el equipo llene la plantilla de 07b, también `validacion_etiquetado_manual.csv`.
+- La validación (07): `validacion_modelo.csv`, `validacion_negativas.csv`, `validacion_modelo_c.csv`, `validacion_cifras.csv`, `validacion_binaria.csv`, `validacion_d_vs_a.csv`, `correccion_colectivos.csv`, `validacion_estados.csv`, `criterios_revision.csv`, `modelo_c_curva_roc.csv`, `figuras/estados_muestra_vs_plataforma.png` y `figuras/modelo_c_curva_roc.png`. `validacion_etiquetado_manual.csv` sale vacía hasta que el equipo llene los archivos de 07b.
+- Duplicados (05): `revision_duplicados.csv` (los 15 hallazgos con más notas y los pares con cifras repetidas, para revisar a mano) y `antes_despues_duplicados.csv` (hallazgos por estado y fuente antes y después de los cambios del 1 de diciembre de 2026).
+- La revisión de la retroalimentación: `revision_retro.csv` (10) y `cambios_retro.md` (lo que cambió en cada bloque).
 - El análisis de texto (08):
   - `texto_palabras_por_topico.csv` y `texto_topicos_por_nota.csv`;
   - los datos de cada gráfica: `texto_01_palabras_frecuentes.csv`, `texto_02_bigramas.csv`, `texto_03_tfidf_por_medio.csv`, `texto_04_perplejidad.csv`, `texto_06_topicos_por_estado.csv` y `texto_07_topicos_por_anio.csv`;
+  - la revisión del número de tópicos (08b): `texto_09_metricas_k.csv`, `figuras/texto_09_metricas_k.png` y `texto_10_estabilidad_k12.csv`;
   - las figuras fijas `figuras/texto_01…07_*.png`, por si se necesitan fuera del reporte;
   - de X, aparte: `texto_01b_palabras_frecuentes_x.csv`, `texto_02b_bigramas_x.csv`, `texto_08_topicos_por_fuente.csv` y `figuras/texto_08_topicos_por_fuente.png`.
 - Antes y después de X (07): `hallazgos_mapa_sin_x.csv`, `comparacion_x_estado.csv` y `comparacion_x_tipo_fuente.csv`.
@@ -1367,7 +1411,9 @@ Ningún mapa lleva coordenadas exactas: se usa el centroide o el contorno del mu
    - cuánto costaría cada actualización mensual (solo lo nuevo de 01d, 01f, 04b, 05b y 05c);
    - el costo de usar Opus en lugar de Sonnet (el doble);
    - lo que no se paga en dinero pero cuesta: horas del equipo, la computadora para el LLM local y el etiquetado manual.
-2. Llenar la plantilla de etiquetado manual (`data/raw/etiquetas/etiquetado_manual.csv`, ver 07b) y correr 07 para medir el filtro de 02, la regla de 03 y los modelos D y E con esas notas.
+2. Llenar los cuatro archivos de etiquetado manual (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`, ver 07b) y correr 07: mide cuántos hallazgos reales tiran la regla de 03 y el modelo D, la sensibilidad de D en notas del scraper (y con ella vuelve a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha. Después se puede borrar `etiquetado_manual.csv`, la plantilla anterior.
+6. Revisar a mano `outputs/revision_duplicados.csv`: los 15 hallazgos con más notas y los pares con cifras repetidas que no se juntaron (los de 1 o 2 cuerpos).
+7. 45 pistas de X quedaron sin veredicto del triage, porque al no encadenar las notas sin municipio cambiaron de posts. Se revisan la próxima vez que se corra 05b (con la API de Anthropic).
 3. Si se quiere mejorar el modelo C y los modelos clásicos: más notas etiquetadas, o entrenar con las etiquetas de D en los posts de X.
 4. Si se vuelve a correr 08, revisar la interpretación de los tópicos (el reporte avisa si cambian).
 5. El guion (`reporte/guion_presentacion.md`) sigue la presentación anterior de 18 diapositivas. La presentación nueva, de 14 diapositivas para exponer en 15 minutos, está fuera del proyecto como anexo (`Presentación - Quién encuentra las fosas en México.pptx`, junto a la carpeta del proyecto).

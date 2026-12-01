@@ -154,9 +154,9 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 **En pantalla:** dos tarjetas: temas de caso y temas de cada medio.
 
 **Qué decir:**
-> Además de clasificar, usamos modelado de tópicos (LDA) para ver de qué hablan 1,925 notas sin decirle al modelo qué buscar. Es aprendizaje no supervisado: agrupa palabras que suelen salir juntas. Salieron dos tipos de temas.
+> Además de clasificar, usamos modelado de tópicos (LDA) para ver de qué hablan 1,967 notas sin decirle al modelo qué buscar. Es aprendizaje no supervisado: agrupa palabras que suelen salir juntas. Salieron dos tipos de temas.
 >
-> Unos son de caso: un solo hecho con tantas notas y palabras tan propias que el modelo le dio su propio tema, como Rancho Izaguirre, Ayotzinapa o los mineros de Concordia, en Sinaloa, que es el tópico 6. Los otros reflejan la forma de escribir de cada medio: nota roja en Michoacán y Baja California, búsqueda en campo en Sonora, memoria y familias en Jalisco.
+> Unos son de caso: un solo hecho con tantas notas y palabras tan propias que el modelo le dio su propio tema, como Rancho Izaguirre o Ayotzinapa. Los otros reflejan la forma de escribir de cada medio: nota roja en Michoacán y Baja California, hallazgos en campo en Sonora y Chihuahua, y memoria en Zona Docs, de Jalisco.
 >
 > Eso nos confirma que la muestra no es neutral: lo que sabemos de cada estado depende mucho de qué medio lo cubre.
 
@@ -221,6 +221,6 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 | ¿Por qué Claude y no el modelo local? | El modelo local casi siempre dice "acudió" y no encuentra las respuestas negativas. Claude gana con claridad en la respuesta de la autoridad (p = 0.012) y va adelante en quién encontró y en las negativas, aunque en quién encontró la diferencia no es significativa con 123 notas (p = 0.089). Además, el modelo local lee solo 250 palabras con instrucciones cortas, así que la comparación no es pareja. La regla para cambiar de modelo la fijamos antes de correrlo. |
 | ¿Cuánto costó y qué se le manda a Claude? | Unos 5 dólares en total: clasificación, revisión de pistas, ligas y privacidad. Se manda el texto de notas y posts, que ya son públicos; solo guardamos categorías, números y fechas, nunca nombres. |
 | ¿Cómo bajan los datos de X? | Posts de una lista cerrada de 98 cuentas, con twitterapi.io (un proveedor externo, no la API oficial). Lo que solo viene de X no entra a las cifras hasta que lo confirma un medio. |
-| ¿Por qué 12 tópicos? | Probamos 4, 6, 8, 10 y 12 y medimos la perplejidad en notas que el modelo no vio. Bajó siempre; con más de 12, los tópicos ya no se pueden leer ni nombrar. |
+| ¿Por qué 12 tópicos? | Probamos 4, 6, 8, 10 y 12 y medimos la perplejidad en notas que el modelo no vio; bajó siempre. También revisamos tres métricas de ldatuning de 4 a 20 tópicos, y piden más tópicos (17 a 20). Nos quedamos con 12 porque se pueden leer y nombrar. Con otras semillas se repiten 7 de los 12, así que los otros 5 se leen con cuidado. |
 | ¿Qué cuenta la Plataforma, notas o fosas? | Fosas. Las fiscalías por transparencia, y la prensa con un rango bajo y alto, solo si lo publicaron dos medios o más. Lo verificamos en su nota metodológica. |
 | ¿De dónde salen las recomendaciones? | De los mismos datos del reporte: los estados con más respuestas negativas, las fiscalías que dijeron cero, los estados donde X tiene más pistas que la muestra y los municipios con más hallazgos. Se recalculan solas cada mes. |

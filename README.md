@@ -22,6 +22,7 @@ reto-fosas/
 ├── data/
 │   ├── raw/
 │   │   ├── reportajes/       base verificada de hallazgos 2024-2026 y sus anexos
+│   │   ├── correcciones_lemas.csv  errores de udpipe que corrige 08 (lo único de raw que se sube)
 │   │   ├── pcdf/             base de la Plataforma Ciudadana de Fosas (la baja 01a)
 │   │   ├── notas/            notas de WordPress (01b) y posts de X (01d), un archivo por corrida
 │   │   ├── x/                lista cerrada de cuentas de X y bitácora de descargas
@@ -50,11 +51,14 @@ reto-fosas/
 │   ├── 07_validacion.R       compara los modelos contra las etiquetas hechas a mano y revisa los criterios
 │   ├── 07b_plantilla_etiquetado.R  100 notas al azar para etiquetar a mano
 │   ├── 08_analisis_texto.R   lematización, frecuencias, TF-IDF y tópicos LDA
-│   └── 09_figuras_presentacion.R imágenes de la presentación (outputs/figuras/ppt_*.png)
+│   ├── 08b_numero_topicos.R  métricas y estabilidad para el número de tópicos (no es mensual)
+│   ├── 09_figuras_presentacion.R imágenes de la presentación (outputs/figuras/ppt_*.png)
+│   └── 10_revision_retro.R   revisa las cifras de la retroalimentación del 1 de diciembre de 2026
 ├── reporte/
 │   ├── reporte.qmd           el reporte con el mapa de calor (sale reporte.html)
 │   ├── estilos.scss          colores y cajas del reporte
-│   └── guion_presentacion.md lo que decimos en cada una de las 18 diapositivas
+│   ├── guion_presentacion.md lo que decimos en cada diapositiva
+│   └── cambios_presentacion.md  textos que cambian en la presentación de 14 diapositivas
 └── outputs/
     └── figuras/
 ```
@@ -77,10 +81,10 @@ El catálogo de municipios del INEGI (con su centroide), el contorno de los muni
 ## Cómo correrlo
 
 1. Abrir `reto-fosas.Rproj` en RStudio. Las rutas usan `here()`.
-   - `renv.lock` guarda la versión de cada paquete con la que corrió el proyecto (203 paquetes, R 4.6.1). En otra computadora, `renv::restore()` instala esas mismas versiones. El proyecto no activa renv solo: lo registramos con `renv::snapshot(type = "implicit")` para no reinstalar nada aquí.
+   - `renv.lock` guarda la versión de cada paquete con la que corrió el proyecto (208 paquetes, R 4.6.1). En otra computadora, `renv::restore()` instala esas mismas versiones. El proyecto no activa renv solo: lo registramos con `renv::snapshot(type = "implicit")` para no reinstalar nada aquí.
 2. Instalar los paquetes:
    - `install.packages(c("httr", "jsonlite", "dplyr", "readr", "tidyr", "stringr", "here", "sf", "ggplot2", "leaflet", "classInt", "plotly", "DT", "ellmer", "quarto"))`. DT hace las tablas del reporte que se ordenan con un clic.
-   - Para el NLP (04, 04c y 08): `install.packages(c("tidyverse", "tidymodels", "textrecipes", "themis", "glmnet", "stopwords", "SnowballC", "tm", "tidytext", "topicmodels", "udpipe", "ranger", "xgboost", "stacks"))`.
+   - Para el NLP (04, 04c y 08): `install.packages(c("tidyverse", "tidymodels", "textrecipes", "themis", "glmnet", "stopwords", "SnowballC", "tm", "tidytext", "topicmodels", "udpipe", "ranger", "xgboost", "stacks"))`. Para 08b hace falta ldatuning, que ya no está en CRAN para R 4.6: `install.packages("Rmpfr")` y después `install.packages("https://cran.r-project.org/src/contrib/Archive/ldatuning/ldatuning_1.0.2.tar.gz", repos = NULL, type = "source")`.
 3. Descargas (una vez): `01a_descarga_pcdf.R`, `01b_descarga_notas.R` y `01c_descarga_inegi.R`.
 4. Correr `02` a `08` en orden (`04b` antes de `04`; `04c` y `07b` después de `04`) y renderizar `reporte/reporte.qmd`. La primera vez, 08 tarda unos 25 minutos en lematizar; después usa lo que ya guardó.
 5. Cada mes, correr `00_actualizar_mes.R`. Para rehacer las imágenes de la presentación con los datos nuevos, correr también `09_figuras_presentacion.R`.
