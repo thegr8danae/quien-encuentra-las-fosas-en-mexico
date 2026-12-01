@@ -111,7 +111,7 @@ Usamos Claude Sonnet 5.5 (`claude-sonnet-5-5`, modelo D) y, para compararlo, Cla
 
 - La llave va en el `.Renviron` del proyecto como `ANTHROPIC_API_KEY`; ellmer la lee sola. Nunca va en el código.
 - Lo usamos en cuatro scripts:
-  - `04b_modelo_claude.R` (modelos D y E) lee cada nota o post y contesta en JSON quién encontró el sitio, qué hizo la autoridad, si reporta un hallazgo concreto, cuántas fosas y cuerpos, si la cifra es acumulada y la fecha. D le ganó a A, B y C en la prueba, así que sus respuestas son la columna final. E (Opus) lee los mismos textos con las mismas instrucciones (`CLAUDE_MODELO=E`) y se compara con D en 07.
+  - `04b_modelo_claude.R` (modelos D y E) lee cada nota o post y contesta en JSON quién encontró el sitio, qué hizo la autoridad, si reporta un hallazgo concreto, cuántas fosas y cuerpos, si la cifra es acumulada y la fecha. D es la columna final: en la prueba gana con claridad en la respuesta de la autoridad (McNemar p = 0.012); en quién encontró la ventaja va en la misma dirección pero no es significativa con una prueba tan pequeña (p = 0.089). E (Opus) lee los mismos textos con las mismas instrucciones (`CLAUDE_MODELO=E`) y se compara con D en 07.
   - `05b_triage_x.R` revisa las pistas que solo vienen de X (hallazgo nuevo, seguimiento, ficha, etc.).
   - `05c_ligas_claude.R` revisa si las ligas de las notas traen el nombre de una víctima antes de publicarlas.
   - `01f_privacidad_x.R` hace una segunda revisión de privacidad de los posts de X.

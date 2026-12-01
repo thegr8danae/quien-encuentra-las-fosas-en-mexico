@@ -546,7 +546,7 @@ Así lo corrimos esta vez. Los cinco archivos de 04 (`notas_clasificadas.csv`, `
    - con "D", `quien_encontro` y `respuesta_autoridad` son las de D;
    - donde D no tiene respuesta, se usan las de A (`coalesce()`);
    - `modelo_usado` dice cuál se usó en cada nota.
-4. Por qué D: la regla se fijó antes de correrlo. D reemplaza a A solo si le gana en quién encontró, en la respuesta de la autoridad y en las respuestas negativas. Le ganó en las tres (ver 04b y 07).
+4. Por qué D: la regla se fijó antes de correrlo. D reemplaza a A solo si le gana en quién encontró, en la respuesta de la autoridad y en las respuestas negativas. Le ganó en las tres en número de aciertos, pero con pruebas estadísticas (30 de noviembre de 2026, retro del profesor) la ventaja es clara solo en la respuesta (McNemar p = 0.012); en quién encontró va en la misma dirección sin ser significativa (p = 0.089) (ver 04b y 07).
 
 ### 04b_modelo_claude.R
 

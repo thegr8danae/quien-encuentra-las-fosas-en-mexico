@@ -121,6 +121,26 @@ pts_fuente <- de_correccion("explica_fuente")
 pts_modelo_li <- de_correccion("explica_modelo", "li")
 pts_modelo_ls <- de_correccion("explica_modelo", "ls")
 pct_neg_d <- round(100 * val_neg_d$aciertos / val_neg_d$negativas_reales)
+
+# Recibe un vector de nombres; regresa "a, b y c" (para escribirlos en el texto).
+juntar <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), " y ", tail(x, 1))
+
+# Cobertura. Estado sede de cada medio local (la cobertura que registra 01b;
+# Pie de Página y A dónde van los desaparecidos son nacionales).
+sedes <- tibble::tribble(
+  ~medio_sede,            ~cve_ent,
+  "Zeta Tijuana",         "02",
+  "La Voz de Michoacán",  "16",
+  "Proyecto Puente",      "26",
+  "Revista Espejo",       "25",
+  "Zona Docs",            "14"
+)
+top_estados <- hallazgos %>% count(cve_ent, estado, sort = TRUE) %>% head(5)
+top_con_sede <- top_estados %>% inner_join(sedes, by = "cve_ent")
+pct_top5     <- round(100 * sum(top_estados$n) / n_total)
+# Hallazgos del scraper que salieron en dos o más de nuestros medios (la
+# Plataforma pide al menos dos para contar una fosa de prensa).
+n_2medios <- sum(hallazgos$fuente == "scraper" & coalesce(hallazgos$n_medios, 0) >= 2)
 pct_nodicho <- round(100 * mean(hallazgos$quien_encontro == "no_especificado"))
 pct_negat   <- round(100 * mean(hallazgos$respuesta_autoridad %in% negativas))
 ultimo      <- max(hallazgos$fecha_hallazgo)
@@ -319,6 +339,11 @@ Contamos como respuesta negativa cuando la autoridad no llegó, negó o minimiz�
 ```
 
 Cada municipio se pinta según cuántos hallazgos tuvo: entre más rojo, más hallazgos. Si das clic en uno, sale una tarjeta con sus datos (cuántos hallazgos hubo, cuántos hicieron los colectivos, las respuestas negativas, las fosas y las fechas del primero y el último).
+
+::: {.callout-warning}
+## Ojo: el mapa también mide dónde leemos
+El mapa muestra dónde hay hallazgos publicados, no dónde hay fosas. `r nrow(top_con_sede)` de los cinco estados con más hallazgos son sede de uno de nuestros siete medios: `r juntar(paste0(top_con_sede$estado, " (", top_con_sede$medio_sede, ")"))`. Además, solo `r n_2medios` de los `r n_scraper` hallazgos que salieron de las notas aparecen en dos o más de nuestros medios; casi todos dependen de una sola fuente.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Cómo usar el mapa
@@ -682,7 +707,7 @@ interactiva(grafica_mes, alto = 400) %>%
 
 El mes con más hallazgos fue `r format(pico$fecha, "%B de %Y")`, con `r pico$hallazgos`. La línea punteada son los posibles hallazgos que solo salieron en X, que no se suman a la muestra. El mes en curso no aparece porque todavía no termina.
 
-La línea ciruela es la tendencia, una regresión lineal de los hallazgos de cada mes contra la fecha. Va subiendo unos `r cambio_anual` hallazgos por mes cada año: en promedio hubo `r promedio_anio$promedio[1]` al mes en 2024, `r promedio_anio$promedio[2]` en 2025 y `r promedio_anio$promedio[3]` en lo que va de 2026. Con estos datos no podemos saber si la subida se debe a que hay más fosas, a que hay más búsquedas o a que la prensa las cubre más; probablemente es una mezcla de las tres.
+La línea ciruela es la tendencia, una regresión lineal de los hallazgos de cada mes contra la fecha. Va subiendo unos `r cambio_anual` hallazgos por mes cada año: en promedio hubo `r promedio_anio$promedio[1]` al mes en 2024, `r promedio_anio$promedio[2]` en 2025 y `r promedio_anio$promedio[3]` en lo que va de 2026. Ojo con leerla: con estos datos no podemos saber si la subida se debe a que hay más fosas, a que hay más búsquedas o a que se publican más notas (y a que nuestros medios cubren más el tema); probablemente es una mezcla de las tres.
 
 ## <i class="bi bi-people-fill"></i> Quién encuentra las fosas
 
@@ -1212,6 +1237,10 @@ cv_c            <- read_csv(here("data", "processed", "modelo_c_validacion_cruza
 ml_comp         <- read_csv(here("outputs", "ml_clasico_comparacion.csv"), show_col_types = FALSE)
 ml_cv           <- read_csv(here("outputs", "ml_clasico_validacion_cruzada.csv"), show_col_types = FALSE)
 ml_import       <- read_csv(here("outputs", "ml_clasico_importancia.csv"), show_col_types = FALSE)
+# Exactitud de contestar siempre "sí" en las 41 notas de prueba de C: la
+# proporción de notas de colectivo.
+base_si_prueba  <- round(mean(read_csv(here("data", "processed", "prueba_modelo_c.csv"),
+                                       show_col_types = FALSE)$colectivo_real == "si"), 2)
 val_cifras      <- read_csv(here("outputs", "validacion_cifras.csv"), show_col_types = FALSE)
 k_final <- n_distinct(palabras_topico$topic)
 
@@ -1528,7 +1557,7 @@ Para saber si un modelo acierta necesitamos una etiqueta hecha a mano: alguien l
 
 ### Los modelos que probamos
 
-No sabíamos de entrada qué tipo de modelo iba a funcionar mejor, así que probamos cinco modelos de texto y los comparamos contra la base de reportajes, que etiquetamos a mano leyendo cada nota. Las cifras del reporte usan el modelo D (Claude Sonnet 5.5), que fue el que mejor salió. Más abajo, en la pestaña "Modelos clásicos", están también los modelos de machine learning de la sesión 20.
+No sabíamos de entrada qué tipo de modelo iba a funcionar mejor, así que probamos cinco modelos de texto y los comparamos contra la base de reportajes, que etiquetamos a mano leyendo cada nota. Las cifras del reporte usan el modelo D (Claude Sonnet 5.5), que fue el que mejor salió. Más abajo, en la pestaña "Modelos clásicos", están también los modelos de machine learning que vimos en clase.
 
 ```{r}
 #| label: modelos-tabla
@@ -1562,6 +1591,16 @@ gasto_e <- format(round(sum(bitacora_claude$usd[bitacora_claude$modelo == "claud
 # Recibe una métrica (precision, sensibilidad, especificidad o exactitud);
 # regresa su valor para D en la pregunta sí/no (07, sección 1e).
 bin_d <- function(m) val_binaria$valor[val_binaria$modelo == "D" & val_binaria$metrica == m]
+# Segundo revisor de la base: solo marcó cada fila como confirmada o corregida.
+revision <- read_csv(here("data", "raw", "reportajes", "hallazgos_reportajes_2024_2026.csv"),
+                     col_select = revision_independiente, show_col_types = FALSE)
+n_revisadas    <- sum(revision$revision_independiente %in% c("confirmado", "corregido"))
+n_confirmadas  <- sum(revision$revision_independiente == "confirmado", na.rm = TRUE)
+pct_confirmadas <- round(100 * n_confirmadas / n_revisadas)
+# Recibe la variable (quien o respuesta) y la columna de validacion_d_vs_a.csv;
+# regresa el valor (07, sección 1e).
+dva <- function(v, col) val_d_vs_a[[col]][val_d_vs_a$variable == v]
+negativas_a <- val_neg %>% filter(texto_usado == "mismo_hallazgo", modelo == "A")
 negativas_de <- function(m) {
   x <- val_neg %>% filter(texto_usado == "mismo_hallazgo", modelo == m)
   paste0(x$aciertos, " de ", x$negativas_reales)
@@ -1602,9 +1641,13 @@ tibble::tribble(
 )
 ```
 
-Antes de correr el modelo D pusimos una regla: solo iba a reemplazar al diccionario (A) si le ganaba en tres cosas, que son quién encontró el sitio, qué hizo la autoridad y, sobre todo, encontrar las respuestas negativas. Le ganó en las tres. Como lee la nota completa, ve respuestas negativas que el diccionario no alcanza a ver, y cuando el texto no dice algo contesta "no lo dice" en lugar de adivinar. En las pocas notas que D no leyó usamos la respuesta de A. Clasificar todas las notas y posts con D costó unos 3 dólares.
+Antes de correr el modelo D pusimos una regla: solo iba a reemplazar al diccionario (A) si le ganaba en tres cosas, que son quién encontró el sitio, qué hizo la autoridad y, sobre todo, encontrar las respuestas negativas. En las `r val_d_vs_a$notas[1]` notas del mismo hallazgo, D gana con claridad en la respuesta de la autoridad: acierta `r dva("respuesta", "aciertos_d")` contra `r dva("respuesta", "aciertos_a")` (McNemar, p = `r dva("respuesta", "mcnemar_p")`). En quién encontró el sitio la ventaja va en la misma dirección, `r dva("quien", "aciertos_d")` contra `r dva("quien", "aciertos_a")`, pero no alcanza a ser significativa con una prueba tan pequeña (p = `r dva("quien", "mcnemar_p")`; contando por hallazgo, la diferencia va de `r round(100 * dva("quien", "li"))` a `r round(100 * dva("quien", "ls"))` puntos). En las negativas encontró `r val_neg_d$aciertos` de `r val_neg_d$negativas_reales`, contra `r negativas_a$aciertos` del diccionario. McNemar compara a los dos modelos en las mismas notas, usando solo las notas donde uno acierta y el otro no; un p menor a 0.05 quiere decir que la diferencia difícilmente es suerte. Como lee la nota completa, ve respuestas negativas que el diccionario no alcanza a ver, y cuando el texto no dice algo contesta "no lo dice" en lugar de adivinar. En las pocas notas que D no leyó usamos la respuesta de A. Clasificar todas las notas y posts con D costó unos 3 dólares.
 
 En la pregunta de sí o no (¿lo encontró un colectivo?), en las `r val_binaria$notas[1]` notas del mismo hallazgo, D casi nunca se equivoca cuando dice que sí: su precisión es `r round(100 * bin_d("precision"))`%. Pero no encuentra todos: su sensibilidad es `r sens_d`% (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%), y su exactitud, `r round(100 * bin_d("exactitud"))`%. Los intervalos salen de sortear hallazgos completos 1,000 veces (bootstrap agrupado), porque varias notas cuentan el mismo hallazgo y no son independientes. Esa sensibilidad es la que usamos para dar el rango del % de colectivos del scraper (ver "Quién encuentra las fosas").
+
+Como referencia de cuánto coinciden dos personas: un segundo revisor comparó `r n_revisadas` filas de la base contra sus fuentes y estuvo de acuerdo en `r n_confirmadas` (`r pct_confirmadas`%); en las otras hubo que corregir algo. No podemos calcular un kappa, que es la medida usual de acuerdo entre dos etiquetadores, porque el segundo revisor solo marcó si cada fila estaba bien o no, sin poner sus propias etiquetas de quién encontró el sitio ni de la respuesta de la autoridad.
+
+La comparación con el modelo B tampoco es pareja: B lee solo el título y las primeras 250 palabras, con instrucciones cortas, y D lee la nota completa con instrucciones más largas. Parte de la ventaja de D puede venir de eso, y no solo de que sea un modelo más grande.
 
 Después probamos el modelo E, Claude Opus 5.5, que es más grande y cuesta el doble. Le dimos el mismo texto y las mismas instrucciones que a D, y le pusimos la misma regla: solo reemplazaría a D si le ganaba en las tres cosas. En las notas del mismo hallazgo acertó un poco más en quién encontró el sitio (`r exactitud("E", "quien")` contra `r exactitud("D", "quien")`) y encontró una respuesta negativa más, pero empató en la respuesta de la autoridad, y en la pregunta de sí o no sacó menos que D. Así que nos quedamos con D. Lo que sí nos dio E es una segunda opinión: en los `r format(n_textos_e, big.mark = ",")` textos que leyeron los dos, coinciden en quién encontró el sitio en el `r acuerdo_quien`% y en la respuesta de la autoridad en el `r acuerdo_respuesta`%. Las cifras del reporte no cambiarían mucho con otro modelo grande. Leer todo con E costó `r gasto_e` dólares.
 
@@ -1731,7 +1774,7 @@ interactiva(grafica_coef, alto = 560) %>%
   layout(legend = list(orientation = "h", x = 0, y = 1.08))
 ```
 
-Algunas tienen sentido: "colect" sube la probabilidad y "autor" o "tortur" (tortura, muy de nota policiaca) la bajan. Otras no tienen nada que ver con el tema, como "miercol" (miércoles) o "segund" (segundo). Eso pasa porque con unas 140 notas el modelo también se aprende detalles de las notas con las que entrenó, y es una de las razones por las que no lo usamos para las cifras.
+Las que más suben la probabilidad son `r juntar(paste0('"', head(coef_c$raiz, 4), '"'))`, y las que más la bajan, `r juntar(paste0('"', head(arrange(coef_c, peso_colectivo)$raiz, 4), '"'))`. Antes de entrenar quitamos los días, los meses y los nombres propios: solo dejamos raíces de palabras que udpipe reconoce como sustantivo, adjetivo o verbo (ver "Lematización"). Aun así salen raíces sin relación clara con el tema, porque con unas 140 notas el modelo también se aprende detalles de las notas con las que entrenó.
 
 #### Validación cruzada
 
@@ -1762,9 +1805,9 @@ interactiva(grafica_cv, alto = 340) %>%
   layout(legend = list(orientation = "h", x = 0, y = 1.18))
 ```
 
-#### Modelos clásicos (sesión 20)
+#### Modelos clásicos
 
-También probamos los modelos clásicos de machine learning que vimos en la sesión 20, con la misma pregunta, la misma receta de TF-IDF y las mismas `r ml_comp$notas[1]` notas de prueba que el modelo C: un árbol de decisión, un random forest, XGBoost, una regresión logística con la penalización tuneada (glmnet) y un ensamble por *stacking* que los combina. Afinamos los hiperparámetros de cada uno con validación cruzada de 5 pliegues, separados por hallazgo. El script es `04c_ml_clasico.R` y lo programamos con *vibe coding*, como en la clase, con la plantilla de prompt de la sesión 20 (el prompt está en `explicacion_general.md`).
+También probamos los modelos clásicos de machine learning que vimos en clase, con la misma pregunta, la misma receta de TF-IDF y las mismas `r ml_comp$notas[1]` notas de prueba que el modelo C: un árbol de decisión, un random forest, XGBoost, una regresión logística con la penalización tuneada (glmnet) y un ensamble por *stacking* que los combina. Afinamos los hiperparámetros de cada uno con validación cruzada de 5 pliegues, separados por hallazgo. El script es `04c_ml_clasico.R` y lo programamos con *vibe coding*, como en la clase, con la plantilla de prompt de la sesión 20 (el prompt está en `explicacion_general.md`).
 
 ```{r}
 #| label: ml-clasico-tabla
@@ -1793,7 +1836,7 @@ ml_comp %>%
   arrange(desc(`Exactitud balanceada`))
 ```
 
-Ninguno le ganó al modelo C, y ninguno se acercó a D. El random forest y glmnet salieron bien en la validación cruzada y mal en la prueba. Tenemos solo 99 notas para entrenar, que después de balancear quedan en unas 40, y con tan pocas los árboles aprenden detalles de esas notas que no se repiten en otras. El ensamble terminó usando solo glmnet y casi siempre dice que sí. Las palabras que más usa el random forest son `r paste(head(ml_import$raiz, 4), collapse = ", ")`, que vienen sobre todo de notas donde la autoridad lleva el caso (el servicio médico forense) y no de notas de colectivos. Otras, como "ener" (enero) o "deb" (deber), no tienen nada que ver con el tema, otra señal de que con tan pocas notas el modelo se aprende detalles. Con más notas etiquetadas estos modelos podrían mejorar; por ahora quedan como comparación, igual que C.
+En la prueba, ninguno supera la exactitud de contestar siempre que sí (`r base_si_prueba`), y ninguno se acerca a D. Algunos sacan una exactitud balanceada un poco mayor que la de C, pero con 41 notas de prueba esa diferencia es de muy pocas notas. La regresión regularizada y el random forest salieron bien en la validación cruzada y mal en la prueba: tenemos solo 99 notas para entrenar, que después de balancear quedan en unas 40, y con tan pocas los modelos aprenden detalles de esas notas que no se repiten en otras. El ensamble terminó usando solo la regresión regularizada y casi siempre dice que sí. Las raíces que más usa el random forest son `r juntar(paste0('"', head(ml_import$raiz, 4), '"'))`. Con más notas etiquetadas estos modelos podrían mejorar; por ahora quedan como comparación, igual que C.
 
 #### Tablas
 
@@ -1838,7 +1881,7 @@ La exactitud es la parte de las notas que el modelo clasifica bien. La sensibili
 
 **Contra qué lo comparamos.** Con la etiqueta que pusimos a mano en notas de hallazgos que el modelo no vio al entrenar, con los modelos A, B, D y E y los modelos clásicos en esas mismas notas, y con un modelo que dice que sí a todo. Este último es la línea base: como casi 8 de cada 10 notas etiquetadas son de colectivos, acierta mucho sin leer nada, y por eso no basta con ver la exactitud simple.
 
-**Qué sacamos.** El modelo C ordena las notas mejor que el azar (AUC de `r round(cv_c$promedio[cv_c$metrica == "roc_auc"], 2)` en la validación cruzada y de `r auc_c` en la prueba) y su exactitud balanceada es parecida a la del diccionario. Pero tiene dos problemas. El conjunto etiquetado es chico, unas 140 notas, y los resultados cambian mucho de un pliegue a otro. Además, muchas etiquetas vienen de otra nota del mismo hallazgo, así que no siempre coinciden con lo que dice la nota que lee el modelo. En la misma pregunta, el modelo D sale mejor y además da las cinco categorías de quién encontró el sitio y la respuesta de la autoridad, así que las cifras usan D y el modelo C queda como comparación.
+**Qué sacamos.** Es un resultado negativo, y lo decimos así. El modelo C ordena las notas mejor que el azar (AUC de `r round(cv_c$promedio[cv_c$metrica == "roc_auc"], 2)` en la validación cruzada y de `r auc_c` en la prueba), pero su exactitud (`r round(cv_c$promedio[cv_c$metrica == "accuracy"], 2)` en la validación cruzada) no supera la de contestar siempre que sí (`r cv_c$linea_base_siempre_si[cv_c$metrica == "accuracy"]`). Afinar la penalización tampoco ayudó: en la prueba, la regresión regularizada afinada de los modelos clásicos tiene una exactitud de `r val_c$valor[val_c$conjunto == "Notas de medios" & val_c$modelo == "glmnet tuneado" & val_c$metrica == "accuracy"]`, que tampoco supera la de contestar siempre que sí (`r base_si_prueba`). Tiene dos problemas. El conjunto etiquetado es chico, unas 140 notas, y los resultados cambian mucho de un pliegue a otro. Además, muchas etiquetas vienen de otra nota del mismo hallazgo, así que no siempre coinciden con lo que dice la nota que lee el modelo. En la misma pregunta, el modelo D sale mejor y además da las cinco categorías de quién encontró el sitio y la respuesta de la autoridad, así que las cifras usan D y el modelo C queda como comparación. No lo entrenamos con las respuestas de D, porque aprendería también sus errores.
 
 En los posts de X, el modelo C también ordena bien (AUC de `r auc_x` en `r n_x_c` posts), aunque se entrenó solo con notas de medios. El diccionario falla más en X porque los posts son cortos y casi nunca dicen quién encontró el sitio, y el LLM local acierta más que el diccionario sobre todo porque casi siempre contesta "acudió y procesó", que es la respuesta más común.
 :::
@@ -1848,7 +1891,6 @@ En los posts de X, el modelo C también ordena bien (AUC de `r auc_x` en `r n_x_
 ```{r}
 #| label: conclusiones-datos
 # Cifras para las conclusiones (todas de la muestra, salvo las de X).
-top_estados <- hallazgos %>% count(estado, sort = TRUE) %>% head(5)
 estados_colect_alto <- colectivos_estado %>% filter(pct >= 70) %>% arrange(desc(pct))
 estados_colect_bajo <- colectivos_estado %>% filter(pct < 25) %>% arrange(pct)
 pct_acudio  <- round(100 * mean(hallazgos$respuesta_autoridad == "acudio_proceso"))
@@ -1856,8 +1898,6 @@ pct_resp_nd <- round(100 * mean(hallazgos$respuesta_autoridad == "no_especificad
 pct_autoridad <- round(100 * mean(hallazgos$quien_encontro == "autoridad"))
 n_solidas <- sum(solo_x$veredicto_modelo == "hallazgo_nuevo" & solo_x$confianza_modelo == "alta", na.rm = TRUE)
 
-# Recibe un vector de nombres; regresa "a, b y c" (para escribirlos en el texto).
-juntar <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), " y ", tail(x, 1))
 ```
 
 Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo que publicó la prensa, no de todas las fosas del país.
@@ -1874,7 +1914,7 @@ Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo
 ::: {.g-col-12 .g-col-md-6}
 ::: {.tarjeta .t-violeta}
 <i class="bi bi-geo-alt-fill icono"></i>
-**¿Dónde?** Sobre todo en `r juntar(top_estados$estado)`, que juntos suman el `r round(100 * sum(top_estados$n) / n_total)`% de la muestra. Son también los estados que más cubren nuestros siete medios, así que la concentración es en parte real y en parte de cobertura.
+**¿Dónde?** Sobre todo en `r juntar(top_estados$estado)`, que juntos suman el `r pct_top5`% de la muestra. Ojo: `r nrow(top_con_sede)` de esos cinco son sede de uno de nuestros siete medios (`r juntar(top_con_sede$medio_sede)`), así que la concentración es en parte real y en parte de dónde leemos.
 :::
 :::
 
@@ -1930,15 +1970,15 @@ top_municipios <- hallazgos %>%
   head(5)
 ```
 
-Estos datos no sirven solo para describir el problema. Estas son algunas cosas que se pueden hacer con ellos, pensando en quién los podría usar.
+Estos datos no sirven solo para describir el problema. Estas son pistas para revisar, no una lista de prioridades: cada una dice con cuántos hallazgos cuenta, y la muestra depende de dónde publican nuestros medios.
 
-**Para Global Fund for Women y quienes apoyan a los colectivos.** El mapa da pistas de dónde las familias cargan con la búsqueda: en `r juntar(paste0(estados_colect_alto$estado, " (", estados_colect_alto$hallazgos, " hallazgos, ", estados_colect_alto$pct_modelo, "% del modelo)"))` más del 70% de los hallazgos los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$pct_neg, "%)"))`, además, una parte alta de los hallazgos tuvo una respuesta negativa de la autoridad. Ahí es donde más sentido tiene apoyar con acompañamiento legal, medidas de seguridad para las buscadoras, equipo y apoyo psicológico.
+**Para Global Fund for Women y quienes apoyan a los colectivos.** En `r juntar(paste0(estados_colect_alto$estado, " (", estados_colect_alto$hallazgos, " hallazgos, ", estados_colect_alto$pct_modelo, "% del modelo)"))` más del 70% de los hallazgos de la muestra los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$n, " hallazgos, ", neg_estado$pct_neg, "% con respuesta negativa)"))` una parte alta tuvo una respuesta negativa de la autoridad. Vale la pena preguntar a los colectivos de esos estados si les hace falta acompañamiento legal, medidas de seguridad, equipo o apoyo psicológico.
 
-**Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales dijeron no haber encontrado fosas mientras la prensa sí registró, entre ellas `r juntar(head(fisc_cero$estado, 5))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
+**Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales dijeron no haber encontrado fosas mientras la prensa sí registró, entre ellas `r juntar(paste0(head(fisc_cero$estado, 5), " (", head(fisc_cero$fosas_prensa_bajo, 5), " según la prensa)"))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
 
-**Para los medios.** En `r juntar(x_huecos$estado)`, Claude encontró más pistas sólidas en X que hallazgos en toda nuestra muestra. Son lugares donde probablemente hay hallazgos que casi nadie está contando. También ayudaría que las notas dijeran siempre quién encontró el sitio y qué hizo la autoridad: en el `r pct_resp_nd`% de los hallazgos la nota no dice nada sobre la autoridad.
+**Para los medios.** En `r juntar(paste0(x_huecos$estado, " (", x_huecos$solidas, " pistas contra ", x_huecos$muestra, " hallazgos)"))`, Claude encontró más pistas sólidas en X que hallazgos en toda nuestra muestra. Son lugares donde puede haber hallazgos que casi nadie está contando; hay que confirmarlos antes de contarlos. También ayudaría que las notas dijeran siempre quién encontró el sitio y qué hizo la autoridad: en el `r pct_resp_nd`% de los hallazgos la nota no dice nada sobre la autoridad.
 
-**Para las autoridades.** Lo primero es volver a publicar el registro nacional de fosas, con datos por municipio y actualizados. Los municipios con más hallazgos en la muestra, `r juntar(paste0(top_municipios$municipio, " (", top_municipios$n, ")"))`, son un punto de partida para revisar dónde hace falta más capacidad forense y de identificación.
+**Para las autoridades.** Lo primero es volver a publicar el registro nacional de fosas, con datos por municipio y actualizados. Los municipios con más hallazgos en la muestra, `r juntar(paste0(top_municipios$municipio, " (", top_municipios$n, ")"))`, son un punto de partida para revisar si ahí hace falta más capacidad forense y de identificación.
 
 **Para seguir con este proyecto.** El reporte se actualiza solo cada mes y clasificar las notas nuevas cuesta centavos, así que puede funcionar como un monitor permanente. El siguiente paso es buscar en medios la confirmación de las `r n_solidas` pistas sólidas de X, para que puedan entrar a las cifras, y etiquetar más notas a mano para seguir midiendo qué tan bien funciona el modelo.
 
@@ -2074,7 +2114,11 @@ tabla_validacion <- bind_rows(
                                        especificidad = "especificidad", exactitud = "exactitud")[metrica], ")"),
               Textos = notas,
               Exactitud = valor,
-              `Intervalo 95%` = paste0(round(100 * li), "% a ", round(100 * ls), "%"))
+              `Intervalo 95%` = paste0(round(100 * li), "% a ", round(100 * ls), "%")),
+  # Referencia humana: el segundo revisor de la base (sin kappa: solo marcó bien o mal)
+  tibble(Prueba = "Base revisada a mano", Modelo = "Segundo revisor (persona)",
+         `Qué se mide` = "Filas de la base confirmadas contra sus fuentes",
+         Textos = n_revisadas, Exactitud = n_confirmadas / n_revisadas)
 ) %>%
   mutate(`Intervalo 95%` = coalesce(`Intervalo 95%`, "-"))
 DT::datatable(tabla_validacion, rownames = FALSE, class = "compact stripe hover",
@@ -2129,7 +2173,7 @@ Dos variables que usamos no tenían todavía una etiqueta hecha a mano para medi
 
 ::: {.callout-caution}
 ## Límites
-La muestra depende de lo que publica la prensa y de los siete medios que tienen sus notas abiertas, que cubren mejor Baja California, Michoacán, Sonora, Sinaloa y Jalisco. El modelo de texto también se equivoca, sobre todo al distinguir un hallazgo de un colectivo de uno hecho junto con la autoridad. Y la base que revisamos a mano tiene 17 filas con alguna duda de calidad, que están marcadas.
+La muestra depende de lo que publica la prensa y de los siete medios que tienen sus notas abiertas, que cubren mejor Baja California, Michoacán, Sonora, Sinaloa y Jalisco, y casi todos los hallazgos que salen de las notas vienen de un solo medio. El modelo de texto también se equivoca: deja pasar colectivos y respuestas negativas, y le cuesta distinguir un hallazgo de un colectivo de uno hecho junto con la autoridad. La comparación entre el modelo B y el D no es pareja, porque B lee solo 250 palabras con instrucciones cortas. Y la base que revisamos a mano tiene 17 filas con alguna duda de calidad, que están marcadas.
 :::
 
 ::: {.callout-note}

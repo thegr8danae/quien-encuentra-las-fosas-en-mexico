@@ -45,6 +45,7 @@ tidymodels_prefer()
 archivo_prueba   <- here("data", "processed", "prueba_modelo.csv")
 archivo_prueba_c <- here("data", "processed", "prueba_modelo_c.csv")
 archivo_notas    <- here("data", "processed", "notas_extraidas.csv")
+archivo_lemas    <- here("data", "processed", "notas_lemas.csv")   # vocabulario sin nombres propios (08)
 salida_pred      <- here("data", "processed", "prueba_ml_clasico.csv")
 salida_cv        <- here("outputs", "ml_clasico_validacion_cruzada.csv")
 salida_prueba    <- here("outputs", "ml_clasico_comparacion.csv")
@@ -111,7 +112,21 @@ message("Notas para entrenar: ", nrow(datos_entrenamiento),
 # corrida quitaría otras notas y los resultados cambiarían.
 # Una sola receta para todos: así son comparables y el stack combina modelos
 # que vieron exactamente las mismas variables.
-stopwords_es <- tibble(palabras = tm::stopwords(kind = "es"))
+# Igual que C: stopwords sin acentos, sin días ni meses, y solo las raíces
+# de sustantivos, adjetivos y verbos que reconoció udpipe en 08, para que no
+# entren nombres propios. step_stopwords(keep = TRUE) conserva solo esa lista.
+dias_meses <- c("lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo",
+                "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                "septiembre", "setiembre", "octubre", "noviembre", "diciembre")
+acentos <- c("á" = "a", "é" = "e", "í" = "i", "ó" = "o", "ú" = "u")
+stopwords_es <- tibble(palabras = unique(c(str_replace_all(tm::stopwords(kind = "es"), acentos),
+                                           dias_meses)))
+raices_comunes <- read_csv(archivo_lemas, col_select = lema, show_col_types = FALSE) %>%
+  distinct(lema) %>%
+  mutate(raiz = SnowballC::wordStem(str_replace_all(str_to_lower(lema), acentos),
+                                    language = "spanish")) %>%
+  distinct(raiz) %>%
+  pull(raiz)
 
 receta <- recipe(colectivo ~ texto, data = datos_entrenamiento) %>%
   step_mutate(texto = str_to_lower(texto)) %>%
@@ -124,6 +139,7 @@ receta <- recipe(colectivo ~ texto, data = datos_entrenamiento) %>%
   step_tokenize(texto, token = "words") %>%
   step_stopwords(texto, custom_stopword_source = stopwords_es$palabras) %>%
   step_stem(texto, options = list(language = "spanish")) %>%
+  step_stopwords(texto, custom_stopword_source = raices_comunes, keep = TRUE) %>%
   step_tokenfilter(texto, min_times = 3, max_tokens = 500) %>%
   step_tfidf(texto) %>%
   step_downsample(colectivo, seed = semilla)

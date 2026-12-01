@@ -83,6 +83,9 @@ archivo_prueba_c   <- here("data", "processed", "prueba_modelo_c.csv")
 archivo_cv_c       <- here("data", "processed", "modelo_c_validacion_cruzada.csv")
 archivo_prueba_c_x <- here("data", "processed", "prueba_modelo_c_x.csv")   # C en posts de X
 archivo_coef_c     <- here("outputs", "modelo_c_coeficientes.csv")         # peso de cada palabra en C
+# Vocabulario de C: los lemas que udpipe reconoció como sustantivo, adjetivo o
+# verbo en 08. No trae nombres propios, así que sirve para quitarlos de C.
+archivo_lemas      <- here("data", "processed", "notas_lemas.csv")
 
 # Modelo C: 70% de las notas etiquetadas para entrenar y 30% para probar
 # (como en la sesión 15), validación cruzada de 5 pliegues y una semilla para
@@ -115,6 +118,9 @@ palabras_llm  <- 250    # el LLM lee el título y las primeras 250 palabras
 # en quién encontró y casi nunca reconocía las respuestas negativas. En las
 # 123 notas del mismo hallazgo: quién 61% (A 53%), respuesta 63% (A 50%) y
 # encontró 12 de 31 respuestas negativas (A 8), con 80% de precisión.
+# Con McNemar (07, sección 1e) la ventaja es clara en la respuesta
+# (p = 0.012); en quién va en la misma dirección, pero no es significativa
+# con 123 notas (p = 0.089).
 # También probamos E (Claude Opus 5.5, 04b) con la misma regla contra D:
 # acertó un poco más en quién (64%) y en negativas (13 de 31), pero empató
 # en la respuesta (63%), así que no reemplazó a D. Este script solo sabe
@@ -425,7 +431,28 @@ prueba_c      <- testing(particion)
 # 8 de cada 10 notas etiquetadas son de colectivos, y sin balancear el modelo
 # aprende a decir casi siempre "si" (solo reconocía 20% de los "no"). Quita
 # notas de "si" al azar hasta igualar a las de "no", solo al entrenar.
-stopwords_es <- tibble(palabras = tm::stopwords(kind = "es"))
+# Vocabulario: las palabras vacías (stopwords) se quitan sin acentos, igual
+# que el texto; también se quitan los días y los meses, que no dicen nada de
+# quién encontró el sitio (antes "miercol" y "septiembr" pesaban mucho).
+# Para quitar nombres propios ("juan" pesaba a favor de colectivo) solo se
+# dejan las raíces de las palabras que udpipe reconoció como sustantivo,
+# adjetivo o verbo en 08 (notas_lemas.csv): step_stopwords(keep = TRUE)
+# conserva solo las palabras de esa lista. Si 08 no se ha corrido, no se filtra.
+sin_acentos <- function(x) str_replace_all(x, c("á" = "a", "é" = "e", "í" = "i", "ó" = "o", "ú" = "u"))
+dias_meses <- c("lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo",
+                "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                "septiembre", "setiembre", "octubre", "noviembre", "diciembre")
+stopwords_es <- tibble(palabras = unique(c(sin_acentos(tm::stopwords(kind = "es")), dias_meses)))
+if (file.exists(archivo_lemas)) {
+  raices_comunes <- read_csv(archivo_lemas, col_select = lema, show_col_types = FALSE) %>%
+    distinct(lema) %>%
+    mutate(raiz = SnowballC::wordStem(sin_acentos(str_to_lower(lema)), language = "spanish")) %>%
+    distinct(raiz) %>%
+    pull(raiz)
+} else {
+  raices_comunes <- NULL
+  message("No está notas_lemas.csv (08): el modelo C no filtra nombres propios.")
+}
 
 receta <- recipe(colectivo ~ texto, data = entrenamiento) %>%
   step_mutate(texto = str_to_lower(texto)) %>%
@@ -436,7 +463,11 @@ receta <- recipe(colectivo ~ texto, data = entrenamiento) %>%
   step_mutate(texto = str_squish(texto)) %>%
   step_tokenize(texto, token = "words") %>%
   step_stopwords(texto, custom_stopword_source = stopwords_es$palabras) %>%
-  step_stem(texto, options = list(language = "spanish")) %>%
+  step_stem(texto, options = list(language = "spanish"))
+if (!is.null(raices_comunes)) {
+  receta <- receta %>% step_stopwords(texto, custom_stopword_source = raices_comunes, keep = TRUE)
+}
+receta <- receta %>%
   step_tokenfilter(texto, min_times = 3, max_tokens = 500) %>%
   step_tfidf(texto) %>%
   step_downsample(colectivo)
