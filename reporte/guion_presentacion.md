@@ -21,7 +21,7 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 **En pantalla:** el mapa oscuro de México con un punto por municipio, el título y nuestros nombres.
 
 **Qué decir:**
-> Cada punto de este mapa es un municipio donde, desde enero de 2024, alguien encontró una fosa clandestina o restos humanos. Son 680 hallazgos en los 32 estados. Y casi la mitad no los encontró el Estado: los encontraron madres, padres y hermanos que buscan a sus familiares.
+> Cada punto de este mapa es un municipio donde, desde enero de 2024, alguien encontró una fosa clandestina o restos humanos. Son 678 hallazgos en los 32 estados. Y en los que revisamos a mano, dos de cada tres no los encontró el Estado: los encontraron madres, padres y hermanos que buscan a sus familiares.
 
 ### Diapositiva 2. La pregunta
 
@@ -89,36 +89,38 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 >
 > Los comparamos contra 123 notas que etiquetamos a mano. Antes de correr D pusimos una regla: solo lo usaríamos si le ganaba al diccionario en quién encontró, en qué hizo la autoridad y en encontrar las respuestas negativas. D gana con claridad en la respuesta de la autoridad: 63% contra 50%, y esa diferencia difícilmente es suerte (p = 0.012). En quién encontró va adelante, 61% contra 53%, pero con 123 notas esa diferencia todavía puede ser suerte (p = 0.089). Y encontró 12 de las 31 respuestas negativas, contra 8 del diccionario. Por eso las cifras usan D.
 >
-> C solo contesta una pregunta de sí o no, si lo encontró un colectivo. Ahí saca 0.72 de exactitud balanceada y D saca 0.84. Clasificar todo con D costó unos 3 dólares.
+> C solo contesta una pregunta de sí o no, si lo encontró un colectivo. Ahí saca 0.56 de exactitud balanceada y D saca 0.84. C es un resultado negativo: ordena mejor que el azar, pero no acierta más que contestar siempre que sí. Clasificar todo con D costó unos 3 dólares.
 
 ---
 
 ## Parte 3: Lo que encontramos (unos 5 minutos)
 
-### Diapositiva 8. 680 hallazgos en 32 estados
+### Diapositiva 8. 678 hallazgos en 32 estados
 
 **En pantalla:** la gráfica de hallazgos por mes con su línea de tendencia.
 
 **Qué decir:**
-> En total reunimos 680 hallazgos desde enero de 2024: 262 de la base que revisamos a mano y 418 de las notas de los siete medios. La línea morada es la tendencia: sube unos 3 hallazgos por mes cada año, de 15 al mes en 2024 a 22 en 2025 y 2026. El mes con más hallazgos fue marzo de 2025.
+> En total reunimos 678 hallazgos desde enero de 2024: 262 de la base que revisamos a mano y 416 de las notas de los siete medios. La línea morada es la tendencia: sube unos 3 hallazgos por mes cada año, de 15 al mes en 2024 a 22 en 2025 y 2026. El mes con más hallazgos fue marzo de 2025.
 >
-> No podemos saber si eso es porque hay más fosas, más búsquedas o más notas, pero la tendencia no baja.
+> Ojo con leerla: puede ser que haya más fosas, que haya más búsquedas o que se publiquen más notas. Con estos datos no podemos separar las tres cosas.
 
 ### Diapositiva 9. El 61% en cinco estados
 
 **En pantalla:** el mapa de calor por municipio.
 
 **Qué decir:**
-> Los hallazgos se concentran en cinco estados: Baja California (140), Michoacán (98), Sonora (78), Sinaloa (69) y Guanajuato (30) suman el 61% de la muestra. Por municipio destacan Tijuana, Hermosillo, Ensenada, Culiacán y Reynosa.
+> Los hallazgos se concentran en cinco estados: Baja California (139), Michoacán (98), Sonora (78), Sinaloa (69) y Guanajuato (30) suman el 61% de la muestra. Por municipio destacan Tijuana, Hermosillo, Ensenada, Culiacán y Reynosa.
 >
-> Hay que leerlo con cuidado, porque son también los estados que mejor cubren nuestros siete medios. Que un estado salga vacío no quiere decir que no tenga fosas. En el reporte, cada municipio del mapa tiene una tarjeta con sus datos al darle clic, y abajo hay una tabla con todos los municipios.
+> Hay que leerlo con mucho cuidado: cuatro de esos cinco estados son sede de uno de nuestros siete medios (Zeta Tijuana, La Voz de Michoacán, Proyecto Puente y Revista Espejo). Además, solo 21 de los 416 hallazgos que salieron de las notas aparecen en dos o más medios. El mapa mide dónde hay fosas, pero también dónde leemos. Que un estado salga vacío no quiere decir que no tenga fosas. En el reporte, cada municipio del mapa tiene una tarjeta con sus datos al darle clic, y abajo hay una tabla con todos los municipios.
 
-### Diapositiva 10. 47%: quién las encuentra
+### Diapositiva 10. 65% en la base: quién las encuentra
 
-**En pantalla:** la cifra 47% y la gráfica de quién encontró los hallazgos.
+**En pantalla:** las dos cifras por fuente (65% en la base revisada; 36% a 46% en las notas del modelo) y la gráfica de quién encontró los hallazgos, separada por fuente.
 
 **Qué decir:**
-> Esta es la respuesta central. El 47% de los hallazgos los hicieron colectivos de familias buscadoras, solos o en búsquedas junto con la autoridad. Es el grupo más grande y casi el doble que la autoridad por su cuenta, que tiene el 24%.
+> Esta es la respuesta central, y la damos separada por fuente. En la base que revisamos a mano, el 65% de los hallazgos los hicieron colectivos de familias buscadoras, solos o junto con la autoridad, contra 19% de la autoridad por su cuenta. En las notas que leyó el modelo son entre 36% y 46%: el modelo deja pasar algunos colectivos (encuentra 8 de cada 10), así que 36% es un mínimo y 46% es lo que sale si corregimos por lo que se le escapa.
+>
+> Si juntamos todo da 47%, pero ese número depende de cuántas notas bajemos de cada fuente, así que no lo usamos como cifra principal. Aun con la corrección, el scraper queda abajo de la base: de los 29 puntos de diferencia, unos 10 los explica el modelo y unos 20 que las notas cuentan otros hallazgos, con más casos de la policía y de vecinos.
 >
 > Buscar es obligación de las fiscalías y de las comisiones de búsqueda, pero en buena parte del país lo están haciendo las familias.
 
@@ -127,7 +129,7 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 **En pantalla:** el porcentaje de hallazgos hechos por colectivos en cada estado.
 
 **Qué decir:**
-> Y cambia mucho de un estado a otro. En Tamaulipas, Baja California Sur, Jalisco, Sonora y Zacatecas, siete de cada diez hallazgos o más los hicieron colectivos. En Michoacán, Chihuahua y Veracruz son menos de uno de cada cinco; ahí la prensa local cuenta sobre todo hallazgos de la policía o de vecinos. Solo comparamos estados con 10 hallazgos o más.
+> Por estado cambia mucho, pero hay que ver de dónde viene cada cifra. En Tamaulipas, Baja California Sur, Jalisco, Sonora y Zacatecas, siete de cada diez hallazgos o más los hicieron colectivos. En Michoacán son menos de uno de cada cinco, pero ahí el 88% de sus 98 hallazgos viene del modelo: en su base revisada los colectivos son el 58% y en lo que leyó el modelo, el 12%. Ese 17% dice más de la mezcla de fuentes que de quién busca en Michoacán. Solo comparamos estados con 10 hallazgos o más.
 
 ### Diapositiva 12. 8%: qué hace la autoridad
 
@@ -136,7 +138,7 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 **Qué decir:**
 > En tres de cada cuatro hallazgos la nota dice que la autoridad llegó y procesó el sitio. Pero en el 8% respondió mal: no llegó, dijo que no era una fosa o lo minimizó, dejó que el colectivo procesara solo el lugar, o amenazó a las buscadoras. En otro 2% llegó tarde.
 >
-> Ese 8% hay que leerlo como un mínimo. En el 16% de los casos la nota no dice nada de la autoridad, y lo negativo casi nunca cabe en una nota corta.
+> Ese 8% hay que leerlo como un mínimo. En el 16% de los casos la nota no dice nada de la autoridad, lo negativo casi nunca cabe en una nota corta, y además el modelo deja pasar negativas: en nuestra prueba encontró 12 de 31, el 39%.
 
 ### Diapositiva 13. Contamos fosas con la misma regla que la Plataforma
 
@@ -160,10 +162,10 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 
 ### Diapositiva 15. X nos dio pistas donde casi no hay prensa
 
-**En pantalla:** 1,128 posibles hallazgos, 241 pistas sólidas y 72 hallazgos que también salieron en X.
+**En pantalla:** 1,152 posibles hallazgos, 238 pistas sólidas y 72 hallazgos que también salieron en X.
 
 **Qué decir:**
-> Como siete medios no cubren todo el país, también leímos posts de 98 cuentas de X: medios, comisiones de búsqueda y organizaciones, nunca cuentas de familias. Salieron 1,128 posibles hallazgos que solo aparecieron en X. No los sumamos a las cifras porque ningún medio los ha confirmado, pero Claude los revisó y marcó 241 como pistas sólidas.
+> Como siete medios no cubren todo el país, también leímos posts de 98 cuentas de X: medios, comisiones de búsqueda y organizaciones, nunca cuentas de familias. Salieron 1,152 posibles hallazgos que solo aparecieron en X. No los sumamos a las cifras porque ningún medio los ha confirmado, pero Claude los revisó y marcó 238 como pistas sólidas.
 >
 > Lo interesante es dónde están: en Puebla, Jalisco, Veracruz, Tabasco, el Estado de México y Colima hay más pistas sólidas en X que hallazgos en toda nuestra muestra.
 
@@ -177,9 +179,9 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 
 **Qué decir:**
 > Regresamos a la pregunta.
-> - ¿Cuántos? 680 hallazgos desde 2024 y, en 2025, entre 493 y 501 fosas. La tendencia sube.
-> - ¿Dónde? Sobre todo en el noroeste, Michoacán y Guanajuato, con huecos que X empieza a mostrar.
-> - ¿Quién? Los colectivos de familias, con el 47%, casi el doble que la autoridad.
+> - ¿Cuántos? 678 hallazgos desde 2024 y, en 2025, entre 493 y 501 fosas. La tendencia sube, aunque puede ser más fosas, más búsquedas o más notas.
+> - ¿Dónde? Sobre todo en el noroeste, Michoacán y Guanajuato, pero cuatro de esos cinco estados son sede de nuestros medios; X empieza a mostrar huecos.
+> - ¿Quién? En la base revisada, los colectivos de familias hicieron el 65%; en las notas que leyó el modelo, entre 36% y 46%. En las dos fuentes hacen más que la autoridad sola.
 > - ¿Cómo respondió la autoridad? Casi siempre la nota dice que llegó, pero al menos en el 8% no lo hizo, lo minimizó o amenazó a las buscadoras.
 >
 > Y lo más importante: sin un registro oficial, el texto de la prensa sí se puede convertir en datos.
@@ -189,11 +191,11 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 **En pantalla:** cuatro tarjetas de recomendaciones.
 
 **Qué decir:**
-> Estos datos no sirven solo para describir el problema.
-> - A quienes apoyan a los colectivos, como Global Fund for Women, les dicen dónde las familias cargan con la búsqueda y la autoridad responde peor. Ahí es donde más sirve el apoyo legal, la seguridad y el equipo: Ciudad de México, Jalisco y Tamaulipas.
-> - A los colectivos y organizaciones les dan evidencia para pedir información por transparencia: 16 fiscalías dijeron cero fosas en 2025 donde la prensa sí registró.
-> - A los medios les señalan estados poco cubiertos, como Puebla, Veracruz, Tabasco y el Estado de México, y les piden decir siempre quién encontró el sitio y qué hizo la autoridad.
-> - A las autoridades: hace falta volver a publicar el registro nacional de fosas y reforzar la identificación forense donde más hallazgos hay, como Tijuana, Hermosillo, Ensenada, Culiacán y Reynosa.
+> Estos datos no sirven solo para describir el problema. Son pistas para revisar, no una lista de prioridades, y cada una dice con cuántos hallazgos cuenta.
+> - A quienes apoyan a los colectivos, como Global Fund for Women: en Ciudad de México (19 hallazgos, 26% con respuesta negativa), Jalisco (27, 22%) y Tamaulipas (29, 17%) la autoridad respondió mal más seguido. Vale la pena preguntar a los colectivos de esos estados si les hace falta apoyo legal, seguridad o equipo.
+> - A los colectivos y organizaciones les dan evidencia para pedir información por transparencia: 16 fiscalías dijeron cero fosas en 2025 donde la prensa sí registró, como Baja California (23 según la prensa) y Guanajuato (20).
+> - A los medios les señalan estados donde X tiene más pistas que nuestra muestra, como Puebla (39 pistas contra 5 hallazgos) y Veracruz (26 contra 14); primero hay que confirmarlas.
+> - A las autoridades: hace falta volver a publicar el registro nacional de fosas. Los municipios con más hallazgos, como Tijuana (55), Hermosillo (37) y Ensenada (30), son un punto de partida para revisar la capacidad forense.
 >
 > Como el reporte se actualiza solo cada mes y clasificar las notas nuevas cuesta centavos, puede funcionar como un monitor permanente.
 
@@ -213,7 +215,7 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 | Pregunta | Respuesta corta |
 |---|---|
 | ¿Por qué necesitan un modelo y no lo hacen a mano? | Son casi 4,000 notas y posts, y cada mes llegan más. El dato que buscamos (quién encontró, qué hizo la autoridad) viene escrito en el texto, no en una columna. El modelo lo lee siempre con las mismas reglas y lo comparamos contra 123 notas que sí etiquetamos a mano. |
-| ¿Qué predice el modelo C? | Una sola cosa: si el hallazgo lo hizo un colectivo, sí o no. Convierte cada nota en el peso de unas 500 palabras (TF-IDF) y da una probabilidad. Saca 0.72 de exactitud balanceada y 0.82 de AUC. Medimos exactitud balanceada porque 8 de cada 10 notas etiquetadas son de colectivos, y un modelo que dice "sí" a todo ya acertaría mucho. |
+| ¿Qué predice el modelo C? | Una sola cosa: si el hallazgo lo hizo un colectivo, sí o no. Convierte cada nota en el peso de unas 500 palabras (TF-IDF, sin días, meses ni nombres propios) y da una probabilidad. En la prueba saca 0.56 de exactitud balanceada y 0.65 de AUC: ordena mejor que el azar, pero no acierta más que contestar siempre que sí. Lo presentamos como un resultado negativo. Medimos exactitud balanceada porque 8 de cada 10 notas etiquetadas son de colectivos, y un modelo que dice "sí" a todo ya acertaría mucho. |
 | ¿Por qué no sumaron fosas antes? | La regex contaba de más: un sitio que se excava durante semanas sale en muchas notas con la cifra acumulada. Ahora Claude lee la cifra de cada nota y usamos la regla de la Plataforma (menor y mayor cifra; una fosa si no lo dicen). |
 | ¿Es representativa la muestra? | No es un censo. Cubre mejor los estados de nuestros siete medios. Por eso siempre decimos "de la muestra" y agregamos X para los estados con menos información. |
 | ¿Por qué Claude y no el modelo local? | El modelo local casi siempre dice "acudió" y no encuentra las respuestas negativas. Claude gana con claridad en la respuesta de la autoridad (p = 0.012) y va adelante en quién encontró y en las negativas, aunque en quién encontró la diferencia no es significativa con 123 notas (p = 0.089). Además, el modelo local lee solo 250 palabras con instrucciones cortas, así que la comparación no es pareja. La regla para cambiar de modelo la fijamos antes de correrlo. |
