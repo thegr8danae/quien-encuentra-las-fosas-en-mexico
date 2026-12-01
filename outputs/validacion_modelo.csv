@@ -1,0 +1,173 @@
+texto_usado,modelo,variable,categoria,n_real,n_predicho,aciertos,precision,recall
+nota_completa,A,quien,autoridad,1,0,0,NA,0
+nota_completa,A,quien,colectivo,14,15,10,0.67,0.71
+nota_completa,A,quien,conjunto,5,6,1,0.17,0.2
+nota_completa,A,quien,no_especificado,1,0,0,NA,0
+nota_completa,A,quien,TOTAL (exactitud),21,21,11,0.52,NA
+nota_completa,A,respuesta,acudio_con_retraso,2,3,1,0.33,0.5
+nota_completa,A,respuesta,acudio_proceso,12,13,9,0.69,0.75
+nota_completa,A,respuesta,amenazas_criminalizacion,0,1,0,0,NA
+nota_completa,A,respuesta,colectivo_proceso_solo,2,0,0,NA,0
+nota_completa,A,respuesta,minimizo_nego,2,1,0,0,0
+nota_completa,A,respuesta,no_acudio,0,2,0,0,NA
+nota_completa,A,respuesta,no_especificado,3,1,1,1,0.33
+nota_completa,A,respuesta,TOTAL (exactitud),21,21,11,0.52,NA
+nota_completa,B,quien,autoridad,1,0,0,NA,0
+nota_completa,B,quien,ciudadano_denuncia,0,2,0,0,NA
+nota_completa,B,quien,colectivo,14,19,14,0.74,1
+nota_completa,B,quien,conjunto,5,0,0,NA,0
+nota_completa,B,quien,no_especificado,1,0,0,NA,0
+nota_completa,B,quien,TOTAL (exactitud),21,21,14,0.67,NA
+nota_completa,B,respuesta,acudio_con_retraso,2,0,0,NA,0
+nota_completa,B,respuesta,acudio_proceso,12,18,12,0.67,1
+nota_completa,B,respuesta,colectivo_proceso_solo,2,0,0,NA,0
+nota_completa,B,respuesta,minimizo_nego,2,0,0,NA,0
+nota_completa,B,respuesta,no_especificado,3,3,1,0.33,0.33
+nota_completa,B,respuesta,TOTAL (exactitud),21,21,13,0.62,NA
+nota_completa,D,quien,autoridad,1,1,1,1,1
+nota_completa,D,quien,colectivo,14,12,11,0.92,0.79
+nota_completa,D,quien,conjunto,5,8,5,0.62,1
+nota_completa,D,quien,no_especificado,1,0,0,NA,0
+nota_completa,D,quien,TOTAL (exactitud),21,21,17,0.81,NA
+nota_completa,D,respuesta,acudio_con_retraso,2,3,1,0.33,0.5
+nota_completa,D,respuesta,acudio_proceso,12,10,10,1,0.83
+nota_completa,D,respuesta,amenazas_criminalizacion,0,1,0,0,NA
+nota_completa,D,respuesta,colectivo_proceso_solo,2,1,1,1,0.5
+nota_completa,D,respuesta,minimizo_nego,2,3,1,0.33,0.5
+nota_completa,D,respuesta,no_especificado,3,3,1,0.33,0.33
+nota_completa,D,respuesta,TOTAL (exactitud),21,21,14,0.67,NA
+nota_completa,E,quien,autoridad,1,1,1,1,1
+nota_completa,E,quien,colectivo,14,14,13,0.93,0.93
+nota_completa,E,quien,conjunto,5,6,5,0.83,1
+nota_completa,E,quien,no_especificado,1,0,0,NA,0
+nota_completa,E,quien,TOTAL (exactitud),21,21,19,0.9,NA
+nota_completa,E,respuesta,acudio_con_retraso,2,5,1,0.2,0.5
+nota_completa,E,respuesta,acudio_proceso,12,10,10,1,0.83
+nota_completa,E,respuesta,amenazas_criminalizacion,0,1,0,0,NA
+nota_completa,E,respuesta,colectivo_proceso_solo,2,1,1,1,0.5
+nota_completa,E,respuesta,minimizo_nego,2,2,1,0.5,0.5
+nota_completa,E,respuesta,no_especificado,3,2,1,0.5,0.33
+nota_completa,E,respuesta,TOTAL (exactitud),21,21,14,0.67,NA
+mismo_hallazgo,A,quien,autoridad,21,24,14,0.58,0.67
+mismo_hallazgo,A,quien,ciudadano_denuncia,5,2,1,0.5,0.2
+mismo_hallazgo,A,quien,colectivo,70,63,46,0.73,0.66
+mismo_hallazgo,A,quien,conjunto,25,11,2,0.18,0.08
+mismo_hallazgo,A,quien,no_especificado,2,23,2,0.09,1
+mismo_hallazgo,A,quien,TOTAL (exactitud),123,123,65,0.53,NA
+mismo_hallazgo,A,respuesta,acudio_con_retraso,2,3,0,0,0
+mismo_hallazgo,A,respuesta,acudio_proceso,82,64,51,0.8,0.62
+mismo_hallazgo,A,respuesta,amenazas_criminalizacion,0,2,0,0,NA
+mismo_hallazgo,A,respuesta,colectivo_proceso_solo,5,0,0,NA,0
+mismo_hallazgo,A,respuesta,minimizo_nego,26,11,8,0.73,0.31
+mismo_hallazgo,A,respuesta,no_acudio,0,1,0,0,NA
+mismo_hallazgo,A,respuesta,no_especificado,8,42,2,0.05,0.25
+mismo_hallazgo,A,respuesta,TOTAL (exactitud),123,123,61,0.5,NA
+mismo_hallazgo,B,quien,autoridad,21,3,1,0.33,0.05
+mismo_hallazgo,B,quien,ciudadano_denuncia,5,16,2,0.12,0.4
+mismo_hallazgo,B,quien,colectivo,70,97,57,0.59,0.81
+mismo_hallazgo,B,quien,conjunto,25,0,0,NA,0
+mismo_hallazgo,B,quien,no_especificado,2,7,0,0,0
+mismo_hallazgo,B,quien,TOTAL (exactitud),123,123,60,0.49,NA
+mismo_hallazgo,B,respuesta,acudio_con_retraso,2,1,0,0,0
+mismo_hallazgo,B,respuesta,acudio_proceso,82,100,69,0.69,0.84
+mismo_hallazgo,B,respuesta,colectivo_proceso_solo,5,0,0,NA,0
+mismo_hallazgo,B,respuesta,minimizo_nego,26,1,1,1,0.04
+mismo_hallazgo,B,respuesta,no_acudio,0,17,0,0,NA
+mismo_hallazgo,B,respuesta,no_especificado,8,4,0,0,0
+mismo_hallazgo,B,respuesta,TOTAL (exactitud),123,123,70,0.57,NA
+mismo_hallazgo,D,quien,autoridad,21,32,17,0.53,0.81
+mismo_hallazgo,D,quien,ciudadano_denuncia,5,4,1,0.25,0.2
+mismo_hallazgo,D,quien,colectivo,70,54,47,0.87,0.67
+mismo_hallazgo,D,quien,conjunto,25,21,9,0.43,0.36
+mismo_hallazgo,D,quien,no_especificado,2,12,1,0.08,0.5
+mismo_hallazgo,D,quien,TOTAL (exactitud),123,123,75,0.61,NA
+mismo_hallazgo,D,respuesta,acudio_con_retraso,2,8,0,0,0
+mismo_hallazgo,D,respuesta,acudio_proceso,82,75,64,0.85,0.78
+mismo_hallazgo,D,respuesta,amenazas_criminalizacion,0,3,0,0,NA
+mismo_hallazgo,D,respuesta,colectivo_proceso_solo,5,0,0,NA,0
+mismo_hallazgo,D,respuesta,minimizo_nego,26,12,12,1,0.46
+mismo_hallazgo,D,respuesta,no_especificado,8,25,2,0.08,0.25
+mismo_hallazgo,D,respuesta,TOTAL (exactitud),123,123,78,0.63,NA
+mismo_hallazgo,E,quien,autoridad,21,26,18,0.69,0.86
+mismo_hallazgo,E,quien,ciudadano_denuncia,5,3,1,0.33,0.2
+mismo_hallazgo,E,quien,colectivo,70,55,48,0.87,0.69
+mismo_hallazgo,E,quien,conjunto,25,21,10,0.48,0.4
+mismo_hallazgo,E,quien,no_especificado,2,18,2,0.11,1
+mismo_hallazgo,E,quien,TOTAL (exactitud),123,123,79,0.64,NA
+mismo_hallazgo,E,respuesta,acudio_con_retraso,2,8,0,0,0
+mismo_hallazgo,E,respuesta,acudio_proceso,82,78,63,0.81,0.77
+mismo_hallazgo,E,respuesta,amenazas_criminalizacion,0,1,0,0,NA
+mismo_hallazgo,E,respuesta,colectivo_proceso_solo,5,1,0,0,0
+mismo_hallazgo,E,respuesta,minimizo_nego,26,12,12,1,0.46
+mismo_hallazgo,E,respuesta,no_acudio,0,1,0,0,NA
+mismo_hallazgo,E,respuesta,no_especificado,8,22,2,0.09,0.25
+mismo_hallazgo,E,respuesta,TOTAL (exactitud),123,123,77,0.63,NA
+cita,A,quien,autoridad,50,8,4,0.5,0.08
+cita,A,quien,ciudadano_denuncia,25,0,0,NA,0
+cita,A,quien,colectivo,116,7,6,0.86,0.05
+cita,A,quien,conjunto,55,0,0,NA,0
+cita,A,quien,no_especificado,16,247,15,0.06,0.94
+cita,A,quien,TOTAL (exactitud),262,262,25,0.1,NA
+cita,A,respuesta,acudio_con_retraso,7,1,1,1,0.14
+cita,A,respuesta,acudio_proceso,191,8,5,0.62,0.03
+cita,A,respuesta,amenazas_criminalizacion,1,0,0,NA,0
+cita,A,respuesta,colectivo_proceso_solo,3,0,0,NA,0
+cita,A,respuesta,minimizo_nego,13,0,0,NA,0
+cita,A,respuesta,no_acudio,2,0,0,NA,0
+cita,A,respuesta,no_especificado,45,253,44,0.17,0.98
+cita,A,respuesta,TOTAL (exactitud),262,262,50,0.19,NA
+x_mismo_hallazgo,A,quien,autoridad,86,46,28,0.61,0.33
+x_mismo_hallazgo,A,quien,ciudadano_denuncia,23,5,4,0.8,0.17
+x_mismo_hallazgo,A,quien,colectivo,142,95,77,0.81,0.54
+x_mismo_hallazgo,A,quien,conjunto,31,1,0,0,0
+x_mismo_hallazgo,A,quien,no_especificado,12,147,7,0.05,0.58
+x_mismo_hallazgo,A,quien,TOTAL (exactitud),294,294,116,0.39,NA
+x_mismo_hallazgo,A,respuesta,acudio_con_retraso,14,0,0,NA,0
+x_mismo_hallazgo,A,respuesta,acudio_proceso,212,24,19,0.79,0.09
+x_mismo_hallazgo,A,respuesta,amenazas_criminalizacion,1,0,0,NA,0
+x_mismo_hallazgo,A,respuesta,colectivo_proceso_solo,1,0,0,NA,0
+x_mismo_hallazgo,A,respuesta,minimizo_nego,51,2,1,0.5,0.02
+x_mismo_hallazgo,A,respuesta,no_especificado,15,268,15,0.06,1
+x_mismo_hallazgo,A,respuesta,TOTAL (exactitud),294,294,35,0.12,NA
+x_mismo_hallazgo,B,quien,autoridad,86,23,18,0.78,0.21
+x_mismo_hallazgo,B,quien,ciudadano_denuncia,23,25,5,0.2,0.22
+x_mismo_hallazgo,B,quien,colectivo,142,177,106,0.6,0.75
+x_mismo_hallazgo,B,quien,conjunto,31,0,0,NA,0
+x_mismo_hallazgo,B,quien,no_especificado,12,69,6,0.09,0.5
+x_mismo_hallazgo,B,quien,TOTAL (exactitud),294,294,135,0.46,NA
+x_mismo_hallazgo,B,respuesta,acudio_con_retraso,14,0,0,NA,0
+x_mismo_hallazgo,B,respuesta,acudio_proceso,212,245,188,0.77,0.89
+x_mismo_hallazgo,B,respuesta,amenazas_criminalizacion,1,0,0,NA,0
+x_mismo_hallazgo,B,respuesta,colectivo_proceso_solo,1,0,0,NA,0
+x_mismo_hallazgo,B,respuesta,minimizo_nego,51,2,1,0.5,0.02
+x_mismo_hallazgo,B,respuesta,no_acudio,0,18,0,0,NA
+x_mismo_hallazgo,B,respuesta,no_especificado,15,29,1,0.03,0.07
+x_mismo_hallazgo,B,respuesta,TOTAL (exactitud),294,294,190,0.65,NA
+x_mismo_hallazgo,D,quien,autoridad,86,56,46,0.82,0.53
+x_mismo_hallazgo,D,quien,ciudadano_denuncia,23,11,7,0.64,0.3
+x_mismo_hallazgo,D,quien,colectivo,142,94,85,0.9,0.6
+x_mismo_hallazgo,D,quien,conjunto,31,12,5,0.42,0.16
+x_mismo_hallazgo,D,quien,no_especificado,12,121,9,0.07,0.75
+x_mismo_hallazgo,D,quien,TOTAL (exactitud),294,294,152,0.52,NA
+x_mismo_hallazgo,D,respuesta,acudio_con_retraso,14,2,0,0,0
+x_mismo_hallazgo,D,respuesta,acudio_proceso,212,82,74,0.9,0.35
+x_mismo_hallazgo,D,respuesta,amenazas_criminalizacion,1,1,1,1,1
+x_mismo_hallazgo,D,respuesta,colectivo_proceso_solo,1,1,0,0,0
+x_mismo_hallazgo,D,respuesta,minimizo_nego,51,11,7,0.64,0.14
+x_mismo_hallazgo,D,respuesta,no_acudio,0,2,0,0,NA
+x_mismo_hallazgo,D,respuesta,no_especificado,15,195,14,0.07,0.93
+x_mismo_hallazgo,D,respuesta,TOTAL (exactitud),294,294,96,0.33,NA
+x_mismo_hallazgo,E,quien,autoridad,86,52,41,0.79,0.48
+x_mismo_hallazgo,E,quien,ciudadano_denuncia,23,9,6,0.67,0.26
+x_mismo_hallazgo,E,quien,colectivo,142,89,82,0.92,0.58
+x_mismo_hallazgo,E,quien,conjunto,31,11,5,0.45,0.16
+x_mismo_hallazgo,E,quien,no_especificado,12,133,10,0.08,0.83
+x_mismo_hallazgo,E,quien,TOTAL (exactitud),294,294,144,0.49,NA
+x_mismo_hallazgo,E,respuesta,acudio_con_retraso,14,2,0,0,0
+x_mismo_hallazgo,E,respuesta,acudio_proceso,212,98,88,0.9,0.42
+x_mismo_hallazgo,E,respuesta,amenazas_criminalizacion,1,0,0,NA,0
+x_mismo_hallazgo,E,respuesta,colectivo_proceso_solo,1,0,0,NA,0
+x_mismo_hallazgo,E,respuesta,minimizo_nego,51,8,6,0.75,0.12
+x_mismo_hallazgo,E,respuesta,no_acudio,0,2,0,0,NA
+x_mismo_hallazgo,E,respuesta,no_especificado,15,184,14,0.08,0.93
+x_mismo_hallazgo,E,respuesta,TOTAL (exactitud),294,294,108,0.37,NA

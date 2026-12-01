@@ -1,0 +1,1926 @@
+medio,id,fecha,cve_ent,estado,topico,topico_dominante,gamma
+A dónde van los desaparecidos,20816,2024-01-18,17,Morelos,5,"T05: forense, identificación, clandestina, identificar",0.503
+A dónde van los desaparecidos,20879,2024-01-29,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.576
+A dónde van los desaparecidos,20913,2024-02-14,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.739
+A dónde van los desaparecidos,20934,2024-02-15,05,Coahuila de Zaragoza,8,"T08: vida, país, tiempo, historia",0.346
+A dónde van los desaparecidos,21016,2024-03-06,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.971
+A dónde van los desaparecidos,21042,2024-03-22,NA,NA,5,"T05: forense, identificación, clandestina, identificar",0.574
+A dónde van los desaparecidos,21051,2024-03-22,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.338
+A dónde van los desaparecidos,21059,2024-03-25,12,Guerrero,12,"T12: familia, familiar, gobierno, realizar",0.375
+A dónde van los desaparecidos,21080,2024-03-27,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.546
+A dónde van los desaparecidos,21132,2024-04-18,12,Guerrero,3,"T03: gobierno, registro, dato, cifra",0.428
+A dónde van los desaparecidos,21145,2024-04-29,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.291
+A dónde van los desaparecidos,21203,2024-05-15,08,Chihuahua,11,"T11: hijo, buscar, madre, familia",0.85
+A dónde van los desaparecidos,21261,2024-05-27,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.672
+A dónde van los desaparecidos,21289,2024-05-29,30,Veracruz de Ignacio de la Llave,3,"T03: gobierno, registro, dato, cifra",0.434
+A dónde van los desaparecidos,21299,2024-05-29,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.916
+A dónde van los desaparecidos,21312,2024-05-30,17,Morelos,10,"T10: forzado, violencia, derecho, informe",0.39
+A dónde van los desaparecidos,21429,2024-07-18,27,Tabasco,11,"T11: hijo, buscar, madre, familia",0.531
+A dónde van los desaparecidos,21445,2024-07-25,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.424
+A dónde van los desaparecidos,21677,2024-08-22,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.292
+A dónde van los desaparecidos,21853,2024-09-24,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.748
+A dónde van los desaparecidos,21894,2024-09-26,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+A dónde van los desaparecidos,21938,2024-10-03,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.378
+A dónde van los desaparecidos,21958,2024-10-04,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",1
+A dónde van los desaparecidos,22007,2024-10-09,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.505
+A dónde van los desaparecidos,22027,2024-10-10,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.426
+A dónde van los desaparecidos,22106,2024-10-31,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",0.609
+A dónde van los desaparecidos,22164,2024-11-14,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.73
+A dónde van los desaparecidos,22241,2024-11-28,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.765
+A dónde van los desaparecidos,22290,2024-12-05,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.253
+A dónde van los desaparecidos,22352,2024-12-19,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.359
+A dónde van los desaparecidos,22417,2025-01-14,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.926
+A dónde van los desaparecidos,22444,2025-01-27,28,Tamaulipas,1,"T01: periodista, medio, saber, llegar",0.227
+A dónde van los desaparecidos,22516,2025-02-12,08,Chihuahua,8,"T08: vida, país, tiempo, historia",0.604
+A dónde van los desaparecidos,22620,2025-03-13,08,Chihuahua,8,"T08: vida, país, tiempo, historia",0.356
+A dónde van los desaparecidos,22623,2025-03-13,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.687
+A dónde van los desaparecidos,22640,2025-03-15,28,Tamaulipas,7,"T07: rancho, prenda, exterminio, sitio",0.449
+A dónde van los desaparecidos,22677,2025-03-19,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.953
+A dónde van los desaparecidos,22689,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.636
+A dónde van los desaparecidos,22700,2025-03-24,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.443
+A dónde van los desaparecidos,22707,2025-03-21,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.417
+A dónde van los desaparecidos,22735,2025-03-26,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.803
+A dónde van los desaparecidos,22741,2025-03-28,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.742
+A dónde van los desaparecidos,22786,2025-04-02,25,Sinaloa,10,"T10: forzado, violencia, derecho, informe",0.41
+A dónde van los desaparecidos,22801,2025-04-03,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.441
+A dónde van los desaparecidos,22808,2025-04-04,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.716
+A dónde van los desaparecidos,22837,2025-04-09,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.363
+A dónde van los desaparecidos,22866,2025-04-23,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",0.473
+A dónde van los desaparecidos,22877,2025-04-24,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.266
+A dónde van los desaparecidos,23003,2025-05-15,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.735
+A dónde van los desaparecidos,23031,2025-05-27,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.377
+A dónde van los desaparecidos,23094,2025-06-11,05,Coahuila de Zaragoza,3,"T03: gobierno, registro, dato, cifra",0.386
+A dónde van los desaparecidos,23101,2025-06-12,32,Zacatecas,5,"T05: forense, identificación, clandestina, identificar",0.717
+A dónde van los desaparecidos,23144,2025-06-30,28,Tamaulipas,6,"T06: minero, zona, agua, trabajador",0.43
+A dónde van los desaparecidos,23229,2025-07-11,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.501
+A dónde van los desaparecidos,23241,2025-07-16,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.339
+A dónde van los desaparecidos,23279,2025-07-24,07,Chiapas,11,"T11: hijo, buscar, madre, familia",0.412
+A dónde van los desaparecidos,23383,2025-08-11,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.373
+A dónde van los desaparecidos,23424,2025-08-14,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.475
+A dónde van los desaparecidos,23606,2025-08-21,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.562
+A dónde van los desaparecidos,23627,2025-08-22,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.652
+A dónde van los desaparecidos,23637,2025-08-25,28,Tamaulipas,6,"T06: minero, zona, agua, trabajador",0.426
+A dónde van los desaparecidos,23666,2025-08-29,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.303
+A dónde van los desaparecidos,23699,2025-09-03,27,Tabasco,9,"T09: normalista, estudiante, informe, militar",0.684
+A dónde van los desaparecidos,23849,2025-10-03,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.438
+A dónde van los desaparecidos,23909,2025-10-17,28,Tamaulipas,10,"T10: forzado, violencia, derecho, informe",0.25
+A dónde van los desaparecidos,23977,2025-11-06,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.362
+A dónde van los desaparecidos,24004,2025-11-13,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.425
+A dónde van los desaparecidos,24048,2025-11-18,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.527
+A dónde van los desaparecidos,24112,2025-11-28,07,Chiapas,11,"T11: hijo, buscar, madre, familia",0.678
+A dónde van los desaparecidos,24141,2025-12-04,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.477
+A dónde van los desaparecidos,24197,2025-12-18,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.678
+A dónde van los desaparecidos,24246,2026-01-15,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.811
+A dónde van los desaparecidos,24292,2026-01-29,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.669
+A dónde van los desaparecidos,24338,2026-02-12,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.324
+A dónde van los desaparecidos,24386,2026-02-23,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.677
+A dónde van los desaparecidos,24428,2026-03-03,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.984
+A dónde van los desaparecidos,24465,2026-03-04,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.915
+A dónde van los desaparecidos,24528,2026-03-06,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.637
+A dónde van los desaparecidos,24592,2026-03-19,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.391
+A dónde van los desaparecidos,24604,2026-03-19,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.484
+A dónde van los desaparecidos,24616,2026-03-30,32,Zacatecas,8,"T08: vida, país, tiempo, historia",0.25
+A dónde van los desaparecidos,24633,2026-03-26,NA,NA,8,"T08: vida, país, tiempo, historia",0.93
+A dónde van los desaparecidos,24682,2026-04-09,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.24
+A dónde van los desaparecidos,24692,2026-04-09,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.654
+A dónde van los desaparecidos,24735,2026-04-21,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.718
+A dónde van los desaparecidos,24754,2026-04-27,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.867
+A dónde van los desaparecidos,24782,2026-04-30,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.474
+A dónde van los desaparecidos,24788,2026-04-30,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.598
+A dónde van los desaparecidos,24825,2026-05-07,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.52
+A dónde van los desaparecidos,24853,2026-05-16,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.641
+A dónde van los desaparecidos,25075,2026-06-16,17,Morelos,11,"T11: hijo, buscar, madre, familia",0.349
+A dónde van los desaparecidos,25108,2026-06-13,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.824
+A dónde van los desaparecidos,25133,2026-06-18,NA,NA,11,"T11: hijo, buscar, madre, familia",0.288
+A dónde van los desaparecidos,25155,2026-06-22,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.995
+A dónde van los desaparecidos,25182,2026-06-29,28,Tamaulipas,8,"T08: vida, país, tiempo, historia",0.608
+A dónde van los desaparecidos,25256,2026-06-30,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.505
+A dónde van los desaparecidos,25330,2026-07-16,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.449
+A dónde van los desaparecidos,25387,2026-07-22,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.761
+A dónde van los desaparecidos,25530,2026-08-13,NA,NA,8,"T08: vida, país, tiempo, historia",0.513
+A dónde van los desaparecidos,25604,2026-08-27,30,Veracruz de Ignacio de la Llave,11,"T11: hijo, buscar, madre, familia",0.453
+A dónde van los desaparecidos,25647,2026-09-03,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.736
+A dónde van los desaparecidos,25683,2026-09-10,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.816
+A dónde van los desaparecidos,25817,2026-09-25,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.712
+A dónde van los desaparecidos,25972,2026-10-01,14,Jalisco,1,"T01: periodista, medio, saber, llegar",0.894
+A dónde van los desaparecidos,26101,2026-10-08,15,México,3,"T03: gobierno, registro, dato, cifra",0.735
+A dónde van los desaparecidos,26127,2026-10-13,17,Morelos,8,"T08: vida, país, tiempo, historia",0.392
+A dónde van los desaparecidos,26194,2026-10-22,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.771
+A dónde van los desaparecidos,26222,2026-10-23,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.352
+A dónde van los desaparecidos,26226,2026-10-26,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.88
+A dónde van los desaparecidos,26244,2026-10-29,15,México,11,"T11: hijo, buscar, madre, familia",0.372
+A dónde van los desaparecidos,26248,2026-10-29,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.715
+La Voz de Michoacán,1120003,2024-01-02,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.5
+La Voz de Michoacán,1121060,2024-01-06,12,Guerrero,6,"T06: minero, zona, agua, trabajador",0.491
+La Voz de Michoacán,1123622,2024-01-15,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.588
+La Voz de Michoacán,1125083,2024-01-20,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.63
+La Voz de Michoacán,1125522,2024-01-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.635
+La Voz de Michoacán,1125896,2024-01-24,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.584
+La Voz de Michoacán,1126885,2024-01-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.991
+La Voz de Michoacán,1127047,2024-01-29,30,Veracruz de Ignacio de la Llave,6,"T06: minero, zona, agua, trabajador",0.33
+La Voz de Michoacán,1129814,2024-02-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1133120,2024-02-20,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.579
+La Voz de Michoacán,1133456,2024-02-22,12,Guerrero,12,"T12: familia, familiar, gobierno, realizar",0.454
+La Voz de Michoacán,1133728,2024-02-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.986
+La Voz de Michoacán,1136072,2024-03-02,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1136846,2024-03-05,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.538
+La Voz de Michoacán,1137143,2024-03-06,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1137159,2024-03-07,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.82
+La Voz de Michoacán,1137429,2024-03-07,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.743
+La Voz de Michoacán,1138314,2024-03-11,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.986
+La Voz de Michoacán,1139384,2024-03-15,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.647
+La Voz de Michoacán,1139886,2024-03-18,12,Guerrero,5,"T05: forense, identificación, clandestina, identificar",0.383
+La Voz de Michoacán,1140760,2024-03-20,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.772
+La Voz de Michoacán,1141606,2024-03-24,12,Guerrero,11,"T11: hijo, buscar, madre, familia",0.658
+La Voz de Michoacán,1144692,2024-04-05,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.947
+La Voz de Michoacán,1144700,2024-04-05,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.988
+La Voz de Michoacán,1146071,2024-04-10,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.601
+La Voz de Michoacán,1146097,2024-04-10,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.474
+La Voz de Michoacán,1148230,2024-04-18,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.44
+La Voz de Michoacán,1148489,2024-04-19,09,Ciudad de México,2,"T02: colonia, localizar, hombre, vida",0.384
+La Voz de Michoacán,1148536,2024-04-20,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.988
+La Voz de Michoacán,1148739,2024-04-21,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.408
+La Voz de Michoacán,1149156,2024-04-22,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.397
+La Voz de Michoacán,1151043,2024-04-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.945
+La Voz de Michoacán,1151109,2024-04-30,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.455
+La Voz de Michoacán,1151287,2024-05-01,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.549
+La Voz de Michoacán,1151309,2024-05-01,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.586
+La Voz de Michoacán,1151496,2024-05-02,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.348
+La Voz de Michoacán,1151674,2024-05-03,16,Michoacán de Ocampo,1,"T01: periodista, medio, saber, llegar",0.342
+La Voz de Michoacán,1151729,2024-05-03,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.511
+La Voz de Michoacán,1152183,2024-05-05,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.771
+La Voz de Michoacán,1153350,2024-05-10,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.432
+La Voz de Michoacán,1153442,2024-05-09,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.567
+La Voz de Michoacán,1153673,2024-05-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.39
+La Voz de Michoacán,1154392,2024-05-13,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.39
+La Voz de Michoacán,1154838,2024-05-14,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.656
+La Voz de Michoacán,1155487,2024-05-16,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.633
+La Voz de Michoacán,1156970,2024-05-21,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.671
+La Voz de Michoacán,1157031,2024-05-21,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.515
+La Voz de Michoacán,1157788,2024-05-24,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.62
+La Voz de Michoacán,1158513,2024-05-27,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.723
+La Voz de Michoacán,1158625,2024-05-27,11,Guanajuato,6,"T06: minero, zona, agua, trabajador",0.272
+La Voz de Michoacán,1159509,2024-05-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.973
+La Voz de Michoacán,1159548,2024-05-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.813
+La Voz de Michoacán,1159864,2024-06-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.803
+La Voz de Michoacán,1162941,2024-06-12,05,Coahuila de Zaragoza,6,"T06: minero, zona, agua, trabajador",0.569
+La Voz de Michoacán,1163650,2024-06-15,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.783
+La Voz de Michoacán,1163823,2024-06-16,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1164048,2024-06-17,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.625
+La Voz de Michoacán,1164503,2024-06-18,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.834
+La Voz de Michoacán,1165565,2024-06-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1165749,2024-06-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1167599,2024-07-01,27,Tabasco,1,"T01: periodista, medio, saber, llegar",0.416
+La Voz de Michoacán,1168951,2024-07-05,09,Ciudad de México,2,"T02: colonia, localizar, hombre, vida",0.784
+La Voz de Michoacán,1169070,2024-07-06,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.693
+La Voz de Michoacán,1169642,2024-07-08,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.518
+La Voz de Michoacán,1169718,2024-07-08,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.558
+La Voz de Michoacán,1170243,2024-07-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.672
+La Voz de Michoacán,1170617,2024-07-12,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.29
+La Voz de Michoacán,1171965,2024-07-16,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.948
+La Voz de Michoacán,1173210,2024-07-22,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.762
+La Voz de Michoacán,1175025,2024-07-27,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1177210,2024-08-05,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.786
+La Voz de Michoacán,1177729,2024-08-07,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.398
+La Voz de Michoacán,1180259,2024-08-19,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1180511,2024-08-20,17,Morelos,2,"T02: colonia, localizar, hombre, vida",0.815
+La Voz de Michoacán,1180918,2024-08-21,28,Tamaulipas,4,"T04: grupo, criminal, policía, seguridad",0.878
+La Voz de Michoacán,1181682,2024-08-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.854
+La Voz de Michoacán,1182896,2024-08-28,05,Coahuila de Zaragoza,6,"T06: minero, zona, agua, trabajador",0.457
+La Voz de Michoacán,1187257,2024-09-13,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.991
+La Voz de Michoacán,1187839,2024-09-16,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.54
+La Voz de Michoacán,1189082,2024-09-21,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.838
+La Voz de Michoacán,1197332,2024-10-27,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.539
+La Voz de Michoacán,1198103,2024-10-31,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.714
+La Voz de Michoacán,1198327,2024-11-02,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.439
+La Voz de Michoacán,1199153,2024-11-06,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.47
+La Voz de Michoacán,1201115,2024-11-15,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.912
+La Voz de Michoacán,1202298,2024-11-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1203800,2024-11-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.592
+La Voz de Michoacán,1203847,2024-11-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.763
+La Voz de Michoacán,1204429,2024-12-03,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.987
+La Voz de Michoacán,1204512,2024-12-03,30,Veracruz de Ignacio de la Llave,4,"T04: grupo, criminal, policía, seguridad",0.591
+La Voz de Michoacán,1204546,2024-12-03,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.529
+La Voz de Michoacán,1205099,2024-12-06,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.987
+La Voz de Michoacán,1206232,2024-12-11,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.918
+La Voz de Michoacán,1207752,2024-12-19,14,Jalisco,6,"T06: minero, zona, agua, trabajador",0.472
+La Voz de Michoacán,1207937,2024-12-19,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.451
+La Voz de Michoacán,1208374,2024-12-22,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.156
+La Voz de Michoacán,1209624,2024-12-29,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.496
+La Voz de Michoacán,1209981,2024-12-31,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1210460,2025-01-03,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.542
+La Voz de Michoacán,1211241,2025-01-07,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.921
+La Voz de Michoacán,1212132,2025-01-12,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.76
+La Voz de Michoacán,1212435,2025-01-13,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.592
+La Voz de Michoacán,1212683,2025-01-15,16,Michoacán de Ocampo,6,"T06: minero, zona, agua, trabajador",0.489
+La Voz de Michoacán,1213118,2025-01-17,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.439
+La Voz de Michoacán,1214955,2025-01-25,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.784
+La Voz de Michoacán,1215212,2025-01-27,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.617
+La Voz de Michoacán,1215223,2025-01-27,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.58
+La Voz de Michoacán,1215235,2025-01-27,16,Michoacán de Ocampo,9,"T09: normalista, estudiante, informe, militar",0.334
+La Voz de Michoacán,1216046,2025-01-31,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.486
+La Voz de Michoacán,1217141,2025-02-05,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.743
+La Voz de Michoacán,1219502,2025-02-18,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1221636,2025-02-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1222280,2025-03-04,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.42
+La Voz de Michoacán,1223297,2025-03-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.982
+La Voz de Michoacán,1223558,2025-03-11,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.996
+La Voz de Michoacán,1223605,2025-03-11,28,Tamaulipas,7,"T07: rancho, prenda, exterminio, sitio",0.501
+La Voz de Michoacán,1223676,2025-03-12,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.225
+La Voz de Michoacán,1223871,2025-03-12,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.337
+La Voz de Michoacán,1223882,2025-03-12,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.589
+La Voz de Michoacán,1223926,2025-03-12,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.57
+La Voz de Michoacán,1223965,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.548
+La Voz de Michoacán,1224004,2025-03-12,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.289
+La Voz de Michoacán,1224023,2025-03-13,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.447
+La Voz de Michoacán,1224205,2025-03-13,28,Tamaulipas,12,"T12: familia, familiar, gobierno, realizar",0.36
+La Voz de Michoacán,1224218,2025-03-13,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.375
+La Voz de Michoacán,1224336,2025-03-14,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.596
+La Voz de Michoacán,1224425,2025-03-16,28,Tamaulipas,8,"T08: vida, país, tiempo, historia",0.223
+La Voz de Michoacán,1224816,2025-03-17,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1224874,2025-03-18,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.398
+La Voz de Michoacán,1225252,2025-03-19,12,Guerrero,12,"T12: familia, familiar, gobierno, realizar",0.38
+La Voz de Michoacán,1225362,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.602
+La Voz de Michoacán,1225427,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.67
+La Voz de Michoacán,1225687,2025-03-20,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.513
+La Voz de Michoacán,1226164,2025-03-23,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.466
+La Voz de Michoacán,1226245,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.623
+La Voz de Michoacán,1226323,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.55
+La Voz de Michoacán,1226377,2025-03-24,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.392
+La Voz de Michoacán,1226456,2025-03-25,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.809
+La Voz de Michoacán,1226497,2025-03-25,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.633
+La Voz de Michoacán,1226508,2025-03-25,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.394
+La Voz de Michoacán,1226519,2025-03-25,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.594
+La Voz de Michoacán,1226857,2025-03-26,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.435
+La Voz de Michoacán,1227142,2025-03-27,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.833
+La Voz de Michoacán,1227463,2025-03-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.749
+La Voz de Michoacán,1228026,2025-03-31,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.53
+La Voz de Michoacán,1228235,2025-04-01,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.436
+La Voz de Michoacán,1229086,2025-04-04,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.769
+La Voz de Michoacán,1229745,2025-04-08,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.616
+La Voz de Michoacán,1229773,2025-04-08,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.513
+La Voz de Michoacán,1229901,2025-04-08,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.743
+La Voz de Michoacán,1229948,2025-04-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1230879,2025-04-12,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.392
+La Voz de Michoacán,1231460,2025-04-15,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.865
+La Voz de Michoacán,1231939,2025-04-18,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1233241,2025-04-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.687
+La Voz de Michoacán,1233619,2025-04-25,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.438
+La Voz de Michoacán,1234518,2025-04-29,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.345
+La Voz de Michoacán,1235005,2025-05-01,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.332
+La Voz de Michoacán,1235168,2025-05-02,06,Colima,5,"T05: forense, identificación, clandestina, identificar",0.684
+La Voz de Michoacán,1235224,2025-05-02,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.69
+La Voz de Michoacán,1235374,2025-05-03,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.398
+La Voz de Michoacán,1235471,2025-05-04,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1235730,2025-05-05,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.541
+La Voz de Michoacán,1236122,2025-05-06,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.542
+La Voz de Michoacán,1236760,2025-05-08,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.47
+La Voz de Michoacán,1236899,2025-05-09,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.636
+La Voz de Michoacán,1237483,2025-05-12,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.448
+La Voz de Michoacán,1238384,2025-05-15,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.628
+La Voz de Michoacán,1239910,2025-05-21,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.932
+La Voz de Michoacán,1240901,2025-05-25,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1242679,2025-06-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.865
+La Voz de Michoacán,1242996,2025-06-02,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.828
+La Voz de Michoacán,1243252,2025-06-03,19,Nuevo León,12,"T12: familia, familiar, gobierno, realizar",0.716
+La Voz de Michoacán,1243356,2025-06-04,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.895
+La Voz de Michoacán,1243631,2025-06-05,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.589
+La Voz de Michoacán,1245978,2025-06-14,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.991
+La Voz de Michoacán,1248066,2025-06-23,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.301
+La Voz de Michoacán,1249308,2025-06-27,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.686
+La Voz de Michoacán,1249446,2025-06-28,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.774
+La Voz de Michoacán,1250134,2025-07-01,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.537
+La Voz de Michoacán,1251035,2025-07-05,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.685
+La Voz de Michoacán,1251149,2025-07-06,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1251984,2025-07-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.835
+La Voz de Michoacán,1252121,2025-07-09,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.695
+La Voz de Michoacán,1252178,2025-07-09,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.597
+La Voz de Michoacán,1252194,2025-07-09,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.859
+La Voz de Michoacán,1252299,2025-07-10,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.658
+La Voz de Michoacán,1252739,2025-07-11,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1252926,2025-07-13,26,Sonora,7,"T07: rancho, prenda, exterminio, sitio",0.343
+La Voz de Michoacán,1253015,2025-07-13,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.535
+La Voz de Michoacán,1256721,2025-07-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.946
+La Voz de Michoacán,1256905,2025-07-30,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.803
+La Voz de Michoacán,1257583,2025-08-02,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.536
+La Voz de Michoacán,1258093,2025-08-04,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.305
+La Voz de Michoacán,1258187,2025-08-05,30,Veracruz de Ignacio de la Llave,4,"T04: grupo, criminal, policía, seguridad",0.422
+La Voz de Michoacán,1259758,2025-08-12,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.828
+La Voz de Michoacán,1260930,2025-08-18,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.908
+La Voz de Michoacán,1261184,2025-08-19,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.886
+La Voz de Michoacán,1261249,2025-08-20,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1261492,2025-08-20,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.989
+La Voz de Michoacán,1262226,2025-08-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1263126,2025-08-27,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.68
+La Voz de Michoacán,1263129,2025-08-27,16,Michoacán de Ocampo,6,"T06: minero, zona, agua, trabajador",0.64
+La Voz de Michoacán,1263744,2025-08-30,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.997
+La Voz de Michoacán,1265304,2025-09-06,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.687
+La Voz de Michoacán,1266198,2025-09-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.908
+La Voz de Michoacán,1266478,2025-09-11,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.992
+La Voz de Michoacán,1266607,2025-09-11,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.686
+La Voz de Michoacán,1266699,2025-09-11,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.548
+La Voz de Michoacán,1266946,2025-09-12,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.502
+La Voz de Michoacán,1268768,2025-09-21,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.754
+La Voz de Michoacán,1271059,2025-10-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.916
+La Voz de Michoacán,1271696,2025-10-04,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.654
+La Voz de Michoacán,1271808,2025-10-05,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.552
+La Voz de Michoacán,1272943,2025-10-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1274001,2025-10-15,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.559
+La Voz de Michoacán,1276553,2025-10-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.986
+La Voz de Michoacán,1276803,2025-10-29,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.59
+La Voz de Michoacán,1277777,2025-11-03,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.777
+La Voz de Michoacán,1279589,2025-11-11,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.532
+La Voz de Michoacán,1280241,2025-11-14,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.728
+La Voz de Michoacán,1280610,2025-11-16,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1281475,2025-11-19,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.442
+La Voz de Michoacán,1281835,2025-11-21,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.439
+La Voz de Michoacán,1282044,2025-11-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.514
+La Voz de Michoacán,1282432,2025-11-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1282435,2025-11-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1283583,2025-11-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.996
+La Voz de Michoacán,1283596,2025-11-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.57
+La Voz de Michoacán,1284003,2025-11-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1284502,2025-12-02,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.755
+La Voz de Michoacán,1284653,2025-12-03,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.406
+La Voz de Michoacán,1285223,2025-12-05,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.725
+La Voz de Michoacán,1286951,2025-12-13,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.958
+La Voz de Michoacán,1287409,2025-12-15,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.958
+La Voz de Michoacán,1287545,2025-12-16,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.677
+La Voz de Michoacán,1287613,2025-12-16,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.77
+La Voz de Michoacán,1288466,2025-12-19,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1288476,2025-12-19,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.466
+La Voz de Michoacán,1289796,2025-12-27,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1289846,2025-12-27,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1290179,2025-12-29,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.285
+La Voz de Michoacán,1290296,2025-12-29,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.655
+La Voz de Michoacán,1290360,2025-12-31,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.46
+La Voz de Michoacán,1290459,2025-12-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1290748,2026-01-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.989
+La Voz de Michoacán,1292239,2026-01-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.764
+La Voz de Michoacán,1292279,2026-01-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.839
+La Voz de Michoacán,1292324,2026-01-08,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.755
+La Voz de Michoacán,1292718,2026-01-09,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.321
+La Voz de Michoacán,1294487,2026-01-16,16,Michoacán de Ocampo,6,"T06: minero, zona, agua, trabajador",0.67
+La Voz de Michoacán,1294594,2026-01-17,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1299525,2026-02-09,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.662
+La Voz de Michoacán,1299666,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.47
+La Voz de Michoacán,1299994,2026-02-10,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.611
+La Voz de Michoacán,1301003,2026-02-15,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.739
+La Voz de Michoacán,1302279,2026-02-20,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.713
+La Voz de Michoacán,1302640,2026-02-21,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.393
+La Voz de Michoacán,1304928,2026-03-02,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.928
+La Voz de Michoacán,1305715,2026-03-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.476
+La Voz de Michoacán,1305777,2026-03-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.403
+La Voz de Michoacán,1309912,2026-03-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1310582,2026-03-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.99
+La Voz de Michoacán,1310606,2026-03-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.759
+La Voz de Michoacán,1310868,2026-03-26,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.558
+La Voz de Michoacán,1312597,2026-04-03,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.423
+La Voz de Michoacán,1312974,2026-04-05,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.552
+La Voz de Michoacán,1313374,2026-04-07,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.898
+La Voz de Michoacán,1314060,2026-04-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.694
+La Voz de Michoacán,1314076,2026-04-10,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.926
+La Voz de Michoacán,1314327,2026-04-12,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.499
+La Voz de Michoacán,1314397,2026-04-13,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.515
+La Voz de Michoacán,1314603,2026-04-13,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.358
+La Voz de Michoacán,1315557,2026-04-17,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.56
+La Voz de Michoacán,1315578,2026-04-17,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.987
+La Voz de Michoacán,1316107,2026-04-20,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.592
+La Voz de Michoacán,1317141,2026-04-24,15,México,4,"T04: grupo, criminal, policía, seguridad",0.9
+La Voz de Michoacán,1317341,2026-04-25,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.85
+La Voz de Michoacán,1317530,2026-04-26,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.681
+La Voz de Michoacán,1318027,2026-04-28,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.585
+La Voz de Michoacán,1318876,2026-05-01,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.572
+La Voz de Michoacán,1320669,2026-05-10,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.468
+La Voz de Michoacán,1320689,2026-05-10,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.385
+La Voz de Michoacán,1320850,2026-05-11,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.415
+La Voz de Michoacán,1321327,2026-05-13,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.702
+La Voz de Michoacán,1321438,2026-05-13,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1322148,2026-05-16,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.544
+La Voz de Michoacán,1322589,2026-05-19,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.751
+La Voz de Michoacán,1322611,2026-05-19,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.499
+La Voz de Michoacán,1323409,2026-05-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.538
+La Voz de Michoacán,1323440,2026-05-22,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.703
+La Voz de Michoacán,1323830,2026-05-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.928
+La Voz de Michoacán,1323839,2026-05-24,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.995
+La Voz de Michoacán,1324966,2026-05-29,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.987
+La Voz de Michoacán,1328003,2026-06-11,12,Guerrero,11,"T11: hijo, buscar, madre, familia",0.551
+La Voz de Michoacán,1328117,2026-06-12,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.554
+La Voz de Michoacán,1328374,2026-06-13,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.647
+La Voz de Michoacán,1329659,2026-06-19,15,México,6,"T06: minero, zona, agua, trabajador",0.394
+La Voz de Michoacán,1329928,2026-06-20,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1330003,2026-06-21,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.914
+La Voz de Michoacán,1330012,2026-06-21,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.586
+La Voz de Michoacán,1330302,2026-06-22,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.973
+La Voz de Michoacán,1330552,2026-06-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.977
+La Voz de Michoacán,1332057,2026-07-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.921
+La Voz de Michoacán,1332539,2026-07-03,30,Veracruz de Ignacio de la Llave,4,"T04: grupo, criminal, policía, seguridad",0.392
+La Voz de Michoacán,1333866,2026-07-09,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.934
+La Voz de Michoacán,1335320,2026-07-16,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.908
+La Voz de Michoacán,1337260,2026-07-25,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.989
+La Voz de Michoacán,1338041,2026-07-29,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.994
+La Voz de Michoacán,1338365,2026-07-30,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.902
+La Voz de Michoacán,1339427,2026-08-05,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.383
+La Voz de Michoacán,1340151,2026-08-09,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.604
+La Voz de Michoacán,1342193,2026-08-21,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.409
+La Voz de Michoacán,1343960,2026-08-29,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.721
+La Voz de Michoacán,1343963,2026-08-29,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.339
+La Voz de Michoacán,1344068,2026-08-30,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.46
+La Voz de Michoacán,1344304,2026-08-31,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.296
+La Voz de Michoacán,1344405,2026-09-01,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.906
+La Voz de Michoacán,1346143,2026-09-10,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.3
+La Voz de Michoacán,1346702,2026-09-13,21,Puebla,2,"T02: colonia, localizar, hombre, vida",0.252
+La Voz de Michoacán,1347380,2026-09-16,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.988
+La Voz de Michoacán,1348955,2026-09-24,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.527
+La Voz de Michoacán,1349078,2026-09-25,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.737
+La Voz de Michoacán,1349595,2026-09-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.582
+La Voz de Michoacán,1349658,2026-09-28,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.997
+La Voz de Michoacán,1349932,2026-09-29,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.428
+La Voz de Michoacán,1351221,2026-10-06,16,Michoacán de Ocampo,10,"T10: forzado, violencia, derecho, informe",0.761
+La Voz de Michoacán,1351354,2026-10-06,18,Nayarit,7,"T07: rancho, prenda, exterminio, sitio",0.668
+La Voz de Michoacán,1352048,2026-10-09,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.264
+La Voz de Michoacán,1353000,2026-10-14,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.419
+La Voz de Michoacán,1354387,2026-10-21,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.766
+La Voz de Michoacán,1354845,2026-10-23,16,Michoacán de Ocampo,2,"T02: colonia, localizar, hombre, vida",0.993
+La Voz de Michoacán,1355997,2026-10-29,16,Michoacán de Ocampo,8,"T08: vida, país, tiempo, historia",0.723
+Pie de Página,137824,2024-01-09,20,Oaxaca,10,"T10: forzado, violencia, derecho, informe",0.289
+Pie de Página,137827,2024-01-10,30,Veracruz de Ignacio de la Llave,1,"T01: periodista, medio, saber, llegar",1
+Pie de Página,138322,2024-01-15,06,Colima,12,"T12: familia, familiar, gobierno, realizar",0.364
+Pie de Página,138398,2024-01-16,07,Chiapas,6,"T06: minero, zona, agua, trabajador",0.683
+Pie de Página,141503,2024-03-08,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.972
+Pie de Página,141764,2024-03-11,31,Yucatán,6,"T06: minero, zona, agua, trabajador",0.476
+Pie de Página,142424,2024-03-21,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.395
+Pie de Página,143118,2024-03-29,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.501
+Pie de Página,143933,2024-04-14,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.778
+Pie de Página,143976,2024-04-20,08,Chihuahua,6,"T06: minero, zona, agua, trabajador",0.491
+Pie de Página,144761,2024-04-27,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.964
+Pie de Página,144767,2024-04-28,22,Querétaro,11,"T11: hijo, buscar, madre, familia",0.476
+Pie de Página,145053,2024-05-01,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.588
+Pie de Página,145676,2024-05-10,NA,NA,6,"T06: minero, zona, agua, trabajador",0.6
+Pie de Página,146193,2024-05-15,08,Chihuahua,11,"T11: hijo, buscar, madre, familia",0.845
+Pie de Página,147129,2024-05-29,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.473
+Pie de Página,147827,2024-06-10,30,Veracruz de Ignacio de la Llave,3,"T03: gobierno, registro, dato, cifra",0.438
+Pie de Página,147947,2024-06-12,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.692
+Pie de Página,148127,2024-06-14,05,Coahuila de Zaragoza,6,"T06: minero, zona, agua, trabajador",0.438
+Pie de Página,148451,2024-06-19,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.62
+Pie de Página,148782,2024-06-24,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",0.652
+Pie de Página,149116,2024-06-30,NA,NA,10,"T10: forzado, violencia, derecho, informe",0.512
+Pie de Página,150392,2024-07-19,20,Oaxaca,9,"T09: normalista, estudiante, informe, militar",0.495
+Pie de Página,150431,2024-07-21,01,Aguascalientes,3,"T03: gobierno, registro, dato, cifra",0.632
+Pie de Página,150512,2024-07-21,09,Ciudad de México,9,"T09: normalista, estudiante, informe, militar",0.42
+Pie de Página,150840,2024-07-26,NA,NA,5,"T05: forense, identificación, clandestina, identificar",0.524
+Pie de Página,150889,2024-07-28,15,México,8,"T08: vida, país, tiempo, historia",0.33
+Pie de Página,151690,2024-08-10,30,Veracruz de Ignacio de la Llave,10,"T10: forzado, violencia, derecho, informe",0.358
+Pie de Página,151708,2024-08-10,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.358
+Pie de Página,151979,2024-08-16,25,Sinaloa,10,"T10: forzado, violencia, derecho, informe",1
+Pie de Página,152270,2024-08-21,28,Tamaulipas,4,"T04: grupo, criminal, policía, seguridad",0.993
+Pie de Página,152530,2024-08-25,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.929
+Pie de Página,152604,2024-08-28,28,Tamaulipas,11,"T11: hijo, buscar, madre, familia",0.686
+Pie de Página,152624,2024-08-28,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.661
+Pie de Página,152690,2024-08-29,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.436
+Pie de Página,152873,2024-09-03,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+Pie de Página,153684,2024-09-18,23,Quintana Roo,5,"T05: forense, identificación, clandestina, identificar",0.658
+Pie de Página,153915,2024-09-24,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.75
+Pie de Página,154027,2024-09-26,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.86
+Pie de Página,154403,2024-10-04,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",1
+Pie de Página,154611,2024-10-09,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.503
+Pie de Página,155150,2024-10-23,15,México,9,"T09: normalista, estudiante, informe, militar",0.399
+Pie de Página,155427,2024-11-02,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.612
+Pie de Página,156070,2024-11-27,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.501
+Pie de Página,156103,2024-11-30,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.768
+Pie de Página,156562,2024-12-19,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.356
+Pie de Página,156579,2024-12-20,17,Morelos,12,"T12: familia, familiar, gobierno, realizar",0.961
+Pie de Página,156797,2024-12-31,07,Chiapas,12,"T12: familia, familiar, gobierno, realizar",0.387
+Pie de Página,156846,2025-01-04,17,Morelos,5,"T05: forense, identificación, clandestina, identificar",0.356
+Pie de Página,157040,2025-01-12,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.426
+Pie de Página,157093,2025-01-15,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.924
+Pie de Página,157411,2025-01-29,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.604
+Pie de Página,158198,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.928
+Pie de Página,158244,2025-03-16,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.443
+Pie de Página,158277,2025-03-18,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.953
+Pie de Página,158303,2025-03-21,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.784
+Pie de Página,158333,2025-03-23,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.624
+Pie de Página,158387,2025-03-30,07,Chiapas,6,"T06: minero, zona, agua, trabajador",0.519
+Pie de Página,158553,2025-04-08,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.741
+Pie de Página,158589,2025-04-10,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.57
+Pie de Página,158785,2025-04-27,NA,NA,8,"T08: vida, país, tiempo, historia",0.419
+Pie de Página,158806,2025-04-28,20,Oaxaca,12,"T12: familia, familiar, gobierno, realizar",0.311
+Pie de Página,158877,2025-05-03,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.339
+Pie de Página,159030,2025-05-18,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.735
+Pie de Página,159469,2025-07-12,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.791
+Pie de Página,159616,2025-08-02,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.42
+Pie de Página,159918,2025-09-14,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.925
+Pie de Página,160460,2025-11-30,05,Coahuila de Zaragoza,3,"T03: gobierno, registro, dato, cifra",0.857
+Pie de Página,160889,2026-02-21,17,Morelos,10,"T10: forzado, violencia, derecho, informe",0.507
+Pie de Página,160952,2026-03-07,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.982
+Pie de Página,160978,2026-03-14,20,Oaxaca,10,"T10: forzado, violencia, derecho, informe",0.498
+Pie de Página,161007,2026-03-21,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.399
+Pie de Página,161021,2026-03-28,09,Ciudad de México,9,"T09: normalista, estudiante, informe, militar",0.509
+Pie de Página,161279,2026-05-17,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.64
+Pie de Página,161304,2026-05-23,07,Chiapas,6,"T06: minero, zona, agua, trabajador",0.397
+Pie de Página,161775,2026-08-29,30,Veracruz de Ignacio de la Llave,11,"T11: hijo, buscar, madre, familia",0.456
+Pie de Página,161811,2026-08-31,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.566
+Proyecto Puente,1000336,2026-09-28,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.457
+Proyecto Puente,1001301,2026-10-02,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.697
+Proyecto Puente,1002464,2026-10-06,18,Nayarit,7,"T07: rancho, prenda, exterminio, sitio",0.336
+Proyecto Puente,1004278,2026-10-14,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.418
+Proyecto Puente,1005836,2026-10-21,15,México,12,"T12: familia, familiar, gobierno, realizar",0.317
+Proyecto Puente,1007302,2026-10-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.872
+Proyecto Puente,1007688,2026-10-28,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.591
+Proyecto Puente,1007757,2026-10-28,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.382
+Proyecto Puente,1007948,2026-10-29,15,México,2,"T02: colonia, localizar, hombre, vida",0.477
+Proyecto Puente,789556,2024-01-13,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.55
+Proyecto Puente,789940,2024-01-16,07,Chiapas,2,"T02: colonia, localizar, hombre, vida",0.634
+Proyecto Puente,790334,2024-01-17,15,México,4,"T04: grupo, criminal, policía, seguridad",0.806
+Proyecto Puente,790379,2024-01-18,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.677
+Proyecto Puente,792056,2024-01-26,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.407
+Proyecto Puente,793158,2024-02-02,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.307
+Proyecto Puente,793922,2024-02-06,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.881
+Proyecto Puente,798959,2024-03-01,09,Ciudad de México,4,"T04: grupo, criminal, policía, seguridad",0.49
+Proyecto Puente,803520,2024-03-22,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.519
+Proyecto Puente,803837,2024-03-25,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.414
+Proyecto Puente,806894,2024-04-08,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.458
+Proyecto Puente,809708,2024-04-19,09,Ciudad de México,2,"T02: colonia, localizar, hombre, vida",0.987
+Proyecto Puente,810525,2024-04-23,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.562
+Proyecto Puente,812398,2024-05-01,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.596
+Proyecto Puente,812468,2024-05-01,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.342
+Proyecto Puente,812564,2024-05-01,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.457
+Proyecto Puente,812710,2024-05-02,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.58
+Proyecto Puente,815173,2024-05-12,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.443
+Proyecto Puente,816999,2024-05-19,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.581
+Proyecto Puente,819327,2024-05-28,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.474
+Proyecto Puente,819415,2024-05-28,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.317
+Proyecto Puente,819807,2024-05-29,12,Guerrero,3,"T03: gobierno, registro, dato, cifra",0.337
+Proyecto Puente,820004,2024-05-30,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.315
+Proyecto Puente,820832,2024-06-04,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.584
+Proyecto Puente,822107,2024-06-10,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.783
+Proyecto Puente,822649,2024-06-12,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.571
+Proyecto Puente,823129,2024-06-14,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.627
+Proyecto Puente,823865,2024-06-19,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.372
+Proyecto Puente,825689,2024-06-29,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.532
+Proyecto Puente,825783,2024-06-30,26,Sonora,8,"T08: vida, país, tiempo, historia",0.621
+Proyecto Puente,829303,2024-07-18,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.832
+Proyecto Puente,830896,2024-07-26,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.481
+Proyecto Puente,831291,2024-07-29,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.713
+Proyecto Puente,831446,2024-07-30,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.988
+Proyecto Puente,832401,2024-08-03,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.989
+Proyecto Puente,832656,2024-08-05,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.781
+Proyecto Puente,834021,2024-08-12,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.614
+Proyecto Puente,835997,2024-08-21,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.543
+Proyecto Puente,837812,2024-08-29,05,Coahuila de Zaragoza,6,"T06: minero, zona, agua, trabajador",0.488
+Proyecto Puente,838273,2024-09-01,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.776
+Proyecto Puente,838764,2024-09-04,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.99
+Proyecto Puente,841956,2024-09-19,26,Sonora,8,"T08: vida, país, tiempo, historia",0.627
+Proyecto Puente,843028,2024-09-23,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.641
+Proyecto Puente,843532,2024-09-25,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.806
+Proyecto Puente,843639,2024-09-26,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.931
+Proyecto Puente,843797,2024-09-26,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.801
+Proyecto Puente,844903,2024-10-02,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.452
+Proyecto Puente,845111,2024-10-03,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.994
+Proyecto Puente,845887,2024-10-10,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.594
+Proyecto Puente,846647,2024-10-15,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.591
+Proyecto Puente,846691,2024-10-16,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.984
+Proyecto Puente,847392,2024-10-19,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.487
+Proyecto Puente,847452,2024-10-20,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.982
+Proyecto Puente,851043,2024-11-08,07,Chiapas,4,"T04: grupo, criminal, policía, seguridad",0.364
+Proyecto Puente,852622,2024-11-17,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.549
+Proyecto Puente,854248,2024-11-25,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.514
+Proyecto Puente,854950,2024-11-28,28,Tamaulipas,3,"T03: gobierno, registro, dato, cifra",0.618
+Proyecto Puente,855674,2024-12-03,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.913
+Proyecto Puente,857302,2024-12-12,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.99
+Proyecto Puente,857914,2024-12-16,30,Veracruz de Ignacio de la Llave,4,"T04: grupo, criminal, policía, seguridad",0.528
+Proyecto Puente,859379,2024-12-29,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.571
+Proyecto Puente,859615,2024-12-31,07,Chiapas,12,"T12: familia, familiar, gobierno, realizar",0.285
+Proyecto Puente,859981,2025-01-03,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.857
+Proyecto Puente,860049,2025-01-04,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.517
+Proyecto Puente,860235,2025-01-06,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.989
+Proyecto Puente,863702,2025-01-25,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.646
+Proyecto Puente,863761,2025-01-25,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.809
+Proyecto Puente,863969,2025-01-27,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.769
+Proyecto Puente,864253,2025-01-28,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.565
+Proyecto Puente,864347,2025-01-28,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.989
+Proyecto Puente,864396,2025-01-29,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.546
+Proyecto Puente,864688,2025-01-30,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.991
+Proyecto Puente,865460,2025-02-03,26,Sonora,6,"T06: minero, zona, agua, trabajador",0.456
+Proyecto Puente,865496,2025-02-03,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.682
+Proyecto Puente,867132,2025-02-11,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.768
+Proyecto Puente,869625,2025-02-23,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.554
+Proyecto Puente,869922,2025-02-25,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.538
+Proyecto Puente,871278,2025-03-03,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.487
+Proyecto Puente,872792,2025-03-09,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.889
+Proyecto Puente,872813,2025-03-09,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.568
+Proyecto Puente,873091,2025-03-10,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.651
+Proyecto Puente,873095,2025-03-10,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.631
+Proyecto Puente,873228,2025-03-11,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.66
+Proyecto Puente,873278,2025-03-11,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.866
+Proyecto Puente,873465,2025-03-11,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.577
+Proyecto Puente,873518,2025-03-12,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.72
+Proyecto Puente,873527,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.586
+Proyecto Puente,873567,2025-03-12,28,Tamaulipas,12,"T12: familia, familiar, gobierno, realizar",0.286
+Proyecto Puente,873633,2025-03-12,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.577
+Proyecto Puente,873680,2025-03-12,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.646
+Proyecto Puente,873810,2025-03-13,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.84
+Proyecto Puente,873911,2025-03-13,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.712
+Proyecto Puente,874066,2025-03-13,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.607
+Proyecto Puente,874109,2025-03-14,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.446
+Proyecto Puente,874247,2025-03-14,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.406
+Proyecto Puente,874280,2025-03-14,17,Morelos,12,"T12: familia, familiar, gobierno, realizar",0.363
+Proyecto Puente,874402,2025-03-15,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.763
+Proyecto Puente,874442,2025-03-15,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.738
+Proyecto Puente,874470,2025-03-16,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.423
+Proyecto Puente,874501,2025-03-16,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.424
+Proyecto Puente,874581,2025-03-17,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.735
+Proyecto Puente,874782,2025-03-18,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.506
+Proyecto Puente,874813,2025-03-18,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.422
+Proyecto Puente,875031,2025-03-18,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.496
+Proyecto Puente,875092,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.568
+Proyecto Puente,875125,2025-03-19,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.944
+Proyecto Puente,875179,2025-03-19,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.623
+Proyecto Puente,875224,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.822
+Proyecto Puente,875374,2025-03-20,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.615
+Proyecto Puente,875431,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.755
+Proyecto Puente,875559,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.709
+Proyecto Puente,875616,2025-03-21,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.606
+Proyecto Puente,875810,2025-03-22,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.57
+Proyecto Puente,876116,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.657
+Proyecto Puente,876127,2025-03-24,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.475
+Proyecto Puente,876372,2025-03-25,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.606
+Proyecto Puente,876541,2025-03-25,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.518
+Proyecto Puente,877021,2025-03-27,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.646
+Proyecto Puente,877648,2025-03-31,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.494
+Proyecto Puente,878941,2025-04-07,18,Nayarit,6,"T06: minero, zona, agua, trabajador",0.445
+Proyecto Puente,879334,2025-04-08,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.425
+Proyecto Puente,879812,2025-04-10,18,Nayarit,9,"T09: normalista, estudiante, informe, militar",0.276
+Proyecto Puente,880220,2025-04-12,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.721
+Proyecto Puente,880358,2025-04-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.565
+Proyecto Puente,880442,2025-04-14,09,Ciudad de México,2,"T02: colonia, localizar, hombre, vida",0.431
+Proyecto Puente,880979,2025-04-16,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.297
+Proyecto Puente,881908,2025-04-22,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.501
+Proyecto Puente,881984,2025-04-22,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.7
+Proyecto Puente,883116,2025-04-29,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.516
+Proyecto Puente,883391,2025-04-30,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.604
+Proyecto Puente,883455,2025-04-30,20,Oaxaca,11,"T11: hijo, buscar, madre, familia",0.742
+Proyecto Puente,884172,2025-05-04,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.66
+Proyecto Puente,884252,2025-05-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.42
+Proyecto Puente,886190,2025-05-15,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.538
+Proyecto Puente,886998,2025-05-20,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.456
+Proyecto Puente,887466,2025-05-22,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.454
+Proyecto Puente,887827,2025-05-25,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.567
+Proyecto Puente,888816,2025-05-30,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.991
+Proyecto Puente,889351,2025-06-02,26,Sonora,8,"T08: vida, país, tiempo, historia",0.344
+Proyecto Puente,893221,2025-06-24,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.451
+Proyecto Puente,893538,2025-06-26,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.536
+Proyecto Puente,893542,2025-06-26,30,Veracruz de Ignacio de la Llave,2,"T02: colonia, localizar, hombre, vida",0.774
+Proyecto Puente,893686,2025-06-27,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.539
+Proyecto Puente,893828,2025-06-27,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.892
+Proyecto Puente,894092,2025-06-29,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.699
+Proyecto Puente,894379,2025-07-01,05,Coahuila de Zaragoza,5,"T05: forense, identificación, clandestina, identificar",0.454
+Proyecto Puente,896295,2025-07-12,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.55
+Proyecto Puente,896325,2025-07-12,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.575
+Proyecto Puente,896353,2025-07-13,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.528
+Proyecto Puente,896525,2025-07-14,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.771
+Proyecto Puente,896719,2025-07-15,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.993
+Proyecto Puente,896801,2025-07-15,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.59
+Proyecto Puente,896838,2025-07-16,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.614
+Proyecto Puente,897284,2025-06-25,31,Yucatán,8,"T08: vida, país, tiempo, historia",0.602
+Proyecto Puente,897354,2025-07-19,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.61
+Proyecto Puente,897723,2025-07-21,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.697
+Proyecto Puente,897767,2025-07-21,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.504
+Proyecto Puente,897792,2025-07-22,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.801
+Proyecto Puente,898291,2025-07-24,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.987
+Proyecto Puente,899061,2025-07-29,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.604
+Proyecto Puente,899070,2025-07-29,07,Chiapas,1,"T01: periodista, medio, saber, llegar",0.357
+Proyecto Puente,899460,2025-07-31,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.947
+Proyecto Puente,899788,2025-08-03,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.659
+Proyecto Puente,901003,2025-08-11,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.711
+Proyecto Puente,901428,2025-08-14,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.326
+Proyecto Puente,905501,2025-09-06,30,Veracruz de Ignacio de la Llave,2,"T02: colonia, localizar, hombre, vida",0.438
+Proyecto Puente,906040,2025-09-09,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.535
+Proyecto Puente,906344,2025-09-10,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.525
+Proyecto Puente,906519,2025-09-11,30,Veracruz de Ignacio de la Llave,12,"T12: familia, familiar, gobierno, realizar",0.508
+Proyecto Puente,906632,2025-09-12,28,Tamaulipas,2,"T02: colonia, localizar, hombre, vida",0.841
+Proyecto Puente,906952,2025-09-13,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.794
+Proyecto Puente,906994,2025-09-14,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.76
+Proyecto Puente,907111,2025-09-14,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.571
+Proyecto Puente,909959,2025-09-27,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.415
+Proyecto Puente,910860,2025-10-01,20,Oaxaca,2,"T02: colonia, localizar, hombre, vida",0.444
+Proyecto Puente,912482,2025-10-09,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.694
+Proyecto Puente,912500,2025-10-09,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.807
+Proyecto Puente,913795,2025-10-15,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.418
+Proyecto Puente,914439,2025-10-19,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.301
+Proyecto Puente,915905,2025-10-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.566
+Proyecto Puente,916029,2025-10-26,21,Puebla,4,"T04: grupo, criminal, policía, seguridad",0.518
+Proyecto Puente,916468,2025-10-28,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.549
+Proyecto Puente,916543,2025-10-28,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.428
+Proyecto Puente,916979,2025-10-30,15,México,4,"T04: grupo, criminal, policía, seguridad",0.397
+Proyecto Puente,917049,2025-11-06,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.499
+Proyecto Puente,918989,2025-11-11,17,Morelos,2,"T02: colonia, localizar, hombre, vida",0.306
+Proyecto Puente,919137,2025-11-12,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.802
+Proyecto Puente,919563,2025-11-13,26,Sonora,8,"T08: vida, país, tiempo, historia",0.463
+Proyecto Puente,920403,2025-11-18,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.529
+Proyecto Puente,920411,2025-11-18,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.507
+Proyecto Puente,923309,2025-12-01,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.994
+Proyecto Puente,927113,2025-12-20,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.369
+Proyecto Puente,927340,2025-12-21,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.499
+Proyecto Puente,928220,2025-12-29,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.435
+Proyecto Puente,928952,2026-01-01,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.68
+Proyecto Puente,929296,2026-01-04,26,Sonora,8,"T08: vida, país, tiempo, historia",0.562
+Proyecto Puente,930801,2026-01-11,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.917
+Proyecto Puente,935738,2026-01-30,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.458
+Proyecto Puente,936168,2026-02-02,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.902
+Proyecto Puente,937375,2026-02-06,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.234
+Proyecto Puente,937536,2026-02-08,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.369
+Proyecto Puente,937676,2026-02-08,32,Zacatecas,6,"T06: minero, zona, agua, trabajador",0.504
+Proyecto Puente,937739,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.575
+Proyecto Puente,937766,2026-02-09,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.343
+Proyecto Puente,937829,2026-02-09,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.388
+Proyecto Puente,937876,2026-02-09,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.447
+Proyecto Puente,937986,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.507
+Proyecto Puente,938010,2026-02-10,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.513
+Proyecto Puente,938201,2026-02-11,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.477
+Proyecto Puente,938798,2026-02-12,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.511
+Proyecto Puente,938952,2026-02-13,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.618
+Proyecto Puente,939342,2026-02-15,26,Sonora,6,"T06: minero, zona, agua, trabajador",0.698
+Proyecto Puente,940186,2026-02-18,27,Tabasco,5,"T05: forense, identificación, clandestina, identificar",0.824
+Proyecto Puente,941010,2026-02-21,11,Guanajuato,2,"T02: colonia, localizar, hombre, vida",0.51
+Proyecto Puente,943621,2026-03-05,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.636
+Proyecto Puente,943779,2026-03-05,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.408
+Proyecto Puente,946442,2026-03-16,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.992
+Proyecto Puente,948801,2026-03-24,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.602
+Proyecto Puente,948978,2026-03-25,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.807
+Proyecto Puente,949042,2026-03-25,26,Sonora,6,"T06: minero, zona, agua, trabajador",0.474
+Proyecto Puente,950039,2026-03-28,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.619
+Proyecto Puente,950811,2026-03-31,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.995
+Proyecto Puente,950867,2026-03-31,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.877
+Proyecto Puente,951292,2026-04-02,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.853
+Proyecto Puente,951455,2026-04-02,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.744
+Proyecto Puente,952326,2026-04-06,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.611
+Proyecto Puente,954395,2026-04-13,27,Tabasco,2,"T02: colonia, localizar, hombre, vida",0.78
+Proyecto Puente,954692,2026-04-14,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.418
+Proyecto Puente,957112,2026-04-21,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.549
+Proyecto Puente,962785,2026-05-10,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.452
+Proyecto Puente,963245,2026-05-11,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.414
+Proyecto Puente,963371,2026-05-12,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.705
+Proyecto Puente,963632,2026-05-12,12,Guerrero,6,"T06: minero, zona, agua, trabajador",0.436
+Proyecto Puente,964380,2026-05-15,26,Sonora,8,"T08: vida, país, tiempo, historia",0.485
+Proyecto Puente,964723,2026-05-16,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.599
+Proyecto Puente,972820,2026-06-15,28,Tamaulipas,2,"T02: colonia, localizar, hombre, vida",0.92
+Proyecto Puente,973942,2026-06-18,15,México,6,"T06: minero, zona, agua, trabajador",0.42
+Proyecto Puente,975156,2026-06-23,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.663
+Proyecto Puente,976090,2026-06-25,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.328
+Proyecto Puente,977053,2026-06-29,30,Veracruz de Ignacio de la Llave,5,"T05: forense, identificación, clandestina, identificar",0.358
+Proyecto Puente,977175,2026-06-29,13,Hidalgo,8,"T08: vida, país, tiempo, historia",0.509
+Proyecto Puente,980826,2026-07-12,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.669
+Proyecto Puente,982073,2026-07-16,26,Sonora,2,"T02: colonia, localizar, hombre, vida",0.875
+Proyecto Puente,991816,2026-08-22,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.674
+Proyecto Puente,992125,2026-08-24,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.428
+Proyecto Puente,992220,2026-08-24,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.711
+Proyecto Puente,992287,2026-08-25,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.478
+Proyecto Puente,992406,2026-08-25,26,Sonora,3,"T03: gobierno, registro, dato, cifra",0.658
+Proyecto Puente,992717,2026-08-26,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.37
+Proyecto Puente,992733,2026-08-26,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.995
+Proyecto Puente,993671,2026-08-30,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.611
+Proyecto Puente,995981,2026-09-09,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.656
+Proyecto Puente,998448,2026-09-21,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.571
+Revista Espejo,100568,2026-03-16,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.628
+Revista Espejo,100641,2026-03-14,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.985
+Revista Espejo,101036,2026-03-19,20,Oaxaca,10,"T10: forzado, violencia, derecho, informe",0.502
+Revista Espejo,101160,2026-03-20,21,Puebla,3,"T03: gobierno, registro, dato, cifra",0.439
+Revista Espejo,101417,2026-03-22,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.692
+Revista Espejo,102149,2026-03-29,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.391
+Revista Espejo,102160,2026-03-29,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.991
+Revista Espejo,102408,2026-03-31,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.628
+Revista Espejo,102646,2026-04-01,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.547
+Revista Espejo,102819,2026-04-05,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.728
+Revista Espejo,102893,2026-04-07,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.923
+Revista Espejo,102971,2026-04-06,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.989
+Revista Espejo,103471,2026-04-11,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.657
+Revista Espejo,103487,2026-04-11,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.986
+Revista Espejo,103527,2026-04-11,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.764
+Revista Espejo,103814,2026-04-16,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.871
+Revista Espejo,103894,2026-04-19,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.829
+Revista Espejo,104330,2026-04-22,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.695
+Revista Espejo,104786,2026-04-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.935
+Revista Espejo,104823,2026-04-28,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.471
+Revista Espejo,104956,2026-04-29,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.447
+Revista Espejo,105097,2026-04-30,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.739
+Revista Espejo,105184,2026-05-01,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.867
+Revista Espejo,105232,2026-05-01,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.59
+Revista Espejo,105386,2026-05-03,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.517
+Revista Espejo,105397,2026-05-03,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.52
+Revista Espejo,105728,2026-05-06,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.572
+Revista Espejo,106177,2026-05-10,28,Tamaulipas,7,"T07: rancho, prenda, exterminio, sitio",0.513
+Revista Espejo,106759,2026-05-15,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.371
+Revista Espejo,107029,2026-05-18,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.761
+Revista Espejo,107058,2026-05-18,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.63
+Revista Espejo,107752,2026-05-22,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.745
+Revista Espejo,108017,2026-05-25,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.699
+Revista Espejo,1083,2024-01-16,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.357
+Revista Espejo,108811,2026-06-03,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.714
+Revista Espejo,108900,2026-06-02,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.542
+Revista Espejo,10927,2024-03-19,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.683
+Revista Espejo,109842,2026-06-15,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.343
+Revista Espejo,110254,2026-06-13,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,110375,2026-06-14,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.968
+Revista Espejo,110403,2026-06-14,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.539
+Revista Espejo,110479,2026-06-15,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.972
+Revista Espejo,110699,2026-06-16,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.939
+Revista Espejo,110863,2026-06-18,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.574
+Revista Espejo,111064,2026-06-19,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.288
+Revista Espejo,111093,2026-06-19,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.992
+Revista Espejo,111204,2026-06-20,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.987
+Revista Espejo,111371,2026-06-23,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.995
+Revista Espejo,111603,2026-06-23,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.569
+Revista Espejo,112064,2026-06-27,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.507
+Revista Espejo,112342,2026-06-30,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.522
+Revista Espejo,112426,2026-06-30,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.366
+Revista Espejo,112796,2026-07-03,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.393
+Revista Espejo,112992,2026-07-07,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.449
+Revista Espejo,113812,2026-07-16,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,114019,2026-07-20,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.407
+Revista Espejo,114141,2026-07-27,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.585
+Revista Espejo,114169,2026-07-21,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.521
+Revista Espejo,114320,2026-07-23,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.358
+Revista Espejo,114441,2026-07-23,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.768
+Revista Espejo,114609,2026-07-27,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.687
+Revista Espejo,114966,2026-07-29,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.803
+Revista Espejo,115031,2026-07-28,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.831
+Revista Espejo,115242,2026-08-03,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.866
+Revista Espejo,115648,2026-08-04,12,Guerrero,12,"T12: familia, familiar, gobierno, realizar",0.498
+Revista Espejo,116040,2026-08-08,12,Guerrero,12,"T12: familia, familiar, gobierno, realizar",0.497
+Revista Espejo,116241,2026-08-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.494
+Revista Espejo,116244,2026-08-10,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.685
+Revista Espejo,116498,2026-08-11,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.566
+Revista Espejo,116820,2026-08-15,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,118005,2026-08-30,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.472
+Revista Espejo,118095,2026-09-01,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.695
+Revista Espejo,118575,2026-09-05,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.542
+Revista Espejo,118661,2026-09-06,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.735
+Revista Espejo,118753,2026-09-08,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.807
+Revista Espejo,118971,2026-09-14,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.996
+Revista Espejo,119090,2026-09-08,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.527
+Revista Espejo,119347,2026-09-11,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.925
+Revista Espejo,119374,2026-09-11,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.812
+Revista Espejo,120107,2026-09-21,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.653
+Revista Espejo,121000,2026-09-30,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.487
+Revista Espejo,121094,2026-10-01,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.446
+Revista Espejo,121332,2026-10-04,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.315
+Revista Espejo,121358,2026-10-05,14,Jalisco,1,"T01: periodista, medio, saber, llegar",0.902
+Revista Espejo,121418,2026-10-06,11,Guanajuato,1,"T01: periodista, medio, saber, llegar",0.706
+Revista Espejo,121935,2026-10-13,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.653
+Revista Espejo,122579,2026-10-20,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.427
+Revista Espejo,122607,2026-10-20,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.385
+Revista Espejo,123157,2026-10-23,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.769
+Revista Espejo,123737,2026-10-27,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.56
+Revista Espejo,123741,2026-10-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.775
+Revista Espejo,123757,2026-10-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.592
+Revista Espejo,123852,2026-10-28,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.267
+Revista Espejo,123873,2026-10-28,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.439
+Revista Espejo,123881,2026-10-28,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.98
+Revista Espejo,124084,2026-10-30,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.721
+Revista Espejo,1417,2024-01-18,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.633
+Revista Espejo,14375,2024-04-10,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.788
+Revista Espejo,15938,2024-04-21,12,Guerrero,3,"T03: gobierno, registro, dato, cifra",0.416
+Revista Espejo,17152,2024-04-30,22,Querétaro,11,"T11: hijo, buscar, madre, familia",0.476
+Revista Espejo,18360,2024-05-09,05,Coahuila de Zaragoza,3,"T03: gobierno, registro, dato, cifra",0.407
+Revista Espejo,19688,2024-05-20,08,Chihuahua,11,"T11: hijo, buscar, madre, familia",0.827
+Revista Espejo,20064,2024-05-21,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.54
+Revista Espejo,20520,2024-05-25,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.475
+Revista Espejo,21170,2024-05-31,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.913
+Revista Espejo,23819,2024-06-18,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.427
+Revista Espejo,24404,2024-06-23,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.408
+Revista Espejo,24694,2024-06-24,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.593
+Revista Espejo,24709,2024-06-24,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.579
+Revista Espejo,24958,2024-06-25,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",0.647
+Revista Espejo,26134,2024-07-03,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.481
+Revista Espejo,26219,2024-07-03,25,Sinaloa,9,"T09: normalista, estudiante, informe, militar",0.364
+Revista Espejo,26248,2024-07-04,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.48
+Revista Espejo,26997,2024-07-09,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.704
+Revista Espejo,28372,2024-07-18,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.732
+Revista Espejo,28382,2024-07-19,27,Tabasco,11,"T11: hijo, buscar, madre, familia",0.523
+Revista Espejo,28417,2024-07-20,20,Oaxaca,9,"T09: normalista, estudiante, informe, militar",0.475
+Revista Espejo,28767,2024-07-22,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.738
+Revista Espejo,28788,2024-07-23,01,Aguascalientes,3,"T03: gobierno, registro, dato, cifra",0.62
+Revista Espejo,28794,2024-07-23,09,Ciudad de México,9,"T09: normalista, estudiante, informe, militar",0.426
+Revista Espejo,28974,2024-07-24,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.675
+Revista Espejo,29546,2024-07-27,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.447
+Revista Espejo,29575,2024-07-29,24,San Luis Potosí,3,"T03: gobierno, registro, dato, cifra",0.763
+Revista Espejo,29609,2024-07-29,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.466
+Revista Espejo,29910,2024-07-31,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.906
+Revista Espejo,30215,2024-08-04,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.368
+Revista Espejo,31333,2024-08-14,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.388
+Revista Espejo,31757,2024-08-17,25,Sinaloa,10,"T10: forzado, violencia, derecho, informe",1
+Revista Espejo,32004,2024-08-20,14,Jalisco,6,"T06: minero, zona, agua, trabajador",0.473
+Revista Espejo,32391,2024-08-23,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.291
+Revista Espejo,32408,2024-08-23,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.6
+Revista Espejo,32702,2024-08-26,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.926
+Revista Espejo,33070,2024-08-29,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.648
+Revista Espejo,33485,2024-08-31,28,Tamaulipas,5,"T05: forense, identificación, clandestina, identificar",0.433
+Revista Espejo,33555,2024-08-31,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.468
+Revista Espejo,33564,2024-09-01,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.703
+Revista Espejo,33706,2024-09-02,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.703
+Revista Espejo,36609,2024-09-24,23,Quintana Roo,5,"T05: forense, identificación, clandestina, identificar",0.651
+Revista Espejo,36801,2024-09-25,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.75
+Revista Espejo,37091,2024-09-26,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+Revista Espejo,37107,2024-09-26,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.994
+Revista Espejo,37246,2024-09-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.464
+Revista Espejo,37416,2024-09-28,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.287
+Revista Espejo,37487,2024-09-29,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+Revista Espejo,384,2024-01-13,30,Veracruz de Ignacio de la Llave,1,"T01: periodista, medio, saber, llegar",1
+Revista Espejo,39032,2024-10-11,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.503
+Revista Espejo,42963,2024-11-12,12,Guerrero,11,"T11: hijo, buscar, madre, familia",0.405
+Revista Espejo,43456,2024-11-15,16,Michoacán de Ocampo,12,"T12: familia, familiar, gobierno, realizar",0.723
+Revista Espejo,43990,2024-11-21,08,Chihuahua,11,"T11: hijo, buscar, madre, familia",0.577
+Revista Espejo,44974,2024-11-29,16,Michoacán de Ocampo,11,"T11: hijo, buscar, madre, familia",0.772
+Revista Espejo,45415,2024-12-03,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.315
+Revista Espejo,47274,2024-12-20,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.359
+Revista Espejo,47459,2024-12-22,17,Morelos,12,"T12: familia, familiar, gobierno, realizar",0.956
+Revista Espejo,47810,2024-12-30,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.509
+Revista Espejo,49022,2025-01-15,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.92
+Revista Espejo,50520,2025-01-30,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.599
+Revista Espejo,51828,2025-02-12,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.849
+Revista Espejo,51953,2025-02-13,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.907
+Revista Espejo,52101,2025-02-17,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.394
+Revista Espejo,52316,2025-02-17,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.455
+Revista Espejo,52398,2025-02-18,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,53525,2025-02-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.543
+Revista Espejo,54185,2025-03-03,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.543
+Revista Espejo,54867,2025-03-10,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.627
+Revista Espejo,55175,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.593
+Revista Espejo,55459,2025-03-14,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.934
+Revista Espejo,55769,2025-03-16,28,Tamaulipas,11,"T11: hijo, buscar, madre, familia",0.362
+Revista Espejo,55777,2025-03-15,25,Sinaloa,7,"T07: rancho, prenda, exterminio, sitio",0.669
+Revista Espejo,55794,2025-03-15,25,Sinaloa,7,"T07: rancho, prenda, exterminio, sitio",0.416
+Revista Espejo,55806,2025-03-16,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.42
+Revista Espejo,55855,2025-03-17,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.441
+Revista Espejo,56025,2025-03-18,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.405
+Revista Espejo,56098,2025-03-18,25,Sinaloa,7,"T07: rancho, prenda, exterminio, sitio",0.541
+Revista Espejo,56137,2025-03-19,14,Jalisco,9,"T09: normalista, estudiante, informe, militar",0.492
+Revista Espejo,56183,2025-03-20,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.575
+Revista Espejo,56205,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.562
+Revista Espejo,56221,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.735
+Revista Espejo,56497,2025-03-22,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.632
+Revista Espejo,56697,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.454
+Revista Espejo,56746,2025-03-25,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.613
+Revista Espejo,57011,2025-03-27,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.383
+Revista Espejo,58074,2025-04-02,07,Chiapas,6,"T06: minero, zona, agua, trabajador",0.516
+Revista Espejo,58130,2025-04-03,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.348
+Revista Espejo,59345,2025-04-11,14,Jalisco,1,"T01: periodista, medio, saber, llegar",0.502
+Revista Espejo,60404,2025-04-21,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.363
+Revista Espejo,6041,2024-02-15,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.739
+Revista Espejo,60510,2025-04-22,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.671
+Revista Espejo,60644,2025-04-23,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.462
+Revista Espejo,60646,2025-04-23,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,60712,2025-04-23,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.685
+Revista Espejo,60769,2025-04-25,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.272
+Revista Espejo,60779,2025-04-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,60791,2025-04-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,60838,2025-04-24,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.755
+Revista Espejo,60931,2025-04-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.955
+Revista Espejo,60956,2025-04-25,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,60979,2025-04-25,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.345
+Revista Espejo,61134,2025-04-26,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.973
+Revista Espejo,61348,2025-04-28,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.631
+Revista Espejo,61360,2025-04-29,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.403
+Revista Espejo,61615,2025-04-30,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,61692,2025-05-02,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.641
+Revista Espejo,62222,2025-05-06,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.339
+Revista Espejo,62252,2025-05-06,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,63438,2025-05-13,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.938
+Revista Espejo,63634,2025-05-14,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,63813,2025-05-15,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,63860,2025-05-15,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.409
+Revista Espejo,63951,2025-05-15,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.701
+Revista Espejo,63990,2025-05-16,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.991
+Revista Espejo,64004,2025-05-16,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.349
+Revista Espejo,64109,2025-05-16,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.695
+Revista Espejo,64130,2025-05-16,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.549
+Revista Espejo,64182,2025-05-17,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.672
+Revista Espejo,64351,2025-05-19,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.414
+Revista Espejo,64363,2025-05-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.734
+Revista Espejo,66097,2025-05-29,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,66294,2025-05-30,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.58
+Revista Espejo,66802,2025-06-03,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.991
+Revista Espejo,67182,2025-06-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.758
+Revista Espejo,67338,2025-06-07,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.593
+Revista Espejo,67410,2025-06-07,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.934
+Revista Espejo,67519,2025-06-08,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,67577,2025-06-08,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.345
+Revista Espejo,67620,2025-06-09,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.992
+Revista Espejo,67682,2025-06-10,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.496
+Revista Espejo,67999,2025-06-12,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,68217,2025-06-13,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.987
+Revista Espejo,68361,2025-06-14,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,69212,2025-06-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.477
+Revista Espejo,69615,2025-06-24,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.81
+Revista Espejo,69692,2025-06-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,69731,2025-06-26,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.548
+Revista Espejo,69859,2025-06-25,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.973
+Revista Espejo,70010,2025-06-26,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.527
+Revista Espejo,70259,2025-06-30,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.591
+Revista Espejo,70417,2025-06-29,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.991
+Revista Espejo,70424,2025-06-29,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.714
+Revista Espejo,70623,2025-07-01,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.427
+Revista Espejo,71182,2025-07-05,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,71519,2025-07-08,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.558
+Revista Espejo,71833,2025-07-11,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.459
+Revista Espejo,72161,2025-07-13,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.477
+Revista Espejo,72231,2025-07-14,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.478
+Revista Espejo,72249,2025-07-15,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.786
+Revista Espejo,72476,2025-07-17,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.869
+Revista Espejo,72710,2025-07-19,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.535
+Revista Espejo,72823,2025-07-20,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.929
+Revista Espejo,72830,2025-07-20,25,Sinaloa,10,"T10: forzado, violencia, derecho, informe",0.448
+Revista Espejo,72898,2025-07-25,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.418
+Revista Espejo,73326,2025-07-25,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.355
+Revista Espejo,73420,2025-07-24,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.393
+Revista Espejo,73861,2025-07-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.992
+Revista Espejo,74008,2025-07-28,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.524
+Revista Espejo,74072,2025-07-29,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.418
+Revista Espejo,74551,2025-08-02,20,Oaxaca,11,"T11: hijo, buscar, madre, familia",0.563
+Revista Espejo,75084,2025-08-06,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.646
+Revista Espejo,75160,2025-08-07,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.985
+Revista Espejo,75183,2025-08-08,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.41
+Revista Espejo,75574,2025-08-11,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.788
+Revista Espejo,75775,2025-08-12,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,76112,2025-08-15,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.676
+Revista Espejo,76923,2025-08-22,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.551
+Revista Espejo,77485,2025-08-26,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.986
+Revista Espejo,77567,2025-08-27,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.779
+Revista Espejo,77690,2025-08-28,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.478
+Revista Espejo,78504,2025-09-03,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,78681,2025-09-05,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.299
+Revista Espejo,78850,2025-09-06,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.69
+Revista Espejo,78939,2025-09-06,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,79129,2025-09-09,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.565
+Revista Espejo,79149,2025-09-09,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.393
+Revista Espejo,79664,2025-09-13,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.438
+Revista Espejo,79673,2025-09-14,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.749
+Revista Espejo,80094,2025-09-19,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.482
+Revista Espejo,80151,2025-09-19,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.927
+Revista Espejo,80561,2025-09-22,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.382
+Revista Espejo,80638,2025-09-23,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.616
+Revista Espejo,81126,2025-09-26,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.639
+Revista Espejo,81138,2025-09-29,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.411
+Revista Espejo,81280,2025-09-28,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,81798,2025-10-02,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.624
+Revista Espejo,82011,2025-10-04,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.43
+Revista Espejo,83066,2025-10-13,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.496
+Revista Espejo,83830,2025-10-20,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.531
+Revista Espejo,8469,2024-03-03,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.268
+Revista Espejo,84896,2025-10-30,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.521
+Revista Espejo,85281,2025-11-02,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.683
+Revista Espejo,86083,2025-11-07,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.479
+Revista Espejo,86399,2025-11-11,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,86795,2025-11-17,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.512
+Revista Espejo,87067,2025-11-19,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.426
+Revista Espejo,87880,2025-11-26,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.708
+Revista Espejo,88112,2025-11-28,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.539
+Revista Espejo,88167,2025-11-29,07,Chiapas,11,"T11: hijo, buscar, madre, familia",0.67
+Revista Espejo,88524,2025-12-02,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.645
+Revista Espejo,88556,2025-12-02,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.396
+Revista Espejo,88915,2025-12-07,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.612
+Revista Espejo,88978,2025-12-08,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.87
+Revista Espejo,9073,2024-03-07,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.97
+Revista Espejo,90913,2025-12-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.97
+Revista Espejo,90963,2025-12-25,05,Coahuila de Zaragoza,3,"T03: gobierno, registro, dato, cifra",0.854
+Revista Espejo,91010,2025-12-31,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.323
+Revista Espejo,91064,2025-12-27,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.478
+Revista Espejo,91137,2025-12-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Revista Espejo,91186,2025-12-27,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.499
+Revista Espejo,91561,2026-01-01,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.993
+Revista Espejo,91737,2026-01-04,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,92109,2026-01-07,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.987
+Revista Espejo,92515,2026-01-10,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.421
+Revista Espejo,92628,2026-01-11,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.987
+Revista Espejo,93041,2026-01-14,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.987
+Revista Espejo,93448,2026-01-17,14,Jalisco,6,"T06: minero, zona, agua, trabajador",0.559
+Revista Espejo,93617,2026-01-18,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,94523,2026-01-25,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.983
+Revista Espejo,94687,2026-01-27,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.657
+Revista Espejo,95249,2026-01-30,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.677
+Revista Espejo,95282,2026-01-30,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.3
+Revista Espejo,95491,2026-01-31,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.403
+Revista Espejo,95933,2026-02-05,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,96145,2026-02-06,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.464
+Revista Espejo,96165,2026-02-06,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.792
+Revista Espejo,96170,2026-02-07,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.757
+Revista Espejo,96184,2026-02-07,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.643
+Revista Espejo,96247,2026-02-07,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.535
+Revista Espejo,96265,2026-02-07,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.754
+Revista Espejo,96275,2026-02-07,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.662
+Revista Espejo,96302,2026-02-08,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,96311,2026-02-08,32,Zacatecas,6,"T06: minero, zona, agua, trabajador",0.368
+Revista Espejo,96355,2026-02-09,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,96360,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.331
+Revista Espejo,96377,2026-02-09,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.506
+Revista Espejo,96397,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.726
+Revista Espejo,96469,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.888
+Revista Espejo,96493,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.485
+Revista Espejo,96496,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.483
+Revista Espejo,96500,2026-02-10,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,96518,2026-02-10,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.524
+Revista Espejo,96545,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.655
+Revista Espejo,96551,2026-02-10,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.545
+Revista Espejo,96552,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.576
+Revista Espejo,96595,2026-02-10,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.425
+Revista Espejo,96621,2026-02-11,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.988
+Revista Espejo,96778,2026-02-12,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.309
+Revista Espejo,96855,2026-02-12,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.374
+Revista Espejo,96972,2026-02-13,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.441
+Revista Espejo,97052,2026-02-14,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.323
+Revista Espejo,97066,2026-02-14,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.887
+Revista Espejo,97100,2026-02-13,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.625
+Revista Espejo,97176,2026-02-14,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.434
+Revista Espejo,97273,2026-02-16,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.419
+Revista Espejo,97315,2026-02-16,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.644
+Revista Espejo,97508,2026-02-18,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.51
+Revista Espejo,97516,2026-02-17,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.995
+Revista Espejo,97774,2026-02-19,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.533
+Revista Espejo,97905,2026-02-20,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.416
+Revista Espejo,97925,2026-02-21,21,Puebla,3,"T03: gobierno, registro, dato, cifra",0.744
+Revista Espejo,98244,2026-02-24,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.686
+Revista Espejo,98256,2026-02-23,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.921
+Revista Espejo,98522,2026-02-26,09,Ciudad de México,10,"T10: forzado, violencia, derecho, informe",0.494
+Revista Espejo,9869,2024-03-17,31,Yucatán,6,"T06: minero, zona, agua, trabajador",0.461
+Revista Espejo,98730,2026-02-27,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.349
+Revista Espejo,98790,2026-02-27,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.401
+Revista Espejo,99107,2026-03-03,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.981
+Revista Espejo,99131,2026-03-03,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.99
+Revista Espejo,99218,2026-03-04,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.586
+Revista Espejo,99262,2026-03-04,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.912
+Revista Espejo,99281,2026-03-04,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.666
+Revista Espejo,99316,2026-03-04,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.3
+Revista Espejo,99413,2026-03-05,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.864
+Revista Espejo,99540,2026-03-05,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.475
+Revista Espejo,99854,2026-03-08,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.984
+Revista Espejo,99911,2026-03-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.967
+Zeta Tijuana,360889,2024-01-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.614
+Zeta Tijuana,361453,2024-01-07,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.31
+Zeta Tijuana,361502,2024-01-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.903
+Zeta Tijuana,361508,2024-01-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.987
+Zeta Tijuana,361708,2024-01-06,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.408
+Zeta Tijuana,362094,2024-01-10,30,Veracruz de Ignacio de la Llave,1,"T01: periodista, medio, saber, llegar",1
+Zeta Tijuana,362994,2024-01-16,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.279
+Zeta Tijuana,363100,2024-01-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.988
+Zeta Tijuana,363275,2024-01-22,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.371
+Zeta Tijuana,363912,2024-01-22,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.84
+Zeta Tijuana,364012,2024-01-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.429
+Zeta Tijuana,365062,2024-01-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,365259,2024-01-29,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.7
+Zeta Tijuana,365463,2024-01-30,17,Morelos,2,"T02: colonia, localizar, hombre, vida",0.452
+Zeta Tijuana,366475,2024-02-04,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.587
+Zeta Tijuana,366582,2024-02-05,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.528
+Zeta Tijuana,367180,2024-02-12,02,Baja California,8,"T08: vida, país, tiempo, historia",0.844
+Zeta Tijuana,368033,2024-02-12,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.543
+Zeta Tijuana,369372,2024-02-19,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.409
+Zeta Tijuana,369562,2024-02-20,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.577
+Zeta Tijuana,370517,2024-02-27,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.545
+Zeta Tijuana,372038,2024-03-04,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.424
+Zeta Tijuana,372359,2024-03-05,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.625
+Zeta Tijuana,372425,2024-03-06,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.97
+Zeta Tijuana,373878,2024-03-18,02,Baja California,8,"T08: vida, país, tiempo, historia",0.476
+Zeta Tijuana,374735,2024-03-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.288
+Zeta Tijuana,374810,2024-03-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,374988,2024-03-19,30,Veracruz de Ignacio de la Llave,2,"T02: colonia, localizar, hombre, vida",0.408
+Zeta Tijuana,375815,2024-03-26,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.664
+Zeta Tijuana,377036,2024-04-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.282
+Zeta Tijuana,378236,2024-04-09,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.384
+Zeta Tijuana,380084,2024-04-22,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.599
+Zeta Tijuana,380534,2024-04-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.874
+Zeta Tijuana,380768,2024-04-24,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,380971,2024-04-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.987
+Zeta Tijuana,382154,2024-05-02,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.546
+Zeta Tijuana,382461,2024-05-03,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.518
+Zeta Tijuana,382772,2024-05-05,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.474
+Zeta Tijuana,382924,2024-05-06,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.36
+Zeta Tijuana,382935,2024-05-06,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.353
+Zeta Tijuana,383425,2024-05-10,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.255
+Zeta Tijuana,383822,2024-05-12,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.676
+Zeta Tijuana,383985,2024-05-14,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.536
+Zeta Tijuana,384479,2024-05-16,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.511
+Zeta Tijuana,384720,2024-05-20,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.733
+Zeta Tijuana,385153,2024-05-21,09,Ciudad de México,4,"T04: grupo, criminal, policía, seguridad",0.299
+Zeta Tijuana,385372,2024-05-21,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.717
+Zeta Tijuana,385699,2024-05-27,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.621
+Zeta Tijuana,385865,2024-05-23,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.892
+Zeta Tijuana,386177,2024-05-25,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.41
+Zeta Tijuana,386996,2024-05-31,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.704
+Zeta Tijuana,389065,2024-06-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,389550,2024-06-13,05,Coahuila de Zaragoza,6,"T06: minero, zona, agua, trabajador",0.473
+Zeta Tijuana,390254,2024-06-17,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.383
+Zeta Tijuana,390274,2024-06-18,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.468
+Zeta Tijuana,390299,2024-06-17,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.583
+Zeta Tijuana,390304,2024-06-17,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.484
+Zeta Tijuana,391247,2024-06-24,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.838
+Zeta Tijuana,391667,2024-06-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.629
+Zeta Tijuana,391793,2024-07-01,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.264
+Zeta Tijuana,392178,2024-07-01,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.548
+Zeta Tijuana,393328,2024-07-08,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.62
+Zeta Tijuana,393390,2024-07-11,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.52
+Zeta Tijuana,393800,2024-07-07,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.979
+Zeta Tijuana,393847,2024-07-08,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.528
+Zeta Tijuana,393948,2024-07-09,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.412
+Zeta Tijuana,395029,2024-07-15,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,395220,2024-07-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.987
+Zeta Tijuana,395245,2024-07-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.987
+Zeta Tijuana,395375,2024-07-19,02,Baja California,8,"T08: vida, país, tiempo, historia",0.838
+Zeta Tijuana,395562,2024-07-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.991
+Zeta Tijuana,395682,2024-07-22,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.395
+Zeta Tijuana,395696,2024-07-22,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.273
+Zeta Tijuana,395762,2024-07-23,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.266
+Zeta Tijuana,395979,2024-07-20,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.87
+Zeta Tijuana,396305,2024-07-23,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.99
+Zeta Tijuana,396737,2024-07-29,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.484
+Zeta Tijuana,397220,2024-07-29,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.556
+Zeta Tijuana,397287,2024-07-29,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.51
+Zeta Tijuana,397314,2024-07-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,397693,2024-07-31,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.808
+Zeta Tijuana,397770,2024-07-31,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.365
+Zeta Tijuana,398158,2024-08-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.955
+Zeta Tijuana,398546,2024-08-06,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.425
+Zeta Tijuana,398615,2024-08-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,399373,2024-08-12,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.318
+Zeta Tijuana,399540,2024-08-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.996
+Zeta Tijuana,399579,2024-08-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.942
+Zeta Tijuana,399585,2024-08-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.981
+Zeta Tijuana,399650,2024-08-11,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.575
+Zeta Tijuana,399894,2024-08-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.515
+Zeta Tijuana,399954,2024-08-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.89
+Zeta Tijuana,400454,2024-08-19,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.561
+Zeta Tijuana,400744,2024-08-17,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.426
+Zeta Tijuana,400938,2024-08-19,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.49
+Zeta Tijuana,401047,2024-08-20,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.988
+Zeta Tijuana,401175,2024-08-21,28,Tamaulipas,4,"T04: grupo, criminal, policía, seguridad",0.951
+Zeta Tijuana,401939,2024-08-27,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.366
+Zeta Tijuana,402532,2024-09-03,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.882
+Zeta Tijuana,402564,2024-09-02,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.59
+Zeta Tijuana,402592,2024-09-03,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.371
+Zeta Tijuana,402714,2024-08-30,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.374
+Zeta Tijuana,402720,2024-08-30,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.723
+Zeta Tijuana,403236,2024-09-05,12,Guerrero,4,"T04: grupo, criminal, policía, seguridad",0.342
+Zeta Tijuana,403459,2024-09-10,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.474
+Zeta Tijuana,403848,2024-09-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.73
+Zeta Tijuana,403928,2024-09-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,404379,2024-09-16,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.538
+Zeta Tijuana,404530,2024-09-17,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.492
+Zeta Tijuana,405551,2024-09-24,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.557
+Zeta Tijuana,406102,2024-09-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,406408,2024-09-27,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.991
+Zeta Tijuana,406582,2024-09-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,406697,2024-09-30,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,406908,2024-10-01,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,407404,2024-10-08,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.486
+Zeta Tijuana,407479,2024-10-08,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.415
+Zeta Tijuana,408662,2024-10-13,14,Jalisco,2,"T02: colonia, localizar, hombre, vida",0.874
+Zeta Tijuana,409323,2024-10-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,409326,2024-10-18,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.655
+Zeta Tijuana,409363,2024-10-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.436
+Zeta Tijuana,409387,2024-10-19,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.657
+Zeta Tijuana,409489,2024-10-20,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.982
+Zeta Tijuana,409506,2024-10-20,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,409613,2024-10-21,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.923
+Zeta Tijuana,409690,2024-10-22,05,Coahuila de Zaragoza,8,"T08: vida, país, tiempo, historia",0.252
+Zeta Tijuana,409708,2024-10-22,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.333
+Zeta Tijuana,409891,2024-10-22,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.596
+Zeta Tijuana,409905,2024-10-22,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.371
+Zeta Tijuana,409929,2024-10-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.937
+Zeta Tijuana,411616,2024-11-02,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.611
+Zeta Tijuana,411794,2024-11-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.987
+Zeta Tijuana,411799,2024-11-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,411952,2024-11-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.658
+Zeta Tijuana,412473,2024-11-08,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.613
+Zeta Tijuana,412624,2024-11-09,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.529
+Zeta Tijuana,412758,2024-11-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.682
+Zeta Tijuana,412928,2024-11-12,12,Guerrero,4,"T04: grupo, criminal, policía, seguridad",0.544
+Zeta Tijuana,413524,2024-11-19,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.443
+Zeta Tijuana,414420,2024-11-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.923
+Zeta Tijuana,414491,2024-11-23,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.654
+Zeta Tijuana,415268,2024-12-03,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.455
+Zeta Tijuana,415278,2024-12-02,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.39
+Zeta Tijuana,415363,2024-11-29,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.236
+Zeta Tijuana,415998,2024-12-02,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.559
+Zeta Tijuana,416109,2024-12-03,03,Baja California Sur,3,"T03: gobierno, registro, dato, cifra",0.334
+Zeta Tijuana,416208,2024-12-03,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.611
+Zeta Tijuana,416229,2024-12-03,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.942
+Zeta Tijuana,416816,2024-12-06,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.748
+Zeta Tijuana,417935,2024-12-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.721
+Zeta Tijuana,418306,2024-12-09,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.574
+Zeta Tijuana,419589,2024-12-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.676
+Zeta Tijuana,419873,2024-12-15,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.622
+Zeta Tijuana,420545,2024-12-24,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.661
+Zeta Tijuana,420649,2024-12-21,17,Morelos,3,"T03: gobierno, registro, dato, cifra",0.816
+Zeta Tijuana,421403,2024-12-30,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.757
+Zeta Tijuana,421477,2024-12-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.994
+Zeta Tijuana,421586,2024-12-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.986
+Zeta Tijuana,421652,2024-12-29,07,Chiapas,5,"T05: forense, identificación, clandestina, identificar",0.287
+Zeta Tijuana,421753,2025-01-03,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.735
+Zeta Tijuana,421914,2025-01-01,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.559
+Zeta Tijuana,422009,2025-01-02,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.523
+Zeta Tijuana,422104,2025-01-06,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.418
+Zeta Tijuana,422224,2025-01-03,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.562
+Zeta Tijuana,422342,2025-01-06,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.58
+Zeta Tijuana,422457,2025-01-06,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.554
+Zeta Tijuana,422534,2025-01-06,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.47
+Zeta Tijuana,422626,2025-01-07,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.683
+Zeta Tijuana,423089,2025-01-11,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,423349,2025-01-13,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.564
+Zeta Tijuana,424128,2025-01-18,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.845
+Zeta Tijuana,425203,2025-01-28,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.575
+Zeta Tijuana,425787,2025-01-31,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.381
+Zeta Tijuana,425876,2025-02-05,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.693
+Zeta Tijuana,425886,2025-02-03,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.831
+Zeta Tijuana,426582,2025-02-08,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.497
+Zeta Tijuana,426717,2025-02-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.736
+Zeta Tijuana,426798,2025-02-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.779
+Zeta Tijuana,426994,2025-02-11,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.521
+Zeta Tijuana,427458,2025-02-19,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.709
+Zeta Tijuana,427469,2025-02-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.509
+Zeta Tijuana,427537,2025-02-18,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.261
+Zeta Tijuana,427634,2025-02-14,02,Baja California,1,"T01: periodista, medio, saber, llegar",0.714
+Zeta Tijuana,427992,2025-02-19,14,Jalisco,2,"T02: colonia, localizar, hombre, vida",0.491
+Zeta Tijuana,428094,2025-02-24,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.713
+Zeta Tijuana,428812,2025-02-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.516
+Zeta Tijuana,428934,2025-02-26,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.471
+Zeta Tijuana,428946,2025-02-26,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.752
+Zeta Tijuana,429267,2025-03-03,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.37
+Zeta Tijuana,429456,2025-03-01,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.682
+Zeta Tijuana,429486,2025-03-03,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.833
+Zeta Tijuana,429936,2025-03-05,21,Puebla,2,"T02: colonia, localizar, hombre, vida",0.706
+Zeta Tijuana,430193,2025-03-07,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.594
+Zeta Tijuana,430355,2025-03-08,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.744
+Zeta Tijuana,430721,2025-03-11,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.479
+Zeta Tijuana,430989,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.677
+Zeta Tijuana,431015,2025-03-17,02,Baja California,8,"T08: vida, país, tiempo, historia",0.384
+Zeta Tijuana,431034,2025-03-18,02,Baja California,8,"T08: vida, país, tiempo, historia",0.957
+Zeta Tijuana,431220,2025-03-14,02,Baja California,7,"T07: rancho, prenda, exterminio, sitio",0.294
+Zeta Tijuana,431289,2025-03-19,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.441
+Zeta Tijuana,431313,2025-03-17,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.393
+Zeta Tijuana,431435,2025-03-14,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.365
+Zeta Tijuana,431512,2025-03-16,02,Baja California,7,"T07: rancho, prenda, exterminio, sitio",0.672
+Zeta Tijuana,431575,2025-03-17,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.812
+Zeta Tijuana,431590,2025-03-17,05,Coahuila de Zaragoza,2,"T02: colonia, localizar, hombre, vida",0.611
+Zeta Tijuana,431617,2025-03-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.9
+Zeta Tijuana,431779,2025-03-19,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.697
+Zeta Tijuana,431839,2025-03-24,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.483
+Zeta Tijuana,431938,2025-03-20,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.609
+Zeta Tijuana,432013,2025-03-22,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.622
+Zeta Tijuana,432118,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.503
+Zeta Tijuana,432151,2025-03-24,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.698
+Zeta Tijuana,432182,2025-03-20,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.469
+Zeta Tijuana,432222,2025-03-21,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.733
+Zeta Tijuana,432263,2025-03-21,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.986
+Zeta Tijuana,432270,2025-03-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.287
+Zeta Tijuana,432288,2025-03-21,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.513
+Zeta Tijuana,432309,2025-03-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.579
+Zeta Tijuana,432373,2025-03-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.994
+Zeta Tijuana,432426,2025-03-25,03,Baja California Sur,7,"T07: rancho, prenda, exterminio, sitio",0.397
+Zeta Tijuana,432468,2025-03-24,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.427
+Zeta Tijuana,432481,2025-03-24,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.534
+Zeta Tijuana,432553,2025-03-24,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.418
+Zeta Tijuana,432579,2025-03-25,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.721
+Zeta Tijuana,432590,2025-03-25,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.865
+Zeta Tijuana,432630,2025-03-25,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.703
+Zeta Tijuana,432638,2025-03-25,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.85
+Zeta Tijuana,432938,2025-03-27,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.921
+Zeta Tijuana,432973,2025-03-28,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.512
+Zeta Tijuana,433087,2025-03-31,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.467
+Zeta Tijuana,433230,2025-03-28,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.559
+Zeta Tijuana,433728,2025-04-07,31,Yucatán,8,"T08: vida, país, tiempo, historia",0.592
+Zeta Tijuana,434073,2025-04-08,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.358
+Zeta Tijuana,434222,2025-04-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.808
+Zeta Tijuana,434415,2025-04-08,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.595
+Zeta Tijuana,434857,2025-04-14,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.7
+Zeta Tijuana,434911,2025-04-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.474
+Zeta Tijuana,435046,2025-04-12,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.988
+Zeta Tijuana,435163,2025-04-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.591
+Zeta Tijuana,435200,2025-10-14,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.487
+Zeta Tijuana,435217,2025-04-15,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.431
+Zeta Tijuana,435293,2025-04-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,435554,2025-04-15,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.512
+Zeta Tijuana,435662,2025-04-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.539
+Zeta Tijuana,435746,2025-04-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.99
+Zeta Tijuana,436342,2025-04-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.99
+Zeta Tijuana,436916,2025-04-25,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.297
+Zeta Tijuana,436940,2025-04-25,02,Baja California,8,"T08: vida, país, tiempo, historia",0.29
+Zeta Tijuana,436945,2025-04-28,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.404
+Zeta Tijuana,437207,2025-04-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.613
+Zeta Tijuana,437289,2025-04-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.856
+Zeta Tijuana,437315,2025-04-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.683
+Zeta Tijuana,437803,2025-05-01,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.69
+Zeta Tijuana,437804,2025-04-29,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.516
+Zeta Tijuana,437994,2025-04-30,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.322
+Zeta Tijuana,438393,2025-05-01,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,438434,2025-05-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.397
+Zeta Tijuana,438447,2025-05-05,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.385
+Zeta Tijuana,438484,2025-05-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.366
+Zeta Tijuana,438496,2025-05-01,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.649
+Zeta Tijuana,438506,2025-05-05,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.46
+Zeta Tijuana,438632,2025-05-02,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.428
+Zeta Tijuana,438647,2025-05-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.887
+Zeta Tijuana,438668,2025-05-02,02,Baja California,1,"T01: periodista, medio, saber, llegar",0.305
+Zeta Tijuana,438741,2025-05-03,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.929
+Zeta Tijuana,438787,2025-05-03,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.509
+Zeta Tijuana,439205,2025-05-07,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.703
+Zeta Tijuana,439510,2025-05-12,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.295
+Zeta Tijuana,440028,2025-05-12,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.626
+Zeta Tijuana,440194,2025-05-13,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.857
+Zeta Tijuana,440669,2025-05-19,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.657
+Zeta Tijuana,440819,2025-05-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.652
+Zeta Tijuana,440898,2025-05-17,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.355
+Zeta Tijuana,441482,2025-05-21,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.379
+Zeta Tijuana,441684,2025-05-23,02,Baja California,1,"T01: periodista, medio, saber, llegar",0.342
+Zeta Tijuana,441720,2025-05-26,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.378
+Zeta Tijuana,441848,2025-05-23,02,Baja California,1,"T01: periodista, medio, saber, llegar",0.523
+Zeta Tijuana,441903,2025-05-23,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.666
+Zeta Tijuana,441946,2025-05-23,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.788
+Zeta Tijuana,441987,2025-05-24,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.744
+Zeta Tijuana,442142,2025-05-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.942
+Zeta Tijuana,442252,2025-05-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.988
+Zeta Tijuana,442297,2025-05-23,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.398
+Zeta Tijuana,442835,2025-06-02,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.744
+Zeta Tijuana,443035,2025-05-30,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.567
+Zeta Tijuana,443108,2025-05-30,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.555
+Zeta Tijuana,443418,2025-06-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.886
+Zeta Tijuana,443507,2025-06-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.791
+Zeta Tijuana,443530,2025-06-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.928
+Zeta Tijuana,443632,2025-06-04,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.992
+Zeta Tijuana,443983,2025-06-09,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.616
+Zeta Tijuana,444109,2025-06-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.597
+Zeta Tijuana,444242,2025-06-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.601
+Zeta Tijuana,444533,2025-06-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.61
+Zeta Tijuana,444536,2025-06-10,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.291
+Zeta Tijuana,445617,2025-06-16,02,Baja California,8,"T08: vida, país, tiempo, historia",0.424
+Zeta Tijuana,445841,2025-06-18,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.43
+Zeta Tijuana,445857,2025-06-13,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.463
+Zeta Tijuana,445890,2025-06-16,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.517
+Zeta Tijuana,446376,2025-06-15,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.644
+Zeta Tijuana,446632,2025-06-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.566
+Zeta Tijuana,447180,2025-06-23,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.764
+Zeta Tijuana,447347,2025-06-23,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.426
+Zeta Tijuana,448504,2025-06-30,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.399
+Zeta Tijuana,448822,2025-06-29,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.548
+Zeta Tijuana,448933,2025-06-30,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.603
+Zeta Tijuana,449227,2025-07-02,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.393
+Zeta Tijuana,449492,2025-07-07,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.382
+Zeta Tijuana,450706,2025-07-13,30,Veracruz de Ignacio de la Llave,2,"T02: colonia, localizar, hombre, vida",0.471
+Zeta Tijuana,451369,2025-07-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.986
+Zeta Tijuana,451580,2025-07-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.771
+Zeta Tijuana,451985,2025-07-22,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.354
+Zeta Tijuana,452195,2025-07-23,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.795
+Zeta Tijuana,452363,2025-07-24,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.737
+Zeta Tijuana,453473,2025-08-04,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.563
+Zeta Tijuana,453496,2025-07-31,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.803
+Zeta Tijuana,454542,2025-08-09,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,454545,2025-08-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.819
+Zeta Tijuana,454848,2025-08-11,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.597
+Zeta Tijuana,455605,2025-08-16,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.486
+Zeta Tijuana,455868,2025-08-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.874
+Zeta Tijuana,458202,2025-09-04,02,Baja California,8,"T08: vida, país, tiempo, historia",0.897
+Zeta Tijuana,458353,2025-09-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.816
+Zeta Tijuana,458456,2025-09-06,26,Sonora,12,"T12: familia, familiar, gobierno, realizar",0.327
+Zeta Tijuana,458543,2025-09-07,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.991
+Zeta Tijuana,458829,2025-09-09,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.794
+Zeta Tijuana,459138,2025-09-11,30,Veracruz de Ignacio de la Llave,12,"T12: familia, familiar, gobierno, realizar",0.604
+Zeta Tijuana,459314,2025-09-15,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.472
+Zeta Tijuana,459407,2025-09-12,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.854
+Zeta Tijuana,459529,2025-09-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,459531,2025-09-13,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.559
+Zeta Tijuana,459656,2025-09-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.909
+Zeta Tijuana,459793,2025-09-16,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.445
+Zeta Tijuana,460202,2025-09-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.994
+Zeta Tijuana,460331,2025-09-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.782
+Zeta Tijuana,460400,2025-09-19,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,460770,2025-09-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,460811,2025-09-23,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.445
+Zeta Tijuana,461301,2025-09-30,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.586
+Zeta Tijuana,461419,2025-09-29,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.478
+Zeta Tijuana,461798,2025-09-30,26,Sonora,4,"T04: grupo, criminal, policía, seguridad",0.418
+Zeta Tijuana,461867,2025-09-30,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.838
+Zeta Tijuana,462147,2025-10-06,09,Ciudad de México,7,"T07: rancho, prenda, exterminio, sitio",0.569
+Zeta Tijuana,462637,2025-10-06,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.398
+Zeta Tijuana,462645,2025-10-06,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.568
+Zeta Tijuana,462656,2025-10-06,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.453
+Zeta Tijuana,462769,2025-10-07,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.487
+Zeta Tijuana,463163,2025-10-08,08,Chihuahua,8,"T08: vida, país, tiempo, historia",0.835
+Zeta Tijuana,463203,2025-10-09,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.842
+Zeta Tijuana,463326,2025-10-10,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.201
+Zeta Tijuana,463431,2025-10-13,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.419
+Zeta Tijuana,463736,2025-10-12,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.575
+Zeta Tijuana,464175,2025-10-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.809
+Zeta Tijuana,465540,2025-10-23,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.944
+Zeta Tijuana,465684,2025-10-24,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.47
+Zeta Tijuana,465975,2025-10-25,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.734
+Zeta Tijuana,465991,2025-10-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,466192,2025-10-28,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.586
+Zeta Tijuana,466592,2025-10-30,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.964
+Zeta Tijuana,466996,2025-11-01,31,Yucatán,2,"T02: colonia, localizar, hombre, vida",0.976
+Zeta Tijuana,467281,2025-11-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.553
+Zeta Tijuana,467410,2025-11-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.822
+Zeta Tijuana,470595,2025-11-25,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.517
+Zeta Tijuana,470762,2025-11-28,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.303
+Zeta Tijuana,472060,2025-12-04,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.911
+Zeta Tijuana,472250,2025-12-08,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.344
+Zeta Tijuana,472426,2025-12-06,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.601
+Zeta Tijuana,472702,2025-12-09,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.369
+Zeta Tijuana,473518,2025-12-14,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.623
+Zeta Tijuana,474524,2025-12-22,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.571
+Zeta Tijuana,475372,2025-12-29,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,475545,2025-12-30,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.483
+Zeta Tijuana,475795,2025-12-31,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.997
+Zeta Tijuana,475809,2026-01-08,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.553
+Zeta Tijuana,475898,2026-01-05,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.447
+Zeta Tijuana,476361,2026-01-06,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.725
+Zeta Tijuana,476372,2026-01-06,03,Baja California Sur,3,"T03: gobierno, registro, dato, cifra",0.333
+Zeta Tijuana,476688,2026-01-09,25,Sinaloa,8,"T08: vida, país, tiempo, historia",0.266
+Zeta Tijuana,477065,2026-01-12,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.549
+Zeta Tijuana,477230,2026-01-12,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.782
+Zeta Tijuana,477523,2026-01-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.963
+Zeta Tijuana,477560,2026-01-14,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.8
+Zeta Tijuana,477919,2026-01-16,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.786
+Zeta Tijuana,478111,2026-01-21,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.553
+Zeta Tijuana,478159,2026-01-19,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.641
+Zeta Tijuana,478277,2026-01-20,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.424
+Zeta Tijuana,478424,2026-01-21,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.708
+Zeta Tijuana,478487,2026-01-21,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.898
+Zeta Tijuana,478799,2026-01-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,478933,2026-01-24,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.795
+Zeta Tijuana,479160,2026-01-26,11,Guanajuato,4,"T04: grupo, criminal, policía, seguridad",0.598
+Zeta Tijuana,479283,2026-01-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.626
+Zeta Tijuana,479306,2026-01-28,11,Guanajuato,4,"T04: grupo, criminal, policía, seguridad",0.538
+Zeta Tijuana,479951,2026-02-03,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.453
+Zeta Tijuana,480404,2026-02-05,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.792
+Zeta Tijuana,480802,2026-02-06,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.428
+Zeta Tijuana,480825,2026-02-06,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.313
+Zeta Tijuana,480920,2026-02-07,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.387
+Zeta Tijuana,481084,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.637
+Zeta Tijuana,481204,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.655
+Zeta Tijuana,481275,2026-02-10,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.312
+Zeta Tijuana,481317,2026-02-10,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.649
+Zeta Tijuana,481738,2026-02-11,26,Sonora,6,"T06: minero, zona, agua, trabajador",0.717
+Zeta Tijuana,481865,2026-02-16,02,Baja California,8,"T08: vida, país, tiempo, historia",0.295
+Zeta Tijuana,481924,2026-02-12,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.583
+Zeta Tijuana,482020,2026-02-16,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.714
+Zeta Tijuana,482208,2026-02-14,32,Zacatecas,6,"T06: minero, zona, agua, trabajador",0.647
+Zeta Tijuana,482503,2026-02-17,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.322
+Zeta Tijuana,482627,2026-02-17,05,Coahuila de Zaragoza,10,"T10: forzado, violencia, derecho, informe",0.419
+Zeta Tijuana,483589,2026-02-23,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.381
+Zeta Tijuana,484542,2026-02-27,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.425
+Zeta Tijuana,484628,2026-02-27,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.47
+Zeta Tijuana,485466,2026-03-05,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.521
+Zeta Tijuana,485569,2026-03-09,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.407
+Zeta Tijuana,485580,2026-03-09,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.669
+Zeta Tijuana,486020,2026-03-08,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.485
+Zeta Tijuana,486085,2026-03-09,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.904
+Zeta Tijuana,486147,2026-03-10,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.602
+Zeta Tijuana,486167,2026-03-10,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.322
+Zeta Tijuana,486793,2026-03-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.423
+Zeta Tijuana,487149,2026-03-17,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.624
+Zeta Tijuana,487156,2026-03-17,03,Baja California Sur,3,"T03: gobierno, registro, dato, cifra",0.549
+Zeta Tijuana,487439,2026-03-18,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.572
+Zeta Tijuana,487599,2026-03-18,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.42
+Zeta Tijuana,488107,2026-03-23,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.714
+Zeta Tijuana,488256,2026-03-24,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.563
+Zeta Tijuana,489136,2026-04-03,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.367
+Zeta Tijuana,489196,2026-03-30,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.51
+Zeta Tijuana,489367,2026-03-31,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.422
+Zeta Tijuana,489519,2026-04-03,26,Sonora,11,"T11: hijo, buscar, madre, familia",0.688
+Zeta Tijuana,489579,2026-03-31,26,Sonora,5,"T05: forense, identificación, clandestina, identificar",0.465
+Zeta Tijuana,489837,2026-04-02,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.51
+Zeta Tijuana,490064,2026-04-03,11,Guanajuato,6,"T06: minero, zona, agua, trabajador",0.376
+Zeta Tijuana,490307,2026-04-05,03,Baja California Sur,5,"T05: forense, identificación, clandestina, identificar",0.526
+Zeta Tijuana,490756,2026-04-06,05,Coahuila de Zaragoza,10,"T10: forzado, violencia, derecho, informe",0.503
+Zeta Tijuana,490780,2026-04-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,491144,2026-04-13,02,Baja California,8,"T08: vida, país, tiempo, historia",0.425
+Zeta Tijuana,492041,2026-04-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.496
+Zeta Tijuana,492180,2026-04-14,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.39
+Zeta Tijuana,492326,2026-04-14,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.984
+Zeta Tijuana,493234,2026-04-20,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.447
+Zeta Tijuana,493426,2026-04-21,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.618
+Zeta Tijuana,493456,2026-04-20,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.996
+Zeta Tijuana,493632,2026-04-21,20,Oaxaca,12,"T12: familia, familiar, gobierno, realizar",0.447
+Zeta Tijuana,493750,2026-04-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.543
+Zeta Tijuana,494166,2026-04-27,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.492
+Zeta Tijuana,494394,2026-04-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.549
+Zeta Tijuana,494616,2026-04-27,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.613
+Zeta Tijuana,495270,2026-05-04,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.454
+Zeta Tijuana,495329,2026-05-01,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.393
+Zeta Tijuana,496105,2026-05-05,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.441
+Zeta Tijuana,498610,2026-05-18,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.801
+Zeta Tijuana,499759,2026-05-25,16,Michoacán de Ocampo,4,"T04: grupo, criminal, policía, seguridad",0.281
+Zeta Tijuana,499881,2026-05-26,03,Baja California Sur,3,"T03: gobierno, registro, dato, cifra",0.306
+Zeta Tijuana,501580,2026-06-02,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.318
+Zeta Tijuana,501967,2026-06-04,12,Guerrero,2,"T02: colonia, localizar, hombre, vida",0.81
+Zeta Tijuana,504040,2026-06-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.514
+Zeta Tijuana,504498,2026-06-12,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.658
+Zeta Tijuana,504793,2026-06-15,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.457
+Zeta Tijuana,505271,2026-06-16,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.679
+Zeta Tijuana,505451,2026-06-17,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.751
+Zeta Tijuana,506458,2026-06-22,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.384
+Zeta Tijuana,506714,2026-06-23,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.336
+Zeta Tijuana,508055,2026-06-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.623
+Zeta Tijuana,508283,2026-06-30,30,Veracruz de Ignacio de la Llave,12,"T12: familia, familiar, gobierno, realizar",0.354
+Zeta Tijuana,508322,2026-06-30,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.945
+Zeta Tijuana,508712,2026-07-03,02,Baja California,8,"T08: vida, país, tiempo, historia",0.823
+Zeta Tijuana,508898,2026-07-03,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.536
+Zeta Tijuana,509130,2026-07-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.481
+Zeta Tijuana,509191,2026-07-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.521
+Zeta Tijuana,509389,2026-07-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.994
+Zeta Tijuana,509799,2026-07-08,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.76
+Zeta Tijuana,510083,2026-07-13,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.585
+Zeta Tijuana,510580,2026-07-13,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.54
+Zeta Tijuana,510601,2026-07-13,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.406
+Zeta Tijuana,511817,2026-07-18,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.856
+Zeta Tijuana,512230,2026-07-21,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.259
+Zeta Tijuana,512659,2026-07-22,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.776
+Zeta Tijuana,513446,2026-07-28,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.478
+Zeta Tijuana,513977,2026-07-29,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.991
+Zeta Tijuana,514368,2026-07-30,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.995
+Zeta Tijuana,514433,2026-07-31,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.741
+Zeta Tijuana,514950,2026-08-04,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.332
+Zeta Tijuana,515113,2026-08-03,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.993
+Zeta Tijuana,515478,2026-08-05,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.56
+Zeta Tijuana,515614,2026-08-06,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.676
+Zeta Tijuana,516082,2026-08-09,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.432
+Zeta Tijuana,516491,2026-08-11,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.985
+Zeta Tijuana,517485,2026-08-17,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.779
+Zeta Tijuana,517506,2026-08-18,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.782
+Zeta Tijuana,518682,2026-08-22,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.642
+Zeta Tijuana,518691,2026-08-22,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.334
+Zeta Tijuana,518695,2026-08-22,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.684
+Zeta Tijuana,518726,2026-08-22,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.271
+Zeta Tijuana,519236,2026-08-25,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.988
+Zeta Tijuana,519892,2026-08-28,25,Sinaloa,4,"T04: grupo, criminal, policía, seguridad",0.426
+Zeta Tijuana,520606,2026-09-01,03,Baja California Sur,4,"T04: grupo, criminal, policía, seguridad",0.402
+Zeta Tijuana,522020,2026-09-06,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.495
+Zeta Tijuana,522029,2026-09-06,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.587
+Zeta Tijuana,522336,2026-09-08,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.438
+Zeta Tijuana,522357,2026-09-08,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.648
+Zeta Tijuana,522818,2026-09-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.406
+Zeta Tijuana,522933,2026-09-10,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.989
+Zeta Tijuana,523489,2026-09-17,02,Baja California,3,"T03: gobierno, registro, dato, cifra",0.77
+Zeta Tijuana,523581,2026-09-15,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.291
+Zeta Tijuana,524374,2026-09-23,11,Guanajuato,4,"T04: grupo, criminal, policía, seguridad",0.402
+Zeta Tijuana,524425,2026-09-21,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.476
+Zeta Tijuana,524435,2026-09-24,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.309
+Zeta Tijuana,524564,2026-09-18,06,Colima,8,"T08: vida, país, tiempo, historia",0.532
+Zeta Tijuana,524830,2026-09-22,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.455
+Zeta Tijuana,524841,2026-09-22,03,Baja California Sur,11,"T11: hijo, buscar, madre, familia",0.442
+Zeta Tijuana,525698,2026-09-24,16,Michoacán de Ocampo,5,"T05: forense, identificación, clandestina, identificar",0.336
+Zeta Tijuana,526210,2026-09-28,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.543
+Zeta Tijuana,526503,2026-09-29,03,Baja California Sur,12,"T12: familia, familiar, gobierno, realizar",0.411
+Zeta Tijuana,526712,2026-09-29,02,Baja California,12,"T12: familia, familiar, gobierno, realizar",0.4
+Zeta Tijuana,527407,2026-10-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.853
+Zeta Tijuana,528344,2026-10-07,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.632
+Zeta Tijuana,528519,2026-10-08,18,Nayarit,12,"T12: familia, familiar, gobierno, realizar",0.591
+Zeta Tijuana,528670,2026-10-12,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.74
+Zeta Tijuana,528733,2026-10-12,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.427
+Zeta Tijuana,528938,2026-10-10,03,Baja California Sur,2,"T02: colonia, localizar, hombre, vida",0.847
+Zeta Tijuana,529486,2026-10-13,01,Aguascalientes,11,"T11: hijo, buscar, madre, familia",0.456
+Zeta Tijuana,531231,2026-10-19,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.991
+Zeta Tijuana,533243,2026-10-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.652
+Zeta Tijuana,533303,2026-10-26,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.811
+Zeta Tijuana,533370,2026-10-27,25,Sinaloa,2,"T02: colonia, localizar, hombre, vida",0.421
+Zeta Tijuana,534139,2026-10-29,30,Veracruz de Ignacio de la Llave,6,"T06: minero, zona, agua, trabajador",0.552
+Zeta Tijuana,534389,2026-11-02,02,Baja California,2,"T02: colonia, localizar, hombre, vida",0.467
+Zeta Tijuana,534890,2026-10-31,02,Baja California,4,"T04: grupo, criminal, policía, seguridad",0.564
+Zeta Tijuana,535262,2026-11-02,02,Baja California,5,"T05: forense, identificación, clandestina, identificar",0.531
+Zona Docs,126113,2024-01-07,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.733
+Zona Docs,126121,2024-01-07,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.253
+Zona Docs,126212,2024-01-09,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.638
+Zona Docs,126258,2024-01-10,30,Veracruz de Ignacio de la Llave,1,"T01: periodista, medio, saber, llegar",1
+Zona Docs,126459,2024-01-17,06,Colima,12,"T12: familia, familiar, gobierno, realizar",0.374
+Zona Docs,126816,2024-01-29,12,Guerrero,10,"T10: forzado, violencia, derecho, informe",0.579
+Zona Docs,126858,2024-01-30,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.37
+Zona Docs,126872,2024-01-31,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.465
+Zona Docs,126998,2024-02-07,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.33
+Zona Docs,127075,2024-02-08,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.392
+Zona Docs,127091,2024-02-11,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.435
+Zona Docs,127232,2024-02-14,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.735
+Zona Docs,127314,2024-02-19,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.563
+Zona Docs,127316,2024-02-20,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.617
+Zona Docs,127610,2024-02-29,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.186
+Zona Docs,127919,2024-03-07,30,Veracruz de Ignacio de la Llave,9,"T09: normalista, estudiante, informe, militar",0.969
+Zona Docs,128881,2024-04-08,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.783
+Zona Docs,128993,2024-04-11,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.446
+Zona Docs,129187,2024-04-18,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.518
+Zona Docs,129226,2024-04-18,12,Guerrero,3,"T03: gobierno, registro, dato, cifra",0.422
+Zona Docs,129234,2024-04-21,14,Jalisco,9,"T09: normalista, estudiante, informe, militar",0.557
+Zona Docs,129453,2024-04-25,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.653
+Zona Docs,129483,2024-04-28,22,Querétaro,11,"T11: hijo, buscar, madre, familia",0.473
+Zona Docs,129783,2024-05-08,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.57
+Zona Docs,129884,2024-05-10,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.772
+Zona Docs,130311,2024-05-29,28,Tamaulipas,10,"T10: forzado, violencia, derecho, informe",0.334
+Zona Docs,130485,2024-05-30,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.717
+Zona Docs,130624,2024-06-03,11,Guanajuato,9,"T09: normalista, estudiante, informe, militar",0.422
+Zona Docs,130984,2024-06-12,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.492
+Zona Docs,131025,2024-06-13,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.56
+Zona Docs,131131,2024-06-17,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.531
+Zona Docs,131207,2024-06-19,11,Guanajuato,4,"T04: grupo, criminal, policía, seguridad",0.281
+Zona Docs,131258,2024-06-23,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.6
+Zona Docs,131422,2024-07-04,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",0.639
+Zona Docs,131854,2024-07-10,25,Sinaloa,5,"T05: forense, identificación, clandestina, identificar",0.705
+Zona Docs,132045,2024-08-04,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.563
+Zona Docs,132238,2024-08-07,05,Coahuila de Zaragoza,8,"T08: vida, país, tiempo, historia",0.67
+Zona Docs,132340,2024-08-12,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.385
+Zona Docs,132399,2024-08-13,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.371
+Zona Docs,132446,2024-08-18,14,Jalisco,6,"T06: minero, zona, agua, trabajador",0.479
+Zona Docs,132600,2024-08-18,25,Sinaloa,10,"T10: forzado, violencia, derecho, informe",1
+Zona Docs,132703,2024-08-22,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.627
+Zona Docs,132961,2024-08-28,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.683
+Zona Docs,132963,2024-08-28,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.296
+Zona Docs,132969,2024-08-29,28,Tamaulipas,11,"T11: hijo, buscar, madre, familia",0.684
+Zona Docs,133003,2024-08-31,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.319
+Zona Docs,133139,2024-09-03,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+Zona Docs,133159,2024-09-04,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.576
+Zona Docs,133702,2024-09-22,23,Quintana Roo,5,"T05: forense, identificación, clandestina, identificar",0.624
+Zona Docs,133775,2024-09-24,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.962
+Zona Docs,133819,2024-09-24,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.746
+Zona Docs,133879,2024-09-26,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.999
+Zona Docs,134042,2024-10-01,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.398
+Zona Docs,134316,2024-10-06,07,Chiapas,10,"T10: forzado, violencia, derecho, informe",1
+Zona Docs,134451,2024-10-10,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.502
+Zona Docs,134596,2024-10-16,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.406
+Zona Docs,134881,2024-10-24,15,México,9,"T09: normalista, estudiante, informe, militar",0.401
+Zona Docs,134887,2024-10-24,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.589
+Zona Docs,134904,2024-10-24,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.41
+Zona Docs,134927,2024-10-25,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.556
+Zona Docs,135271,2024-11-03,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.616
+Zona Docs,135434,2024-11-10,06,Colima,10,"T10: forzado, violencia, derecho, informe",0.361
+Zona Docs,135477,2024-11-07,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.289
+Zona Docs,135656,2024-11-18,11,Guanajuato,5,"T05: forense, identificación, clandestina, identificar",0.462
+Zona Docs,135782,2024-11-21,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.693
+Zona Docs,136277,2024-12-05,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.461
+Zona Docs,136280,2024-12-05,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.378
+Zona Docs,136409,2024-12-08,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.483
+Zona Docs,136679,2025-01-10,17,Morelos,5,"T05: forense, identificación, clandestina, identificar",0.352
+Zona Docs,136689,2025-01-12,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.616
+Zona Docs,136769,2025-01-14,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.355
+Zona Docs,136775,2025-01-14,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.929
+Zona Docs,137158,2025-01-29,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.617
+Zona Docs,137266,2025-02-09,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.766
+Zona Docs,137579,2025-02-18,20,Oaxaca,6,"T06: minero, zona, agua, trabajador",0.527
+Zona Docs,137792,2025-02-24,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.291
+Zona Docs,137975,2025-03-02,02,Baja California,11,"T11: hijo, buscar, madre, familia",0.409
+Zona Docs,138458,2025-03-11,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.689
+Zona Docs,138471,2025-03-12,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.879
+Zona Docs,138527,2025-03-12,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.392
+Zona Docs,138578,2025-03-14,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.513
+Zona Docs,138586,2025-03-14,28,Tamaulipas,11,"T11: hijo, buscar, madre, familia",0.427
+Zona Docs,138595,2025-03-15,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.361
+Zona Docs,138612,2025-03-16,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.269
+Zona Docs,138737,2025-03-18,14,Jalisco,9,"T09: normalista, estudiante, informe, militar",0.614
+Zona Docs,138745,2025-03-18,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.532
+Zona Docs,138757,2025-03-18,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.965
+Zona Docs,138774,2025-03-18,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.899
+Zona Docs,138835,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.641
+Zona Docs,138854,2025-03-20,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.685
+Zona Docs,138857,2025-03-20,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.491
+Zona Docs,138859,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.499
+Zona Docs,138867,2025-03-20,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.791
+Zona Docs,138888,2025-03-20,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.432
+Zona Docs,138939,2025-03-23,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.596
+Zona Docs,138950,2025-03-24,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.623
+Zona Docs,138961,2025-03-24,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.341
+Zona Docs,139042,2025-03-26,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.8
+Zona Docs,139044,2025-03-26,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.333
+Zona Docs,139113,2025-03-30,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.325
+Zona Docs,139155,2025-03-31,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.739
+Zona Docs,139229,2025-04-01,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.361
+Zona Docs,139258,2025-04-02,28,Tamaulipas,7,"T07: rancho, prenda, exterminio, sitio",0.386
+Zona Docs,139375,2025-04-06,11,Guanajuato,11,"T11: hijo, buscar, madre, familia",0.717
+Zona Docs,139508,2025-04-09,14,Jalisco,1,"T01: periodista, medio, saber, llegar",0.496
+Zona Docs,139551,2025-04-11,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.283
+Zona Docs,139731,2025-04-29,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.591
+Zona Docs,139751,2025-04-30,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.481
+Zona Docs,139834,2025-05-04,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.338
+Zona Docs,139906,2025-05-06,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.651
+Zona Docs,139909,2025-05-07,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.337
+Zona Docs,139929,2025-05-08,20,Oaxaca,11,"T11: hijo, buscar, madre, familia",0.67
+Zona Docs,139974,2025-05-09,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.342
+Zona Docs,140179,2025-05-14,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.549
+Zona Docs,140255,2025-05-18,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.73
+Zona Docs,140718,2025-05-29,02,Baja California,6,"T06: minero, zona, agua, trabajador",0.383
+Zona Docs,140779,2025-05-28,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.413
+Zona Docs,141270,2025-06-15,32,Zacatecas,5,"T05: forense, identificación, clandestina, identificar",0.719
+Zona Docs,141381,2025-06-19,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.479
+Zona Docs,142088,2025-07-02,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.702
+Zona Docs,142100,2025-07-02,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.528
+Zona Docs,142105,2025-07-02,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.599
+Zona Docs,142111,2025-07-02,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.543
+Zona Docs,142145,2025-07-05,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.44
+Zona Docs,142154,2025-07-05,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.871
+Zona Docs,142288,2025-07-08,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.317
+Zona Docs,142411,2025-07-13,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.509
+Zona Docs,142422,2025-07-16,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.564
+Zona Docs,142427,2025-07-16,11,Guanajuato,12,"T12: familia, familiar, gobierno, realizar",0.449
+Zona Docs,142490,2025-08-03,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.299
+Zona Docs,142601,2025-08-07,09,Ciudad de México,3,"T03: gobierno, registro, dato, cifra",0.84
+Zona Docs,142768,2025-08-13,08,Chihuahua,5,"T05: forense, identificación, clandestina, identificar",0.661
+Zona Docs,142990,2025-08-20,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.598
+Zona Docs,143088,2025-08-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.908
+Zona Docs,143118,2025-08-23,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.562
+Zona Docs,143244,2025-08-25,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.404
+Zona Docs,143267,2025-08-26,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.472
+Zona Docs,143346,2025-08-28,05,Coahuila de Zaragoza,12,"T12: familia, familiar, gobierno, realizar",0.65
+Zona Docs,143352,2025-08-28,05,Coahuila de Zaragoza,5,"T05: forense, identificación, clandestina, identificar",0.661
+Zona Docs,143358,2025-08-28,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.672
+Zona Docs,143401,2025-08-30,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.663
+Zona Docs,143529,2025-09-01,01,Aguascalientes,11,"T11: hijo, buscar, madre, familia",0.29
+Zona Docs,143553,2025-09-01,06,Colima,11,"T11: hijo, buscar, madre, familia",0.929
+Zona Docs,143646,2025-09-04,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.447
+Zona Docs,143697,2025-09-07,27,Tabasco,9,"T09: normalista, estudiante, informe, militar",0.68
+Zona Docs,143704,2025-09-04,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.693
+Zona Docs,144076,2025-09-16,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.754
+Zona Docs,144220,2025-09-21,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.777
+Zona Docs,144455,2025-09-25,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.546
+Zona Docs,144701,2025-10-02,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.589
+Zona Docs,144725,2025-10-01,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.424
+Zona Docs,144969,2025-10-08,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.838
+Zona Docs,145133,2025-10-12,25,Sinaloa,3,"T03: gobierno, registro, dato, cifra",0.425
+Zona Docs,145208,2025-10-14,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.443
+Zona Docs,145250,2025-10-16,20,Oaxaca,11,"T11: hijo, buscar, madre, familia",0.554
+Zona Docs,145389,2025-10-21,28,Tamaulipas,10,"T10: forzado, violencia, derecho, informe",0.251
+Zona Docs,145872,2025-11-04,12,Guerrero,9,"T09: normalista, estudiante, informe, militar",0.379
+Zona Docs,146172,2025-11-12,11,Guanajuato,8,"T08: vida, país, tiempo, historia",0.687
+Zona Docs,146190,2025-11-13,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.512
+Zona Docs,146244,2025-11-18,12,Guerrero,8,"T08: vida, país, tiempo, historia",0.431
+Zona Docs,146357,2025-11-19,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.678
+Zona Docs,146364,2025-11-19,20,Oaxaca,11,"T11: hijo, buscar, madre, familia",0.549
+Zona Docs,146386,2025-11-24,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.9
+Zona Docs,146412,2025-11-24,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.636
+Zona Docs,146616,2025-11-28,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.525
+Zona Docs,146624,2025-11-28,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.539
+Zona Docs,146650,2025-11-30,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.849
+Zona Docs,146812,2025-12-03,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.615
+Zona Docs,146864,2025-12-04,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.576
+Zona Docs,147106,2026-01-12,07,Chiapas,11,"T11: hijo, buscar, madre, familia",0.671
+Zona Docs,147129,2026-01-14,14,Jalisco,6,"T06: minero, zona, agua, trabajador",0.581
+Zona Docs,147772,2026-01-28,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.806
+Zona Docs,147834,2026-02-01,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.584
+Zona Docs,148028,2026-02-10,09,Ciudad de México,5,"T05: forense, identificación, clandestina, identificar",0.469
+Zona Docs,148189,2026-02-09,25,Sinaloa,6,"T06: minero, zona, agua, trabajador",0.883
+Zona Docs,148192,2026-02-10,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.889
+Zona Docs,148290,2026-02-15,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.505
+Zona Docs,148303,2026-02-16,08,Chihuahua,12,"T12: familia, familiar, gobierno, realizar",0.795
+Zona Docs,148393,2026-02-21,08,Chihuahua,6,"T06: minero, zona, agua, trabajador",0.405
+Zona Docs,148462,2026-02-17,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.722
+Zona Docs,148667,2026-02-23,14,Jalisco,4,"T04: grupo, criminal, policía, seguridad",0.526
+Zona Docs,148816,2026-03-17,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.569
+Zona Docs,148828,2026-03-01,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.787
+Zona Docs,148871,2026-02-27,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.322
+Zona Docs,148940,2026-03-03,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.982
+Zona Docs,148976,2026-03-04,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.916
+Zona Docs,149058,2026-03-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.603
+Zona Docs,149074,2026-03-06,14,Jalisco,7,"T07: rancho, prenda, exterminio, sitio",0.639
+Zona Docs,149091,2026-03-05,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.32
+Zona Docs,149741,2026-03-16,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.382
+Zona Docs,149746,2026-03-17,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.632
+Zona Docs,149777,2026-03-19,14,Jalisco,9,"T09: normalista, estudiante, informe, militar",0.619
+Zona Docs,149971,2026-03-25,21,Puebla,3,"T03: gobierno, registro, dato, cifra",0.473
+Zona Docs,150130,2026-04-12,14,Jalisco,5,"T05: forense, identificación, clandestina, identificar",0.499
+Zona Docs,150135,2026-04-13,09,Ciudad de México,12,"T12: familia, familiar, gobierno, realizar",0.478
+Zona Docs,150179,2026-04-13,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.585
+Zona Docs,150545,2026-04-28,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.475
+Zona Docs,150589,2026-04-27,08,Chihuahua,8,"T08: vida, país, tiempo, historia",0.875
+Zona Docs,150598,2026-04-28,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.396
+Zona Docs,150629,2026-04-29,25,Sinaloa,12,"T12: familia, familiar, gobierno, realizar",0.829
+Zona Docs,150720,2026-05-07,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.357
+Zona Docs,150889,2026-05-06,25,Sinaloa,11,"T11: hijo, buscar, madre, familia",0.736
+Zona Docs,151053,2026-05-10,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.998
+Zona Docs,151206,2026-05-11,06,Colima,11,"T11: hijo, buscar, madre, familia",0.848
+Zona Docs,151356,2026-05-17,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.38
+Zona Docs,151361,2026-05-19,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.641
+Zona Docs,151378,2026-05-19,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.757
+Zona Docs,151672,2026-05-28,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.546
+Zona Docs,151841,2026-06-01,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.744
+Zona Docs,152008,2026-06-03,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.512
+Zona Docs,152278,2026-06-10,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.794
+Zona Docs,152571,2026-06-16,14,Jalisco,10,"T10: forzado, violencia, derecho, informe",0.316
+Zona Docs,152653,2026-06-17,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.589
+Zona Docs,152708,2026-06-19,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.288
+Zona Docs,152810,2026-06-23,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.995
+Zona Docs,152929,2026-06-25,11,Guanajuato,10,"T10: forzado, violencia, derecho, informe",0.452
+Zona Docs,153002,2026-06-29,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.598
+Zona Docs,153359,2026-07-12,09,Ciudad de México,8,"T08: vida, país, tiempo, historia",0.394
+Zona Docs,153436,2026-07-14,09,Ciudad de México,11,"T11: hijo, buscar, madre, familia",0.411
+Zona Docs,153599,2026-08-10,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.687
+Zona Docs,153848,2026-08-18,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.309
+Zona Docs,153922,2026-08-23,11,Guanajuato,3,"T03: gobierno, registro, dato, cifra",0.821
+Zona Docs,153924,2026-08-23,06,Colima,10,"T10: forzado, violencia, derecho, informe",0.423
+Zona Docs,153932,2026-08-23,14,Jalisco,11,"T11: hijo, buscar, madre, familia",0.383
+Zona Docs,154231,2026-08-31,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.978
+Zona Docs,154322,2026-09-06,15,México,3,"T03: gobierno, registro, dato, cifra",0.581
+Zona Docs,154351,2026-09-08,05,Coahuila de Zaragoza,11,"T11: hijo, buscar, madre, familia",0.736
+Zona Docs,154360,2026-09-07,30,Veracruz de Ignacio de la Llave,11,"T11: hijo, buscar, madre, familia",0.455
+Zona Docs,154473,2026-09-10,09,Ciudad de México,6,"T06: minero, zona, agua, trabajador",0.815
+Zona Docs,154542,2026-09-13,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.728
+Zona Docs,154775,2026-09-22,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.336
+Zona Docs,154911,2026-09-27,06,Colima,9,"T09: normalista, estudiante, informe, militar",0.451
+Zona Docs,155043,2026-10-01,11,Guanajuato,1,"T01: periodista, medio, saber, llegar",0.706
+Zona Docs,155065,2026-10-01,26,Sonora,10,"T10: forzado, violencia, derecho, informe",0.317
+Zona Docs,155114,2026-10-04,16,Michoacán de Ocampo,3,"T03: gobierno, registro, dato, cifra",0.293
+Zona Docs,155133,2026-10-04,14,Jalisco,8,"T08: vida, país, tiempo, historia",0.433
+Zona Docs,155153,2026-10-04,14,Jalisco,1,"T01: periodista, medio, saber, llegar",0.898
+Zona Docs,156126,2026-10-27,14,Jalisco,12,"T12: familia, familiar, gobierno, realizar",0.462
+Zona Docs,156379,2026-11-02,14,Jalisco,3,"T03: gobierno, registro, dato, cifra",0.731

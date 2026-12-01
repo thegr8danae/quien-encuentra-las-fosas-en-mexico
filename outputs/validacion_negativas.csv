@@ -1,0 +1,13 @@
+texto_usado,modelo,textos,negativas_reales,marcadas,aciertos,recall,precision
+nota_completa,A,21,4,4,0,0,0
+nota_completa,B,21,4,0,0,0,NA
+nota_completa,D,21,4,5,2,0.5,0.4
+nota_completa,E,21,4,4,2,0.5,0.5
+mismo_hallazgo,A,123,31,14,8,0.26,0.57
+mismo_hallazgo,B,123,31,18,5,0.16,0.28
+mismo_hallazgo,D,123,31,15,12,0.39,0.8
+mismo_hallazgo,E,123,31,15,13,0.42,0.87
+x_mismo_hallazgo,A,294,53,2,1,0.02,0.5
+x_mismo_hallazgo,B,294,53,20,7,0.13,0.35
+x_mismo_hallazgo,D,294,53,15,8,0.15,0.53
+x_mismo_hallazgo,E,294,53,10,6,0.11,0.6

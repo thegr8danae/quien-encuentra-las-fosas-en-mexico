@@ -1,0 +1,6 @@
+metrica,promedio,error_estandar,pliegues,linea_base_siempre_si
+accuracy,0.757,0.035,5,0.786
+bal_accuracy,0.665,0.057,5,0.5
+roc_auc,0.757,0.035,5,0.5
+sensitivity,0.764,0.059,5,1
+specificity,0.567,0.152,5,0

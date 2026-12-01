@@ -1,0 +1,19 @@
+texto_usado,modelo,variable,notas,aciertos,exactitud
+nota_completa,regex 03,num_fosas,13,7,0.54
+nota_completa,regex 03,num_cuerpos,20,7,0.35
+nota_completa,regex 03,fecha_hallazgo (3 días o menos),21,9,0.43
+nota_completa,D,num_fosas,13,9,0.69
+nota_completa,D,num_cuerpos,20,9,0.45
+nota_completa,D,fecha_hallazgo (3 días o menos),21,10,0.48
+nota_completa,E,num_fosas,13,11,0.85
+nota_completa,E,num_cuerpos,20,10,0.5
+nota_completa,E,fecha_hallazgo (3 días o menos),21,10,0.48
+mismo_hallazgo,regex 03,num_fosas,77,17,0.22
+mismo_hallazgo,regex 03,num_cuerpos,83,19,0.23
+mismo_hallazgo,regex 03,fecha_hallazgo (3 días o menos),123,123,1
+mismo_hallazgo,D,num_fosas,77,26,0.34
+mismo_hallazgo,D,num_cuerpos,83,27,0.33
+mismo_hallazgo,D,fecha_hallazgo (3 días o menos),123,100,0.81
+mismo_hallazgo,E,num_fosas,77,26,0.34
+mismo_hallazgo,E,num_cuerpos,83,26,0.31
+mismo_hallazgo,E,fecha_hallazgo (3 días o menos),123,83,0.67

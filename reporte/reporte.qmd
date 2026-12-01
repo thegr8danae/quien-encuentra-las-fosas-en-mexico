@@ -1,0 +1,2056 @@
+---
+title: "¿Quién encuentra las fosas en México?"
+subtitle: "Hallazgos de fosas y restos humanos documentados en prensa, de 2024 a la fecha. Reto de Ciencia de Datos 2 con Global Fund for Women"
+author:
+  - "Danae Jiménez Ramírez (A01660996)"
+  - "Mauricio Sepulveda Soto (A01773731)"
+  - "Salvador Gutiérrez Solorio (A01662403)"
+  - "Oscar Verdugo Carranza (A01742141)"
+lang: es
+date: today
+date-format: long
+format:
+  html:
+    theme: [cosmo, estilos.scss]
+    embed-resources: true
+    title-block-banner: true
+    toc: true
+    toc-title: "En este reporte"
+    toc-depth: 3
+    df-print: kable
+    fig-align: center
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# Lee los resultados de 06 (panel y hallazgos), el contorno de los estados
+# (01c), la Plataforma por estado (01a), la validación (07) y el análisis de
+# texto (08).
+library(readr)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(sf)
+library(leaflet)
+library(ggplot2)
+library(plotly)      # gráficas interactivas con ggplotly(), como en la sesión 10
+library(classInt)    # cortes de clase (jenks) para los mapas de calor
+library(here)
+
+# Los hallazgos que solo vienen de X (fuente = "x") no los confirmó ningún
+# medio: van aparte, en la sección "Nueva fuente: X", y no entran a las cifras.
+hallazgos_todos <- read_csv(here("data", "final", "hallazgos_mapa.csv"),
+                            col_types = cols(cve_ent = col_character(), cve_mun = col_character()))
+hallazgos <- hallazgos_todos %>% filter(fuente != "x")
+solo_x    <- hallazgos_todos %>% filter(fuente == "x")
+
+# X va en las mismas gráficas como una serie aparte, siempre en aguamarina
+# (validado para daltonismo contra el azul de la muestra y contra el violeta y
+# el naranja de fiscalía y prensa). En el mapa, sus puntos van oscuros.
+color_x       <- "#1baf7a"
+color_muestra <- "#2a78d6"
+nombre_muestra <- "Muestra (base + 7 medios)"
+nombre_x       <- "Solo X (sin confirmar)"
+panel     <- read_csv(here("data", "final", "panel_mes_entidad.csv"),
+                      col_types = cols(cve_ent = col_character()))
+estados_geo <- read_sf(here("data", "raw", "inegi", "estados_inegi.geojson"))
+pcdf      <- read_csv(here("data", "processed", "pcdf_estatal_2024_2025.csv"),
+                      col_types = cols(cve_ent = col_character()))
+val_modelo  <- read_csv(here("outputs", "validacion_modelo.csv"), show_col_types = FALSE)
+val_estados <- read_csv(here("outputs", "validacion_estados.csv"), show_col_types = FALSE)
+topicos_nota <- read_csv(here("outputs", "texto_topicos_por_nota.csv"), show_col_types = FALSE)
+
+# Textos para leer las categorías
+nombres_quien <- c(colectivo = "Colectivo de familias", conjunto = "Colectivo con autoridad",
+                   autoridad = "Autoridad", ciudadano_denuncia = "Ciudadano o denuncia",
+                   no_especificado = "La nota no lo dice")
+nombres_respuesta <- c(acudio_proceso = "Acudió y procesó", acudio_con_retraso = "Acudió con retraso",
+                       no_acudio = "No acudió", colectivo_proceso_solo = "El colectivo procesó solo",
+                       amenazas_criminalizacion = "Amenazas o criminalización",
+                       minimizo_nego = "Minimizó o negó", no_especificado = "La nota no lo dice")
+nombres_sitio <- c(fosa_clandestina = "Fosa clandestina", crematorio_clandestino = "Crematorio clandestino",
+                   campo_exterminio = "Campo de exterminio", restos_superficie = "Restos en superficie",
+                   otro = "Otro")
+negativas <- c("no_acudio", "minimizo_nego", "colectivo_proceso_solo", "amenazas_criminalizacion")
+
+# Cifras clave
+n_total     <- nrow(hallazgos)
+n_base      <- sum(hallazgos$fuente == "base_reportajes")
+n_scraper   <- sum(hallazgos$fuente == "scraper")
+pct_colect  <- round(100 * mean(hallazgos$quien_encontro %in% c("colectivo", "conjunto")))
+pct_nodicho <- round(100 * mean(hallazgos$quien_encontro == "no_especificado"))
+pct_negat   <- round(100 * mean(hallazgos$respuesta_autoridad %in% negativas))
+ultimo      <- max(hallazgos$fecha_hallazgo)
+n_estados   <- n_distinct(hallazgos$cve_ent)
+n_notas     <- nrow(topicos_nota)
+
+# Colores de "quién lo encontró". Se validaron para daltonismo EN ESTE ORDEN
+# (naranja, aqua, violeta, gris): así quedan en las barras apiladas y en las
+# leyendas. El gris es a propósito: "la nota no lo dice" es un dato faltante.
+colores_quien <- c("Colectivo (solo o con autoridad)" = "#eb6834",
+                   "Ciudadano o denuncia"             = "#1baf7a",
+                   "Autoridad"                        = "#6250d6",
+                   "La nota no lo dice"               = "#9a9893")
+
+# Recibe el vector quien_encontro y regresa el grupo de colores_quien.
+grupo_quien <- function(x) {
+  case_when(x %in% c("colectivo", "conjunto") ~ "Colectivo (solo o con autoridad)",
+            x == "autoridad"                  ~ "Autoridad",
+            x == "ciudadano_denuncia"         ~ "Ciudadano o denuncia",
+            TRUE                              ~ "La nota no lo dice")
+}
+
+# Estilo de todas las gráficas de ggplot2
+theme_set(theme_minimal(base_size = 13) +
+            theme(panel.grid.minor = element_blank(),
+                  panel.grid.major = element_line(color = "#ece7df"),
+                  axis.text = element_text(color = "#4a4652")))
+
+# Recibe una gráfica de ggplot2 y su alto en píxeles; regresa la misma gráfica
+# interactiva con plotly (ggplotly(), como en la sesión 10). Al pasar el mouse
+# muestra la columna "text" y se quita la barra de botones de plotly.
+interactiva <- function(grafica, alto = 400) {
+  ggplotly(grafica, tooltip = "text", height = alto) %>%
+    config(displayModeBar = FALSE) %>%
+    layout(font = list(family = "Source Sans Pro, Segoe UI, sans-serif", color = "#22202b"),
+           hoverlabel = list(bgcolor = "#ffffff", bordercolor = "#5b1f4f",
+                             font = list(size = 14, color = "#22202b")))
+}
+```
+
+```{r}
+#| label: portada
+#| column: page-left
+#| classes: portada
+#| fig-width: 12
+#| fig-height: 5.2
+#| dpi: 120
+#| dev.args: !expr list(bg = "#1a0f27")
+#| fig-alt: "Mapa oscuro de México con un punto naranja en cada municipio con hallazgos de fosas o restos humanos desde 2024; los puntos más grandes son los municipios con más hallazgos."
+# Imagen de portada hecha con los propios datos: un punto por municipio con
+# hallazgos, en su centroide (nunca en el lugar exacto); el tamaño dice
+# cuántos. Dos capas: un punto grande y transparente (el "brillo") y uno chico.
+puntos_portada <- hallazgos %>%
+  filter(!is.na(lon)) %>%
+  count(lon, lat, name = "n")
+
+ggplot() +
+  geom_sf(data = estados_geo, fill = "#2b1d3d", color = "#4f3f66", linewidth = 0.3) +
+  geom_point(data = puntos_portada, aes(x = lon, y = lat, size = 3 + 2.2 * sqrt(n)),
+             color = "#eb6834", alpha = 0.2) +
+  geom_point(data = puntos_portada, aes(x = lon, y = lat, size = 0.8 + 0.7 * sqrt(n)),
+             color = "#ffc29b", alpha = 0.95) +
+  scale_size_identity() +
+  annotate("text", x = -138, y = 22, label = n_total, hjust = 0,
+           size = 25, fontface = "bold", color = "#ff9a66") +
+  annotate("text", x = -138, y = 18.4, hjust = 0, vjust = 1, lineheight = 1.05,
+           size = 5.6, color = "#ffffff",
+           label = paste0("hallazgos de fosas y restos\nhumanos en ", n_estados,
+                          " estados,\nde 2024 a la fecha")) +
+  annotate("text", x = -138, y = 12.8, hjust = 0, size = 3.6, color = "#c9bcd8",
+           label = "Cada punto es un municipio; entre más grande, más hallazgos.") +
+  coord_sf(xlim = c(-139, -81.5), ylim = c(11.5, 34.2), expand = FALSE) +
+  theme_void() +
+  theme(plot.background = element_rect(fill = "#1a0f27", color = NA))
+```
+
+::: {.pregunta}
+[Pregunta de investigación]{.rotulo}
+
+¿Cuántos hallazgos de fosas y restos humanos se reportaron en México de 2024 a la fecha, dónde se concentran, qué proporción hicieron los colectivos de familias buscadoras y cómo respondió la autoridad?
+:::
+
+## <i class="bi bi-exclamation-diamond-fill"></i> Por qué importa
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.tarjeta .t-violeta}
+[130 mil]{.numero}
+[registros de personas desaparecidas y no localizadas en el registro nacional, después de la depuración que presentó el gobierno en marzo de 2026]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.tarjeta .t-rojo}
+[72 mil]{.numero}
+[cuerpos sin identificar, según las cifras oficiales que cita el Comité de la ONU contra la Desaparición Forzada]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.tarjeta .t-naranja}
+[15 de 32]{.numero}
+[estados cubría el último registro nacional de fosas, de agosto de 2023. En 2025 se retiró del portal]{.etiqueta}
+:::
+:::
+
+:::
+
+### 1. Hay una crisis y no hay quien lleve la cuenta
+
+La ley obliga a México a tener un registro nacional de fosas, pero hoy no se puede consultar. La Comisión Nacional de Búsqueda quitó el mapa y el registro de su portal en 2025, y lo último que publicó es de agosto de 2023. Lo que queda son cifras que no cuadran entre sí: para 2025 las fiscalías estatales reportaron 651 fosas, la FGR 32 y la prensa al menos 433. Veracruz no respondió la solicitud de información y Morelos dijo que no le tocaba.
+
+### 2. Las familias están llenando ese hueco
+
+Mientras tanto, los colectivos de familias buscadoras salen a los terrenos con palas y varillas a buscar a sus desaparecidos. Muchos hallazgos se conocen solo porque las familias los denuncian y porque la prensa local los publica. Si queremos saber dónde aparecen las fosas y quién las encuentra, la información está en las notas de prensa, no en una base oficial.
+
+### 3. Lo que hicimos
+
+Juntamos los hallazgos que se publicaron desde enero de 2024: una base de reportajes que revisamos a mano, las notas de siete medios y posts de X. Como son miles de textos, usamos procesamiento de lenguaje natural para leerlos y sacar de cada uno dónde fue, cuándo, quién encontró el sitio y qué hizo la autoridad. Con eso armamos el mapa y las gráficas de este reporte.
+
+::: {.callout-important}
+## Esto es una muestra, no un censo
+Son los hallazgos que publicó la prensa y que pudimos reunir. Todos los porcentajes son de esa muestra y no de todas las fosas del país. Un estado sin hallazgos en el mapa no es un estado sin fosas.
+:::
+
+## <i class="bi bi-clipboard-data"></i> Cifras clave
+
+Del 1 de enero de 2024 al `r format(ultimo, "%d/%m/%Y")` reunimos `r n_base` hallazgos de la base que revisamos a mano y otros `r n_scraper` que salieron de las notas de los siete medios.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.tarjeta .t-violeta}
+<i class="bi bi-geo-alt-fill icono"></i>
+[`r n_total`]{.numero}
+[hallazgos de fosas y restos humanos en `r n_estados` estados]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.tarjeta .t-naranja}
+<i class="bi bi-people-fill icono"></i>
+[`r pct_colect`%]{.numero}
+[los hicieron colectivos de familias buscadoras, solos o con la autoridad]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.tarjeta .t-rojo}
+<i class="bi bi-exclamation-octagon-fill icono"></i>
+[`r pct_negat`%]{.numero}
+[tuvieron una respuesta negativa de la autoridad, según la nota]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.tarjeta .t-azul}
+<i class="bi bi-newspaper icono"></i>
+[`r format(n_notas, big.mark = ",")`]{.numero}
+[notas de prensa analizadas con procesamiento de lenguaje natural]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-aqua}
+<i class="bi bi-twitter-x icono"></i>
+[`r format(nrow(solo_x), big.mark = ",")`]{.numero}
+[posibles hallazgos que solo aparecieron en X. Ningún medio los ha confirmado, así que van aparte, en color aguamarina]{.etiqueta}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-aqua}
+<i class="bi bi-patch-check-fill icono"></i>
+[`r sum(hallazgos_todos$verificacion == "confirmado")`]{.numero}
+[hallazgos de la muestra que también se reportaron en X]{.etiqueta}
+:::
+:::
+
+:::
+
+Contamos como respuesta negativa cuando la autoridad no llegó, negó o minimizó el hallazgo, dejó que el colectivo procesara solo el sitio o amenazó a las buscadoras. En el `r pct_nodicho`% de los hallazgos la nota no dice quién encontró el sitio.
+
+## <i class="bi bi-map-fill"></i> Mapa
+
+```{=html}
+<style>
+/* Los grupos de círculos van en gris: sus colores de fábrica (verde, amarillo,
+   naranja) se confundirían con los de la leyenda. */
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+  background-color: rgba(90, 90, 90, 0.25) !important; }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+  background-color: rgba(60, 60, 60, 0.8) !important; color: #ffffff; }
+</style>
+```
+
+Cada municipio se pinta según cuántos hallazgos tuvo: entre más rojo, más hallazgos. Si das clic en uno, sale una tarjeta con sus datos (cuántos hallazgos hubo, cuántos hicieron los colectivos, las respuestas negativas, las fosas y las fechas del primero y el último).
+
+::: {.callout-tip collapse="true"}
+## Cómo usar el mapa
+Con el control de arriba a la derecha se pueden prender otras capas. Una pone un punto por hallazgo, en el centro de su municipio y nunca en el lugar exacto, con el color de quién lo encontró. Otra pinta cada estado según el porcentaje de hallazgos que hicieron los colectivos. La última muestra los posibles hallazgos que solo aparecieron en X, en puntos oscuros con borde aguamarina. Los municipios en blanco no tienen hallazgos en la muestra, lo que no quiere decir que no haya fosas.
+:::
+
+```{r}
+#| label: mapa
+#| column: page-left
+# ---- Mapa de calor: hallazgos por municipio ----
+# Se cuentan los hallazgos de cada municipio (por clave) y se unen a su
+# contorno simplificado (01c). El objeto sf va a la izquierda, como en la clase
+# de mapas, para que el resultado siga siendo sf. Solo se dibujan los
+# municipios con al menos un hallazgo; los demás quedan en blanco.
+municipios_geo <- read_sf(here("data", "raw", "inegi", "municipios_inegi.geojson"))
+
+# Datos de cada municipio para la tarjeta del mapa y la tabla de abajo.
+por_municipio <- hallazgos %>%
+  filter(!is.na(cve_mun)) %>%
+  group_by(cve_mun) %>%
+  summarise(hallazgos      = n(),
+            colectivos     = sum(quien_encontro %in% c("colectivo", "conjunto")),
+            pct_colectivos = round(100 * colectivos / hallazgos),
+            autoridad      = sum(quien_encontro == "autoridad"),
+            negativas      = sum(respuesta_autoridad %in% negativas),
+            fosas_bajo     = sum(fosas_bajo, na.rm = TRUE),
+            fosas_alto     = sum(fosas_alto, na.rm = TRUE),
+            primero        = min(fecha_hallazgo),
+            ultimo         = max(fecha_hallazgo))
+pistas_municipio <- solo_x %>%
+  filter(!is.na(cve_mun)) %>%
+  count(cve_mun, name = "pistas_x")
+por_municipio <- por_municipio %>%
+  left_join(pistas_municipio, by = "cve_mun") %>%
+  mutate(pistas_x = coalesce(pistas_x, 0L))
+
+calor <- municipios_geo %>%
+  left_join(st_drop_geometry(estados_geo), by = "cve_ent") %>%
+  inner_join(por_municipio, by = "cve_mun")
+
+# Tarjeta que sale al dar clic en un municipio: una tabla HTML chica con sus
+# datos. Recibe los datos del municipio (columnas de por_municipio y nombres)
+# y regresa el HTML de la tarjeta. sprintf() pone cada valor en su lugar.
+tarjeta_municipio <- function(d) {
+  fosas <- if_else(d$fosas_bajo == d$fosas_alto, as.character(d$fosas_bajo),
+                   paste(d$fosas_bajo, "a", d$fosas_alto))
+  sprintf(paste0("<div class='tarjeta-mapa'><h4>%s</h4><p>%s</p><table>",
+                 "<tr><td>Hallazgos</td><td>%d</td></tr>",
+                 "<tr><td>Por colectivos</td><td>%d (%d%%)</td></tr>",
+                 "<tr><td>Por la autoridad</td><td>%d</td></tr>",
+                 "<tr><td>Respuestas negativas</td><td>%d</td></tr>",
+                 "<tr><td>Fosas</td><td>%s</td></tr>",
+                 "<tr><td>Hallazgos entre</td><td>%s y %s</td></tr>",
+                 "<tr><td>Pistas solo en X</td><td>%d</td></tr></table></div>"),
+          d$nom_mun, d$nom_ent, d$hallazgos, d$colectivos, d$pct_colectivos, d$autoridad,
+          d$negativas, fosas, format(d$primero, "%m/%Y"), format(d$ultimo, "%m/%Y"),
+          d$pistas_x)
+}
+tarjetas_calor <- lapply(tarjeta_municipio(calor), htmltools::HTML)
+
+# Cortes de clase con el método jenks (classInt): agrupa los municipios en 5
+# rangos donde los valores parecidos quedan juntos. colorBin() construye una
+# FUNCIÓN: le das un número de hallazgos y te regresa un color (amarillo a rojo).
+cortes_calor <- classIntervals(calor$hallazgos, n = 5, style = "jenks")$brks
+color_calor  <- colorBin("YlOrRd", domain = calor$hallazgos, bins = unique(cortes_calor))
+
+# Una etiqueta HTML por municipio, en el mismo orden que los datos:
+# <strong> es negritas y <br/> es salto de línea.
+etiquetas_calor <- sprintf("<strong>%s, %s</strong><br/>Hallazgos: %d<br/>Por colectivos: %s%%",
+                           calor$nom_mun, calor$nom_ent, calor$hallazgos,
+                           calor$pct_colectivos) %>%
+  lapply(htmltools::HTML)
+
+# ---- Puntos ----
+# Hallazgos con municipio (tienen centroide). Ligas: las de la base revisada
+# a mano y las del scraper que Claude revisó y no traen nombres (06 deja NA
+# las que no se pueden publicar).
+puntos <- hallazgos %>%
+  filter(!is.na(lon)) %>%
+  mutate(grupo = grupo_quien(quien_encontro),
+         texto_liga = case_when(
+           fuente == "base_reportajes" ~ paste0("<a href='", liga, "' target='_blank'>Nota (base revisada a mano)</a>"),
+           !is.na(liga) ~ paste0("<a href='", liga, "' target='_blank'>Nota</a> (", n_medios, " medio(s))"),
+           TRUE ~ paste0("Notas de ", n_medios, " medio(s); liga sin publicar")),
+         texto = paste0("<b>", municipio, ", ", estado, "</b><br>",
+                        format(fecha_hallazgo, "%d/%m/%Y"), "<br>",
+                        nombres_sitio[tipo_sitio], "<br>",
+                        "Quién lo encontró: ", nombres_quien[quien_encontro], "<br>",
+                        "Autoridad: ", nombres_respuesta[respuesta_autoridad], "<br>",
+                        texto_liga))
+
+color_quien <- colorFactor(unname(colores_quien), levels = names(colores_quien))
+
+# ---- Puntos de X ----
+# Hallazgos que solo vienen de X, también en el centroide de su municipio. Sin
+# liga: los posts no se publican.
+nombres_veredicto <- c(hallazgo_nuevo = "hallazgo nuevo", seguimiento = "seguimiento de otro hallazgo",
+                       ficha_o_busqueda = "ficha o jornada de búsqueda",
+                       no_es_hallazgo = "no reporta un hallazgo", no_se_sabe = "no se puede saber")
+puntos_x <- solo_x %>%
+  filter(!is.na(lon)) %>%
+  mutate(texto = paste0("<b>", municipio, ", ", estado, "</b><br>",
+                        format(fecha_hallazgo, "%d/%m/%Y"), "<br>",
+                        nombres_sitio[tipo_sitio], "<br>",
+                        "<b>Solo X, sin confirmar</b><br>Cuentas: ", tipo_fuente,
+                        if_else(is.na(veredicto_modelo), "",
+                                paste0("<br>Revisión de Claude: ", nombres_veredicto[veredicto_modelo],
+                                       " (confianza ", confianza_modelo, ")"))))
+
+# ---- Porcentaje por colectivos en cada estado ----
+# Todo el periodo, unido al contorno de los estados por clave (cve_ent).
+por_estado <- hallazgos %>%
+  group_by(cve_ent) %>%
+  summarise(hallazgos = n(),
+            pct_colectivos = round(100 * mean(quien_encontro %in% c("colectivo", "conjunto"))))
+estados_mapa <- estados_geo %>% left_join(por_estado, by = "cve_ent")
+color_estado <- colorNumeric(c("#cde2fb", "#6da7ec", "#256abf", "#104281"),
+                             domain = c(0, 100), na.color = "#eeeeec")
+
+# ---- Nombres de las capas ----
+# Se escriben una sola vez y se usan en las capas, en el control y en
+# showGroup()/hideGroup(), para que siempre coincidan letra por letra.
+capa_calor     <- "Mapa de calor (hallazgos por municipio)"
+capa_hallazgos <- "Hallazgos (un punto por hallazgo)"
+capa_estados   <- "% por colectivos (estado)"
+capa_x         <- "Solo X (sin confirmar)"
+
+# leaflet(height = 750): el mapa mide 750 píxeles de alto, y con
+# "column: page-left" (arriba) se extiende sobre el margen izquierdo; el
+# derecho se deja libre porque ahí va el índice del reporte.
+# El mapa no sale de México: minZoom = 5 no deja alejarse más, y
+# setMaxBounds() (abajo) no deja arrastrarlo fuera del país.
+# maxBoundsViscosity = 1 hace que el borde sea "duro".
+leaflet(height = 750, options = leafletOptions(minZoom = 5, maxBoundsViscosity = 1)) %>%
+  # ---- Fondo ----
+  # Esri World Gray Canvas (viene en providers de leaflet; addProviderTiles()
+  # agrega su atribución). OpenStreetMap responde "403" y CARTO "API KEY
+  # REQUIRED" cuando el HTML se abre con doble clic; este fondo no.
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
+  # ---- Capa "% por colectivos (estado)" ----
+  # Se prende y se apaga desde el control. Empieza apagada (ver abajo).
+  addPolygons(data = estados_mapa, group = capa_estados,
+              fillColor = ~color_estado(pct_colectivos), fillOpacity = 0.6,
+              color = "#ffffff", weight = 1,
+              popup = ~paste0("<b>", nom_ent, "</b><br>Hallazgos en la muestra: ",
+                              coalesce(hallazgos, 0L), "<br>Por colectivos: ",
+                              coalesce(as.character(pct_colectivos), "-"), "%")) %>%
+  # ---- Mapa de calor por municipio ----
+  # fillColor = ~color_calor(hallazgos): el ~ quiere decir "búscalo en los
+  # datos". highlightOptions resalta el municipio cuando el mouse pasa encima.
+  # popup = la tarjeta con los datos del municipio (sale al dar clic).
+  addPolygons(data = calor, group = capa_calor,
+              fillColor = ~color_calor(hallazgos), fillOpacity = 0.85,
+              color = "#8a8a8a", weight = 0.4,
+              popup = tarjetas_calor,
+              # autoPanPaddingTopLeft: al abrir la tarjeta, el mapa se mueve
+              # lo necesario para que no quede debajo de los botones de zoom.
+              popupOptions = popupOptions(maxWidth = 320, autoPanPaddingTopLeft = c(60, 10)),
+              highlightOptions = highlightOptions(weight = 2, color = "#333333",
+                                                  bringToFront = TRUE),
+              label = etiquetas_calor) %>%
+  # ---- Contornos de los estados ----
+  # Marco geoestadístico del INEGI (01c), siempre visible y debajo de los
+  # círculos. Va dentro del HTML, así que se ve aunque el fondo no cargue.
+  # fill = FALSE: solo la línea, para que no tape los clics de otras capas.
+  addPolygons(data = estados_geo, fill = FALSE, color = "#6f6f6f",
+              weight = 1, opacity = 0.9) %>%
+  # ---- Círculos de hallazgos ----
+  # Uno por hallazgo, en el centroide del municipio; los cercanos se agrupan.
+  addCircleMarkers(data = puntos, lng = ~lon, lat = ~lat, group = capa_hallazgos,
+                   radius = 6, stroke = TRUE, color = "#ffffff", weight = 1.5,
+                   fillColor = ~color_quien(grupo), fillOpacity = 0.9,
+                   popup = ~texto,
+                   clusterOptions = markerClusterOptions(spiderfyOnMaxZoom = TRUE)) %>%
+  # ---- Puntos de X (aparte) ----
+  # Oscuros con borde aguamarina, para no confundirse con los de arriba.
+  addCircleMarkers(data = puntos_x, lng = ~lon, lat = ~lat, group = capa_x,
+                   radius = 5, stroke = TRUE, color = color_x, weight = 2,
+                   fillColor = "#22202b", fillOpacity = 0.85, popup = ~texto) %>%
+  # ---- Leyendas y control de capas ----
+  # Cada leyenda pertenece a su capa (group): aparece y desaparece con ella.
+  addLegend(position = "bottomright", pal = color_calor, values = calor$hallazgos,
+            title = "Hallazgos por municipio", opacity = 0.85, group = capa_calor) %>%
+  addLegend(position = "bottomleft", colors = unname(colores_quien),
+            labels = names(colores_quien), title = "Quién lo encontró", opacity = 1,
+            group = capa_hallazgos) %>%
+  addLegend(position = "bottomleft", colors = "#22202b", labels = "Solo en X, sin confirmar",
+            title = "X", opacity = 1, group = capa_x) %>%
+  # Leyenda de la capa de estados: labelFormat(suffix = "%") pone el signo.
+  addLegend(position = "bottomright", pal = color_estado, values = c(0, 100),
+            title = "% por colectivos", opacity = 0.6, group = capa_estados,
+            labFormat = labelFormat(suffix = "%")) %>%
+  addLayersControl(overlayGroups = c(capa_calor, capa_hallazgos, capa_estados, capa_x),
+                   options = layersControlOptions(collapsed = FALSE)) %>%
+  # ---- Estado al abrir ----
+  # Mapa de calor prendido; puntos, % por colectivos y X apagados.
+  showGroup(capa_calor) %>%
+  hideGroup(capa_hallazgos) %>%
+  hideGroup(capa_estados) %>%
+  hideGroup(capa_x) %>%
+  # fitBounds(): encuadra México (oeste, sur, este, norte) sin importar el
+  # ancho de la pantalla. setMaxBounds(): el borde que no se puede cruzar.
+  # El borde deja aire al norte (lat2 = 43), al oeste (-128) y al este (-78):
+  # las tarjetas se abren hacia arriba y miden unos 320 píxeles de ancho, y sin
+  # ese espacio la de Tijuana o la de Cancún salían cortadas.
+  fitBounds(lng1 = -117.5, lat1 = 14.3, lng2 = -86.5, lat2 = 32.8) %>%
+  setMaxBounds(lng1 = -128, lat1 = 12, lng2 = -78, lat2 = 43)
+```
+
+Hay `r sum(is.na(hallazgos$lon))` hallazgos que no salen en el mapa porque la nota no dice el municipio, pero sí cuentan en las cifras.
+
+### Datos por municipio
+
+La misma información de las tarjetas, para todos los municipios con hallazgos. Se puede buscar un municipio o un estado y ordenar cualquier columna con un clic en su encabezado.
+
+```{r}
+#| label: tabla-municipios
+# DT::datatable(): tabla interactiva (se ordena con un clic y tiene buscador).
+# Es un htmlwidget, igual que leaflet y plotly. language traduce los textos.
+calor %>%
+  st_drop_geometry() %>%
+  arrange(desc(hallazgos)) %>%
+  transmute(Municipio = nom_mun, Estado = nom_ent, Hallazgos = hallazgos,
+            `Por colectivos` = colectivos, `% colectivos` = pct_colectivos,
+            `Por la autoridad` = autoridad, `Respuestas negativas` = negativas,
+            `Fosas (mín.)` = fosas_bajo, `Fosas (máx.)` = fosas_alto,
+            `Primer hallazgo` = primero, `Último hallazgo` = ultimo,
+            `Pistas solo en X` = pistas_x) %>%
+  DT::datatable(rownames = FALSE, class = "compact stripe hover",
+                options = list(pageLength = 10, scrollX = TRUE,
+                               language = list(search = "Buscar:", lengthMenu = "Mostrar _MENU_ filas",
+                                               info = "_START_ a _END_ de _TOTAL_ municipios",
+                                               paginate = list(previous = "Anterior", `next` = "Siguiente"),
+                                               zeroRecords = "No hay municipios que coincidan")))
+```
+
+### Mapa de calor por estado
+
+El mapa de la izquierda cuenta los hallazgos de cada estado. El de la derecha los divide entre su población (por cada 100 mil habitantes, con el Censo 2020), porque si no los estados grandes siempre salen arriba. Los colores se agrupan con cortes de Jenks, que juntan a los estados con valores parecidos.
+
+```{r}
+#| label: estados-preparar
+# Hallazgos y tasa por 100 mil habitantes por estado. La población se suma de
+# los municipios del INEGI (01c). sf a la izquierda en los joins.
+poblacion <- read_csv(here("data", "raw", "inegi", "municipios_inegi.csv"),
+                      col_types = cols(cve_ent = col_character(), cve_mun = col_character())) %>%
+  group_by(cve_ent) %>%
+  summarise(poblacion = sum(pob_total, na.rm = TRUE))
+
+estados_calor <- estados_geo %>%
+  left_join(por_estado, by = "cve_ent") %>%
+  left_join(poblacion, by = "cve_ent") %>%
+  left_join(solo_x %>% count(cve_ent, name = "hallazgos_x"), by = "cve_ent") %>%
+  mutate(hallazgos = coalesce(hallazgos, 0L),
+         hallazgos_x = coalesce(hallazgos_x, 0L),
+         tasa = round(100000 * hallazgos / poblacion, 2))
+
+# Recibe los estados (sf) con una columna `valor`, el título de la leyenda,
+# cuántos decimales mostrar y la escala de colores (de ColorBrewer); regresa
+# un mapa de calor leaflet con cortes de Jenks, etiqueta al pasar el mouse y
+# leyenda (igual que el mapa de arriba). X usa "BuGn" (verdes) para que se vea
+# que es otra fuente.
+mapa_estados <- function(datos, titulo, decimales = 0, colores = "YlOrRd") {
+  cortes <- classIntervals(datos$valor, n = 5, style = "jenks")$brks
+  paleta <- colorBin(colores, domain = datos$valor, bins = unique(cortes))
+  etiquetas <- sprintf("<strong>%s</strong><br/>%s: %s", datos$nom_ent, titulo,
+                       format(round(datos$valor, decimales), nsmall = decimales)) %>%
+    lapply(htmltools::HTML)
+  leaflet(datos, height = 430, options = leafletOptions(minZoom = 4, maxBoundsViscosity = 1)) %>%
+    addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
+    addPolygons(fillColor = ~paleta(valor), fillOpacity = 0.85, color = "#ffffff", weight = 1,
+                highlightOptions = highlightOptions(weight = 3, color = "#2a1640",
+                                                    bringToFront = TRUE),
+                label = etiquetas) %>%
+    addLegend("bottomleft", pal = paleta, values = ~valor, title = titulo, opacity = 0.85) %>%
+    fitBounds(lng1 = -117.5, lat1 = 14.3, lng2 = -86.5, lat2 = 32.8) %>%
+    setMaxBounds(lng1 = -122, lat1 = 12, lng2 = -84, lat2 = 34)
+}
+```
+
+::: {.grid .column-page-left}
+
+::: {.g-col-12 .g-col-lg-6}
+**Hallazgos en la muestra**
+
+```{r}
+#| label: mapa-estados-total
+mapa_estados(estados_calor %>% mutate(valor = hallazgos), "Hallazgos")
+```
+:::
+
+::: {.g-col-12 .g-col-lg-6}
+**Hallazgos por cada 100 mil habitantes**
+
+```{r}
+#| label: mapa-estados-tasa
+mapa_estados(estados_calor %>% mutate(valor = tasa), "Por 100 mil hab.", decimales = 2)
+```
+:::
+
+::: {.g-col-12}
+**Posibles hallazgos que solo aparecieron en X.** No los sumamos a los mapas de arriba porque ningún medio los ha confirmado. Aparecen sobre todo en estados que nuestros siete medios casi no cubren, como Puebla, Guanajuato o Veracruz.
+
+```{r}
+#| label: mapa-estados-x
+mapa_estados(estados_calor %>% mutate(valor = hallazgos_x), "Solo X", colores = "BuGn")
+```
+:::
+
+:::
+
+## <i class="bi bi-calendar3"></i> Cuándo
+
+```{r}
+#| label: por-mes
+# Hallazgos por mes en todo el país (suma del panel de 06). Se quita el mes en
+# curso: está incompleto y parecería una caída.
+por_mes <- panel %>%
+  group_by(anio, mes) %>%
+  summarise(hallazgos = sum(hallazgos), hallazgos_solo_x = sum(hallazgos_solo_x), .groups = "drop") %>%
+  mutate(fecha = as.Date(sprintf("%d-%02d-01", anio, mes))) %>%
+  filter(fecha < as.Date(format(Sys.Date(), "%Y-%m-01"))) %>%
+  mutate(texto = paste0("<b>", format(fecha, "%B de %Y"), "</b><br>", hallazgos, " hallazgos en la muestra"),
+         texto_x = paste0("<b>", format(fecha, "%B de %Y"), "</b><br>", hallazgos_solo_x,
+                          " hallazgos solo en X (sin confirmar)"))
+pico <- por_mes %>% slice_max(hallazgos, n = 1, with_ties = FALSE)
+
+# ---- Línea de tendencia ----
+# Regresión lineal (lm, como en clase): hallazgos ~ fecha. predict() da el
+# valor de la recta en cada mes. La fecha cuenta en días, así que la
+# pendiente se multiplica por 365 para leerla "por año".
+tendencia <- lm(hallazgos ~ fecha, data = por_mes)
+por_mes <- por_mes %>%
+  mutate(tendencia = round(predict(tendencia), 1),
+         texto_tend = paste0("<b>Tendencia</b><br>", format(fecha, "%B de %Y"), ": ",
+                             tendencia, " hallazgos por mes"))
+cambio_anual <- round(coef(tendencia)[["fecha"]] * 365, 1)
+nombre_tend  <- "Tendencia de la muestra (lineal)"
+promedio_anio <- por_mes %>% group_by(anio) %>% summarise(promedio = round(mean(hallazgos), 1))
+
+# Dos series en la misma escala (hallazgos por mes): la muestra en azul con su
+# área, y lo que solo aparece en X en aguamarina, con línea punteada porque
+# no está confirmado. La tendencia va en ciruela, recta y delgada.
+# El color va en aes() para que salga en la leyenda.
+grafica_mes <- ggplot(por_mes, aes(x = fecha)) +
+  geom_area(aes(y = hallazgos), fill = color_muestra, alpha = 0.12) +
+  geom_line(aes(y = hallazgos, color = nombre_muestra), linewidth = 1.1) +
+  geom_point(aes(y = hallazgos, color = nombre_muestra, text = texto), size = 2.6) +
+  geom_line(aes(y = tendencia, color = nombre_tend), linewidth = 1.3) +
+  geom_point(aes(y = tendencia, color = nombre_tend, text = texto_tend), size = 0.1, alpha = 0) +
+  geom_line(aes(y = hallazgos_solo_x, color = nombre_x), linewidth = 1, linetype = "dashed") +
+  geom_point(aes(y = hallazgos_solo_x, color = nombre_x, text = texto_x), size = 2.4) +
+  scale_color_manual(values = setNames(c(color_muestra, "#5b1f4f", color_x),
+                                       c(nombre_muestra, nombre_tend, nombre_x)),
+                     breaks = c(nombre_muestra, nombre_tend, nombre_x), name = NULL) +
+  scale_x_date(date_labels = "%b %Y", date_breaks = "4 months") +
+  labs(x = NULL, y = "Hallazgos por mes")
+interactiva(grafica_mes, alto = 400) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.12))
+```
+
+El mes con más hallazgos fue `r format(pico$fecha, "%B de %Y")`, con `r pico$hallazgos`. La línea punteada son los posibles hallazgos que solo salieron en X, que no se suman a la muestra. El mes en curso no aparece porque todavía no termina.
+
+La línea ciruela es la tendencia, una regresión lineal de los hallazgos de cada mes contra la fecha. Va subiendo unos `r cambio_anual` hallazgos por mes cada año: en promedio hubo `r promedio_anio$promedio[1]` al mes en 2024, `r promedio_anio$promedio[2]` en 2025 y `r promedio_anio$promedio[3]` en lo que va de 2026. Con estos datos no podemos saber si la subida se debe a que hay más fosas, a que hay más búsquedas o a que la prensa las cubre más; probablemente es una mezcla de las tres.
+
+## <i class="bi bi-people-fill"></i> Quién encuentra las fosas
+
+::: {.destacado}
+[`r pct_colect`%]{.grande} de los hallazgos de la muestra los hicieron colectivos de familias buscadoras, solos o en búsquedas junto con la autoridad.
+:::
+
+::: {.panel-tabset}
+
+#### Total
+
+```{r}
+#| label: quien
+# Dos paneles en la misma gráfica (facet_wrap): la muestra y, aparte, lo que
+# solo aparece en X. Cada panel suma 100%.
+quien <- bind_rows(hallazgos %>% mutate(fuente_txt = nombre_muestra),
+                   solo_x %>% mutate(fuente_txt = nombre_x)) %>%
+  mutate(grupo = factor(grupo_quien(quien_encontro), levels = names(colores_quien)),
+         fuente_txt = factor(fuente_txt, levels = c(nombre_muestra, nombre_x))) %>%
+  count(fuente_txt, grupo) %>%
+  group_by(fuente_txt) %>%
+  mutate(pct = round(100 * n / sum(n))) %>%
+  ungroup() %>%
+  mutate(texto = paste0("<b>", grupo, "</b><br>", fuente_txt, "<br>", n, " hallazgos (", pct, "%)"))
+
+# Orden de mayor a menor según la muestra. En una barra horizontal el último
+# nivel del factor queda arriba, por eso se ordena de menor a mayor.
+# El mismo orden se usa en el panel de X y en la gráfica por año.
+orden_quien <- quien %>%
+  filter(fuente_txt == nombre_muestra) %>%
+  arrange(pct) %>%
+  pull(grupo) %>%
+  as.character()
+
+grafica_quien <- ggplot(quien, aes(x = pct, y = factor(grupo, levels = orden_quien),
+                                   fill = grupo, text = texto)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(x = pct + 7, label = paste0(pct, "%")), size = 4.5, color = "#22202b") +
+  scale_fill_manual(values = colores_quien) +
+  scale_x_continuous(limits = c(0, 85)) +
+  facet_wrap(~ fuente_txt) +
+  labs(x = "% de los hallazgos", y = NULL)
+interactiva(grafica_quien, alto = 340) %>% layout(showlegend = FALSE)
+```
+
+#### Por estado
+
+Qué parte de los hallazgos de cada estado hicieron los colectivos, de mayor a menor. Solo aparecen los estados con 10 hallazgos o más, para que un porcentaje no dependa de dos o tres casos.
+
+```{r}
+#| label: quien-estado
+# Recibe todos los hallazgos de la muestra; agrupa por estado y se queda con
+# los que tienen 10 o más. reorder() ordena las barras por el porcentaje.
+colectivos_estado <- hallazgos %>%
+  group_by(estado) %>%
+  summarise(hallazgos = n(),
+            colectivos = sum(quien_encontro %in% c("colectivo", "conjunto")),
+            pct = round(100 * colectivos / hallazgos)) %>%
+  filter(hallazgos >= 10) %>%
+  mutate(texto = paste0("<b>", estado, "</b><br>", colectivos, " de ", hallazgos,
+                        " hallazgos (", pct, "%) los hicieron colectivos"))
+
+grafica_colect_estado <- ggplot(colectivos_estado,
+                                aes(x = pct, y = reorder(estado, pct), text = texto)) +
+  geom_col(fill = "#eb6834", width = 0.7) +
+  geom_text(aes(x = pct + 6, label = paste0(pct, "%")), size = 4, color = "#22202b") +
+  scale_x_continuous(limits = c(0, 105)) +
+  labs(x = "% de los hallazgos del estado que hicieron colectivos", y = NULL)
+interactiva(grafica_colect_estado, alto = 26 * nrow(colectivos_estado) + 90)
+```
+
+#### Por año y fuente
+
+En la base revisada, quién encontró el sitio lo anotamos nosotros leyendo cada nota. En los hallazgos que salieron de los siete medios y de X lo decidió el modelo de texto (ver Análisis de texto). Las filas "Solo X" van aparte y no entran a las cifras.
+
+```{r}
+#| label: quien-anio-grafica
+nombre_fuente <- c(base_reportajes = "Base revisada", scraper = "Scraper", x = "Solo X")
+quien_anio <- hallazgos_todos %>%
+  mutate(fila = paste(anio, "-", nombre_fuente[fuente]),
+         grupo = factor(grupo_quien(quien_encontro), levels = rev(orden_quien))) %>%
+  count(fila, grupo) %>%
+  group_by(fila) %>%
+  mutate(pct = round(100 * n / sum(n))) %>%
+  ungroup() %>%
+  mutate(texto = paste0("<b>", fila, "</b><br>", grupo, ": ", pct, "% (", n, ")"))
+
+# position_stack(reverse = TRUE): el grupo más grande (colectivos) queda a la
+# izquierda y los demás siguen de mayor a menor.
+# color = "white": una línea blanca separa cada pedazo de la barra.
+grafica_quien_anio <- ggplot(quien_anio, aes(x = pct, y = factor(fila, levels = rev(sort(unique(fila)))),
+                                             fill = grupo, text = texto)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.7, color = "#ffffff", linewidth = 0.5) +
+  scale_fill_manual(values = colores_quien, name = NULL) +
+  labs(x = "% de los hallazgos", y = NULL)
+interactiva(grafica_quien_anio, alto = 380) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.18))
+```
+
+#### Tabla
+
+```{r}
+#| label: quien-anio
+hallazgos_todos %>%
+  group_by(Año = anio, Fuente = nombre_fuente[fuente]) %>%
+  summarise(Hallazgos = n(),
+            `% colectivos` = round(100 * mean(quien_encontro %in% c("colectivo", "conjunto"))),
+            `% autoridad` = round(100 * mean(quien_encontro == "autoridad")),
+            `% no lo dice` = round(100 * mean(quien_encontro == "no_especificado")),
+            `% ciudadano o denuncia` = round(100 * mean(quien_encontro == "ciudadano_denuncia")),
+            .groups = "drop") %>%
+  arrange(desc(`% colectivos`))
+```
+
+:::
+
+## <i class="bi bi-shield-exclamation"></i> Qué hace la autoridad
+
+```{r}
+#| label: respuesta-preparar
+pct_retraso <- round(100 * mean(hallazgos$respuesta_autoridad == "acudio_con_retraso"))
+```
+
+::: {.destacado}
+En el [`r pct_negat`%]{.grande} de los hallazgos la autoridad respondió mal: no llegó, minimizó o negó el hallazgo, dejó que el colectivo procesara solo el sitio o amenazó a las buscadoras. En otro [`r pct_retraso`%]{.grande} llegó tarde. Estas respuestas son las que más nos interesan y por eso van en rojo.
+:::
+
+```{r}
+#| label: respuesta
+# Los colores resaltan lo que nos interesa: rojo fuerte = respuesta negativa,
+# rojo claro = acudió con retraso. Lo demás va en tonos apagados para que no
+# compita: azul grisáceo = acudió y procesó; gris claro = la nota no lo dice.
+# Validados para daltonismo (todas las parejas se distinguen; cada barra
+# además lleva su cifra escrita).
+colores_respuesta <- c("Respuesta negativa"  = "#b8262a",
+                       "Respuesta tardía"    = "#f2a093",
+                       "Acudió y procesó"    = "#7b8fa8",
+                       "La nota no lo dice"  = "#e0ddd6")
+# Orden de las barras (de abajo hacia arriba): las negativas quedan hasta
+# arriba, de mayor a menor, y luego la tardía.
+orden_respuesta <- c("no_especificado", "acudio_proceso", "acudio_con_retraso",
+                     "amenazas_criminalizacion", "colectivo_proceso_solo",
+                     "no_acudio", "minimizo_nego")
+respuesta <- bind_rows(hallazgos %>% mutate(fuente_txt = nombre_muestra),
+                       solo_x %>% mutate(fuente_txt = nombre_x)) %>%
+  mutate(fuente_txt = factor(fuente_txt, levels = c(nombre_muestra, nombre_x))) %>%
+  count(fuente_txt, respuesta_autoridad) %>%
+  group_by(fuente_txt) %>%
+  mutate(pct = 100 * n / sum(n)) %>%
+  ungroup() %>%
+  mutate(categoria = factor(nombres_respuesta[respuesta_autoridad],
+                            levels = nombres_respuesta[orden_respuesta]),
+         tipo = case_when(respuesta_autoridad %in% negativas         ~ "Respuesta negativa",
+                          respuesta_autoridad == "acudio_con_retraso" ~ "Respuesta tardía",
+                          respuesta_autoridad == "no_especificado"    ~ "La nota no lo dice",
+                          TRUE                                        ~ "Acudió y procesó"),
+         etiqueta = if_else(pct < 1, "<1%", paste0(round(pct), "%")),
+         # <b> pone en negritas las cifras resaltadas (plotly entiende HTML).
+         etiqueta = if_else(tipo %in% c("Respuesta negativa", "Respuesta tardía"),
+                            paste0("<b>", etiqueta, "</b>"), etiqueta),
+         texto = paste0("<b>", categoria, "</b><br>", fuente_txt, "<br>", n, " hallazgos (",
+                        if_else(pct < 1, "<1", as.character(round(pct))), "%)"))
+
+# Dos paneles: la muestra y, aparte, lo que solo aparece en X.
+grafica_respuesta <- ggplot(respuesta, aes(x = pct, y = categoria,
+                                           fill = factor(tipo, levels = names(colores_respuesta)),
+                                           text = texto)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(x = pct + 8, label = etiqueta), size = 4.2, color = "#22202b") +
+  scale_fill_manual(values = colores_respuesta, name = NULL) +
+  scale_x_continuous(limits = c(0, 105)) +
+  facet_wrap(~ fuente_txt) +
+  labs(x = "% de los hallazgos", y = NULL)
+# La leyenda va abajo: con cuatro tipos no cabe en una línea arriba y se
+# encima con los títulos de los paneles.
+interactiva(grafica_respuesta, alto = 470) %>%
+  layout(legend = list(orientation = "h", x = 0, y = -0.2))
+```
+
+::: {.callout-note}
+## Cómo leerlo
+Que la nota diga que la autoridad acudió y procesó el sitio no significa que lo haya hecho bien, solo que la nota lo cuenta así. Además, una nota corta casi nunca entra en esos detalles. Por eso el porcentaje de respuestas negativas hay que leerlo como un mínimo: lo real probablemente es más alto.
+:::
+
+## <i class="bi bi-bar-chart-steps"></i> Brecha con las cifras oficiales
+
+La gráfica compara, estado por estado, las fosas de 2025 que reportaron las fiscalías estatales con las que registró la prensa, las dos según la Plataforma Ciudadana de Fosas. La línea gris une las dos cifras de cada estado, así que entre más larga, más grande la diferencia. El rombo aguamarina son los hallazgos de 2025 en los que aparece X; está ahí solo como referencia de dónde hay información en X, porque cuenta hallazgos y no fosas.
+
+::: {.callout-warning}
+## Un cero de fiscalía no es cero fosas
+Para 2025, Veracruz no respondió la solicitud de información y Morelos dijo que el tema no le correspondía. Cuando una fiscalía reporta cero y la prensa sí registró fosas, lo avisamos en la etiqueta que sale al pasar el mouse.
+:::
+
+::: {.callout-note}
+## ¿Qué cuenta cada cifra?
+
+Una duda que nos hicieron fue si la prensa y la fiscalía cuentan fosas o notas. Lo revisamos en la [nota metodológica de la Plataforma Ciudadana de Fosas](https://plataformaciudadanadefosas.org/assets/Metodologia_PCDF_2025.pdf) y ninguna de las dos cuenta notas: las dos cuentan fosas.
+
+| Cifra | Quién la arma | Qué cuenta | Cómo |
+|---|---|---|---|
+| Fiscalías estatales y FGR | Plataforma (en 2025, el Programa de Derechos Humanos de la Ibero) | Fosas clandestinas que la fiscalía dice haber encontrado | Solicitudes de transparencia (33 para 2025) que piden el total de fosas y, para cada una, fecha, lugar, cuerpos y restos |
+| Prensa | Plataforma (Programa de Derechos Humanos de la Ibero) | Fosas que aparecen en las notas | Buscan notas con diez términos ("fosa clandestina", "narcofosa", etc.) y solo cuentan un hallazgo si lo publicaron dos medios o más. Dan un rango porque cada medio reporta un número distinto, y si la nota no dice cuántas fosas, cuentan una |
+| Nuestra muestra | Nosotros | Hallazgos (un sitio encontrado en una fecha) y también fosas | Varias notas del mismo hallazgo se juntan en una sola fila. Incluye restos en superficie y crematorios. Las fosas las contamos con la misma regla de la Plataforma, a partir de lo que dice cada nota |
+| X | Nosotros | Hallazgos | Posts de la lista cerrada de cuentas |
+
+La gráfica compara fiscalías contra prensa, que están en la misma unidad. En la tabla agregamos las fosas de nuestra muestra y, como referencia, los hallazgos de X.
+:::
+
+::: {.panel-tabset}
+
+#### Gráfica
+
+```{r}
+#| label: brecha-grafica
+# Un punto violeta (fiscalía) y uno naranja (prensa) por estado, unidos por una
+# línea gris. La prensa da un rango (bajo a alto); el punto va en el valor bajo.
+# También va un punto aguamarina con los hallazgos de 2025 en los que participó X
+# (confirmados + solo X). OJO: X cuenta hallazgos, no fosas.
+x_2025 <- hallazgos_todos %>%
+  filter(anio == 2025, verificacion %in% c("confirmado", "solo_x")) %>%
+  count(cve_ent, name = "hallazgos_x")
+brecha <- pcdf %>%
+  filter(anio == 2025, fosas_prensa_alto > 0 | fosas_fiscalia_estatal > 0) %>%
+  left_join(x_2025, by = "cve_ent") %>%
+  mutate(hallazgos_x = coalesce(hallazgos_x, 0L)) %>%
+  mutate(rango = if_else(fosas_prensa_bajo == fosas_prensa_alto, as.character(fosas_prensa_bajo),
+                         paste(fosas_prensa_bajo, "a", fosas_prensa_alto)),
+         ojo = case_when(!is.na(respuesta_fiscalia_documentada) ~ respuesta_fiscalia_documentada,
+                         fosas_fiscalia_estatal == 0 & fosas_prensa_bajo > 0 ~ "Fiscalía: 0; prensa sí registró",
+                         TRUE ~ ""),
+         estado = factor(estado, levels = estado[order(fosas_prensa_bajo, fosas_fiscalia_estatal)]),
+         texto_fiscalia = paste0("<b>", estado, "</b><br>Fiscalía estatal: ", fosas_fiscalia_estatal,
+                                 " fosas", if_else(ojo != "", paste0("<br>Ojo: ", ojo), "")),
+         texto_prensa = paste0("<b>", estado, "</b><br>Prensa: ", rango, " fosas"),
+         texto_x = paste0("<b>", estado, "</b><br>X: ", hallazgos_x,
+                          " hallazgos en 2025 (confirmados + solo X)<br>Cuenta hallazgos, no fosas"))
+
+grafica_brecha <- ggplot(brecha, aes(y = estado)) +
+  geom_segment(aes(x = fosas_fiscalia_estatal, xend = fosas_prensa_bajo, yend = estado),
+               color = "#d9d1e2", linewidth = 1.4) +
+  geom_point(aes(x = hallazgos_x, color = "X (hallazgos, no fosas)", text = texto_x),
+             size = 3, shape = 18) +
+  geom_point(aes(x = fosas_prensa_bajo, color = "Prensa (Plataforma)", text = texto_prensa), size = 3.4) +
+  geom_point(aes(x = fosas_fiscalia_estatal, color = "Fiscalía estatal", text = texto_fiscalia), size = 3.4) +
+  scale_color_manual(values = c("Fiscalía estatal" = "#6250d6", "Prensa (Plataforma)" = "#eb6834",
+                                "X (hallazgos, no fosas)" = color_x),
+                     name = NULL) +
+  labs(x = "Fosas en 2025 (X: hallazgos)", y = NULL)
+interactiva(grafica_brecha, alto = 26 * nrow(brecha) + 110) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.06))
+```
+
+#### Tabla
+
+```{r}
+#| label: brecha
+# Recibe: dos vectores (bajo y alto). Regresa: "n" si son iguales y "n a m" si no.
+rango_txt <- function(bajo, alto) if_else(bajo == alto, as.character(bajo), paste(bajo, "a", alto))
+
+# Fosas de la muestra en 2025 con la regla de la Plataforma (05 y 06): la
+# menor y la mayor cifra de las notas; 1 si es fosa clandestina y no la dicen.
+fosas_muestra_2025 <- hallazgos %>%
+  filter(anio == 2025) %>%
+  group_by(cve_ent) %>%
+  summarise(hallazgos_muestra = n(), fosas_m_bajo = sum(fosas_bajo, na.rm = TRUE),
+            fosas_m_alto = sum(fosas_alto, na.rm = TRUE))
+
+pcdf %>%
+  filter(anio == 2025, fosas_prensa_alto > 0 | fosas_fiscalia_estatal > 0) %>%
+  left_join(fosas_muestra_2025, by = "cve_ent") %>%
+  left_join(x_2025, by = "cve_ent") %>%
+  arrange(desc(fosas_prensa_bajo)) %>%
+  transmute(Estado = estado,
+            `Fosas fiscalía` = fosas_fiscalia_estatal,
+            `Fosas prensa` = rango_txt(fosas_prensa_bajo, fosas_prensa_alto),
+            `Fosas en la muestra` = rango_txt(coalesce(fosas_m_bajo, 0L), coalesce(fosas_m_alto, 0L)),
+            `Hallazgos en la muestra` = coalesce(hallazgos_muestra, 0L),
+            `Hallazgos con X` = coalesce(hallazgos_x, 0L),
+            `Ojo` = case_when(!is.na(respuesta_fiscalia_documentada) ~ respuesta_fiscalia_documentada,
+                              fosas_fiscalia_estatal == 0 & fosas_prensa_bajo > 0 ~ "Fiscalía: 0; prensa sí registró",
+                              TRUE ~ ""))
+```
+
+:::
+
+En total, para 2025 las fiscalías estatales reportaron `r sum(pcdf$fosas_fiscalia_estatal[pcdf$anio == 2025])` fosas, la FGR `r sum(pcdf$fosas_fgr[pcdf$anio == 2025])` y la prensa, según la Plataforma, entre `r sum(pcdf$fosas_prensa_bajo[pcdf$anio == 2025])` y `r sum(pcdf$fosas_prensa_alto[pcdf$anio == 2025])`. La Plataforma todavía no publica cifras de 2026.
+
+Si contamos las fosas de nuestra muestra con la misma regla que usa la Plataforma para la prensa (la menor y la mayor cifra que dan las notas, y una fosa cuando no dicen cuántas), en 2025 suman entre `r sum(fosas_muestra_2025$fosas_m_bajo)` y `r sum(fosas_muestra_2025$fosas_m_alto)`, en `r sum(fosas_muestra_2025$hallazgos_muestra)` hallazgos. Es un número muy parecido al de la Plataforma, aunque nuestra muestra viene de otros medios y de otra forma de buscar.
+
+## <i class="bi bi-twitter-x"></i> X como fuente extra
+
+```{r}
+#| label: x-preparar
+# Hallazgos en los que participó X: confirmados (X + los siete medios) y solo
+# X (sin confirmar). tipo_fuente dice qué tipo de cuentas los reportaron.
+con_x <- hallazgos_todos %>% filter(verificacion %in% c("confirmado", "solo_x"))
+n_confirmados <- sum(con_x$verificacion == "confirmado")
+n_solo_x      <- sum(con_x$verificacion == "solo_x")
+```
+
+Como siete medios no alcanzan a cubrir todo el país, también leemos posts de X de una lista cerrada de cuentas: medios estatales y nacionales, comisiones de búsqueda y de derechos humanos, algunas organizaciones y periodistas del tema y, solo para comparar, fiscalías. Al armar la lista les dimos prioridad a los estados donde teníamos menos información.
+
+::: {.callout-note}
+## Cómo usamos X
+Los posts se bajan con twitterapi.io, un servicio externo (no es la API oficial de X). No guardamos fotos, ligas ni menciones; las fichas de búsqueda se descartan y los nombres de personas se cambian por "[nombre]". Después, Claude hace una segunda revisión para atrapar los nombres que se le hayan escapado a esa limpieza, y cada mes se quitan los posts que sus autores borraron.
+
+Cuando un hallazgo de X también salió en alguno de los siete medios, lo damos por confirmado y cuenta en las cifras (hasta ahora son `r n_confirmados`). Los que solo vienen de X (`r format(n_solo_x, big.mark = ",")`) se quedan aparte hasta que un medio los confirme.
+:::
+
+### Pistas de X revisadas por Claude
+
+Revisar a mano `r format(n_solo_x, big.mark = ",")` pistas no era posible para nosotros, así que se las pasamos a Claude. Para cada una leyó sus posts y la lista de hallazgos que ya conocíamos en el mismo estado (con 30 días de diferencia o menos) y dijo qué era y qué tan seguro estaba. Ninguna entra a las cifras principales, pero las que marcó como hallazgo nuevo con confianza alta son las primeras que vale la pena confirmar.
+
+```{r}
+#| label: x-triage
+# Veredicto de Claude para cada pista (06 lo trae de 05b).
+if (all(is.na(solo_x$veredicto_modelo))) {
+  cat("Todavía no hay revisión de las pistas.")
+} else {
+  solo_x %>%
+    mutate(Veredicto = coalesce(nombres_veredicto[veredicto_modelo], "sin revisar")) %>%
+    # factor() fija el orden de las columnas: alta, media, baja.
+    mutate(confianza = factor(coalesce(confianza_modelo, "-"), levels = c("alta", "media", "baja", "-"))) %>%
+    count(Veredicto, confianza) %>%
+    arrange(confianza) %>%
+    pivot_wider(names_from = confianza, values_from = n, values_fill = 0) %>%
+    mutate(Total = rowSums(across(where(is.numeric)))) %>%
+    arrange(desc(Total))
+}
+```
+
+`r if (!all(is.na(solo_x$veredicto_modelo))) paste0("En total, Claude marcó ", sum(solo_x$veredicto_modelo == "hallazgo_nuevo" & solo_x$confianza_modelo == "alta", na.rm = TRUE), " pistas como hallazgo nuevo con confianza alta.") else ""`
+
+### Hallazgos con X por estado
+
+```{r}
+#| label: x-tabla
+# Por estado: confirmados y solo X, y qué tipo de cuentas de X los reportaron.
+# str_detect() busca el tipo dentro de tipo_fuente ("institucional; medio").
+if (nrow(con_x) == 0) {
+  cat("Todavía no hay hallazgos de X.")
+} else {
+  con_x %>%
+    group_by(Estado = estado) %>%
+    summarise(`Confirmados (X + medios)`  = sum(verificacion == "confirmado"),
+              `Solo X (sin confirmar)`    = sum(verificacion == "solo_x"),
+              `Con medios`                = sum(str_detect(tipo_fuente, "medio")),
+              `Con instituciones`         = sum(str_detect(tipo_fuente, "institucional")),
+              `Con organizaciones y periodistas` = sum(str_detect(tipo_fuente, "ambito")),
+              .groups = "drop") %>%
+    arrange(desc(`Solo X (sin confirmar)` + `Confirmados (X + medios)`))
+}
+```
+
+## <i class="bi bi-chat-square-text-fill"></i> Análisis de texto (NLP)
+
+### ¿Por qué necesitamos un modelo?
+
+Las notas de prensa no traen una columna que diga quién encontró la fosa o qué hizo la autoridad. Eso viene escrito dentro del texto, y cada medio lo cuenta a su manera: "integrantes de un colectivo localizaron…", "tras una denuncia anónima, la policía municipal acudió…", "las madres esperaron dos días a que llegaran los peritos…". Para volver eso un dato hay que leer la nota y decidir.
+
+El problema es el volumen. Tenemos casi 4,000 notas y posts, y cada mes llegan más. Leerlas a mano nos tomaría semanas, y si varias personas las leen, cada quien decide un poco distinto. Un modelo de texto lee todas con las mismas reglas, tarda minutos y se puede volver a correr cada mes.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-newspaper icono"></i>
+[1]{.num}
+[La nota]{.nombre}
+[Texto libre, escrito como cada medio quiere]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-cpu-fill icono"></i>
+[2]{.num}
+[El modelo la lee]{.nombre}
+[Con las mismas definiciones para todas las notas]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-table icono"></i>
+[3]{.num}
+[Sale una fila de datos]{.nombre}
+[Quién, qué hizo la autoridad, fosas, cuerpos y fecha]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-map icono"></i>
+[4]{.num}
+[Se juntan y se cuentan]{.nombre}
+[Las notas del mismo hallazgo se vuelven una y de ahí salen el mapa y las gráficas]{.detalle}
+:::
+:::
+
+:::
+
+**Qué arroja el modelo.** Por ejemplo, con esta nota (inventada, para no usar una real):
+
+> *Integrantes de un colectivo de madres buscadoras localizaron dos fosas clandestinas en un predio a las afueras del municipio. Elementos de la fiscalía estatal llegaron al lugar hasta el día siguiente para iniciar la exhumación.*
+
+el modelo devuelve:
+
+| Pregunta | Respuesta del modelo |
+|---|---|
+| ¿Reporta un hallazgo concreto? | Sí |
+| ¿Quién lo encontró? | Colectivo |
+| ¿Qué hizo la autoridad? | Acudió con retraso |
+| ¿Cuántas fosas? | 2 |
+| ¿Cuántos cuerpos? | La nota no lo dice |
+| ¿Cuándo fue el hallazgo? | Se calcula con la fecha de publicación si la nota dice "ayer" o "el lunes" |
+
+Con esas respuestas sabemos, para cada hallazgo, si lo encontró un colectivo, si la autoridad respondió mal y cuántas fosas hubo. De ahí salen los porcentajes y el mapa de este reporte. Sin un modelo, esas cifras no existirían, porque nadie las lleva.
+
+### Los pasos
+
+Estos son los pasos de procesamiento de lenguaje natural (NLP) que sigue cada nota:
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-funnel-fill icono"></i>
+[02]{.num}
+[Limpieza]{.nombre}
+[Quita el HTML, las publicaciones de redes incrustadas y los titulares de otras notas]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-search icono"></i>
+[03]{.num}
+[Extracción con regex]{.nombre}
+[Estado, municipio, fecha, número de fosas y de cuerpos, y tipo de sitio]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-diagram-3-fill icono"></i>
+[04]{.num}
+[Clasificación]{.nombre}
+[Quién encontró el sitio y qué hizo la autoridad. Probamos cinco modelos de texto (A a E) y cinco de machine learning clásico]{.detalle}
+:::
+:::
+
+::: {.g-col-12 .g-col-sm-6 .g-col-lg-3}
+::: {.paso}
+<i class="bi bi-lightbulb-fill icono"></i>
+[08]{.num}
+[Análisis exploratorio]{.nombre}
+[Lematización, palabras frecuentes, TF-IDF y tópicos]{.detalle}
+:::
+:::
+
+:::
+
+::: {.callout-note}
+## Sin nombres de personas
+En las gráficas de esta sección solo usamos sustantivos, adjetivos y verbos. Quitamos los nombres propios a propósito, para que no aparezca el nombre de ninguna víctima.
+:::
+
+### De qué hablan las notas
+
+```{r}
+#| label: texto-cargar
+# Datos de las gráficas de 08 (cifras agregadas, sin texto) y del modelo C
+# (04 y 07).
+frecuentes      <- read_csv(here("outputs", "texto_01_palabras_frecuentes.csv"), show_col_types = FALSE)
+bigramas        <- read_csv(here("outputs", "texto_02_bigramas.csv"), show_col_types = FALSE)
+tfidf_medio     <- read_csv(here("outputs", "texto_03_tfidf_por_medio.csv"), show_col_types = FALSE)
+perplejidad     <- read_csv(here("outputs", "texto_04_perplejidad.csv"), show_col_types = FALSE)
+palabras_topico <- read_csv(here("outputs", "texto_palabras_por_topico.csv"), show_col_types = FALSE)
+topicos_estado  <- read_csv(here("outputs", "texto_06_topicos_por_estado.csv"), show_col_types = FALSE)
+topicos_anio    <- read_csv(here("outputs", "texto_07_topicos_por_anio.csv"),
+                            col_types = cols(anio = col_character()))
+val_c           <- read_csv(here("outputs", "validacion_modelo_c.csv"), show_col_types = FALSE)
+roc_c           <- read_csv(here("outputs", "modelo_c_curva_roc.csv"), show_col_types = FALSE)
+coef_c          <- read_csv(here("outputs", "modelo_c_coeficientes.csv"), show_col_types = FALSE)
+cv_c            <- read_csv(here("data", "processed", "modelo_c_validacion_cruzada.csv"),
+                            show_col_types = FALSE)
+# Modelos clásicos de machine learning (04c) y fosas, cuerpos y fecha contra la base (07)
+ml_comp         <- read_csv(here("outputs", "ml_clasico_comparacion.csv"), show_col_types = FALSE)
+ml_cv           <- read_csv(here("outputs", "ml_clasico_validacion_cruzada.csv"), show_col_types = FALSE)
+ml_import       <- read_csv(here("outputs", "ml_clasico_importancia.csv"), show_col_types = FALSE)
+val_cifras      <- read_csv(here("outputs", "validacion_cifras.csv"), show_col_types = FALSE)
+k_final <- n_distinct(palabras_topico$topic)
+
+# Posts de X, analizados aparte en 08 (mismas cuentas, sin mezclarse)
+frecuentes_x     <- read_csv(here("outputs", "texto_01b_palabras_frecuentes_x.csv"), show_col_types = FALSE)
+bigramas_x       <- read_csv(here("outputs", "texto_02b_bigramas_x.csv"), show_col_types = FALSE)
+topicos_fuente   <- read_csv(here("outputs", "texto_08_topicos_por_fuente.csv"), show_col_types = FALSE)
+nombres_conjunto <- c("Notas de medios" = color_muestra, "Posts de X" = color_x)
+```
+
+Primero llevamos cada palabra a su forma de diccionario (su lema) con udpipe, para que "hallaron" cuente como "hallar" y "fosas" como "fosa". Luego contamos en cuántas notas aparece cada palabra y cada par de palabras seguidas (bigramas).
+
+::: {.panel-tabset}
+
+#### Palabras
+
+```{r}
+#| label: texto-frecuentes
+# Dos paneles: notas de medios (azul) y posts de X (aguamarina). Cada panel se
+# ordena solo: la fila lleva la fuente pegada ("palabra___fuente") y el eje
+# muestra solo la palabra.
+grafica_frecuentes <- bind_rows(frecuentes %>% mutate(fuente = "Notas de medios"),
+                                frecuentes_x %>% mutate(fuente = "Posts de X")) %>%
+  arrange(fuente, notas) %>%
+  mutate(fila = factor(paste(lema, fuente, sep = "___"), levels = paste(lema, fuente, sep = "___")),
+         texto = paste0("<b>", lema, "</b><br>", fuente, ": en ", notas, " notas o posts")) %>%
+  ggplot(aes(x = notas, y = fila, fill = fuente, text = texto)) +
+  geom_col(width = 0.72) +
+  scale_fill_manual(values = nombres_conjunto) +
+  scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
+  facet_wrap(~ fuente, scales = "free") +
+  labs(x = "Notas o posts que cuentan un hallazgo", y = NULL)
+interactiva(grafica_frecuentes, alto = 560) %>% layout(showlegend = FALSE)
+```
+
+#### Pares de palabras
+
+```{r}
+#| label: texto-bigramas
+grafica_bigramas <- bind_rows(bigramas %>% mutate(fuente = "Notas de medios"),
+                              bigramas_x %>% mutate(fuente = "Posts de X")) %>%
+  arrange(fuente, notas) %>%
+  mutate(fila = factor(paste(bigrama, fuente, sep = "___"), levels = paste(bigrama, fuente, sep = "___")),
+         texto = paste0("<b>", bigrama, "</b><br>", fuente, ": en ", notas, " notas o posts")) %>%
+  ggplot(aes(x = notas, y = fila, fill = fuente, text = texto)) +
+  geom_col(width = 0.72) +
+  scale_fill_manual(values = nombres_conjunto) +
+  scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
+  facet_wrap(~ fuente, scales = "free") +
+  labs(x = "Notas o posts que cuentan un hallazgo", y = NULL)
+interactiva(grafica_bigramas, alto = 480) %>% layout(showlegend = FALSE)
+```
+
+#### Lo propio de cada medio (TF-IDF)
+
+```{r}
+#| label: texto-tfidf
+# Para ordenar las barras dentro de cada medio, cada fila lleva el nombre del
+# medio pegado ("palabra___medio") y el eje solo muestra la palabra.
+grafica_tfidf <- tfidf_medio %>%
+  arrange(medio, tf_idf) %>%
+  mutate(fila = factor(paste(lema, medio, sep = "___"), levels = paste(lema, medio, sep = "___")),
+         texto = paste0("<b>", lema, "</b><br>", medio, "<br>TF-IDF: ", signif(tf_idf, 2))) %>%
+  ggplot(aes(x = tf_idf, y = fila, text = texto)) +
+  geom_col(fill = "#6250d6", width = 0.72) +
+  scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
+  facet_wrap(~ medio, scales = "free", ncol = 4) +
+  labs(x = NULL, y = NULL) +
+  theme(axis.text.x = element_blank(),
+        panel.spacing.y = unit(1.6, "lines"))
+interactiva(grafica_tfidf, alto = 660)
+```
+
+:::
+
+::: {.callout-tip collapse="true"}
+## ¿Qué es el TF-IDF?
+Le da más peso a las palabras que un medio usa mucho y los demás casi no. Así se ve el vocabulario de cada medio y el sesgo que trae a la muestra: La Voz de Michoacán escribe en tono de nota roja, Zeta desde la frontera, y Pie de Página o Zona Docs desde la memoria y los derechos humanos.
+:::
+
+### Tópicos (LDA)
+
+El modelado de tópicos (LDA) busca grupos de palabras que suelen aparecer juntas en las mismas notas. A cada grupo le llamamos tópico, y cada nota es una mezcla de varios. Con nuestras notas salieron `r k_final` tópicos.
+
+::: {.callout-important}
+## ¿Por qué usamos modelado de tópicos?
+Los modelos de clasificación responden preguntas que nosotros definimos de antemano, como quién encontró el sitio. El modelado de tópicos hace otra cosa: sin que nadie etiquete nada (por eso se le llama no supervisado), nos dice de qué hablan las `r format(n_notas, big.mark = ",")` notas. Eso nos sirvió para tres cosas. Primero, para ver qué tipo de nota domina en cada estado y en cada medio, porque no es lo mismo una muestra hecha de nota roja que una de notas sobre búsquedas de familias. Segundo, para detectar casos que acaparan la cobertura, como Rancho Izaguirre, Ayotzinapa o los mineros de Concordia, que pueden inflar un estado o un mes. Y tercero, para comparar si los posts de X hablan de lo mismo que los medios.
+:::
+
+::: {.callout-tip collapse="true"}
+## Cómo funciona LDA
+Primero limpiamos las palabras: las llevamos a su lema y quitamos las que no dicen nada ("de", "que", "dijo"), las frases de plantilla de cada medio y las que podrían ser nombres. Nos quedamos con las que salen en al menos 10 notas y en menos de la mitad. Con eso armamos una tabla de notas por palabras (`cast_dtm()`) y entrenamos el modelo con el paquete topicmodels, el que vimos en clase, con una semilla fija para que siempre salga igual.
+
+LDA aprende dos cosas al mismo tiempo. La primera (beta) es qué tan probable es cada palabra dentro de cada tópico, y con ella se leen las palabras de la tabla. La segunda (gamma) es qué parte de cada nota corresponde a cada tópico; el tópico con más peso es el principal de la nota.
+
+Para escoger cuántos tópicos usar, entrenamos con el 80% de las notas y medimos la perplejidad en el 20% restante (entre más baja, mejor predice notas nuevas). Siempre bajó al subir el número, así que nos quedamos con `r k_final`, el máximo que probamos, porque con más ya no se podían leer ni nombrar. Los posts de X se acomodaron después en esos mismos tópicos con `posterior()`.
+
+Hay que tomar en cuenta que LDA no entiende las palabras, solo ve cuáles salen juntas. Los nombres de los tópicos de la tabla los pusimos nosotros, leyendo sus palabras y sus notas más típicas.
+:::
+
+::: {.panel-tabset}
+
+#### Qué es cada tópico
+
+```{r}
+#| label: texto-interpretacion
+# Interpretación de cada tópico, escrita a mano el 20 de noviembre de 2026
+# leyendo sus palabras (beta) y los títulos de sus notas más típicas (gamma
+# más alta). "firma" son sus 3 palabras principales ese día: si 08 se vuelve
+# a correr y cambian, la tabla avisa que hay que revisar la interpretación.
+interpretacion <- tibble::tribble(
+  ~topic, ~firma, ~nombre, ~por_que,
+  1,  "periodista, medio, saber", "Periodismo bajo amenaza y falsas ofertas de trabajo",
+      "Notas sobre periodistas asesinados o amenazados y sobre el reclutamiento con ofertas de empleo falsas. Se juntan porque comparten «trabajo», «medio», «pagar». Es el tópico más chico.",
+  2,  "colonia, localizar, hombre", "Nota roja local",
+      "Notas policiacas cortas de Zeta Tijuana y La Voz de Michoacán: homicidios y hallazgos del día, por colonia. Es el tópico más grande porque esos dos medios publican muchas notas breves.",
+  3,  "gobierno, registro, dato", "Cifras, registros y política pública",
+      "Notas sobre el número de personas desaparecidas, los registros oficiales y lo que dicen gobiernos y candidatos.",
+  4,  "grupo, criminal, policía", "Crimen organizado y justicia penal",
+      "Cárteles, detenciones, sentencias y operativos de seguridad. Zeta Tijuana es el medio que más lo trae.",
+  5,  "forense, identificación, clandestina", "Búsqueda en campo e identificación forense",
+      "Restos encontrados en excavaciones, identificaciones y crisis forense. Domina en Sonora y Sinaloa (Proyecto Puente).",
+  6,  "minero, zona, agua", "Caso de los mineros de Concordia y territorio",
+      "Lo arma un solo caso de 2026 con muchas notas: la desaparición de trabajadores de una mina en Concordia, Sinaloa, y el hallazgo de sus cuerpos en fosas de El Verde. Ver la explicación abajo.",
+  7,  "rancho, prenda, exterminio", "Rancho Izaguirre (Teuchitlán, Jalisco)",
+      "El hallazgo de marzo de 2025 en Teuchitlán: prendas, zapatos, campo de adiestramiento y exterminio. Casi todas sus notas son de 2025 y de Jalisco.",
+  8,  "vida, país, tiempo", "Crónica, cultura y memoria",
+      "Columnas, ensayos y crónicas sobre memoria y violencia. Tiene poco que ver con hallazgos concretos: junta notas que solo mencionan una fosa de paso.",
+  9,  "normalista, estudiante, informe", "Ayotzinapa",
+      "El caso de los 43 normalistas: aniversarios, informes y avances de la investigación. Sobre todo en Guerrero y en 2024 (10 años).",
+  10, "forzado, violencia, derecho", "Desaparición forzada y derechos humanos",
+      "Informes de la ONU, la «guerra sucia» y crímenes de lesa humanidad. Usa vocabulario de derechos humanos internacional.",
+  11, "hijo, buscar, madre", "Madres buscadoras: testimonios y marchas",
+      "Historias de madres que buscan a sus hijos, marchas del 10 de mayo y jornadas de búsqueda. Es la voz de las familias.",
+  12, "familia, familiar, gobierno", "Instituciones de búsqueda y crisis forense",
+      "Comisiones de búsqueda, fiscalías, nombramientos y escándalos como el crematorio de Ciudad Juárez con cientos de cuerpos."
+)
+
+# Firma actual (3 palabras con beta más alta) y datos de cada tópico: notas
+# donde es el principal, el estado y el año con más notas.
+firma_actual <- palabras_topico %>%
+  group_by(topic) %>%
+  slice_max(beta, n = 3, with_ties = FALSE) %>%
+  summarise(firma_hoy = paste(term, collapse = ", "))
+datos_topico <- topicos_nota %>%
+  group_by(topic = topico) %>%
+  summarise(notas = n(),
+            estado_top = names(which.max(table(estado))),
+            anio_top = names(which.max(table(substr(as.character(fecha), 1, 4)))))
+topicos_sin_cambio <- all(interpretacion$firma == firma_actual$firma_hoy[match(interpretacion$topic, firma_actual$topic)])
+```
+
+```{r}
+#| label: texto-interpretacion-aviso
+#| output: asis
+# Si los tópicos cambiaron desde que se escribió la interpretación, avisa.
+if (!topicos_sin_cambio) {
+  cat("::: {.callout-warning}\n## Los tópicos cambiaron\n",
+      "Se volvió a correr 08 y las palabras de algunos tópicos ya no son las del 20 de noviembre de 2026. ",
+      "Hay que revisar los nombres y explicaciones de esta tabla.\n:::\n")
+}
+```
+
+```{r}
+#| label: texto-interpretacion-tabla
+interpretacion %>%
+  left_join(firma_actual, by = "topic") %>%
+  left_join(datos_topico, by = "topic") %>%
+  transmute(`Tópico` = sprintf("T%02d", topic),
+            Nombre = nombre,
+            `Palabras principales` = firma_hoy,
+            `Notas` = notas,
+            `Dónde y cuándo más` = paste0(estado_top, ", ", anio_top),
+            `Por qué salió` = por_que)
+```
+
+::: {.callout-note}
+## ¿Por qué salió el T06 y por qué los tópicos se dividieron así?
+
+Las palabras principales del T06 son *minero, zona, agua, trabajador, comunidad, empresa, mina* y *carretera*. Al leer sus notas vimos que casi todas vienen de un mismo caso. A principios de 2026 desaparecieron trabajadores de una mina en Concordia, Sinaloa, y en febrero la FGR encontró cuerpos en fosas de El Verde, en el mismo municipio. Después vinieron semanas de identificaciones, marchas en Sonora y notas sobre el control del crimen organizado en la sierra. Revista Espejo, un medio de Sinaloa, lo cubrió casi a diario, y por eso el tópico se concentra en Sinaloa y en 2026. Como esas notas usan palabras que casi ninguna otra usa (minero, mina, empresa), el modelo les dio un tópico propio. El resto del T06 son notas sobre el territorio, como una crónica del Ajusco en la Ciudad de México o un bulevar de Culiacán donde tiraban cuerpos.
+
+En general salieron dos tipos de tópicos. Unos son de caso: el T06 (Concordia), el T07 (Rancho Izaguirre) y el T09 (Ayotzinapa) se formaron porque un solo hecho tuvo muchas notas con vocabulario propio. Los demás tienen que ver con la forma de escribir de cada medio: La Voz de Michoacán y Zeta escriben sobre todo nota roja (T02), Proyecto Puente cubre la búsqueda en campo (T05), y Zona Docs y Pie de Página escriben desde la memoria y las familias (T08 y T11). Esto nos confirma que la muestra no es neutral, porque lo que sabemos de cada estado depende mucho de qué medio lo cubre.
+:::
+
+#### Palabras de cada tópico
+
+```{r}
+#| label: texto-topicos
+# El título de cada panel lleva solo las 2 primeras palabras del tópico (con 4
+# no cabe en una línea); el nombre completo sale al pasar el mouse.
+grafica_topicos <- palabras_topico %>%
+  arrange(topic, beta) %>%
+  group_by(topic) %>%
+  mutate(titulo = paste0(sprintf("T%02d", topic), ": ",
+                         paste(rev(term)[1:2], collapse = ", "))) %>%
+  ungroup() %>%
+  mutate(fila = factor(paste(term, topic, sep = "___"), levels = paste(term, topic, sep = "___")),
+         texto = paste0("<b>", term, "</b><br>", etiqueta, "<br>beta: ", round(beta, 4))) %>%
+  ggplot(aes(x = beta, y = fila, text = texto)) +
+  geom_col(fill = "#8c2448", width = 0.72) +
+  scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
+  facet_wrap(~ titulo, scales = "free_y", ncol = 3) +
+  labs(x = "Probabilidad de la palabra en el tópico (beta)", y = NULL) +
+  theme(axis.text.x = element_blank(),
+        panel.spacing.y = unit(1.6, "lines"))
+interactiva(grafica_topicos, alto = 1250)
+```
+
+#### Por estado
+
+En los 12 estados con más notas, qué parte de sus notas tiene a cada tópico como principal. Al pasar el mouse por una celda sale el nombre del tópico.
+
+```{r}
+#| label: texto-calor
+grafica_calor_topicos <- topicos_estado %>%
+  mutate(topico = substr(etiqueta, 1, 3),
+         texto = paste0("<b>", estado, "</b><br>", etiqueta, "<br>",
+                        round(100 * proporcion), "% de sus notas (", n, ")")) %>%
+  ggplot(aes(x = topico, y = estado, fill = proporcion, text = texto)) +
+  geom_tile(color = "#ffffff", linewidth = 0.8) +
+  scale_fill_gradient(low = "#fbe6ec", high = "#7a1a40", labels = scales::percent, name = "Notas") +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Tópico", y = NULL)
+interactiva(grafica_calor_topicos, alto = 520)
+```
+
+#### Por año
+
+```{r}
+#| label: texto-anio
+grafica_topicos_anio <- topicos_anio %>%
+  mutate(texto = paste0("<b>", etiqueta, "</b><br>", anio, ": ",
+                        round(100 * proporcion), "% del peso de las notas")) %>%
+  ggplot(aes(x = anio, y = etiqueta, fill = proporcion, text = texto)) +
+  geom_tile(color = "#ffffff", linewidth = 0.8) +
+  scale_fill_gradient(low = "#fbe6ec", high = "#7a1a40", labels = scales::percent, name = "Peso") +
+  scale_y_discrete(limits = rev) +
+  labs(x = NULL, y = NULL)
+interactiva(grafica_topicos_anio, alto = 520)
+```
+
+#### Medios y X
+
+Los tópicos salieron solo de las notas de medios. Después acomodamos los posts de X en esos mismos tópicos con `posterior()`, sin volver a entrenar el modelo. Las barras comparan qué parte de las notas y qué parte de los posts tiene cada tópico como principal.
+
+```{r}
+#| label: texto-fuente
+grafica_topicos_fuente <- topicos_fuente %>%
+  mutate(texto = paste0("<b>", etiqueta, "</b><br>", fuente, ": ", round(100 * proporcion), "% (", n, ")")) %>%
+  ggplot(aes(x = proporcion, y = etiqueta, fill = fuente, text = texto)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  scale_fill_manual(values = nombres_conjunto, name = NULL) +
+  scale_x_continuous(labels = scales::percent) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Parte de las notas o posts", y = NULL)
+interactiva(grafica_topicos_fuente, alto = 560) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.08))
+```
+
+#### Cómo se eligió k
+
+```{r}
+#| label: texto-perplejidad
+grafica_perplejidad <- perplejidad %>%
+  mutate(elegido = if_else(k == k_final, "Elegido", "Probado"),
+         texto = paste0("k = ", k, "<br>Perplejidad: ", round(perplejidad))) %>%
+  ggplot(aes(x = k, y = perplejidad)) +
+  geom_line(color = "#2a78d6", linewidth = 1.1) +
+  geom_point(aes(color = elegido, text = texto), size = 4.5) +
+  scale_color_manual(values = c("Elegido" = "#eb6834", "Probado" = "#2a78d6")) +
+  scale_x_continuous(breaks = perplejidad$k) +
+  labs(x = "Número de tópicos (k)", y = "Perplejidad (menor es mejor)")
+interactiva(grafica_perplejidad, alto = 360) %>% layout(showlegend = FALSE)
+```
+
+#### Tabla
+
+```{r}
+#| label: texto-tabla
+palabras_topico %>%
+  arrange(topic, desc(beta)) %>%
+  group_by(topic) %>%
+  summarise(palabras = paste(term, collapse = ", ")) %>%
+  left_join(topicos_nota %>% count(topico, name = "notas"), by = c("topic" = "topico")) %>%
+  mutate(pct = paste0(round(100 * notas / sum(notas)), "%")) %>%
+  transmute(`Tópico` = sprintf("T%02d", topic), `Palabras principales` = palabras,
+            `Notas donde domina` = notas, `% de las notas` = pct)
+```
+
+:::
+
+
+### Qué predecimos (Y) y con qué (X)
+
+En todo modelo hay una variable Y, que es lo que queremos saber, y unas variables X, que son los datos con los que el modelo la calcula. Aquí las Y son preguntas sobre cada nota y la X es siempre el texto de la nota. No usamos el medio, el estado ni la fecha como X. Así, si un modelo acierta, es porque leyó bien la nota y no porque aprendió que en cierto estado hay más colectivos.
+
+Para saber si un modelo acierta necesitamos una etiqueta hecha a mano: alguien leyó la nota y anotó la respuesta correcta. La última columna dice de dónde sale esa etiqueta.
+
+| Variable Y | Qué pregunta contesta | Qué modelos la predicen | Para qué la usamos | Etiqueta hecha a mano |
+|---|---|---|---|---|
+| Quién encontró el sitio (`quien_encontro`, 5 categorías) | ¿Lo encontró un colectivo, la autoridad, los dos juntos o un vecino, o la nota no lo dice? | A, B, D y E | El porcentaje de hallazgos de colectivos y el mapa | La base de 262 hallazgos |
+| Qué hizo la autoridad (`respuesta_autoridad`, 7 categorías) | ¿Acudió, llegó tarde, no llegó, negó el hallazgo o amenazó a las buscadoras? | A, B, D y E | El porcentaje de respuestas negativas | La base |
+| ¿Lo encontró un colectivo? (`colectivo`, sí o no) | La misma pregunta de quién, pero de sí o no | C y los cinco modelos clásicos. A, B, D y E se convierten a sí o no para compararlos | Comparar los modelos que aprenden de ejemplos | Sale de la etiqueta de la base |
+| ¿Reporta un hallazgo? (`cuenta_hallazgo`, sí o no) | ¿Habla de un sitio concreto, o es opinión, aniversario o cifras generales? | La regla de regex de 03, D y E | Decidir qué notas se cuentan | Pendiente: una plantilla de 100 notas que el equipo está etiquetando |
+| Fosas, cuerpos y fecha (`num_fosas`, `num_cuerpos`, `fecha_hallazgo`) | ¿Cuántas fosas y cuerpos hubo y cuándo? | La regex de 03, D y E | Contar fosas como la Plataforma y armar la serie por mes | La base |
+| Estado y municipio (`cve_ent`, `cve_mun`) | ¿Dónde fue? | La regex de 03 con el catálogo del INEGI | El mapa | La base |
+
+| Modelo | Variables X | Cómo las convierte en algo que pueda usar |
+|---|---|---|
+| A (diccionario de regex) | Título, extracto y contenido, en minúsculas y sin acentos | Busca frases de colectivos, autoridades o vecinos cerca de un verbo de hallazgo |
+| B (LLM local) | Título y primeras 250 palabras | Las lee con una instrucción que define cada categoría |
+| C y los modelos clásicos | El texto completo | Lo convierte en el TF-IDF de las 500 raíces de palabra más frecuentes: 500 columnas de números |
+| D y E (Claude) | El texto completo, la fecha de publicación y si es nota o post | Lo leen con las definiciones del diccionario y contestan en JSON |
+
+### Los modelos que probamos
+
+No sabíamos de entrada qué tipo de modelo iba a funcionar mejor, así que probamos cinco modelos de texto y los comparamos contra la base de reportajes, que etiquetamos a mano leyendo cada nota. Las cifras del reporte usan el modelo D (Claude Sonnet 5.5), que fue el que mejor salió. Más abajo, en la pestaña "Modelos clásicos", están también los modelos de machine learning de la sesión 20.
+
+```{r}
+#| label: modelos-tabla
+# Exactitud de A y B en "otra nota del mismo hallazgo" (la prueba más grande
+# de medios). Recibe el modelo ("A" o "B") y la variable ("quien" o
+# "respuesta"); regresa el porcentaje como texto.
+exactitud <- function(m, v) {
+  x <- val_modelo$precision[val_modelo$modelo == m & val_modelo$variable == v &
+                              val_modelo$texto_usado == "mismo_hallazgo" &
+                              val_modelo$categoria == "TOTAL (exactitud)"]
+  paste0(round(100 * x), "%")
+}
+bal_c_medios <- val_c$valor[val_c$conjunto == "Notas de medios" & val_c$modelo == "C" &
+                              val_c$metrica == "bal_accuracy"]
+auc_c_medios <- val_c$valor[val_c$conjunto == "Notas de medios" & val_c$modelo == "C" &
+                              val_c$metrica == "roc_auc"]
+
+# Negativas encontradas por cada modelo en las notas del mismo hallazgo (07)
+val_neg <- read_csv(here("outputs", "validacion_negativas.csv"), show_col_types = FALSE)
+
+# Modelo E (Claude Opus 5.5): cuánto coincide con D en los mismos textos y
+# cuánto costó (bitácora de 04b). Solo categorías, sin texto.
+claude_d <- read_csv(here("data", "processed", "notas_claude.csv"), col_types = cols(.default = col_character()))
+claude_e <- read_csv(here("data", "processed", "notas_opus.csv"), col_types = cols(.default = col_character()))
+d_y_e    <- inner_join(claude_d, claude_e, by = c("medio", "id"))
+n_textos_e        <- nrow(d_y_e)
+acuerdo_quien     <- round(100 * mean(d_y_e$quien_d == d_y_e$quien_e))
+acuerdo_respuesta <- round(100 * mean(d_y_e$respuesta_d == d_y_e$respuesta_e))
+bitacora_claude   <- read_csv(here("data", "processed", "bitacora_claude.csv"), show_col_types = FALSE)
+gasto_e <- format(round(sum(bitacora_claude$usd[bitacora_claude$modelo == "claude-opus-5-5"]), 2), nsmall = 2)
+negativas_de <- function(m) {
+  x <- val_neg %>% filter(texto_usado == "mismo_hallazgo", modelo == m)
+  paste0(x$aciertos, " de ", x$negativas_reales)
+}
+
+tibble::tribble(
+  ~` `, ~`A. Diccionario de regex`, ~`B. LLM local (gemma3:4b)`, ~`C. Regresión logística`, ~`D. Claude Sonnet 5.5`, ~`E. Claude Opus 5.5`,
+  "Qué es", "Reglas que escribimos: listas de frases que señalan cada categoría",
+    "Un modelo de lenguaje chico que corre en esta computadora con Ollama",
+    "Aprendizaje supervisado con tidymodels (glmnet)",
+    "Un modelo de lenguaje grande de Anthropic, por su API (de pago)",
+    "El modelo más grande de Anthropic, por la misma API. Cuesta el doble que D",
+  "Cómo decide", "Busca un grupo de palabras cerca de otro (a 80 caracteres o menos). «Madres buscadoras» cerca de «localizaron» = colectivo",
+    "Lee el título y las primeras 250 palabras con una instrucción que define cada categoría, y contesta en JSON (ellmer)",
+    "Convierte la nota en el TF-IDF de unas 500 raíces de palabras y calcula la probabilidad de que el hallazgo sea de un colectivo",
+    "Lee la nota completa con las mismas definiciones y contesta en JSON con categorías fijas (ellmer). Si el texto no lo dice, contesta «no lo dice»",
+    "Igual que D: el mismo texto y las mismas instrucciones",
+  "¿Aprende de ejemplos?", "No", "No: ya viene entrenado", "Sí: unas 140 notas etiquetadas a mano", "No: ya viene entrenado", "No: ya viene entrenado",
+  "Qué predice", "Quién encontró (5 categorías) y respuesta de la autoridad (7)",
+    "Lo mismo que A", "Solo sí o no: ¿lo encontró un colectivo?",
+    "Lo mismo que A y, además, si la nota reporta un hallazgo concreto, cuántas fosas y cuerpos, si la cifra es acumulada y la fecha del hallazgo",
+    "Lo mismo que D",
+  "Cómo se usa", "Respaldo: se usa donde D no tiene respuesta",
+    "Comparación. Clasifica la prueba y hasta 50 notas nuevas por corrida",
+    "Comparación. Da a cada nota una probabilidad de ser de colectivo",
+    "Sus respuestas son las cifras del reporte: mapa, quién encuentra, qué hace la autoridad y fosas",
+    "Comparación y segunda opinión: lee los mismos textos que D. No cumplió la regla para reemplazarlo",
+  "Resultado (notas del mismo hallazgo)",
+    paste0("Quién: ", exactitud("A", "quien"), "; Respuesta: ", exactitud("A", "respuesta"),
+           "; Negativas: ", negativas_de("A")),
+    paste0("Quién: ", exactitud("B", "quien"), "; Respuesta: ", exactitud("B", "respuesta"),
+           "; Negativas: ", negativas_de("B")),
+    paste0("Exactitud balanceada: ", bal_c_medios, "; AUC: ", auc_c_medios),
+    paste0("Quién: ", exactitud("D", "quien"), "; Respuesta: ", exactitud("D", "respuesta"),
+           "; Negativas: ", negativas_de("D")),
+    paste0("Quién: ", exactitud("E", "quien"), "; Respuesta: ", exactitud("E", "respuesta"),
+           "; Negativas: ", negativas_de("E"))
+)
+```
+
+Antes de correr el modelo D pusimos una regla: solo iba a reemplazar al diccionario (A) si le ganaba en tres cosas, que son quién encontró el sitio, qué hizo la autoridad y, sobre todo, encontrar las respuestas negativas. Le ganó en las tres. Como lee la nota completa, ve respuestas negativas que el diccionario no alcanza a ver, y cuando el texto no dice algo contesta "no lo dice" en lugar de adivinar. En las pocas notas que D no leyó usamos la respuesta de A. Clasificar todas las notas y posts con D costó unos 3 dólares.
+
+Después probamos el modelo E, Claude Opus 5.5, que es más grande y cuesta el doble. Le dimos el mismo texto y las mismas instrucciones que a D, y le pusimos la misma regla: solo reemplazaría a D si le ganaba en las tres cosas. En las notas del mismo hallazgo acertó un poco más en quién encontró el sitio (`r exactitud("E", "quien")` contra `r exactitud("D", "quien")`) y encontró una respuesta negativa más, pero empató en la respuesta de la autoridad, y en la pregunta de sí o no sacó menos que D. Así que nos quedamos con D. Lo que sí nos dio E es una segunda opinión: en los `r format(n_textos_e, big.mark = ",")` textos que leyeron los dos, coinciden en quién encontró el sitio en el `r acuerdo_quien`% y en la respuesta de la autoridad en el `r acuerdo_respuesta`%. Las cifras del reporte no cambiarían mucho con otro modelo grande. Leer todo con E costó `r gasto_e` dólares.
+
+Estas son las categorías que predicen los modelos, las mismas del diccionario de la base de reportajes:
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-lg-6}
+**Quién encontró el sitio** (`quien_encontro`)
+
+| Categoría | Qué quiere decir |
+|---|---|
+| `colectivo` | Un colectivo de familias buscadoras hizo el hallazgo |
+| `conjunto` | Búsqueda coordinada entre un colectivo y la autoridad |
+| `autoridad` | Fiscalía, policía, ejército, Guardia Nacional o comisión de búsqueda, sin colectivo |
+| `ciudadano_denuncia` | Vecinos, trabajadores o una denuncia anónima |
+| `no_especificado` | La nota no lo dice |
+
+En las gráficas, `colectivo` y `conjunto` se suman como "Colectivo (solo o con autoridad)".
+:::
+
+::: {.g-col-12 .g-col-lg-6}
+**Qué hizo la autoridad** (`respuesta_autoridad`)
+
+| Categoría | Qué quiere decir |
+|---|---|
+| `acudio_proceso` | Acudió y procesó el sitio |
+| `acudio_con_retraso` | Acudió tarde (**respuesta tardía**) |
+| `no_acudio` | No acudió (**negativa**) |
+| `colectivo_proceso_solo` | El colectivo procesó el sitio sin la autoridad (**negativa**) |
+| `amenazas_criminalizacion` | Hubo amenazas o criminalización contra las buscadoras (**negativa**) |
+| `minimizo_nego` | La autoridad negó o minimizó el hallazgo (**negativa**) |
+| `no_especificado` | La nota no lo dice |
+:::
+
+:::
+
+### Modelo de clasificación supervisado (modelo C)
+
+El modelo C es el que armamos nosotros con tidymodels, como en clase. A diferencia de los otros, aprende de ejemplos: las notas de la base de reportajes que ya habíamos etiquetado a mano. Primero convierte cada nota en números. Pasa el texto a minúsculas, le quita números, acentos y puntuación, separa las palabras, quita las palabras vacías y las corta a su raíz (*stemming*). Luego se queda con las 500 raíces más frecuentes y calcula su TF-IDF. Con eso entrena una regresión logística con penalización (glmnet) que contesta una sola pregunta: ¿el hallazgo de esta nota lo hizo un colectivo de familias?
+
+Cuidamos dos cosas al entrenarlo. Las notas de un mismo hallazgo van siempre juntas, o todas a entrenamiento o todas a prueba; si no, el modelo "vería" la respuesta antes de que lo probáramos. Y como casi 8 de cada 10 notas etiquetadas son de colectivos, balanceamos el entrenamiento con *downsampling* para que no aprendiera a decir siempre que sí.
+
+::: {.panel-tabset}
+
+#### Comparación de los modelos de texto
+
+Aquí comparamos los cinco modelos de texto en la pregunta de sí o no (¿lo encontró un colectivo?), con las mismas notas de prueba. Para A, B, D y E convertimos sus categorías a sí o no. Los modelos clásicos tienen su propia pestaña. El panel de abajo es una prueba aparte con posts de X de los mismos hallazgos de la base; el modelo C solo entra con los posts de hallazgos que nunca vio al entrenar.
+
+```{r}
+#| label: modelo-c-grafica
+nombres_metrica <- c(accuracy = "Exactitud", bal_accuracy = "Exactitud balanceada",
+                     sensitivity = "Sensibilidad", specificity = "Especificidad",
+                     precision = "Precisión")
+colores_modelo <- c("A (regex)" = "#2a78d6", "B (LLM)" = "#eb6834",
+                    "C (regresión logística)" = "#1baf7a", "D (Claude Sonnet 5.5)" = "#a3324a",
+                    "E (Claude Opus 5.5)" = "#6250d6")
+comparacion <- val_c %>%
+  filter(metrica %in% names(nombres_metrica), modelo %in% c("A", "B", "C", "D", "E")) %>%
+  mutate(metrica_txt = factor(nombres_metrica[metrica], levels = nombres_metrica),
+         modelo_txt = factor(c(A = "A (regex)", B = "B (LLM)", C = "C (regresión logística)",
+                               D = "D (Claude Sonnet 5.5)", E = "E (Claude Opus 5.5)")[modelo],
+                             levels = names(colores_modelo)),
+         texto = paste0("<b>Modelo ", modelo_txt, "</b><br>", conjunto, "<br>", metrica_txt, ": ", valor,
+                        "<br>", notas, " notas o posts de prueba"))
+
+# Un panel por conjunto de prueba: las notas de medios y, aparte, posts de X.
+grafica_modelos <- ggplot(comparacion, aes(x = metrica_txt, y = valor, fill = modelo_txt, text = texto)) +
+  geom_col(position = position_dodge(width = 0.82), width = 0.76) +
+  scale_fill_manual(values = colores_modelo, name = NULL) +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+  facet_wrap(~ conjunto, ncol = 1) +
+  labs(x = NULL, y = NULL)
+interactiva(grafica_modelos, alto = 640) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.08))
+```
+
+#### Curva ROC
+
+```{r}
+#| label: modelo-c-roc
+auc_c <- val_c$valor[val_c$conjunto == "Notas de medios" & val_c$modelo == "C" & val_c$metrica == "roc_auc"]
+auc_x <- val_c$valor[val_c$conjunto == "Posts de X" & val_c$modelo == "C" & val_c$metrica == "roc_auc"]
+n_x_c <- val_c$notas[val_c$conjunto == "Posts de X" & val_c$modelo == "C" & val_c$metrica == "roc_auc"]
+# Una curva por conjunto: notas de medios (azul) y posts de X (aguamarina).
+grafica_roc <- roc_c %>%
+  mutate(falsos = 1 - especificidad,
+         texto = paste0("<b>", conjunto, "</b><br>Corte de probabilidad: ", corte,
+                        "<br>Colectivos encontrados: ", round(100 * sensibilidad),
+                        "%<br>Falsos colectivos: ", round(100 * falsos), "%")) %>%
+  ggplot(aes(x = falsos, y = sensibilidad, color = conjunto)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "#9a9893") +
+  geom_path(linewidth = 1.3) +
+  geom_point(aes(text = texto), size = 2.2) +
+  scale_color_manual(values = nombres_conjunto, name = NULL) +
+  coord_equal() +
+  labs(x = "1 − especificidad (falsos colectivos)", y = "Sensibilidad (colectivos encontrados)")
+interactiva(grafica_roc, alto = 480) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.1))
+```
+
+El AUC del modelo C es de `r auc_c` en las notas de medios y de `r auc_x` en los posts de X (en `r n_x_c` posts de hallazgos que el modelo nunca vio). La línea punteada es lo que haría un modelo que contesta al azar (AUC de 0.5); entre más se acerca la curva a la esquina de arriba a la izquierda, mejor ordena las notas.
+
+#### Qué palabras lee
+
+Cada barra es una raíz de palabra, porque el modelo corta las palabras: "colect" es colectivo o colectivos, "autor" es autoridad y "herman" es hermano o hermana. A la derecha, en naranja, están las que más suben la probabilidad de que el hallazgo sea de un colectivo, y a la izquierda, en violeta, las que más la bajan. Con la penalización de glmnet solo `r nrow(coef_c)` raíces se quedan con algún peso.
+
+```{r}
+#| label: modelo-c-coeficientes
+# Las 10 raíces con más peso a favor y las 10 con más peso en contra.
+coef_grafica <- bind_rows(coef_c %>% slice_max(peso_colectivo, n = 10),
+                          coef_c %>% slice_min(peso_colectivo, n = 10)) %>%
+  mutate(sentido = if_else(peso_colectivo > 0, "Sube la probabilidad de colectivo",
+                           "Baja la probabilidad de colectivo"),
+         texto = paste0("<b>", raiz, "</b><br>Peso: ", peso_colectivo))
+grafica_coef <- ggplot(coef_grafica, aes(x = peso_colectivo, y = reorder(raiz, peso_colectivo),
+                                         fill = sentido, text = texto)) +
+  geom_col(width = 0.72) +
+  geom_vline(xintercept = 0, color = "#4a4652") +
+  scale_fill_manual(values = c("Sube la probabilidad de colectivo" = "#eb6834",
+                               "Baja la probabilidad de colectivo" = "#6250d6"), name = NULL) +
+  labs(x = "Peso en la regresión logística", y = NULL)
+interactiva(grafica_coef, alto = 560) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.08))
+```
+
+Algunas tienen sentido: "colect" sube la probabilidad y "autor" o "tortur" (tortura, muy de nota policiaca) la bajan. Otras no tienen nada que ver con el tema, como "miercol" (miércoles) o "segund" (segundo). Eso pasa porque con unas 140 notas el modelo también se aprende detalles de las notas con las que entrenó, y es una de las razones por las que no lo usamos para las cifras.
+
+#### Validación cruzada
+
+Con tan pocas notas de prueba, una sola partición puede salir bien o mal por suerte. Por eso también hicimos validación cruzada en 5 pliegues, separados por hallazgo: el modelo se entrena y se prueba 5 veces y se promedia. El rombo gris es lo que sacaría un modelo que dice que sí a todo, y la línea verde es el promedio del modelo C con su error estándar.
+
+```{r}
+#| label: modelo-c-cv-grafica
+cv_grafica <- cv_c %>%
+  mutate(metrica_txt = factor(c(accuracy = "Exactitud", bal_accuracy = "Exactitud balanceada",
+                                roc_auc = "AUC", sensitivity = "Sensibilidad",
+                                specificity = "Especificidad")[metrica],
+                              levels = rev(c("Exactitud", "Exactitud balanceada", "AUC",
+                                             "Sensibilidad", "Especificidad"))),
+         texto_c = paste0("<b>Modelo C</b><br>", metrica_txt, ": ", promedio, " ± ", error_estandar),
+         texto_base = paste0("<b>Decir siempre «sí»</b><br>", metrica_txt, ": ", linea_base_siempre_si))
+
+grafica_cv <- ggplot(cv_grafica, aes(y = metrica_txt)) +
+  geom_segment(aes(x = promedio - error_estandar, xend = promedio + error_estandar, yend = metrica_txt),
+               color = "#1baf7a", linewidth = 2.5, alpha = 0.45) +
+  geom_point(aes(x = linea_base_siempre_si, color = "Decir siempre «sí»", text = texto_base),
+             shape = 18, size = 5) +
+  geom_point(aes(x = promedio, color = "Modelo C (promedio de 5 pliegues)", text = texto_c), size = 4.5) +
+  scale_color_manual(values = c("Decir siempre «sí»" = "#9a9893",
+                                "Modelo C (promedio de 5 pliegues)" = "#1baf7a"), name = NULL) +
+  scale_x_continuous(limits = c(0, 1)) +
+  labs(x = NULL, y = NULL)
+interactiva(grafica_cv, alto = 340) %>%
+  layout(legend = list(orientation = "h", x = 0, y = 1.18))
+```
+
+#### Modelos clásicos (sesión 20)
+
+También probamos los modelos clásicos de machine learning que vimos en la sesión 20, con la misma pregunta, la misma receta de TF-IDF y las mismas `r ml_comp$notas[1]` notas de prueba que el modelo C: un árbol de decisión, un random forest, XGBoost, una regresión logística con la penalización tuneada (glmnet) y un ensamble por *stacking* que los combina. Afinamos los hiperparámetros de cada uno con validación cruzada de 5 pliegues, separados por hallazgo. El script es `04c_ml_clasico.R` y lo programamos con *vibe coding*, como en la clase, con la plantilla de prompt de la sesión 20 (el prompt está en `explicacion_general.md`).
+
+```{r}
+#| label: ml-clasico-tabla
+# Métricas de prueba de cada modelo clásico, con el modelo C como referencia
+# (mismas notas). El AUC de validación cruzada es del mejor candidato.
+nombres_ml <- c(arbol = "Árbol de decisión", random_forest = "Random forest",
+                xgboost = "XGBoost", glmnet = "glmnet tuneado", stack = "Stacking (ensamble)")
+c_prueba <- val_c %>%
+  filter(conjunto == "Notas de medios", modelo == "C") %>%
+  select(metrica, valor) %>%
+  pivot_wider(names_from = metrica, values_from = valor)
+ml_comp %>%
+  pivot_wider(names_from = metrica, values_from = valor) %>%
+  left_join(ml_cv %>% filter(metrica == "roc_auc") %>% select(modelo, auc_cv = promedio), by = "modelo") %>%
+  # El stack no tiene AUC de validación cruzada (no se tunea): sale "-".
+  transmute(Modelo = nombres_ml[modelo],
+            `AUC en validación cruzada` = if_else(is.na(auc_cv), "-", format(round(auc_cv, 2), nsmall = 2)),
+            Exactitud = round(accuracy, 2), `Exactitud balanceada` = round(bal_accuracy, 2),
+            Sensibilidad = round(sensitivity, 2), Especificidad = round(specificity, 2),
+            `AUC en prueba` = round(roc_auc, 2)) %>%
+  bind_rows(tibble(Modelo = "C (regresión logística, referencia)",
+                   `AUC en validación cruzada` = format(round(cv_c$promedio[cv_c$metrica == "roc_auc"], 2), nsmall = 2),
+                   Exactitud = c_prueba$accuracy, `Exactitud balanceada` = c_prueba$bal_accuracy,
+                   Sensibilidad = c_prueba$sensitivity, Especificidad = c_prueba$specificity,
+                   `AUC en prueba` = c_prueba$roc_auc)) %>%
+  arrange(desc(`Exactitud balanceada`))
+```
+
+Ninguno le ganó al modelo C, y ninguno se acercó a D. El random forest y glmnet salieron bien en la validación cruzada y mal en la prueba. Tenemos solo 99 notas para entrenar, que después de balancear quedan en unas 40, y con tan pocas los árboles aprenden detalles de esas notas que no se repiten en otras. El ensamble terminó usando solo glmnet y casi siempre dice que sí. Las palabras que más usa el random forest son `r paste(head(ml_import$raiz, 4), collapse = ", ")`, que vienen sobre todo de notas donde la autoridad lleva el caso (el servicio médico forense) y no de notas de colectivos. Otras, como "ener" (enero) o "deb" (deber), no tienen nada que ver con el tema, otra señal de que con tan pocas notas el modelo se aprende detalles. Con más notas etiquetadas estos modelos podrían mejorar; por ahora quedan como comparación, igual que C.
+
+#### Tablas
+
+```{r}
+#| label: modelo-c-tabla
+nombres_modelo <- c(A = "A (diccionario de regex)", B = "B (LLM gemma3:4b)",
+                    C = "C (regresión logística con TF-IDF)", D = "D (Claude Sonnet 5.5, API de Anthropic)",
+                    E = "E (Claude Opus 5.5, API de Anthropic)")
+# Los modelos clásicos ya traen su nombre: coalesce() lo deja igual.
+val_c %>%
+  pivot_wider(names_from = metrica, values_from = valor) %>%
+  transmute(Prueba = conjunto, Modelo = coalesce(unname(nombres_modelo[modelo]), modelo), Notas = notas,
+            Exactitud = accuracy, `Exactitud balanceada` = bal_accuracy,
+            Sensibilidad = sensitivity, Especificidad = specificity,
+            `Precisión` = precision,
+            AUC = if_else(is.na(roc_auc), "-", as.character(roc_auc)))
+```
+
+```{r}
+#| label: modelo-c-cv
+cv_c %>%
+  transmute(`Métrica (validación cruzada)` = c(accuracy = "Exactitud", bal_accuracy = "Exactitud balanceada",
+                                               roc_auc = "AUC", sensitivity = "Sensibilidad",
+                                               specificity = "Especificidad")[metrica],
+            Promedio = promedio, `Error estándar` = error_estandar,
+            `Si dijera siempre "sí"` = linea_base_siempre_si)
+```
+
+:::
+
+::: {.callout-tip collapse="true"}
+## ¿Qué mide cada métrica?
+La exactitud es la parte de las notas que el modelo clasifica bien. La sensibilidad dice, de las notas de colectivos, cuántas encontró, y la especificidad, de las que no son de colectivos, cuántas reconoció. La precisión dice cuántas de las que marcó como de colectivo sí lo eran. La exactitud balanceada es el promedio de la sensibilidad y la especificidad, y es la que más nos importa: un modelo que dice que sí a todo saca 0.5. El AUC mide qué tan bien ordena las notas de la más probable a la menos probable; 0.5 es al azar y 1 es perfecto.
+:::
+
+::: {.callout-important}
+## Cómo leer el modelo C
+
+**Qué predice.** Una sola pregunta de sí o no: ¿el hallazgo de esta nota lo hizo un colectivo de familias buscadoras? Para el "sí" juntamos las categorías `colectivo` y `conjunto`, y para el "no", `autoridad`, `ciudadano_denuncia` y `no_especificado`. El modelo no contesta sí o no directamente, sino con una probabilidad entre 0 y 1; si es de 0.5 o más, lo tomamos como sí. Esa es la variable Y.
+
+**Con qué lo predice.** Solo con el texto de la nota, convertido en el TF-IDF de unas 500 raíces de palabras. No usa el estado, la fecha ni el medio. Esas son las variables X, y en la pestaña "Qué palabras lee" se ven las que pesan más.
+
+**Contra qué lo comparamos.** Con la etiqueta que pusimos a mano en notas de hallazgos que el modelo no vio al entrenar, con los modelos A, B, D y E y los modelos clásicos en esas mismas notas, y con un modelo que dice que sí a todo. Este último es la línea base: como casi 8 de cada 10 notas etiquetadas son de colectivos, acierta mucho sin leer nada, y por eso no basta con ver la exactitud simple.
+
+**Qué sacamos.** El modelo C ordena las notas mejor que el azar (AUC de `r round(cv_c$promedio[cv_c$metrica == "roc_auc"], 2)` en la validación cruzada y de `r auc_c` en la prueba) y su exactitud balanceada es parecida a la del diccionario. Pero tiene dos problemas. El conjunto etiquetado es chico, unas 140 notas, y los resultados cambian mucho de un pliegue a otro. Además, muchas etiquetas vienen de otra nota del mismo hallazgo, así que no siempre coinciden con lo que dice la nota que lee el modelo. En la misma pregunta, el modelo D sale mejor y además da las cinco categorías de quién encontró el sitio y la respuesta de la autoridad, así que las cifras usan D y el modelo C queda como comparación.
+
+En los posts de X, el modelo C también ordena bien (AUC de `r auc_x` en `r n_x_c` posts), aunque se entrenó solo con notas de medios. El diccionario falla más en X porque los posts son cortos y casi nunca dicen quién encontró el sitio, y el LLM local acierta más que el diccionario sobre todo porque casi siempre contesta "acudió y procesó", que es la respuesta más común.
+:::
+
+## <i class="bi bi-flag-fill"></i> Conclusiones
+
+```{r}
+#| label: conclusiones-datos
+# Cifras para las conclusiones (todas de la muestra, salvo las de X).
+top_estados <- hallazgos %>% count(estado, sort = TRUE) %>% head(5)
+estados_colect_alto <- colectivos_estado %>% filter(pct >= 70) %>% arrange(desc(pct))
+estados_colect_bajo <- colectivos_estado %>% filter(pct < 25) %>% arrange(pct)
+pct_acudio  <- round(100 * mean(hallazgos$respuesta_autoridad == "acudio_proceso"))
+pct_resp_nd <- round(100 * mean(hallazgos$respuesta_autoridad == "no_especificado"))
+pct_autoridad <- round(100 * mean(hallazgos$quien_encontro == "autoridad"))
+n_solidas <- sum(solo_x$veredicto_modelo == "hallazgo_nuevo" & solo_x$confianza_modelo == "alta", na.rm = TRUE)
+
+# Recibe un vector de nombres; regresa "a, b y c" (para escribirlos en el texto).
+juntar <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), " y ", tail(x, 1))
+```
+
+Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo que publicó la prensa, no de todas las fosas del país.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-azul}
+<i class="bi bi-123 icono"></i>
+**¿Cuántos?** Reunimos `r n_total` hallazgos desde enero de 2024 en `r n_estados` estados: `r n_base` de la base que revisamos a mano y `r n_scraper` de las notas de los siete medios. La tendencia va subiendo unos `r cambio_anual` hallazgos por mes cada año. Aparte quedan `r format(n_solo_x, big.mark = ",")` posibles hallazgos que solo aparecieron en X.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-violeta}
+<i class="bi bi-geo-alt-fill icono"></i>
+**¿Dónde?** Sobre todo en `r juntar(top_estados$estado)`, que juntos suman el `r round(100 * sum(top_estados$n) / n_total)`% de la muestra. Son también los estados que más cubren nuestros siete medios, así que la concentración es en parte real y en parte de cobertura.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-naranja}
+<i class="bi bi-people-fill icono"></i>
+**¿Quién?** Los colectivos de familias buscadoras hicieron el `r pct_colect`% de los hallazgos, solos o con la autoridad, casi el doble que la autoridad por su cuenta (`r pct_autoridad`%). En `r juntar(estados_colect_alto$estado)` pasan del 70%. En `r juntar(estados_colect_bajo$estado)` son menos del 25%, y ahí la prensa local cuenta sobre todo hallazgos de la policía o de vecinos.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.tarjeta .t-rojo}
+<i class="bi bi-shield-exclamation icono"></i>
+**¿Cómo respondió la autoridad?** En el `r pct_acudio`% de los casos la nota dice que acudió y procesó el sitio. En el `r pct_negat`% respondió mal y en el `r pct_retraso`% llegó tarde. Hay que leerlo como un mínimo, porque en el `r pct_resp_nd`% de las notas no se dice nada de la autoridad y lo negativo casi nunca cabe en una nota corta.
+:::
+:::
+
+:::
+
+Más allá de los números, nos quedamos con cuatro ideas. La primera es que no hay un registro oficial en el que se pueda confiar: el nacional dejó de publicarse, y para 2025 las fiscalías estatales reportaron `r sum(pcdf$fosas_fiscalia_estatal[pcdf$anio == 2025])` fosas, la FGR `r sum(pcdf$fosas_fgr[pcdf$anio == 2025])` y la prensa entre `r sum(pcdf$fosas_prensa_bajo[pcdf$anio == 2025])` y `r sum(pcdf$fosas_prensa_alto[pcdf$anio == 2025])`. La segunda es que las familias están haciendo una parte muy grande de un trabajo que le toca al Estado. La tercera es que la prensa no cubre todo igual: se concentra en casos muy sonados, como Rancho Izaguirre, Ayotzinapa o Concordia, y cada medio cuenta los hallazgos desde su propia mirada. La cuarta es que el texto de las notas sí se puede convertir en datos útiles. Con un modelo de lenguaje clasificamos casi 4,000 notas y posts por unos 3 dólares, y contando fosas con la misma regla que la Plataforma nos salieron `r sum(fosas_muestra_2025$fosas_m_bajo)` a `r sum(fosas_muestra_2025$fosas_m_alto)` fosas en 2025, muy cerca de su cifra de prensa.
+
+## <i class="bi bi-lightbulb-fill"></i> Recomendaciones
+
+```{r}
+#| label: recomendaciones-datos
+# Datos para las recomendaciones (muestra, salvo donde se dice X).
+# Estados con 10 hallazgos o más donde más respuestas negativas hubo.
+neg_estado <- hallazgos %>%
+  group_by(estado) %>%
+  summarise(n = n(), pct_neg = round(100 * mean(respuesta_autoridad %in% negativas)),
+            pct_col = round(100 * mean(quien_encontro %in% c("colectivo", "conjunto")))) %>%
+  filter(n >= 10, pct_neg >= 15) %>%
+  arrange(desc(pct_neg))
+# Fiscalías que dijeron cero fosas en 2025 mientras la prensa sí registró.
+fisc_cero <- pcdf %>%
+  filter(anio == 2025, fosas_fiscalia_estatal == 0, fosas_prensa_bajo > 0) %>%
+  arrange(desc(fosas_prensa_bajo))
+# Estados con más pistas sólidas de X y poca cobertura en la muestra.
+x_huecos <- solo_x %>%
+  filter(veredicto_modelo == "hallazgo_nuevo", confianza_modelo == "alta") %>%
+  count(estado, name = "solidas") %>%
+  left_join(hallazgos %>% count(estado, name = "muestra"), by = "estado") %>%
+  mutate(muestra = coalesce(muestra, 0L)) %>%
+  filter(solidas >= 9, solidas > muestra) %>%
+  arrange(desc(solidas)) %>%
+  # Nombres cortos: "Veracruz de Ignacio de la Llave" -> "Veracruz", "México" -> "Estado de México".
+  mutate(estado = str_remove(estado, " de Ignacio de la Llave| de Zaragoza| de Ocampo"),
+         estado = if_else(estado == "México", "Estado de México", estado))
+# Municipios con más hallazgos.
+top_municipios <- hallazgos %>%
+  filter(!is.na(municipio)) %>%
+  count(municipio, estado, sort = TRUE) %>%
+  head(5)
+```
+
+Estos datos no sirven solo para describir el problema. Estas son algunas cosas que se pueden hacer con ellos, pensando en quién los podría usar.
+
+**Para Global Fund for Women y quienes apoyan a los colectivos.** El mapa dice dónde las familias cargan con la búsqueda: en `r juntar(estados_colect_alto$estado)` más del 70% de los hallazgos los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$pct_neg, "%)"))`, además, una parte alta de los hallazgos tuvo una respuesta negativa de la autoridad. Ahí es donde más sentido tiene apoyar con acompañamiento legal, medidas de seguridad para las buscadoras, equipo y apoyo psicológico.
+
+**Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales dijeron no haber encontrado fosas mientras la prensa sí registró, entre ellas `r juntar(head(fisc_cero$estado, 5))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
+
+**Para los medios.** En `r juntar(x_huecos$estado)`, Claude encontró más pistas sólidas en X que hallazgos en toda nuestra muestra. Son lugares donde probablemente hay hallazgos que casi nadie está contando. También ayudaría que las notas dijeran siempre quién encontró el sitio y qué hizo la autoridad: en el `r pct_resp_nd`% de los hallazgos la nota no dice nada sobre la autoridad.
+
+**Para las autoridades.** Lo primero es volver a publicar el registro nacional de fosas, con datos por municipio y actualizados. Los municipios con más hallazgos en la muestra, `r juntar(paste0(top_municipios$municipio, " (", top_municipios$n, ")"))`, son un punto de partida para revisar dónde hace falta más capacidad forense y de identificación.
+
+**Para seguir con este proyecto.** El reporte se actualiza solo cada mes y clasificar las notas nuevas cuesta centavos, así que puede funcionar como un monitor permanente. El siguiente paso es buscar en medios la confirmación de las `r n_solidas` pistas sólidas de X, para que puedan entrar a las cifras, y etiquetar más notas a mano para seguir midiendo qué tan bien funciona el modelo.
+
+## <i class="bi bi-gear-wide-connected"></i> Metodología y límites
+
+### De la nota al mapa
+
+::: {.grid}
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-cloud-arrow-down-fill icono"></i>
+[01]{.num}
+[Descarga]{.nombre}
+[Notas de 7 medios (API pública), la Plataforma de Fosas e INEGI]{.detalle}
+:::
+:::
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-funnel-fill icono"></i>
+[02]{.num}
+[Limpieza]{.nombre}
+[Solo las notas que hablan de fosas o restos]{.detalle}
+:::
+:::
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-search icono"></i>
+[03]{.num}
+[Extracción]{.nombre}
+[Dónde, cuándo, cuántos y qué tipo de sitio]{.detalle}
+:::
+:::
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-diagram-3-fill icono"></i>
+[04]{.num}
+[Clasificación]{.nombre}
+[Quién lo encontró y qué hizo la autoridad]{.detalle}
+:::
+:::
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-intersect icono"></i>
+[05-06]{.num}
+[Hallazgos]{.nombre}
+[Junta notas del mismo hallazgo y suma la base revisada]{.detalle}
+:::
+:::
+
+::: {.g-col-6 .g-col-md-4 .g-col-lg-2}
+::: {.paso}
+<i class="bi bi-map-fill icono"></i>
+[07-08]{.num}
+[Reporte]{.nombre}
+[Validación, análisis de texto, mapa y gráficas]{.detalle}
+:::
+:::
+
+:::
+
+### <i class="bi bi-database-fill"></i> Fuentes de datos
+
+| Fuente | Qué aporta | Periodo | Cómo se obtiene | Script |
+|---|---|---|---|---|
+| **Base de reportajes** (del equipo) | `r n_base` hallazgos verificados a mano, con quién encontró el sitio y qué hizo la autoridad. También es el conjunto de prueba de los modelos | 2024 a 2026 | Captura leyendo cada reportaje, con la liga a la nota | `data/raw/reportajes` |
+| **Siete medios**: A dónde van los desaparecidos, Pie de Página, Zona Docs, Zeta Tijuana, La Voz de Michoacán, Revista Espejo y Proyecto Puente | Las notas que el scraper lee cada mes | 2024 a la fecha | API pública de WordPress de cada medio | 01b |
+| **X** | Posts de una lista cerrada de `r nrow(read_csv(here("data", "raw", "x", "cuentas_x.csv"), show_col_types = FALSE))` cuentas: medios, instituciones y organizaciones o periodistas del tema | 2024 a la fecha | API de **twitterapi.io**, un proveedor externo de pago (no la API oficial de X). La llave va en `.Renviron` | 01d y 01e |
+| **Plataforma Ciudadana de Fosas** (Data Cívica, Artículo 19 y la Ibero) | Fosas por estado y año según fiscalías estatales, FGR y prensa | 2006 a 2025 | Descarga de su base abierta | 01a |
+| **INEGI** | Contornos y centroides de estados y municipios, y población del Censo 2020 | 2020 | Marco geoestadístico y censo | 01c |
+| **Contexto de opacidad** | Hechos sobre el registro nacional de fosas, la Comisión Nacional de Búsqueda y la ONU | 2023 a 2026 | Revisión de notas e informes | `data/raw/reportajes` |
+
+Las ligas y las limitaciones de cada fuente están en `data/raw/reportajes/fuentes.csv`.
+
+### Cómo se leen las notas
+
+Primero, con expresiones regulares (regex) sacamos de cada nota el estado, el municipio, la fecha, las cifras y el tipo de sitio. Después, un modelo de texto decide quién encontró el sitio y qué hizo la autoridad. Probamos cinco: un diccionario de regex (A), un modelo de lenguaje chico que corre en nuestra computadora (B, gemma3:4b con Ollama), una regresión logística entrenada con las notas que etiquetamos (C), Claude Sonnet 5.5 por la API de Anthropic (D) y Claude Opus 5.5 por la misma API (E). También probamos los modelos clásicos de la sesión 20 (árbol, random forest, XGBoost y un ensamble). Las cifras usan el modelo D y, en las pocas notas que no leyó, el A.
+
+El modelo D también nos dice si la nota de verdad reporta un hallazgo concreto (las que no, por ejemplo columnas de opinión o notas de aniversario, se quitan), la fecha del hallazgo y cuántas fosas y cuerpos menciona. Con eso contamos las fosas igual que la Plataforma: la menor y la mayor cifra que dan las notas, y una fosa cuando no dicen cuántas. Al final, las notas del mismo municipio con 3 días o menos de diferencia se juntan en un solo hallazgo, y los que ya estaban en la base revisada no se cuentan dos veces.
+
+Claude también hizo tres revisiones que íbamos a hacer a mano: ordenó las pistas que solo vienen de X, revisó que las ligas de las notas no trajeran el nombre de una víctima antes de publicarlas, y revisó otra vez los posts de X para tapar nombres que se le hubieran escapado a la limpieza.
+
+### Qué tan bien funciona
+
+En esta tabla se ve qué tanto acierta cada modelo contra lo que etiquetamos a mano. Se puede ordenar por exactitud, de menor a mayor o de mayor a menor, dando clic en el encabezado de la columna. La prueba más dura es la de los posts de X, porque la etiqueta es del hallazgo y muchos posts no dicen quién lo encontró.
+
+```{r}
+#| label: validacion
+# Exactitud de cada modelo (A, B, D y E en quién y respuesta; todos en la
+# pregunta sí/no de colectivo, con exactitud balanceada). DT permite ordenar
+# cualquier columna con un clic; la tabla abre ordenada de mayor a menor.
+tabla_validacion <- bind_rows(
+  val_modelo %>%
+    filter(categoria == "TOTAL (exactitud)", texto_usado != "cita") %>%
+    transmute(Prueba = case_when(texto_usado == "nota_completa"    ~ "Misma nota que la base",
+                                 texto_usado == "mismo_hallazgo"   ~ "Otra nota del mismo hallazgo",
+                                 texto_usado == "x_mismo_hallazgo" ~ "Post de X del mismo hallazgo"),
+              Modelo = c(A = "A (regex)", B = "B (LLM local)", D = "D (Claude Sonnet 5.5)",
+                         E = "E (Claude Opus 5.5)")[modelo],
+              `Qué se mide` = if_else(variable == "quien", "Quién encontró", "Respuesta de la autoridad"),
+              Textos = n_real,
+              Exactitud = round(precision, 2)),
+  val_c %>%
+    filter(metrica == "bal_accuracy") %>%
+    transmute(Prueba = if_else(conjunto == "Notas de medios", "Notas de prueba del modelo C", "Posts de X (prueba del modelo C)"),
+              Modelo = coalesce(unname(c(A = "A (regex)", B = "B (LLM local)", C = "C (regresión logística)",
+                                         D = "D (Claude Sonnet 5.5)", E = "E (Claude Opus 5.5)")[modelo]),
+                                modelo),
+              `Qué se mide` = "¿Lo encontró un colectivo? (exactitud balanceada)",
+              Textos = notas,
+              Exactitud = valor),
+  # Fosas, cuerpos y fecha contra la base, en las notas con la misma liga
+  val_cifras %>%
+    filter(texto_usado == "nota_completa") %>%
+    transmute(Prueba = "Misma nota que la base",
+              Modelo = c("regex 03" = "Regex de 03", D = "D (Claude Sonnet 5.5)",
+                         E = "E (Claude Opus 5.5)")[modelo],
+              `Qué se mide` = c(num_fosas = "Número de fosas", num_cuerpos = "Número de cuerpos",
+                                `fecha_hallazgo (3 días o menos)` = "Fecha del hallazgo (3 días o menos)")[variable],
+              Textos = notas,
+              Exactitud = exactitud)
+)
+DT::datatable(tabla_validacion, rownames = FALSE, class = "compact stripe hover",
+              options = list(order = list(list(4, "desc")), pageLength = 25, dom = "t",
+                             columnDefs = list(list(className = "dt-right", targets = 3:4)))) %>%
+  DT::formatPercentage("Exactitud", digits = 0)
+```
+
+El orden de los estados según la base de reportajes se parece al de la prensa de la Plataforma (correlación de Spearman de `r round(cor(val_estados$hallazgos_base, val_estados$fosas_prensa, method = "spearman"), 2)`) y al de las fiscalías (`r round(cor(val_estados$hallazgos_base, val_estados$fosas_fiscalia, method = "spearman"), 2)`), lo que nos da algo de confianza en que la muestra no está muy lejos de lo que reportan otras fuentes.
+
+### Criterios de investigación
+
+Estas son las decisiones que definen qué cuenta como dato. Las revisamos con cifras (sección 6 de `07_validacion.R`).
+
+```{r}
+#| label: criterios
+# Cifras de la revisión de criterios (07). valor_de() busca un indicador por
+# su texto y regresa su valor como número.
+crit <- read_csv(here("outputs", "criterios_revision.csv"), show_col_types = FALSE)
+valor_de <- function(texto) as.numeric(crit$valor[grepl(texto, crit$indicador, fixed = TRUE)][1])
+hall_3   <- valor_de("ventana de 3 días")
+cambio   <- function(d) round(100 * (valor_de(paste0("ventana de ", d, " días")) - hall_3) / hall_3)
+# % de las notas que solo traen "exterminio" y cuentan un hallazgo según 03
+pct_exterminio <- as.numeric(crit$valor[grepl("exterminio", crit$criterio, fixed = TRUE) &
+                                         grepl("% que cuentan", crit$indicador, fixed = TRUE)])
+tibble::tribble(
+  ~Criterio, ~`Qué decidimos`, ~`Qué encontramos al revisarlo`,
+  "Periodo", "De enero de 2024 a la fecha",
+    paste0(valor_de("Hallazgos en las cifras con fecha antes de 2024"), " hallazgos en las cifras tienen fecha anterior a 2024"),
+  "Búsqueda", "Cinco búsquedas en cada medio: fosa clandestina, restos humanos, crematorio clandestino, campo de exterminio y osamenta",
+    paste0(format(valor_de("Bajadas"), big.mark = ","), " notas bajadas; ",
+           format(valor_de("Pasan el filtro"), big.mark = ","), " pasan el filtro de relevancia"),
+  "¿Reporta un hallazgo?", "Verbo de hallazgo y palabra de sitio al inicio de la nota (regla de 03), y Claude quita lo que no es un hallazgo concreto",
+    paste0(valor_de("según la regla de 03"), " notas cuentan un hallazgo según la regla; Claude deja ",
+           valor_de("según D")),
+  "Mismo hallazgo", "Mismo municipio y 3 días o menos entre notas",
+    paste0(hall_3, " hallazgos del scraper. Con 2 días serían ", cambio(2), "% más; con 5, ",
+           abs(cambio(5)), "% menos; con 7, ", abs(cambio(7)), "% menos"),
+  "Conteo de fosas", "La regla de la Plataforma: la menor y la mayor cifra, y 1 si es fosa y no dice cuántas",
+    "Comparamos fosas, cuerpos y fecha contra la base hecha a mano (tabla de arriba)",
+  "Muestra, no censo", "Los porcentajes son de lo que publicó la prensa",
+    "La base cubre cerca del 31% (2024) y el 41% (2025) de las fosas que registró la prensa"
+)
+```
+
+El filtro de relevancia está hecho para no perder hallazgos, aunque deje pasar ruido. Por ejemplo, de las notas que solo dicen "exterminio", apenas el `r round(pct_exterminio)`% cuentan un hallazgo, porque casi siempre lo mencionan como contexto. Ese ruido se limpia después, con la regla de 03 y con Claude. La regla de 3 días también aguanta: la cifra cambia poco si la ventana es de 2 o de 5 días.
+
+::: {.callout-note}
+## Etiquetado manual pendiente
+Dos variables que usamos no tenían todavía una etiqueta hecha a mano para medirlas: si la nota de verdad habla de fosas y si reporta un hallazgo concreto. Armamos una plantilla con 100 notas al azar (`07b_plantilla_etiquetado.R`) que estamos leyendo y etiquetando. Cuando esté lista, `07_validacion.R` medirá con ella el filtro, la regla de 03 y los modelos D y E.
+:::
+
+::: {.callout-caution}
+## Límites
+La muestra depende de lo que publica la prensa y de los siete medios que tienen sus notas abiertas, que cubren mejor Baja California, Michoacán, Sonora, Sinaloa y Jalisco. El modelo de texto también se equivoca, sobre todo al distinguir un hallazgo de un colectivo de uno hecho junto con la autoridad. Y la base que revisamos a mano tiene 17 filas con alguna duda de calidad, que están marcadas.
+:::
+
+::: {.callout-note}
+## Ética
+No guardamos ni mostramos nombres de víctimas, fichas de búsqueda ni ubicaciones exactas: los puntos del mapa van en el centro del municipio. Borramos las publicaciones de redes sociales que vienen incrustadas en las notas. Solo publicamos las ligas de la base revisada y las de notas que, según la revisión de Claude, no traen el nombre de una víctima.
+
+El texto de las notas y de los posts, que ya son públicos, se manda a la API de Anthropic para clasificarlo, pero de la respuesta solo guardamos categorías, números y fechas. De redes sociales solo usamos X, con una lista cerrada de cuentas de medios, instituciones y organizaciones, nunca de colectivos ni de familias, y cada mes quitamos los posts que sus autores borraron. No usamos el RSS de Google Noticias porque sus términos no lo permiten.
+:::
+
+::: {.pie}
+¿Quién encuentra las fosas en México? Reto de Ciencia de Datos 2 con Global Fund for Women
+
+Danae Jiménez Ramírez, Mauricio Sepulveda Soto, Salvador Gutiérrez Solorio y Oscar Verdugo Carranza
+
+Datos: base de reportajes revisada a mano, siete medios con API pública, X, Plataforma Ciudadana de Fosas e INEGI. Actualizado el `r format(Sys.Date(), "%d/%m/%Y")`.
+
+Es una muestra de lo que publicó la prensa, no un censo. Ningún mapa muestra lugares exactos ni nombres de víctimas.
+:::

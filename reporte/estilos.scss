@@ -1,0 +1,271 @@
+/* estilos.scss: colores y cajas del reporte.
+   Quarto lo combina con el tema "cosmo" (ver el encabezado de reporte.qmd).
+   La primera parte cambia variables de Bootstrap; la segunda agrega reglas.
+
+   Paleta del reporte (las de las gráficas se validaron para daltonismo):
+     ciruela  #2a1640 / #5b1f4f   títulos, banner, encabezados de tablas
+     vino     #a3324a             ligas y detalles
+     naranja  #eb6834             colectivos (protagonistas del reporte)
+     azul     #2a78d6             gráficas de una sola serie
+     aqua     #1baf7a  violeta #6250d6  rojo #e34948  gris #9a9893 */
+
+/*-- scss:defaults --*/
+$primary:              #5b1f4f;
+$secondary:            #5c5866;
+$body-bg:              #f6f3ee;
+$body-color:           #22202b;
+$link-color:           #a3324a;
+$headings-color:       #2a1640;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+
+// ---- Banner del título: degradado de ciruela a vino ----
+.quarto-title-banner {
+  background: linear-gradient(115deg, #1d0f2e 0%, #4a1a4a 45%, #8c2448 80%, #c2503f 100%);
+  padding-top: 2.2rem;
+  padding-bottom: 2.4rem;
+}
+.quarto-title-banner .title {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.quarto-title-banner .subtitle {
+  opacity: 0.85;
+}
+
+// ---- Encabezados de sección con barra de color ----
+h2 {
+  border-left: 6px solid #eb6834;
+  border-bottom: none !important;
+  padding-left: 0.75rem;
+  margin-top: 3.4rem;
+}
+h3 {
+  color: #5b1f4f;
+  margin-top: 2rem;
+}
+h2 .bi, h3 .bi {
+  color: #eb6834;
+  margin-right: 0.35rem;
+}
+
+// ---- Cada gráfica, mapa o tabla en una tarjeta blanca ----
+.cell-output-display {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(42, 22, 64, 0.08);
+  padding: 0.7rem;
+  margin-bottom: 1.3rem;
+}
+
+// Las gráficas de plotly salen unos píxeles más altas que su caja; sin esto
+// aparecen barras de desplazamiento dentro de la tarjeta.
+.cell-output-display:has(.js-plotly-plot) {
+  overflow: visible;
+  padding-bottom: 1.4rem;
+}
+
+// Separación entre una rejilla de tarjetas y el texto que sigue
+.grid {
+  margin-bottom: 1.4rem;
+}
+
+// La imagen de portada va sin tarjeta, de lado a lado
+.portada .cell-output-display {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+.portada img {
+  width: 100%;
+}
+
+// ---- Tarjetas de cifras clave ----
+.tarjeta {
+  background: #ffffff;
+  border-radius: 14px;
+  border-top: 6px solid var(--acento);
+  box-shadow: 0 2px 12px rgba(42, 22, 64, 0.08);
+  padding: 1.1rem 1.2rem;
+  height: 100%;
+}
+.tarjeta p {
+  margin: 0;
+}
+.tarjeta .icono {
+  font-size: 1.7rem;
+  color: var(--acento);
+}
+.tarjeta .numero {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #2a1640;
+  margin-top: 0.2rem;
+}
+.tarjeta .etiqueta {
+  display: block;
+  color: #5c5866;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  margin-top: 0.3rem;
+}
+.t-naranja { --acento: #eb6834; }
+.t-azul    { --acento: #2a78d6; }
+.t-rojo    { --acento: #e34948; }
+.t-aqua    { --acento: #1baf7a; }
+.t-violeta { --acento: #6250d6; }
+
+// ---- Pregunta de investigación ----
+.pregunta {
+  background: #2a1640;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 1.3rem 1.6rem;
+  margin: 1.6rem 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(42, 22, 64, 0.18);
+}
+.pregunta p {
+  margin: 0.2rem 0;
+}
+.pregunta strong {
+  color: #ffb38a;
+}
+.pregunta .rotulo {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff9a66;
+  margin-bottom: 0.3rem;
+}
+
+// ---- Tarjeta de municipio (popup del mapa) ----
+.tarjeta-mapa h4 {
+  margin: 0 0 0.1rem 0;
+  font-size: 1.05rem;
+  color: #2a1640;
+}
+.tarjeta-mapa p {
+  margin: 0 0 0.4rem 0;
+  color: #5c5866;
+  font-size: 0.85rem;
+}
+.tarjeta-mapa table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+.tarjeta-mapa td {
+  padding: 0.18rem 0.35rem;
+  border-bottom: 1px solid #ece7df;
+}
+.tarjeta-mapa td:last-child {
+  text-align: right;
+  font-weight: 700;
+  color: #2a1640;
+}
+
+// ---- Frase destacada ----
+.destacado {
+  background: linear-gradient(90deg, #fff1e8 0%, #ffffff 100%);
+  border-left: 6px solid #eb6834;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(42, 22, 64, 0.06);
+  padding: 1rem 1.3rem;
+  font-size: 1.2rem;
+  margin: 1.2rem 0 1.6rem 0;
+}
+.destacado p {
+  margin: 0;
+}
+.destacado .grande {
+  color: #c4471a;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+// ---- Pasos del proceso (de la nota al mapa) ----
+.paso {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(42, 22, 64, 0.08);
+  padding: 1rem 0.8rem;
+  text-align: center;
+  height: 100%;
+}
+.paso p {
+  margin: 0.2rem 0;
+}
+.paso .icono {
+  font-size: 2rem;
+  color: #5b1f4f;
+}
+.paso .num {
+  display: inline-block;
+  background: #5b1f4f;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.55rem;
+}
+.paso .nombre {
+  display: block;
+  font-weight: 700;
+  color: #2a1640;
+}
+.paso .detalle {
+  display: block;
+  font-size: 0.85rem;
+  color: #5c5866;
+  line-height: 1.3;
+}
+
+// ---- Tablas ----
+.table {
+  background: #ffffff;
+}
+.table thead th {
+  background: #2a1640;
+  color: #ffffff;
+  border-bottom: none;
+}
+
+// ---- Pestañas ----
+.panel-tabset .nav-tabs .nav-link.active {
+  color: #5b1f4f;
+  font-weight: 700;
+  border-top: 3px solid #eb6834;
+}
+.panel-tabset .tab-content {
+  border: none;
+  padding: 0.8rem 0 0 0;
+}
+
+// ---- Índice ----
+#TOC .nav-link.active {
+  color: #a3324a;
+  font-weight: 600;
+}
+
+// ---- Pie del reporte ----
+.pie {
+  margin-top: 3.5rem;
+  padding: 1.6rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #1d0f2e 0%, #4a1a4a 60%, #8c2448 100%);
+  color: #f1e9f3;
+  text-align: center;
+  font-size: 0.92rem;
+}
+.pie p {
+  margin: 0.25rem 0;
+}

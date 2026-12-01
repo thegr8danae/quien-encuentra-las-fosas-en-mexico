@@ -1,0 +1,118 @@
+estado,etiqueta,n,proporcion
+Baja California,"T01: periodista, medio, saber, llegar",4,0.011
+Baja California,"T02: colonia, localizar, hombre, vida",174,0.49
+Baja California,"T03: gobierno, registro, dato, cifra",18,0.051
+Baja California,"T04: grupo, criminal, policía, seguridad",63,0.177
+Baja California,"T05: forense, identificación, clandestina, identificar",46,0.13
+Baja California,"T06: minero, zona, agua, trabajador",9,0.025
+Baja California,"T07: rancho, prenda, exterminio, sitio",2,0.006
+Baja California,"T08: vida, país, tiempo, historia",11,0.031
+Baja California,"T11: hijo, buscar, madre, familia",22,0.062
+Baja California,"T12: familia, familiar, gobierno, realizar",6,0.017
+Baja California Sur,"T02: colonia, localizar, hombre, vida",15,0.234
+Baja California Sur,"T03: gobierno, registro, dato, cifra",4,0.062
+Baja California Sur,"T04: grupo, criminal, policía, seguridad",15,0.234
+Baja California Sur,"T05: forense, identificación, clandestina, identificar",7,0.109
+Baja California Sur,"T07: rancho, prenda, exterminio, sitio",1,0.016
+Baja California Sur,"T11: hijo, buscar, madre, familia",13,0.203
+Baja California Sur,"T12: familia, familiar, gobierno, realizar",9,0.141
+Chihuahua,"T05: forense, identificación, clandestina, identificar",8,0.195
+Chihuahua,"T06: minero, zona, agua, trabajador",2,0.049
+Chihuahua,"T08: vida, país, tiempo, historia",4,0.098
+Chihuahua,"T11: hijo, buscar, madre, familia",4,0.098
+Chihuahua,"T12: familia, familiar, gobierno, realizar",23,0.561
+Ciudad de México,"T02: colonia, localizar, hombre, vida",4,0.043
+Ciudad de México,"T03: gobierno, registro, dato, cifra",13,0.138
+Ciudad de México,"T04: grupo, criminal, policía, seguridad",2,0.021
+Ciudad de México,"T05: forense, identificación, clandestina, identificar",10,0.106
+Ciudad de México,"T06: minero, zona, agua, trabajador",9,0.096
+Ciudad de México,"T07: rancho, prenda, exterminio, sitio",1,0.011
+Ciudad de México,"T08: vida, país, tiempo, historia",9,0.096
+Ciudad de México,"T09: normalista, estudiante, informe, militar",3,0.032
+Ciudad de México,"T10: forzado, violencia, derecho, informe",7,0.074
+Ciudad de México,"T11: hijo, buscar, madre, familia",10,0.106
+Ciudad de México,"T12: familia, familiar, gobierno, realizar",26,0.277
+Coahuila de Zaragoza,"T02: colonia, localizar, hombre, vida",1,0.027
+Coahuila de Zaragoza,"T03: gobierno, registro, dato, cifra",4,0.108
+Coahuila de Zaragoza,"T05: forense, identificación, clandestina, identificar",2,0.054
+Coahuila de Zaragoza,"T06: minero, zona, agua, trabajador",5,0.135
+Coahuila de Zaragoza,"T08: vida, país, tiempo, historia",3,0.081
+Coahuila de Zaragoza,"T10: forzado, violencia, derecho, informe",2,0.054
+Coahuila de Zaragoza,"T11: hijo, buscar, madre, familia",9,0.243
+Coahuila de Zaragoza,"T12: familia, familiar, gobierno, realizar",11,0.297
+Guanajuato,"T01: periodista, medio, saber, llegar",2,0.027
+Guanajuato,"T02: colonia, localizar, hombre, vida",8,0.107
+Guanajuato,"T03: gobierno, registro, dato, cifra",18,0.24
+Guanajuato,"T04: grupo, criminal, policía, seguridad",4,0.053
+Guanajuato,"T05: forense, identificación, clandestina, identificar",6,0.08
+Guanajuato,"T06: minero, zona, agua, trabajador",2,0.027
+Guanajuato,"T08: vida, país, tiempo, historia",6,0.08
+Guanajuato,"T09: normalista, estudiante, informe, militar",1,0.013
+Guanajuato,"T10: forzado, violencia, derecho, informe",14,0.187
+Guanajuato,"T11: hijo, buscar, madre, familia",7,0.093
+Guanajuato,"T12: familia, familiar, gobierno, realizar",7,0.093
+Guerrero,"T02: colonia, localizar, hombre, vida",8,0.127
+Guerrero,"T03: gobierno, registro, dato, cifra",4,0.063
+Guerrero,"T04: grupo, criminal, policía, seguridad",2,0.032
+Guerrero,"T05: forense, identificación, clandestina, identificar",1,0.016
+Guerrero,"T06: minero, zona, agua, trabajador",2,0.032
+Guerrero,"T08: vida, país, tiempo, historia",9,0.143
+Guerrero,"T09: normalista, estudiante, informe, militar",23,0.365
+Guerrero,"T10: forzado, violencia, derecho, informe",6,0.095
+Guerrero,"T11: hijo, buscar, madre, familia",3,0.048
+Guerrero,"T12: familia, familiar, gobierno, realizar",5,0.079
+Jalisco,"T01: periodista, medio, saber, llegar",5,0.015
+Jalisco,"T02: colonia, localizar, hombre, vida",2,0.006
+Jalisco,"T03: gobierno, registro, dato, cifra",41,0.122
+Jalisco,"T04: grupo, criminal, policía, seguridad",24,0.071
+Jalisco,"T05: forense, identificación, clandestina, identificar",15,0.045
+Jalisco,"T06: minero, zona, agua, trabajador",5,0.015
+Jalisco,"T07: rancho, prenda, exterminio, sitio",68,0.202
+Jalisco,"T08: vida, país, tiempo, historia",44,0.131
+Jalisco,"T09: normalista, estudiante, informe, militar",4,0.012
+Jalisco,"T10: forzado, violencia, derecho, informe",18,0.054
+Jalisco,"T11: hijo, buscar, madre, familia",38,0.113
+Jalisco,"T12: familia, familiar, gobierno, realizar",72,0.214
+Michoacán de Ocampo,"T01: periodista, medio, saber, llegar",1,0.004
+Michoacán de Ocampo,"T02: colonia, localizar, hombre, vida",133,0.591
+Michoacán de Ocampo,"T03: gobierno, registro, dato, cifra",15,0.067
+Michoacán de Ocampo,"T04: grupo, criminal, policía, seguridad",8,0.036
+Michoacán de Ocampo,"T05: forense, identificación, clandestina, identificar",20,0.089
+Michoacán de Ocampo,"T06: minero, zona, agua, trabajador",3,0.013
+Michoacán de Ocampo,"T08: vida, país, tiempo, historia",20,0.089
+Michoacán de Ocampo,"T09: normalista, estudiante, informe, militar",1,0.004
+Michoacán de Ocampo,"T10: forzado, violencia, derecho, informe",9,0.04
+Michoacán de Ocampo,"T11: hijo, buscar, madre, familia",6,0.027
+Michoacán de Ocampo,"T12: familia, familiar, gobierno, realizar",9,0.04
+Sinaloa,"T02: colonia, localizar, hombre, vida",83,0.274
+Sinaloa,"T03: gobierno, registro, dato, cifra",22,0.073
+Sinaloa,"T04: grupo, criminal, policía, seguridad",15,0.05
+Sinaloa,"T05: forense, identificación, clandestina, identificar",48,0.158
+Sinaloa,"T06: minero, zona, agua, trabajador",58,0.191
+Sinaloa,"T07: rancho, prenda, exterminio, sitio",3,0.01
+Sinaloa,"T08: vida, país, tiempo, historia",11,0.036
+Sinaloa,"T09: normalista, estudiante, informe, militar",1,0.003
+Sinaloa,"T10: forzado, violencia, derecho, informe",5,0.017
+Sinaloa,"T11: hijo, buscar, madre, familia",26,0.086
+Sinaloa,"T12: familia, familiar, gobierno, realizar",31,0.102
+Sonora,"T02: colonia, localizar, hombre, vida",24,0.161
+Sonora,"T03: gobierno, registro, dato, cifra",8,0.054
+Sonora,"T04: grupo, criminal, policía, seguridad",9,0.06
+Sonora,"T05: forense, identificación, clandestina, identificar",57,0.383
+Sonora,"T06: minero, zona, agua, trabajador",4,0.027
+Sonora,"T07: rancho, prenda, exterminio, sitio",1,0.007
+Sonora,"T08: vida, país, tiempo, historia",6,0.04
+Sonora,"T10: forzado, violencia, derecho, informe",7,0.047
+Sonora,"T11: hijo, buscar, madre, familia",18,0.121
+Sonora,"T12: familia, familiar, gobierno, realizar",15,0.101
+Tamaulipas,"T01: periodista, medio, saber, llegar",1,0.032
+Tamaulipas,"T02: colonia, localizar, hombre, vida",2,0.065
+Tamaulipas,"T03: gobierno, registro, dato, cifra",1,0.032
+Tamaulipas,"T04: grupo, criminal, policía, seguridad",3,0.097
+Tamaulipas,"T05: forense, identificación, clandestina, identificar",7,0.226
+Tamaulipas,"T06: minero, zona, agua, trabajador",2,0.065
+Tamaulipas,"T07: rancho, prenda, exterminio, sitio",4,0.129
+Tamaulipas,"T08: vida, país, tiempo, historia",2,0.065
+Tamaulipas,"T10: forzado, violencia, derecho, informe",3,0.097
+Tamaulipas,"T11: hijo, buscar, madre, familia",4,0.129
+Tamaulipas,"T12: familia, familiar, gobierno, realizar",2,0.065

@@ -1,0 +1,18 @@
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+# Datos originales: no se suben. Traen el texto completo de notas y posts,
+# ligas sin revisar, la plantilla de etiquetado y archivos pesados.
+data/raw/
+# Notas y posts con texto completo (y las respuestas por nota)
+data/processed/notas*.csv
+# Hallazgos del scraper: traen ligas sin revisar (pueden traer nombres)
+data/processed/hallazgos.csv
+# Todas las ligas revisadas, incluidas las que traen el nombre de una víctima
+data/processed/revision_ligas.csv
+# Mapa del 19 de noviembre de 2026 (07, sección 5): sus ligas no se revisaron
+outputs/hallazgos_mapa_sin_x.csv
+# renv: la biblioteca local no se sube, solo renv.lock
+renv/library/
+renv/staging/

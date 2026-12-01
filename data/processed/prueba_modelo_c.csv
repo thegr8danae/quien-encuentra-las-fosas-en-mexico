@@ -1,0 +1,42 @@
+medio,id,texto_usado,colectivo_real,prob_si_c,pred_c,pred_a,pred_b
+A dónde van los desaparecidos,24616,nota_completa,no,0.915,si,si,si
+Zeta Tijuana,395762,nota_completa,si,0.907,si,si,si
+Zeta Tijuana,409326,nota_completa,si,0.937,si,si,si
+Zeta Tijuana,415278,nota_completa,si,0.909,si,si,si
+Zeta Tijuana,427537,nota_completa,si,0.916,si,si,no
+Zeta Tijuana,459793,nota_completa,si,1,si,si,si
+Zeta Tijuana,504040,nota_completa,si,0.926,si,si,si
+Zeta Tijuana,522818,nota_completa,si,0.926,si,si,si
+Proyecto Puente,803837,mismo_hallazgo,si,0.976,si,si,si
+La Voz de Michoacán,1151109,mismo_hallazgo,si,0.991,si,si,si
+La Voz de Michoacán,1151309,mismo_hallazgo,si,0.412,no,si,si
+Pie de Página,145053,mismo_hallazgo,si,0.926,si,si,si
+Proyecto Puente,812564,mismo_hallazgo,si,0.875,si,no,no
+Zeta Tijuana,385372,mismo_hallazgo,si,0.864,si,si,si
+La Voz de Michoacán,1163650,mismo_hallazgo,si,0.192,no,no,si
+Pie de Página,153684,mismo_hallazgo,si,0.952,si,si,si
+Zona Docs,133702,mismo_hallazgo,si,0.944,si,si,si
+Revista Espejo,36609,mismo_hallazgo,si,0.94,si,si,si
+Zeta Tijuana,409323,mismo_hallazgo,si,0.395,no,no,no
+Zeta Tijuana,409363,mismo_hallazgo,si,0.782,si,no,si
+Zeta Tijuana,409387,mismo_hallazgo,si,0.902,si,no,no
+Zeta Tijuana,409489,mismo_hallazgo,si,0.004,no,no,no
+Zeta Tijuana,409506,mismo_hallazgo,si,0.06,no,no,no
+Proyecto Puente,846691,mismo_hallazgo,si,0.904,si,si,si
+Zeta Tijuana,415363,mismo_hallazgo,si,0.726,si,si,si
+Proyecto Puente,863702,mismo_hallazgo,no,0.023,no,no,si
+Proyecto Puente,863969,mismo_hallazgo,no,0.055,no,no,no
+Zeta Tijuana,426798,mismo_hallazgo,si,0.943,si,no,si
+Zeta Tijuana,438741,mismo_hallazgo,si,1,si,si,si
+Proyecto Puente,884172,mismo_hallazgo,si,0.67,si,no,si
+Revista Espejo,97905,mismo_hallazgo,no,0.159,no,si,si
+Proyecto Puente,940186,mismo_hallazgo,no,0.084,no,no,si
+Zona Docs,148303,mismo_hallazgo,no,0.072,no,no,no
+Zeta Tijuana,504498,mismo_hallazgo,si,0.293,no,no,si
+Zeta Tijuana,525698,mismo_hallazgo,si,0.673,si,si,si
+La Voz de Michoacán,1349078,mismo_hallazgo,si,0.277,no,no,no
+La Voz de Michoacán,1349595,mismo_hallazgo,si,0.629,si,si,si
+La Voz de Michoacán,1351354,mismo_hallazgo,no,0.81,si,no,si
+Proyecto Puente,1002464,mismo_hallazgo,no,0.748,si,no,si
+Zeta Tijuana,528519,mismo_hallazgo,no,0.116,no,no,no
+Revista Espejo,121935,mismo_hallazgo,si,0.992,si,si,si

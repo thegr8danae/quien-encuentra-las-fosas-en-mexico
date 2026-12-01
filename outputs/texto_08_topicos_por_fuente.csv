@@ -1,0 +1,25 @@
+etiqueta,n,fuente,proporcion
+"T01: periodista, medio, saber, llegar",19,Notas de medios,0.01
+"T02: colonia, localizar, hombre, vida",468,Notas de medios,0.243
+"T03: gobierno, registro, dato, cifra",159,Notas de medios,0.083
+"T04: grupo, criminal, policía, seguridad",154,Notas de medios,0.08
+"T05: forense, identificación, clandestina, identificar",241,Notas de medios,0.125
+"T06: minero, zona, agua, trabajador",117,Notas de medios,0.061
+"T07: rancho, prenda, exterminio, sitio",82,Notas de medios,0.043
+"T08: vida, país, tiempo, historia",135,Notas de medios,0.07
+"T09: normalista, estudiante, informe, militar",47,Notas de medios,0.024
+"T10: forzado, violencia, derecho, informe",88,Notas de medios,0.046
+"T11: hijo, buscar, madre, familia",184,Notas de medios,0.096
+"T12: familia, familiar, gobierno, realizar",231,Notas de medios,0.12
+"T01: periodista, medio, saber, llegar",44,Posts de X,0.011
+"T02: colonia, localizar, hombre, vida",1233,Posts de X,0.301
+"T03: gobierno, registro, dato, cifra",144,Posts de X,0.035
+"T04: grupo, criminal, policía, seguridad",204,Posts de X,0.05
+"T05: forense, identificación, clandestina, identificar",1220,Posts de X,0.298
+"T06: minero, zona, agua, trabajador",297,Posts de X,0.073
+"T07: rancho, prenda, exterminio, sitio",281,Posts de X,0.069
+"T08: vida, país, tiempo, historia",51,Posts de X,0.012
+"T09: normalista, estudiante, informe, militar",45,Posts de X,0.011
+"T10: forzado, violencia, derecho, informe",47,Posts de X,0.011
+"T11: hijo, buscar, madre, familia",132,Posts de X,0.032
+"T12: familia, familiar, gobierno, realizar",393,Posts de X,0.096

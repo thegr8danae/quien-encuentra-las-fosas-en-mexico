@@ -1,0 +1,707 @@
+fuente,year,cve_ent,nom_ent,cve_mun,nom_mun,fosas_bajo,fosas_alto,cuerpos_bajo,cuerpos_alto,restos_bajo,restos_alto
+fgr,2024,05,Coahuila de Zaragoza,05027,Ramos Arizpe,1,1,0,0,0,0
+fgr,2024,05,Coahuila de Zaragoza,05032,San Juan de Sabinas,1,1,0,0,0,0
+fgr,2024,06,Colima,06006,Ixtlahuacán,2,2,0,0,0,0
+fgr,2024,12,Guerrero,12035,Iguala de la Independencia,3,3,0,0,0,0
+fgr,2024,16,Michoacán de Ocampo,16082,Tacámbaro,2,2,0,0,0,0
+fgr,2024,28,Tamaulipas,28019,Llera,5,5,0,0,0,0
+fgr,2024,28,Tamaulipas,28032,Reynosa,4,4,0,0,0,0
+fgr,2025,05,Coahuila de Zaragoza,05032,San Juan de Sabinas,3,3,0,0,0,0
+fgr,2025,12,Guerrero,12001,Acapulco de Juárez,4,4,0,0,0,0
+fgr,2025,12,Guerrero,12055,Taxco de Alarcón,1,1,0,0,0,0
+fgr,2025,13,Hidalgo,13060,Tenango de Doria,1,1,0,0,0,0
+fgr,2025,14,Jalisco,14095,Teuchitlán,6,6,0,0,0,0
+fgr,2025,16,Michoacán de Ocampo,16082,Tacámbaro,2,2,0,0,0,0
+fgr,2025,28,Tamaulipas,28019,Llera,1,1,0,0,0,0
+fgr,2025,28,Tamaulipas,28022,Matamoros,14,14,0,0,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01001,Aguascalientes,1,1,1,1,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01002,Asientos,6,6,8,8,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01006,Pabellón de Arteaga,1,1,0,0,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01007,Rincón de Romos,7,7,0,0,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01009,Tepezalá,1,1,1,1,0,0
+fiscalia_estatal,2024,01,Aguascalientes,01011,San Francisco de los Romo,2,2,4,4,0,0
+fiscalia_estatal,2024,02,Baja California,02001,Ensenada,9,9,5,5,8,8
+fiscalia_estatal,2024,02,Baja California,02002,Mexicali,17,17,22,22,57,57
+fiscalia_estatal,2024,02,Baja California,02004,Tijuana,63,63,64,64,26,26
+fiscalia_estatal,2024,02,Baja California,02005,Playas de Rosarito,1,1,1,1,0,0
+fiscalia_estatal,2024,02,Baja California,02006,San Quintín,1,1,1,1,0,0
+fiscalia_estatal,2024,03,Baja California Sur,03008,Los Cabos,1,1,1,1,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05004,Arteaga,1,1,1,1,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05006,Castaños,1,1,0,0,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05007,Cuatro Ciénegas,1,1,0,0,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05009,Francisco I. Madero,6,6,0,0,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05017,Matamoros,2,2,0,0,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05018,Monclova,2,2,1,1,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05020,Múzquiz,1,1,1,1,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05025,Piedras Negras,2,2,2,2,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05030,Saltillo,3,3,2,2,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05031,San Buenaventura,3,3,2,2,0,0
+fiscalia_estatal,2024,05,Coahuila de Zaragoza,05033,San Pedro,39,39,0,0,0,0
+fiscalia_estatal,2024,06,Colima,06003,Comala,1,1,1,1,0,0
+fiscalia_estatal,2024,06,Colima,06009,Tecomán,35,35,39,39,0,0
+fiscalia_estatal,2024,07,Chiapas,07020,La Concordia,6,6,29,29,0,0
+fiscalia_estatal,2024,07,Chiapas,07040,Huixtla,1,1,2,2,0,0
+fiscalia_estatal,2024,07,Chiapas,07065,Palenque,1,1,2,2,0,0
+fiscalia_estatal,2024,07,Chiapas,07074,Reforma,1,1,0,0,0,0
+fiscalia_estatal,2024,07,Chiapas,07085,Soyaló,1,1,1,1,0,0
+fiscalia_estatal,2024,07,Chiapas,07101,Tuxtla Gutiérrez,1,1,1,1,0,0
+fiscalia_estatal,2024,07,Chiapas,07123,Emiliano Zapata,1,1,0,0,0,0
+fiscalia_estatal,2024,08,Chihuahua,08002,Aldama,1,1,1,1,0,0
+fiscalia_estatal,2024,08,Chihuahua,08005,Ascensión,12,12,13,13,0,0
+fiscalia_estatal,2024,08,Chihuahua,08019,Chihuahua,5,5,7,7,0,0
+fiscalia_estatal,2024,08,Chihuahua,08031,Guerrero,1,1,1,1,0,0
+fiscalia_estatal,2024,08,Chihuahua,08037,Juárez,34,34,40,40,0,0
+fiscalia_estatal,2024,08,Chihuahua,08054,Riva Palacio,1,1,1,1,0,0
+fiscalia_estatal,2024,08,Chihuahua,08063,Temósachic,2,2,2,2,0,0
+fiscalia_estatal,2024,08,Chihuahua,08065,Urique,1,1,1,1,0,0
+fiscalia_estatal,2024,11,Guanajuato,11001,Abasolo,2,2,15,15,0,0
+fiscalia_estatal,2024,11,Guanajuato,11004,Apaseo el Alto,1,1,5,5,0,0
+fiscalia_estatal,2024,11,Guanajuato,11007,Celaya,1,1,6,6,0,0
+fiscalia_estatal,2024,11,Guanajuato,11017,Irapuato,9,9,41,41,0,0
+fiscalia_estatal,2024,11,Guanajuato,11020,León,2,2,20,20,0,0
+fiscalia_estatal,2024,11,Guanajuato,11027,Salamanca,1,1,4,4,0,0
+fiscalia_estatal,2024,11,Guanajuato,11031,San Francisco del Rincón,2,2,8,8,0,0
+fiscalia_estatal,2024,11,Guanajuato,11035,Santa Cruz de Juventino Rosas,1,1,3,3,0,0
+fiscalia_estatal,2024,11,Guanajuato,11037,Silao de la Victoria,1,1,3,3,0,0
+fiscalia_estatal,2024,11,Guanajuato,11044,Villagrán,2,2,8,8,0,0
+fiscalia_estatal,2024,11,Guanajuato,11046,Yuriria,1,1,3,3,0,0
+fiscalia_estatal,2024,12,Guerrero,12001,Acapulco de Juárez,6,6,2,2,4,4
+fiscalia_estatal,2024,12,Guerrero,12029,Chilpancingo de los Bravo,1,1,1,1,0,0
+fiscalia_estatal,2024,12,Guerrero,12035,Iguala de la Independencia,1,1,0,0,1,1
+fiscalia_estatal,2024,12,Guerrero,12038,Zihuatanejo de Azueta,2,2,3,3,2,2
+fiscalia_estatal,2024,12,Guerrero,12055,Taxco de Alarcón,1,1,0,0,1,1
+fiscalia_estatal,2024,14,Jalisco,14039,Guadalajara,4,4,3,3,4,4
+fiscalia_estatal,2024,14,Jalisco,14044,Ixtlahuacán de los Membrillos,3,3,9,9,16,16
+fiscalia_estatal,2024,14,Jalisco,14070,El Salto,2,2,0,0,13,13
+fiscalia_estatal,2024,14,Jalisco,14095,Teuchitlán,1,1,0,0,1,1
+fiscalia_estatal,2024,14,Jalisco,14097,Tlajomulco de Zúñiga,15,15,19,19,8,8
+fiscalia_estatal,2024,14,Jalisco,14098,San Pedro Tlaquepaque,9,9,18,18,17,17
+fiscalia_estatal,2024,14,Jalisco,14101,Tonalá,1,1,1,1,0,0
+fiscalia_estatal,2024,14,Jalisco,14120,Zapopan,15,15,8,8,76,76
+fiscalia_estatal,2024,15,México,15012,Atizapán,1,1,3,3,0,0
+fiscalia_estatal,2024,15,México,15037,Huixquilucan,1,1,1,1,0,0
+fiscalia_estatal,2024,15,México,15048,Jocotitlán,1,1,1,1,0,0
+fiscalia_estatal,2024,15,México,15054,Metepec,1,1,3,3,0,0
+fiscalia_estatal,2024,15,México,15055,Mexicaltzingo,1,1,2,2,0,0
+fiscalia_estatal,2024,15,México,15057,Naucalpan de Juárez,1,1,1,1,0,0
+fiscalia_estatal,2024,15,México,15060,Nicolás Romero,4,4,12,12,0,0
+fiscalia_estatal,2024,15,México,15073,San Antonio la Isla,1,1,1,1,0,0
+fiscalia_estatal,2024,15,México,15087,Temoaya,2,2,2,2,0,0
+fiscalia_estatal,2024,15,México,15101,Tianguistenco,1,1,3,3,0,0
+fiscalia_estatal,2024,15,México,15106,Toluca,2,2,4,4,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16004,Angamacutiro,2,2,3,3,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16006,Apatzingán,2,2,3,3,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16010,Arteaga,1,1,1,1,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16022,Charo,1,1,1,1,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16027,Chucándiro,2,2,3,3,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16036,Huandacareo,1,1,1,1,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16043,Jacona,3,3,36,36,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16052,Lázaro Cárdenas,1,1,2,2,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16053,Morelia,2,2,2,2,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16071,Puruándiro,2,2,3,3,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16083,Tancítaro,1,1,2,2,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16088,Tarímbaro,3,3,28,28,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16102,Uruapan,1,1,1,1,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16104,Villamar,1,1,4,4,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16112,Zitácuaro,1,1,2,2,0,0
+fiscalia_estatal,2024,16,Michoacán de Ocampo,16113,José Sixto Verduzco,2,2,5,5,0,0
+fiscalia_estatal,2024,18,Nayarit,18001,Acaponeta,1,1,0,0,0,0
+fiscalia_estatal,2024,18,Nayarit,18002,Ahuacatlán,1,1,0,0,0,0
+fiscalia_estatal,2024,18,Nayarit,18017,Tepic,2,2,0,0,0,0
+fiscalia_estatal,2024,18,Nayarit,18020,Bahía de Banderas,1,1,0,0,0,0
+fiscalia_estatal,2024,19,Nuevo León,19018,García,2,2,2,2,0,0
+fiscalia_estatal,2024,19,Nuevo León,19021,General Escobedo,1,1,0,0,1,1
+fiscalia_estatal,2024,19,Nuevo León,19025,General Zuazua,1,1,1,1,0,0
+fiscalia_estatal,2024,19,Nuevo León,19031,Juárez,3,3,0,0,3,3
+fiscalia_estatal,2024,19,Nuevo León,19038,Montemorelos,2,2,0,0,2,2
+fiscalia_estatal,2024,19,Nuevo León,19045,Salinas Victoria,5,5,0,0,5,5
+fiscalia_estatal,2024,19,Nuevo León,19049,Santiago,2,2,1,1,1,1
+fiscalia_estatal,2024,20,Oaxaca,20014,Ciudad Ixtepec,1,1,1,1,0,0
+fiscalia_estatal,2024,20,Oaxaca,20044,Loma Bonita,20,20,24,24,0,0
+fiscalia_estatal,2024,20,Oaxaca,20067,Oaxaca de Juárez,1,1,1,1,0,0
+fiscalia_estatal,2024,20,Oaxaca,20277,Villa Sola de Vega,1,1,2,2,0,0
+fiscalia_estatal,2024,20,Oaxaca,20385,Santa Cruz Xoxocotlán,1,1,0,0,0,0
+fiscalia_estatal,2024,20,Oaxaca,20515,Santo Domingo Tehuantepec,1,1,1,1,0,0
+fiscalia_estatal,2024,20,Oaxaca,20551,Tlacolula de Matamoros,1,1,1,1,0,0
+fiscalia_estatal,2024,20,Oaxaca,20570,Zimatlán de Álvarez,2,2,2,2,0,0
+fiscalia_estatal,2024,21,Puebla,21114,Puebla,1,1,4,4,0,0
+fiscalia_estatal,2024,22,Querétaro,22016,San Juan del Río,1,1,1,1,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24001,Ahualulco del Sonido 13,1,1,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24005,Cárdenas,1,1,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24008,Cerritos,1,1,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24011,Ciudad Fernández,3,3,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24013,Ciudad Valles,12,12,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24017,Guadalcázar,1,1,1,1,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24020,Matehuala,3,3,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24024,Rioverde,1,1,2,2,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24036,Tamasopo,1,1,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24050,Villa de Reyes,2,2,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24052,Villa Juárez,1,1,0,0,0,0
+fiscalia_estatal,2024,24,San Luis Potosí,24056,Villa de Arista,1,1,0,0,0,0
+fiscalia_estatal,2024,25,Sinaloa,25001,Ahome,3,3,0,0,0,0
+fiscalia_estatal,2024,25,Sinaloa,25006,Culiacán,5,5,0,0,0,0
+fiscalia_estatal,2024,25,Sinaloa,25010,El Fuerte,1,1,0,0,0,0
+fiscalia_estatal,2024,25,Sinaloa,25012,Mazatlán,4,4,0,0,0,0
+fiscalia_estatal,2024,26,Sonora,26004,Altar,1,1,1,1,0,0
+fiscalia_estatal,2024,26,Sonora,26012,Bácum,1,1,2,2,0,0
+fiscalia_estatal,2024,26,Sonora,26017,Caborca,5,5,6,6,0,0
+fiscalia_estatal,2024,26,Sonora,26018,Cajeme,17,17,18,18,3,3
+fiscalia_estatal,2024,26,Sonora,26025,Empalme,1,1,0,0,2,2
+fiscalia_estatal,2024,26,Sonora,26026,Etchojoa,16,16,5,5,14,14
+fiscalia_estatal,2024,26,Sonora,26029,Guaymas,25,25,35,35,4,4
+fiscalia_estatal,2024,26,Sonora,26030,Hermosillo,49,49,76,76,6,6
+fiscalia_estatal,2024,26,Sonora,26033,Huatabampo,2,2,0,0,2,2
+fiscalia_estatal,2024,26,Sonora,26036,Magdalena,3,3,3,3,0,0
+fiscalia_estatal,2024,26,Sonora,26042,Navojoa,2,2,0,0,2,2
+fiscalia_estatal,2024,26,Sonora,26043,Nogales,35,35,38,38,1,1
+fiscalia_estatal,2024,26,Sonora,26048,Puerto Peñasco,3,3,2,2,4,4
+fiscalia_estatal,2024,26,Sonora,26055,San Luis Río Colorado,7,7,6,6,1,1
+fiscalia_estatal,2024,26,Sonora,26056,San Miguel de Horcasitas,1,1,0,0,1,1
+fiscalia_estatal,2024,26,Sonora,26058,Santa Ana,3,3,6,6,1,1
+fiscalia_estatal,2024,26,Sonora,26070,General Plutarco Elías Calles,3,3,1,1,2,2
+fiscalia_estatal,2024,27,Tabasco,NA,Sin municipio,38,38,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28001,Abasolo,3,3,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28003,Altamira,1,1,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28007,Camargo,2,2,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28010,Cruillas,1,1,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28013,Güémez,1,1,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28015,Gustavo Díaz Ordaz,11,11,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28022,Matamoros,1,1,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28027,Nuevo Laredo,6,6,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28032,Reynosa,14,14,9,9,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28033,Río Bravo,6,6,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28035,San Fernando,2,2,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28040,Valle Hermoso,1,1,0,0,0,0
+fiscalia_estatal,2024,28,Tamaulipas,28041,Victoria,6,6,1,1,0,0
+fiscalia_estatal,2024,32,Zacatecas,NA,Sin municipio,25,25,23,23,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01001,Aguascalientes,2,2,1,1,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01005,Jesús María,5,5,7,7,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01006,Pabellón de Arteaga,5,5,4,4,2,2
+fiscalia_estatal,2025,01,Aguascalientes,01007,Rincón de Romos,1,1,3,3,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01008,San José de Gracia,1,1,1,1,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01009,Tepezalá,4,4,10,10,0,0
+fiscalia_estatal,2025,01,Aguascalientes,01010,El Llano,2,2,1,1,1,1
+fiscalia_estatal,2025,01,Aguascalientes,01011,San Francisco de los Romo,1,1,0,0,1,1
+fiscalia_estatal,2025,03,Baja California Sur,03001,Comondú,7,7,10,10,0,0
+fiscalia_estatal,2025,03,Baja California Sur,03002,Mulegé,2,2,2,2,0,0
+fiscalia_estatal,2025,03,Baja California Sur,03003,La Paz,57,57,76,76,0,0
+fiscalia_estatal,2025,03,Baja California Sur,03008,Los Cabos,5,5,8,8,0,0
+fiscalia_estatal,2025,07,Chiapas,07061,Ocozocoautla de Espinosa,1,1,1,1,0,0
+fiscalia_estatal,2025,07,Chiapas,07087,Suchiate,2,2,2,2,0,0
+fiscalia_estatal,2025,07,Chiapas,07089,Tapachula,1,1,0,0,1,1
+fiscalia_estatal,2025,08,Chihuahua,08002,Aldama,1,1,2,2,0,0
+fiscalia_estatal,2025,08,Chihuahua,08004,Aquiles Serdán,1,1,10,10,0,0
+fiscalia_estatal,2025,08,Chihuahua,08013,Casas Grandes,46,46,65,65,10,10
+fiscalia_estatal,2025,08,Chihuahua,08019,Chihuahua,3,3,3,3,0,0
+fiscalia_estatal,2025,08,Chihuahua,08025,Gómez Farías,1,1,1,1,0,0
+fiscalia_estatal,2025,08,Chihuahua,08028,Guadalupe,2,2,2,2,0,0
+fiscalia_estatal,2025,08,Chihuahua,08029,Guadalupe y Calvo,1,1,1,1,0,0
+fiscalia_estatal,2025,08,Chihuahua,08037,Juárez,16,16,18,18,1,1
+fiscalia_estatal,2025,08,Chihuahua,08040,Madera,12,12,13,13,0,0
+fiscalia_estatal,2025,08,Chihuahua,08053,Praxedis G. Guerrero,1,1,3,3,0,0
+fiscalia_estatal,2025,08,Chihuahua,08059,San Francisco del Oro,1,1,1,1,0,0
+fiscalia_estatal,2025,12,Guerrero,12001,Acapulco de Juárez,13,13,13,13,16,16
+fiscalia_estatal,2025,12,Guerrero,12035,Iguala de la Independencia,1,1,1,1,0,0
+fiscalia_estatal,2025,12,Guerrero,12075,Eduardo Neri,5,5,0,0,12,12
+fiscalia_estatal,2025,14,Jalisco,14006,Ameca,2,2,1,1,0,0
+fiscalia_estatal,2025,14,Jalisco,14009,El Arenal,1,1,1,1,0,0
+fiscalia_estatal,2025,14,Jalisco,14039,Guadalajara,3,3,5,5,0,0
+fiscalia_estatal,2025,14,Jalisco,14044,Ixtlahuacán de los Membrillos,14,14,31,31,0,0
+fiscalia_estatal,2025,14,Jalisco,14053,Lagos de Moreno,2,2,16,16,0,0
+fiscalia_estatal,2025,14,Jalisco,14070,El Salto,1,1,2,2,0,0
+fiscalia_estatal,2025,14,Jalisco,14095,Teuchitlán,1,1,0,0,0,0
+fiscalia_estatal,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,26,26,47,47,0,0
+fiscalia_estatal,2025,14,Jalisco,14098,San Pedro Tlaquepaque,6,6,27,27,0,0
+fiscalia_estatal,2025,14,Jalisco,14101,Tonalá,6,6,11,11,0,0
+fiscalia_estatal,2025,14,Jalisco,14120,Zapopan,9,9,116,116,0,0
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16008,Aquila,2,2,0,0,85,85
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16016,Coeneo,1,1,1,1,0,0
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16034,Hidalgo,1,1,0,0,1,1
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16043,Jacona,5,5,3,3,2,2
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16053,Morelia,7,7,8,8,2,2
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16066,Pátzcuaro,2,2,0,0,2,2
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16102,Uruapan,7,7,3,3,4,4
+fiscalia_estatal,2025,16,Michoacán de Ocampo,16108,Zamora,3,3,0,0,3,3
+fiscalia_estatal,2025,19,Nuevo León,19014,Doctor Arroyo,2,2,2,2,0,0
+fiscalia_estatal,2025,19,Nuevo León,19017,Galeana,1,1,1,1,0,0
+fiscalia_estatal,2025,19,Nuevo León,19018,García,1,1,1,1,0,0
+fiscalia_estatal,2025,19,Nuevo León,19036,Mier y Noriega,7,7,0,0,7,7
+fiscalia_estatal,2025,20,Oaxaca,20023,Cuilápam de Guerrero,1,1,0,0,0,0
+fiscalia_estatal,2025,20,Oaxaca,20043,Heroica Ciudad de Juchitán de Zaragoza,4,4,4,4,0,0
+fiscalia_estatal,2025,20,Oaxaca,20044,Loma Bonita,3,3,4,4,0,0
+fiscalia_estatal,2025,20,Oaxaca,20194,San Juan del Río,1,1,0,0,1,1
+fiscalia_estatal,2025,20,Oaxaca,20205,San Juan Lalana,1,1,1,1,0,0
+fiscalia_estatal,2025,20,Oaxaca,20377,Santa Cruz Itundujia,1,1,0,0,0,0
+fiscalia_estatal,2025,21,Puebla,NA,Sin municipio,4,4,5,5,0,0
+fiscalia_estatal,2025,24,San Luis Potosí,24002,Alaquines,1,1,0,0,3,3
+fiscalia_estatal,2025,24,San Luis Potosí,24013,Ciudad Valles,5,5,0,0,5,5
+fiscalia_estatal,2025,24,San Luis Potosí,24015,Charcas,5,5,0,0,5,5
+fiscalia_estatal,2025,24,San Luis Potosí,24020,Matehuala,5,5,0,0,5,5
+fiscalia_estatal,2025,24,San Luis Potosí,24024,Rioverde,10,10,5,5,10,10
+fiscalia_estatal,2025,24,San Luis Potosí,24028,San Luis Potosí,1,1,0,0,1,1
+fiscalia_estatal,2025,24,San Luis Potosí,24036,Tamasopo,1,1,0,0,1,1
+fiscalia_estatal,2025,24,San Luis Potosí,24042,Tanquián de Escobedo,2,2,0,0,2,2
+fiscalia_estatal,2025,24,San Luis Potosí,24052,Villa Juárez,4,4,0,0,4,4
+fiscalia_estatal,2025,24,San Luis Potosí,24055,Zaragoza,1,1,0,0,1,1
+fiscalia_estatal,2025,25,Sinaloa,25001,Ahome,1,1,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25002,Angostura,5,5,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25006,Culiacán,9,9,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25008,Elota,4,4,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25009,Escuinapa,1,1,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25010,El Fuerte,2,2,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25011,Guasave,4,4,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25012,Mazatlán,22,22,0,0,0,0
+fiscalia_estatal,2025,25,Sinaloa,25020,Juan José Ríos,2,2,0,0,0,0
+fiscalia_estatal,2025,26,Sonora,26017,Caborca,18,18,17,17,3,3
+fiscalia_estatal,2025,26,Sonora,26018,Cajeme,41,41,54,54,6,6
+fiscalia_estatal,2025,26,Sonora,26025,Empalme,1,1,2,2,0,0
+fiscalia_estatal,2025,26,Sonora,26029,Guaymas,10,10,8,8,2,2
+fiscalia_estatal,2025,26,Sonora,26030,Hermosillo,90,90,108,108,8,8
+fiscalia_estatal,2025,26,Sonora,26036,Magdalena,2,2,3,3,1,1
+fiscalia_estatal,2025,26,Sonora,26042,Navojoa,1,1,0,0,1,1
+fiscalia_estatal,2025,26,Sonora,26043,Nogales,31,31,37,37,4,4
+fiscalia_estatal,2025,26,Sonora,26048,Puerto Peñasco,5,5,5,5,0,0
+fiscalia_estatal,2025,26,Sonora,26055,San Luis Río Colorado,5,5,5,5,5,5
+fiscalia_estatal,2025,27,Tabasco,27002,Cárdenas,3,3,3,3,0,0
+fiscalia_estatal,2025,27,Tabasco,27003,Centla,2,2,2,2,0,0
+fiscalia_estatal,2025,27,Tabasco,27004,Centro,4,4,4,4,0,0
+fiscalia_estatal,2025,27,Tabasco,27006,Cunduacán,2,2,2,2,0,0
+fiscalia_estatal,2025,27,Tabasco,27008,Huimanguillo,1,1,1,1,0,0
+fiscalia_estatal,2025,27,Tabasco,27012,Macuspana,3,3,6,6,0,0
+fiscalia_estatal,2025,27,Tabasco,27013,Nacajuca,2,2,4,4,0,0
+fiscalia_estatal,2025,27,Tabasco,27016,Teapa,1,1,2,2,0,0
+fiscalia_estatal,2025,29,Tlaxcala,29023,Natívitas,2,2,3,3,0,0
+fiscalia_estatal,2025,32,Zacatecas,NA,Sin municipio,17,17,13,13,8,8
+prensa,2024,01,Aguascalientes,01001,Aguascalientes,1,1,1,1,0,0
+prensa,2024,01,Aguascalientes,01002,Asientos,3,3,7,8,0,0
+prensa,2024,01,Aguascalientes,01005,Jesús María,1,1,1,1,0,0
+prensa,2024,01,Aguascalientes,01006,Pabellón de Arteaga,1,1,2,2,0,0
+prensa,2024,01,Aguascalientes,01007,Rincón de Romos,2,2,0,2,0,0
+prensa,2024,01,Aguascalientes,01009,Tepezalá,1,1,1,1,0,0
+prensa,2024,01,Aguascalientes,01011,San Francisco de los Romo,2,2,4,4,0,0
+prensa,2024,02,Baja California,02001,Ensenada,5,7,6,6,1,1
+prensa,2024,02,Baja California,02002,Mexicali,4,7,6,6,3,3
+prensa,2024,02,Baja California,02003,Tecate,1,1,3,3,0,0
+prensa,2024,02,Baja California,02004,Tijuana,17,17,52,55,6,6
+prensa,2024,02,Baja California,02005,Playas de Rosarito,1,1,1,1,0,0
+prensa,2024,03,Baja California Sur,03001,Comondú,1,1,2,2,0,0
+prensa,2024,03,Baja California Sur,03003,La Paz,14,24,27,33,0,0
+prensa,2024,03,Baja California Sur,03008,Los Cabos,11,11,14,14,113,113
+prensa,2024,05,Coahuila de Zaragoza,05025,Piedras Negras,1,1,1,1,0,0
+prensa,2024,05,Coahuila de Zaragoza,05030,Saltillo,2,2,2,2,0,0
+prensa,2024,05,Coahuila de Zaragoza,05033,San Pedro,9,9,13,13,0,0
+prensa,2024,06,Colima,06003,Comala,1,1,1,1,0,0
+prensa,2024,06,Colima,06005,Cuauhtémoc,1,1,2,2,0,0
+prensa,2024,06,Colima,06006,Ixtlahuacán,2,2,170,170,0,0
+prensa,2024,06,Colima,06009,Tecomán,18,18,19,19,27,27
+prensa,2024,07,Chiapas,07020,La Concordia,24,24,30,30,0,0
+prensa,2024,07,Chiapas,07040,Huixtla,1,2,2,2,0,0
+prensa,2024,07,Chiapas,07065,Palenque,3,3,3,3,0,0
+prensa,2024,08,Chihuahua,08002,Aldama,1,1,1,1,0,0
+prensa,2024,08,Chihuahua,08005,Ascensión,11,13,12,30,0,0
+prensa,2024,08,Chihuahua,08017,Cuauhtémoc,2,2,0,0,34,34
+prensa,2024,08,Chihuahua,08019,Chihuahua,4,4,6,6,0,0
+prensa,2024,08,Chihuahua,08031,Guerrero,1,1,1,1,0,0
+prensa,2024,08,Chihuahua,08037,Juárez,32,32,52,52,2,2
+prensa,2024,08,Chihuahua,08040,Madera,2,2,0,0,740,740
+prensa,2024,08,Chihuahua,08065,Urique,1,1,0,0,1,1
+prensa,2024,09,Ciudad de México,09012,Tlalpan,2,2,1,1,5,5
+prensa,2024,10,Durango,10001,Canatlán,1,1,1,1,0,0
+prensa,2024,10,Durango,10013,Mapimí,1,1,1,1,0,0
+prensa,2024,10,Durango,10023,Pueblo Nuevo,1,1,1,1,0,0
+prensa,2024,11,Guanajuato,11001,Abasolo,2,2,27,27,0,0
+prensa,2024,11,Guanajuato,11007,Celaya,1,1,1,1,0,0
+prensa,2024,11,Guanajuato,11015,Guanajuato,1,1,1,1,0,0
+prensa,2024,11,Guanajuato,11016,Huanímaro,2,2,5,5,0,0
+prensa,2024,11,Guanajuato,11017,Irapuato,17,17,25,25,3,9
+prensa,2024,11,Guanajuato,11020,León,13,15,31,37,3,3
+prensa,2024,11,Guanajuato,11023,Pénjamo,3,3,3,3,1,1
+prensa,2024,11,Guanajuato,11027,Salamanca,4,4,8,10,0,0
+prensa,2024,11,Guanajuato,11031,San Francisco del Rincón,3,3,4,6,0,0
+prensa,2024,11,Guanajuato,11039,Tarimoro,1,1,3,3,0,0
+prensa,2024,11,Guanajuato,11042,Valle de Santiago,1,1,1,1,0,0
+prensa,2024,12,Guerrero,12001,Acapulco de Juárez,9,9,7,7,3,3
+prensa,2024,12,Guerrero,12038,Zihuatanejo de Azueta,1,2,2,2,0,0
+prensa,2024,13,Hidalgo,13015,Cardonal,1,1,3,5,2,2
+prensa,2024,13,Hidalgo,13016,Cuautepec de Hinojosa,1,1,1,1,0,0
+prensa,2024,13,Hidalgo,13051,Mineral de la Reforma,4,4,2,2,3,3
+prensa,2024,13,Hidalgo,13052,San Agustín Tlaxiaca,1,1,6,6,0,0
+prensa,2024,13,Hidalgo,13057,Singuilucan,1,1,0,0,2,2
+prensa,2024,13,Hidalgo,13065,Tetepango,1,1,2,2,0,0
+prensa,2024,14,Jalisco,14005,Amatitán,1,1,3,3,0,0
+prensa,2024,14,Jalisco,14039,Guadalajara,2,2,3,3,1,1
+prensa,2024,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,1,11,11,6,6
+prensa,2024,14,Jalisco,14070,El Salto,8,8,8,15,27,30
+prensa,2024,14,Jalisco,14097,Tlajomulco de Zúñiga,16,16,19,20,6,6
+prensa,2024,14,Jalisco,14098,San Pedro Tlaquepaque,9,9,24,24,6,6
+prensa,2024,14,Jalisco,14100,Tomatlán,1,1,1,1,0,0
+prensa,2024,14,Jalisco,14101,Tonalá,2,2,3,3,0,0
+prensa,2024,14,Jalisco,14120,Zapopan,15,15,10,10,60,72
+prensa,2024,15,México,15014,Atlacomulco,1,1,3,3,0,0
+prensa,2024,15,México,15048,Jocotitlán,1,1,1,1,0,0
+prensa,2024,15,México,15054,Metepec,1,1,3,3,0,0
+prensa,2024,15,México,15055,Mexicaltzingo,1,1,1,7,0,0
+prensa,2024,15,México,15060,Nicolás Romero,1,1,10,10,0,0
+prensa,2024,15,México,15087,Temoaya,1,1,3,3,0,0
+prensa,2024,15,México,15089,Tenango del Aire,1,1,2,2,0,0
+prensa,2024,15,México,15101,Tianguistenco,1,1,3,3,0,0
+prensa,2024,15,México,15106,Toluca,3,3,4,4,0,0
+prensa,2024,16,Michoacán de Ocampo,16004,Angamacutiro,1,1,2,2,0,0
+prensa,2024,16,Michoacán de Ocampo,16006,Apatzingán,3,3,4,4,0,0
+prensa,2024,16,Michoacán de Ocampo,16027,Chucándiro,2,2,2,2,0,0
+prensa,2024,16,Michoacán de Ocampo,16043,Jacona,3,5,30,37,0,0
+prensa,2024,16,Michoacán de Ocampo,16052,Lázaro Cárdenas,1,1,2,2,0,0
+prensa,2024,16,Michoacán de Ocampo,16053,Morelia,2,2,2,2,0,0
+prensa,2024,16,Michoacán de Ocampo,16071,Puruándiro,1,1,1,1,0,0
+prensa,2024,16,Michoacán de Ocampo,16088,Tarímbaro,2,2,19,19,0,0
+prensa,2024,17,Morelos,17005,Coatlán del Río,1,1,0,0,1,1
+prensa,2024,17,Morelos,17007,Cuernavaca,1,1,1,1,0,0
+prensa,2024,17,Morelos,17009,Huitzilac,1,1,0,0,2,2
+prensa,2024,17,Morelos,17012,Jojutla,1,1,3,3,0,0
+prensa,2024,17,Morelos,17015,Miacatlán,1,1,1,1,0,0
+prensa,2024,17,Morelos,17018,Temixco,2,2,2,2,0,0
+prensa,2024,17,Morelos,17028,Xochitepec,1,1,3,3,0,0
+prensa,2024,17,Morelos,17031,Zacatepec,4,4,6,7,0,0
+prensa,2024,18,Nayarit,18017,Tepic,1,1,6,6,0,0
+prensa,2024,18,Nayarit,18020,Bahía de Banderas,1,1,1,1,0,0
+prensa,2024,19,Nuevo León,19006,Apodaca,1,1,1,1,0,0
+prensa,2024,19,Nuevo León,19013,China,1,1,2,2,0,0
+prensa,2024,19,Nuevo León,19025,General Zuazua,1,1,1,1,0,0
+prensa,2024,19,Nuevo León,19031,Juárez,1,1,1,1,0,0
+prensa,2024,19,Nuevo León,19038,Montemorelos,1,1,3,3,0,0
+prensa,2024,19,Nuevo León,19049,Santiago,1,1,1,1,0,0
+prensa,2024,20,Oaxaca,20014,Ciudad Ixtepec,1,1,1,1,0,0
+prensa,2024,20,Oaxaca,20067,Oaxaca de Juárez,1,1,1,1,0,0
+prensa,2024,20,Oaxaca,20385,Santa Cruz Xoxocotlán,1,1,1,1,0,0
+prensa,2024,20,Oaxaca,20515,Santo Domingo Tehuantepec,1,1,1,1,0,0
+prensa,2024,21,Puebla,21019,Atlixco,1,1,0,0,1,1
+prensa,2024,21,Puebla,21053,Chignahuapan,1,1,2,2,0,0
+prensa,2024,21,Puebla,21091,Juan Galindo,1,1,2,2,0,0
+prensa,2024,21,Puebla,21110,Palmar de Bravo,1,1,0,0,2,2
+prensa,2024,21,Puebla,21114,Puebla,3,3,6,6,0,0
+prensa,2024,21,Puebla,21156,Tehuacán,1,1,1,1,0,0
+prensa,2024,21,Puebla,21199,Xiutetelco,1,1,1,1,0,0
+prensa,2024,22,Querétaro,22014,Querétaro,2,2,1,1,3,6
+prensa,2024,22,Querétaro,22016,San Juan del Río,2,2,2,4,0,0
+prensa,2024,23,Quintana Roo,23003,Isla Mujeres,1,1,0,0,0,0
+prensa,2024,23,Quintana Roo,23005,Benito Juárez,8,8,3,4,0,0
+prensa,2024,23,Quintana Roo,23007,Lázaro Cárdenas,1,1,7,10,0,0
+prensa,2024,23,Quintana Roo,23009,Tulum,2,2,7,7,0,0
+prensa,2024,24,San Luis Potosí,24017,Guadalcázar,1,1,0,0,0,0
+prensa,2024,24,San Luis Potosí,24024,Rioverde,3,3,3,3,0,0
+prensa,2024,24,San Luis Potosí,24050,Villa de Reyes,1,1,0,0,0,0
+prensa,2024,25,Sinaloa,25001,Ahome,4,4,5,5,3,3
+prensa,2024,25,Sinaloa,25006,Culiacán,16,17,26,30,1,2
+prensa,2024,25,Sinaloa,25011,Guasave,5,5,3,3,4,4
+prensa,2024,25,Sinaloa,25012,Mazatlán,3,4,7,7,0,0
+prensa,2024,25,Sinaloa,25018,Navolato,1,1,1,1,0,0
+prensa,2024,26,Sonora,26012,Bácum,1,1,2,2,0,0
+prensa,2024,26,Sonora,26017,Caborca,1,1,7,7,0,0
+prensa,2024,26,Sonora,26018,Cajeme,10,10,11,11,0,0
+prensa,2024,26,Sonora,26020,Carbó,3,5,4,4,0,0
+prensa,2024,26,Sonora,26026,Etchojoa,8,8,0,0,1,1
+prensa,2024,26,Sonora,26029,Guaymas,6,6,19,35,0,0
+prensa,2024,26,Sonora,26030,Hermosillo,38,41,66,69,2,2
+prensa,2024,26,Sonora,26042,Navojoa,1,1,3,3,0,0
+prensa,2024,26,Sonora,26043,Nogales,31,33,45,47,18,18
+prensa,2024,26,Sonora,26048,Puerto Peñasco,1,1,1,2,0,0
+prensa,2024,26,Sonora,26055,San Luis Río Colorado,3,3,2,2,2,2
+prensa,2024,26,Sonora,26056,San Miguel de Horcasitas,4,4,0,0,2,2
+prensa,2024,26,Sonora,26058,Santa Ana,1,1,4,4,0,0
+prensa,2024,27,Tabasco,27002,Cárdenas,3,3,8,9,0,0
+prensa,2024,27,Tabasco,27003,Centla,1,1,2,2,0,0
+prensa,2024,27,Tabasco,27008,Huimanguillo,1,1,1,1,0,0
+prensa,2024,27,Tabasco,27012,Macuspana,2,3,4,4,0,0
+prensa,2024,27,Tabasco,27015,Tacotalpa,1,1,1,1,0,0
+prensa,2024,27,Tabasco,27016,Teapa,2,2,2,3,2,2
+prensa,2024,28,Tamaulipas,28001,Abasolo,1,1,0,0,2,2
+prensa,2024,28,Tamaulipas,28032,Reynosa,21,21,46,46,1,1
+prensa,2024,29,Tlaxcala,29007,El Carmen Tequexquitla,1,1,1,1,0,0
+prensa,2024,29,Tlaxcala,29013,Huamantla,1,1,1,1,0,0
+prensa,2024,29,Tlaxcala,29023,Natívitas,1,1,1,1,0,0
+prensa,2024,29,Tlaxcala,29025,San Pablo del Monte,1,1,1,1,0,0
+prensa,2024,29,Tlaxcala,29029,Tepeyanco,1,1,1,1,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30011,Alvarado,1,1,1,1,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,1,1,1,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30040,Coatzintla,2,2,4,4,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30044,Córdoba,1,1,0,0,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30073,Hueyapan de Ocampo,1,1,8,8,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30085,Ixtaczoquitlán,1,1,1,1,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30087,Xalapa,2,2,2,2,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30144,Sayula de Alemán,5,5,8,8,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30175,Tihuatlán,1,1,1,12,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30181,Tlalixcoyan,1,1,1,1,0,0
+prensa,2024,30,Veracruz de Ignacio de la Llave,30207,Tres Valles,1,1,0,0,2,2
+prensa,2024,31,Yucatán,31096,Tizimín,1,1,2,2,0,0
+prensa,2024,32,Zacatecas,32025,Luis Moya,2,2,10,10,2,2
+prensa,2024,32,Zacatecas,32049,Valparaíso,1,1,1,1,0,0
+prensa,2024,32,Zacatecas,32050,Vetagrande,2,2,2,2,0,0
+prensa,2025,01,Aguascalientes,01001,Aguascalientes,1,1,1,1,0,0
+prensa,2025,01,Aguascalientes,01005,Jesús María,1,1,2,2,0,0
+prensa,2025,01,Aguascalientes,01006,Pabellón de Arteaga,1,1,2,7,0,0
+prensa,2025,01,Aguascalientes,01006,Pabellón de Arteaga,1,3,3,3,0,0
+prensa,2025,01,Aguascalientes,01006,Pabellón de Arteaga,1,1,0,0,1,1
+prensa,2025,01,Aguascalientes,01008,San José de Gracia,1,1,1,1,0,0
+prensa,2025,01,Aguascalientes,01008,San José de Gracia,1,1,1,1,0,0
+prensa,2025,01,Aguascalientes,01009,Tepezalá,3,3,9,18,0,0
+prensa,2025,02,Baja California,02002,Mexicali,1,1,2,2,0,0
+prensa,2025,02,Baja California,02002,Mexicali,1,1,2,2,1,1
+prensa,2025,02,Baja California,02002,Mexicali,1,1,1,1,0,0
+prensa,2025,02,Baja California,02003,Tecate,1,1,6,7,1,1
+prensa,2025,02,Baja California,02003,Tecate,1,1,4,4,0,0
+prensa,2025,02,Baja California,02003,Tecate,2,3,6,10,0,0
+prensa,2025,02,Baja California,02003,Tecate,1,2,4,4,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,2,4,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,2,2,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,1,1,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,3,6,0,0
+prensa,2025,02,Baja California,02004,Tijuana,3,3,4,5,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,1,1,0,0
+prensa,2025,02,Baja California,02004,Tijuana,1,1,4,4,0,0
+prensa,2025,02,Baja California,02006,San Quintín,5,5,5,5,0,0
+prensa,2025,02,Baja California,02006,San Quintín,1,6,8,8,0,0
+prensa,2025,03,Baja California Sur,03001,Comondú,2,2,0,0,0,0
+prensa,2025,03,Baja California Sur,03003,La Paz,8,8,8,8,0,0
+prensa,2025,03,Baja California Sur,03003,La Paz,1,1,0,0,1,1
+prensa,2025,03,Baja California Sur,03003,La Paz,5,5,0,0,0,0
+prensa,2025,03,Baja California Sur,03003,La Paz,4,4,5,5,0,0
+prensa,2025,03,Baja California Sur,03003,La Paz,4,4,1,1,3,4
+prensa,2025,03,Baja California Sur,03003,La Paz,15,15,24,24,0,0
+prensa,2025,03,Baja California Sur,03003,La Paz,1,1,0,0,1,1
+prensa,2025,03,Baja California Sur,03003,La Paz,1,3,0,0,0,0
+prensa,2025,03,Baja California Sur,03008,Los Cabos,1,1,0,0,0,0
+prensa,2025,03,Baja California Sur,03008,Los Cabos,2,2,4,4,0,0
+prensa,2025,04,Campeche,04003,Carmen,1,1,1,1,0,0
+prensa,2025,05,Coahuila de Zaragoza,05017,Matamoros,1,1,0,0,0,0
+prensa,2025,05,Coahuila de Zaragoza,05030,Saltillo,1,1,1,1,0,0
+prensa,2025,05,Coahuila de Zaragoza,05033,San Pedro,1,1,4,5,0,0
+prensa,2025,05,Coahuila de Zaragoza,05035,Torreón,1,1,1,1,0,0
+prensa,2025,06,Colima,06002,Colima,6,6,0,0,1,1
+prensa,2025,06,Colima,06003,Comala,1,1,3,3,0,0
+prensa,2025,06,Colima,06003,Comala,3,3,3,3,0,0
+prensa,2025,06,Colima,06003,Comala,1,1,1,1,0,0
+prensa,2025,06,Colima,06008,Minatitlán,1,1,1,1,0,0
+prensa,2025,06,Colima,06010,Villa de Álvarez,1,1,0,0,1,1
+prensa,2025,06,Colima,06010,Villa de Álvarez,2,2,2,2,0,0
+prensa,2025,07,Chiapas,07007,Amatenango del Valle,1,1,3,3,0,0
+prensa,2025,07,Chiapas,07019,Comitán de Domínguez,1,1,1,1,0,0
+prensa,2025,07,Chiapas,07061,Ocozocoautla de Espinosa,1,1,1,1,0,0
+prensa,2025,07,Chiapas,07087,Suchiate,1,1,1,1,0,0
+prensa,2025,07,Chiapas,07087,Suchiate,1,1,0,0,1,1
+prensa,2025,07,Chiapas,07089,Tapachula,2,2,6,6,1,1
+prensa,2025,08,Chihuahua,08002,Aldama,1,1,2,2,0,0
+prensa,2025,08,Chihuahua,08004,Aquiles Serdán,1,1,6,10,0,0
+prensa,2025,08,Chihuahua,08012,Carichí,1,1,0,0,2,2
+prensa,2025,08,Chihuahua,08013,Casas Grandes,38,38,72,89,0,0
+prensa,2025,08,Chihuahua,08013,Casas Grandes,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08019,Chihuahua,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08019,Chihuahua,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08019,Chihuahua,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08019,Chihuahua,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,0,0,1,1
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,2,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,2,2,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,3,3,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08037,Juárez,1,1,1,1,0,0
+prensa,2025,08,Chihuahua,08040,Madera,1,1,10,12,0,0
+prensa,2025,08,Chihuahua,08044,Matamoros,1,1,0,0,1,1
+prensa,2025,08,Chihuahua,08059,San Francisco del Oro,1,1,1,1,0,0
+prensa,2025,09,Ciudad de México,09004,Cuajimalpa de Morelos,1,1,1,1,0,0
+prensa,2025,09,Ciudad de México,09005,Gustavo A. Madero,1,1,2,2,0,0
+prensa,2025,09,Ciudad de México,09005,Gustavo A. Madero,1,1,2,2,0,0
+prensa,2025,09,Ciudad de México,09012,Tlalpan,1,1,1,1,0,0
+prensa,2025,09,Ciudad de México,09016,Miguel Hidalgo,1,1,0,0,1,1
+prensa,2025,10,Durango,10032,Santiago Papasquiaro,1,1,1,1,0,0
+prensa,2025,11,Guanajuato,11007,Celaya,1,1,0,0,0,0
+prensa,2025,11,Guanajuato,11015,Guanajuato,1,1,13,17,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,32,32,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,6,10,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,16,60,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,8,20,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,1,1,0,0
+prensa,2025,11,Guanajuato,11017,Irapuato,1,1,2,2,0,0
+prensa,2025,11,Guanajuato,11020,León,1,1,3,3,1,1
+prensa,2025,11,Guanajuato,11020,León,1,1,1,1,0,0
+prensa,2025,11,Guanajuato,11020,León,1,1,1,2,0,0
+prensa,2025,11,Guanajuato,11023,Pénjamo,1,5,17,17,0,0
+prensa,2025,11,Guanajuato,11027,Salamanca,1,1,1,1,0,0
+prensa,2025,11,Guanajuato,11032,San José de Iturbide,1,1,0,0,0,0
+prensa,2025,11,Guanajuato,11035,Santa Cruz de Juventino Rosas,1,1,2,2,0,0
+prensa,2025,11,Guanajuato,11037,Silao de la Victoria,1,1,3,5,0,0
+prensa,2025,11,Guanajuato,11037,Silao de la Victoria,1,1,3,3,0,0
+prensa,2025,11,Guanajuato,11042,Valle de Santiago,1,1,1,3,0,0
+prensa,2025,11,Guanajuato,11043,Victoria,1,1,1,1,0,0
+prensa,2025,11,Guanajuato,11044,Villagrán,1,1,11,11,0,0
+prensa,2025,12,Guerrero,12001,Acapulco de Juárez,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12001,Acapulco de Juárez,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12001,Acapulco de Juárez,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12029,Chilpancingo de los Bravo,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12061,Tixtla de Guerrero,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12068,La Unión de Isidoro Montes de Oca,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12075,Eduardo Neri,1,1,1,1,0,0
+prensa,2025,12,Guerrero,12075,Eduardo Neri,1,1,4,4,0,0
+prensa,2025,12,Guerrero,12075,Eduardo Neri,3,3,3,6,0,0
+prensa,2025,12,Guerrero,12075,Eduardo Neri,1,1,0,0,1,1
+prensa,2025,13,Hidalgo,13022,Epazoyucan,1,1,1,1,0,0
+prensa,2025,13,Hidalgo,13051,Mineral de la Reforma,1,1,1,1,0,0
+prensa,2025,13,Hidalgo,13077,Tulancingo de Bravo,1,1,1,1,0,0
+prensa,2025,13,Hidalgo,13077,Tulancingo de Bravo,1,1,1,1,0,0
+prensa,2025,14,Jalisco,14006,Ameca,1,2,0,0,0,0
+prensa,2025,14,Jalisco,14006,Ameca,1,1,0,0,1,0
+prensa,2025,14,Jalisco,14039,Guadalajara,1,1,1,1,1,1
+prensa,2025,14,Jalisco,14044,Ixtlahuacán de los Membrillos,2,2,2,3,0,0
+prensa,2025,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,1,1,1,0,0
+prensa,2025,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,1,1,1,0,0
+prensa,2025,14,Jalisco,14053,Lagos de Moreno,1,1,10,15,1,1
+prensa,2025,14,Jalisco,14095,Teuchitlán,1,1,0,0,1,1
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,2,2,0,0
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,1,1,0,0
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,2,2,0,0
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,2,2,0,0
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,20,20,0,0
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,2,2,1,1
+prensa,2025,14,Jalisco,14097,Tlajomulco de Zúñiga,1,1,1,1,0,0
+prensa,2025,14,Jalisco,14098,San Pedro Tlaquepaque,1,1,5,5,0,0
+prensa,2025,14,Jalisco,14098,San Pedro Tlaquepaque,1,1,9,30,0,0
+prensa,2025,14,Jalisco,14101,Tonalá,1,1,6,8,0,0
+prensa,2025,14,Jalisco,14120,Zapopan,1,1,37,62,0,0
+prensa,2025,14,Jalisco,14120,Zapopan,1,1,0,0,1,1
+prensa,2025,14,Jalisco,14120,Zapopan,1,1,16,16,0,0
+prensa,2025,14,Jalisco,14120,Zapopan,1,1,0,0,0,0
+prensa,2025,14,Jalisco,14120,Zapopan,2,2,3,10,0,0
+prensa,2025,15,México,15031,Chimalhuacán,1,1,1,1,0,0
+prensa,2025,15,México,15033,Ecatepec de Morelos,1,1,3,3,4,4
+prensa,2025,15,México,15046,Jilotzingo,1,1,3,4,0,0
+prensa,2025,15,México,15060,Nicolás Romero,1,1,2,2,1,1
+prensa,2025,15,México,15118,Zinacantepec,1,1,1,1,0,0
+prensa,2025,16,Michoacán de Ocampo,16008,Aquila,1,1,3,3,0,0
+prensa,2025,16,Michoacán de Ocampo,16008,Aquila,1,1,0,0,1,1
+prensa,2025,16,Michoacán de Ocampo,16020,Cuitzeo,1,1,0,0,1,1
+prensa,2025,16,Michoacán de Ocampo,16037,Huaniqueo,1,1,4,4,0,0
+prensa,2025,16,Michoacán de Ocampo,16043,Jacona,1,2,2,4,0,0
+prensa,2025,16,Michoacán de Ocampo,16043,Jacona,1,1,1,1,0,0
+prensa,2025,16,Michoacán de Ocampo,16052,Lázaro Cárdenas,1,1,2,2,0,0
+prensa,2025,16,Michoacán de Ocampo,16053,Morelia,1,1,2,2,0,0
+prensa,2025,16,Michoacán de Ocampo,16053,Morelia,1,1,1,1,0,0
+prensa,2025,16,Michoacán de Ocampo,16102,Uruapan,1,1,4,4,0,0
+prensa,2025,17,Morelos,17007,Cuernavaca,1,1,1,1,0,0
+prensa,2025,17,Morelos,17026,Tlayacapan,1,1,1,1,0,0
+prensa,2025,17,Morelos,17028,Xochitepec,1,1,4,4,0,0
+prensa,2025,17,Morelos,17029,Yautepec,1,1,6,6,0,0
+prensa,2025,17,Morelos,17030,Yecapixtla,1,1,1,1,0,0
+prensa,2025,18,Nayarit,18008,Xalisco,1,1,1,1,0,0
+prensa,2025,18,Nayarit,18010,Rosamorada,1,1,3,3,0,0
+prensa,2025,18,Nayarit,18017,Tepic,1,1,2,2,0,0
+prensa,2025,19,Nuevo León,19010,El Carmen,1,1,1,1,0,0
+prensa,2025,19,Nuevo León,19018,García,1,1,1,1,0,0
+prensa,2025,19,Nuevo León,19018,García,1,1,1,2,0,0
+prensa,2025,19,Nuevo León,19033,Linares,1,1,0,0,1,1
+prensa,2025,19,Nuevo León,19036,Mier y Noriega,1,1,4,4,0,0
+prensa,2025,19,Nuevo León,19046,San Nicolás de los Garza,1,1,1,1,0,0
+prensa,2025,20,Oaxaca,20377,Santa Cruz Itundujia,1,1,2,2,0,0
+prensa,2025,21,Puebla,21034,Coronango,1,2,0,0,1,1
+prensa,2025,21,Puebla,21047,Chiautla,1,1,1,1,0,0
+prensa,2025,21,Puebla,21051,Chietla,1,1,1,1,0,0
+prensa,2025,21,Puebla,21071,Huauchinango,1,1,1,1,0,0
+prensa,2025,21,Puebla,21081,Ixcamilpa de Guerrero,1,1,1,1,0,0
+prensa,2025,21,Puebla,21110,Palmar de Bravo,1,1,0,0,1,1
+prensa,2025,21,Puebla,21114,Puebla,1,1,1,1,0,0
+prensa,2025,21,Puebla,21118,Los Reyes de Juárez,1,1,1,2,0,0
+prensa,2025,21,Puebla,21144,San Salvador Huixcolotla,1,1,1,1,0,0
+prensa,2025,21,Puebla,21156,Tehuacán,1,1,1,1,0,0
+prensa,2025,21,Puebla,21164,Tepeaca,1,1,0,0,1,1
+prensa,2025,21,Puebla,21180,Tlahuapan,1,1,2,2,0,0
+prensa,2025,22,Querétaro,22001,Amealco de Bonfil,1,1,1,1,0,0
+prensa,2025,22,Querétaro,22011,El Marqués,1,1,1,1,0,0
+prensa,2025,23,Quintana Roo,23005,Benito Juárez,1,1,2,2,0,0
+prensa,2025,23,Quintana Roo,23008,Playa del Carmen,1,1,1,1,0,0
+prensa,2025,23,Quintana Roo,23011,Puerto Morelos,2,2,16,22,0,0
+prensa,2025,24,San Luis Potosí,24011,Ciudad Fernández,1,1,1,1,0,0
+prensa,2025,24,San Luis Potosí,24024,Rioverde,5,9,0,0,1,1
+prensa,2025,24,San Luis Potosí,24042,Tanquián de Escobedo,1,1,0,0,0,0
+prensa,2025,25,Sinaloa,25002,Angostura,2,2,2,3,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,6,7,11,12,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,4,4,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,2,1,1,0,0
+prensa,2025,25,Sinaloa,25006,Culiacán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25008,Elota,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25011,Guasave,1,1,3,3,0,0
+prensa,2025,25,Sinaloa,25012,Mazatlán,1,1,1,0,0,0
+prensa,2025,25,Sinaloa,25012,Mazatlán,2,2,2,2,0,0
+prensa,2025,25,Sinaloa,25012,Mazatlán,1,1,10,11,0,0
+prensa,2025,25,Sinaloa,25012,Mazatlán,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25018,Navolato,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25019,Eldorado,1,1,1,1,0,0
+prensa,2025,25,Sinaloa,25020,Juan José Ríos,1,1,2,2,0,0
+prensa,2025,26,Sonora,26017,Caborca,1,1,10,10,0,0
+prensa,2025,26,Sonora,26018,Cajeme,1,1,3,3,0,0
+prensa,2025,26,Sonora,26018,Cajeme,1,4,11,26,6,0
+prensa,2025,26,Sonora,26018,Cajeme,1,1,1,1,0,0
+prensa,2025,26,Sonora,26018,Cajeme,1,1,1,1,0,0
+prensa,2025,26,Sonora,26029,Guaymas,1,1,2,2,0,0
+prensa,2025,26,Sonora,26029,Guaymas,1,1,0,0,1,1
+prensa,2025,26,Sonora,26029,Guaymas,1,1,1,1,0,0
+prensa,2025,26,Sonora,26029,Guaymas,1,1,1,1,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,1,1,0,0,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,35,43,50,60,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,4,4,2,2,2,2
+prensa,2025,26,Sonora,26030,Hermosillo,1,1,6,6,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,2,10,3,4,1,1
+prensa,2025,26,Sonora,26030,Hermosillo,4,4,4,4,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,4,4,2,2,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,3,3,0,0,0,0
+prensa,2025,26,Sonora,26030,Hermosillo,5,5,8,8,0,0
+prensa,2025,27,Tabasco,27003,Centla,1,1,1,3,0,0
+prensa,2025,27,Tabasco,27004,Centro,1,1,1,1,0,0
+prensa,2025,27,Tabasco,27004,Centro,1,1,1,1,0,0
+prensa,2025,27,Tabasco,27004,Centro,1,1,1,1,0,0
+prensa,2025,27,Tabasco,27005,Comalcalco,1,1,1,1,0,0
+prensa,2025,27,Tabasco,27008,Huimanguillo,1,1,1,1,0,0
+prensa,2025,27,Tabasco,27012,Macuspana,1,2,1,1,1,1
+prensa,2025,27,Tabasco,27012,Macuspana,5,5,4,4,0,0
+prensa,2025,27,Tabasco,27013,Nacajuca,1,2,1,1,1,0
+prensa,2025,28,Tamaulipas,28016,Hidalgo,1,1,1,1,0,0
+prensa,2025,28,Tamaulipas,28022,Matamoros,1,1,1,1,0,0
+prensa,2025,28,Tamaulipas,28028,Nuevo Morelos,3,3,4,4,20,20
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,1,1,0,0
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,1,1,0,0
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,1,3,0,0
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,1,1,0,0
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,6,6,0,0
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,2,4,4,1,1
+prensa,2025,28,Tamaulipas,28032,Reynosa,1,1,1,1,1,1
+prensa,2025,28,Tamaulipas,28033,Río Bravo,1,1,0,0,1,1
+prensa,2025,29,Tlaxcala,29006,Calpulalpan,1,1,1,1,0,0
+prensa,2025,29,Tlaxcala,29021,Nanacamilpa de Mariano Arista,1,1,1,1,1,1
+prensa,2025,29,Tlaxcala,29023,Natívitas,1,1,3,3,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30006,Acultzingo,1,1,5,15,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30028,Boca del Río,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30030,Camerino Z. Mendoza,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30032,Catemaco,1,1,7,7,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30033,Cazones de Herrera,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30040,Coatzintla,1,1,2,2,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30065,Emiliano Zapata,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30068,Fortín,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30087,Xalapa,1,1,2,2,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30089,Jáltipan,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30099,Maltrata,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30160,Álamo Temapache,1,1,3,4,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,1,3,4,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,1,1,1,0,0
+prensa,2025,30,Veracruz de Ignacio de la Llave,30191,Ursulo Galván,1,1,5,5,0,0
+prensa,2025,31,Yucatán,31050,Mérida,1,1,1,1,0,0
+prensa,2025,31,Yucatán,31058,Peto,1,1,1,1,0,0
+prensa,2025,32,Zacatecas,32046,Tepetongo,5,7,6,9,0,0
+prensa,2025,32,Zacatecas,32046,Tepetongo,1,1,0,0,6,6
+prensa,2025,32,Zacatecas,32051,Villa de Cos,1,1,0,0,1,1
+prensa,2025,32,Zacatecas,32055,Villanueva,1,1,1,1,0,0

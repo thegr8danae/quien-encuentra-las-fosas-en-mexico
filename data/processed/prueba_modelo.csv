@@ -1,0 +1,701 @@
+texto_usado,id_base,medio,id,quien_real,quien_a,quien_b,respuesta_real,respuesta_a,respuesta_b
+nota_completa,H0105,A dónde van los desaparecidos,24616,no_especificado,conjunto,colectivo,no_especificado,acudio_proceso,no_especificado
+nota_completa,H0163,Pie de Página,144767,colectivo,colectivo,colectivo,acudio_con_retraso,amenazas_criminalizacion,no_especificado
+nota_completa,H0030,Zeta Tijuana,383985,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0031,Zeta Tijuana,395762,conjunto,colectivo,colectivo,acudio_proceso,minimizo_nego,acudio_proceso
+nota_completa,H0032,Zeta Tijuana,434073,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0168,Zeta Tijuana,409326,colectivo,colectivo,colectivo,colectivo_proceso_solo,acudio_proceso,acudio_proceso
+nota_completa,H0169,Zeta Tijuana,415278,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0170,Zeta Tijuana,438434,colectivo,conjunto,colectivo,no_especificado,acudio_con_retraso,acudio_proceso
+nota_completa,H0171,Zeta Tijuana,424128,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0172,Zeta Tijuana,427469,conjunto,colectivo,colectivo,acudio_proceso,no_acudio,acudio_proceso
+nota_completa,H0033,Zeta Tijuana,427537,conjunto,conjunto,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0173,Zeta Tijuana,427469,conjunto,colectivo,colectivo,acudio_proceso,no_acudio,acudio_proceso
+nota_completa,H0174,Zeta Tijuana,438434,colectivo,conjunto,colectivo,minimizo_nego,acudio_con_retraso,acudio_proceso
+nota_completa,H0176,Zeta Tijuana,438434,colectivo,conjunto,colectivo,acudio_con_retraso,acudio_con_retraso,acudio_proceso
+nota_completa,H0177,Zeta Tijuana,437289,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+nota_completa,H0178,Zeta Tijuana,437803,autoridad,colectivo,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0037,Zeta Tijuana,459793,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0179,Zeta Tijuana,460331,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0108,A dónde van los desaparecidos,24616,colectivo,conjunto,colectivo,minimizo_nego,acudio_proceso,no_especificado
+nota_completa,H0182,Zeta Tijuana,504040,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+nota_completa,H0184,Zeta Tijuana,522818,colectivo,colectivo,colectivo,colectivo_proceso_solo,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0001,Proyecto Puente,789556,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0001,La Voz de Michoacán,1123622,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0001,La Voz de Michoacán,1125083,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0145,La Voz de Michoacán,1133120,ciudadano_denuncia,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0145,La Voz de Michoacán,1139384,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0083,Proyecto Puente,803837,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,no_acudio
+mismo_hallazgo,H0163,Revista Espejo,17152,colectivo,colectivo,colectivo,acudio_con_retraso,amenazas_criminalizacion,no_acudio
+mismo_hallazgo,H0187,La Voz de Michoacán,1151109,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0187,La Voz de Michoacán,1151309,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0187,Pie de Página,145053,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0187,Proyecto Puente,812564,colectivo,autoridad,ciudadano_denuncia,minimizo_nego,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0030,Zeta Tijuana,393948,colectivo,colectivo,colectivo,acudio_proceso,amenazas_criminalizacion,no_acudio
+mismo_hallazgo,H0167,Zeta Tijuana,385372,colectivo,colectivo,colectivo,acudio_proceso,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0147,La Voz de Michoacán,1163650,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0002,Proyecto Puente,829303,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+mismo_hallazgo,H0211,Pie de Página,153684,colectivo,conjunto,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0211,Zona Docs,133702,colectivo,conjunto,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0211,Revista Espejo,36609,colectivo,conjunto,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0168,Zeta Tijuana,409323,colectivo,no_especificado,ciudadano_denuncia,colectivo_proceso_solo,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0168,Zeta Tijuana,409363,colectivo,no_especificado,colectivo,colectivo_proceso_solo,no_especificado,acudio_proceso
+mismo_hallazgo,H0168,Zeta Tijuana,409387,colectivo,autoridad,ciudadano_denuncia,colectivo_proceso_solo,no_especificado,acudio_proceso
+mismo_hallazgo,H0168,Zeta Tijuana,409489,colectivo,no_especificado,ciudadano_denuncia,colectivo_proceso_solo,no_especificado,acudio_proceso
+mismo_hallazgo,H0168,Zeta Tijuana,409506,colectivo,no_especificado,ciudadano_denuncia,colectivo_proceso_solo,no_especificado,acudio_proceso
+mismo_hallazgo,H0004,Proyecto Puente,846691,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0169,Zeta Tijuana,415363,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+mismo_hallazgo,H0170,Zeta Tijuana,421477,colectivo,colectivo,colectivo,no_especificado,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0170,Zeta Tijuana,421586,colectivo,no_especificado,ciudadano_denuncia,no_especificado,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0201,Zeta Tijuana,421652,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0201,Pie de Página,156797,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0201,Proyecto Puente,859615,autoridad,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0045,Pie de Página,157411,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0045,Zona Docs,137158,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0045,Revista Espejo,50520,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0046,La Voz de Michoacán,1214955,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0046,Proyecto Puente,863761,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0046,Proyecto Puente,864396,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0253,Proyecto Puente,863702,no_especificado,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0253,Proyecto Puente,863969,no_especificado,no_especificado,autoridad,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0005,Proyecto Puente,864253,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0005,Proyecto Puente,864347,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0005,La Voz de Michoacán,1216046,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,no_acudio
+mismo_hallazgo,H0173,Zeta Tijuana,426798,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,no_acudio
+mismo_hallazgo,H0019,Revista Espejo,51828,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_con_retraso
+mismo_hallazgo,H0019,Revista Espejo,51953,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0088,Zeta Tijuana,430355,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0088,Proyecto Puente,872792,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+mismo_hallazgo,H0088,Revista Espejo,54867,colectivo,colectivo,colectivo,minimizo_nego,acudio_proceso,no_acudio
+mismo_hallazgo,H0088,Proyecto Puente,873228,colectivo,colectivo,no_especificado,minimizo_nego,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0088,Pie de Página,158198,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0088,Zeta Tijuana,430989,colectivo,conjunto,colectivo,minimizo_nego,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0088,Zona Docs,138471,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,no_acudio
+mismo_hallazgo,H0088,Proyecto Puente,874109,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,minimizo_nego
+mismo_hallazgo,H0088,Revista Espejo,55459,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0088,Zeta Tijuana,431313,colectivo,autoridad,ciudadano_denuncia,minimizo_nego,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0088,La Voz de Michoacán,1229745,colectivo,colectivo,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0088,Zona Docs,139834,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0064,La Voz de Michoacán,1223882,colectivo,conjunto,colectivo,minimizo_nego,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0064,Proyecto Puente,873567,colectivo,colectivo,colectivo,minimizo_nego,acudio_con_retraso,acudio_proceso
+mismo_hallazgo,H0064,Proyecto Puente,873680,colectivo,conjunto,ciudadano_denuncia,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0064,La Voz de Michoacán,1224205,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+mismo_hallazgo,H0065,A dónde van los desaparecidos,22640,conjunto,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+mismo_hallazgo,H0174,Zeta Tijuana,435046,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0174,Proyecto Puente,880358,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+mismo_hallazgo,H0175,Zeta Tijuana,435554,ciudadano_denuncia,no_especificado,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60404,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0020,Proyecto Puente,881984,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60510,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60644,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60646,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60712,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60779,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60791,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60838,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60931,conjunto,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60769,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,60956,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,61134,conjunto,no_especificado,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0020,Revista Espejo,61692,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0176,Zeta Tijuana,437207,colectivo,colectivo,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+mismo_hallazgo,H0178,Zeta Tijuana,438447,autoridad,colectivo,ciudadano_denuncia,acudio_proceso,acudio_proceso,no_acudio
+mismo_hallazgo,H0008,Zeta Tijuana,438741,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+mismo_hallazgo,H0008,Proyecto Puente,884172,colectivo,autoridad,colectivo,no_especificado,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0148,La Voz de Michoacán,1238384,ciudadano_denuncia,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0023,Revista Espejo,67338,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0023,Revista Espejo,67519,colectivo,autoridad,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0023,Revista Espejo,67620,colectivo,autoridad,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0091,Zona Docs,142288,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,no_especificado
+mismo_hallazgo,H0011,Proyecto Puente,896295,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0011,Proyecto Puente,896325,colectivo,colectivo,colectivo,acudio_proceso,minimizo_nego,no_acudio
+mismo_hallazgo,H0011,La Voz de Michoacán,1252926,colectivo,conjunto,colectivo,acudio_proceso,no_especificado,no_acudio
+mismo_hallazgo,H0011,Revista Espejo,72161,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0011,Proyecto Puente,896719,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0150,La Voz de Michoacán,1266607,ciudadano_denuncia,ciudadano_denuncia,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0179,Zeta Tijuana,461419,colectivo,conjunto,colectivo,acudio_proceso,minimizo_nego,acudio_proceso
+mismo_hallazgo,H0179,Zeta Tijuana,463431,colectivo,colectivo,colectivo,acudio_proceso,acudio_con_retraso,no_acudio
+mismo_hallazgo,H0024,Revista Espejo,86083,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,no_acudio
+mismo_hallazgo,H0012,Proyecto Puente,920411,colectivo,colectivo,colectivo,no_especificado,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0152,La Voz de Michoacán,1283596,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0180,Zeta Tijuana,478111,conjunto,colectivo,autoridad,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0025,Proyecto Puente,937375,autoridad,ciudadano_denuncia,autoridad,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0025,Revista Espejo,96145,autoridad,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0025,Revista Espejo,96170,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0025,Revista Espejo,96265,autoridad,colectivo,colectivo,acudio_proceso,no_acudio,acudio_proceso
+mismo_hallazgo,H0025,Zeta Tijuana,485466,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0026,Revista Espejo,97905,autoridad,colectivo,colectivo,acudio_proceso,acudio_con_retraso,acudio_proceso
+mismo_hallazgo,H0220,Proyecto Puente,940186,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0051,Zona Docs,148303,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0039,Zeta Tijuana,486085,conjunto,conjunto,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0138,Zeta Tijuana,490064,conjunto,conjunto,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0014,Proyecto Puente,951292,colectivo,conjunto,colectivo,no_especificado,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0192,Zona Docs,150135,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,no_especificado
+mismo_hallazgo,H0096,La Voz de Michoacán,1322148,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+mismo_hallazgo,H0096,Proyecto Puente,964723,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0072,Revista Espejo,106177,colectivo,colectivo,colectivo,no_especificado,acudio_proceso,no_acudio
+mismo_hallazgo,H0182,Zeta Tijuana,504498,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0153,La Voz de Michoacán,1328374,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0155,Zeta Tijuana,525698,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+mismo_hallazgo,H0155,La Voz de Michoacán,1349078,colectivo,autoridad,no_especificado,minimizo_nego,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0154,La Voz de Michoacán,1349595,conjunto,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0118,La Voz de Michoacán,1351354,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0118,Proyecto Puente,1002464,autoridad,autoridad,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+mismo_hallazgo,H0118,Zeta Tijuana,528519,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+mismo_hallazgo,H0028,Revista Espejo,121935,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+cita,H0001,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0099,NA,NA,autoridad,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0104,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0105,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0015,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0166,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0224,NA,NA,autoridad,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0042,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0145,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0029,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0186,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0193,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0216,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0146,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0246,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0083,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0016,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0017,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0085,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0084,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0194,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0163,NA,NA,colectivo,colectivo,NA,acudio_con_retraso,no_especificado,NA
+cita,H0225,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0187,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0209,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0210,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0030,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0124,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0167,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0100,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0060,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0119,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0101,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0147,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0164,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0086,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0062,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0002,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0043,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0031,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0003,NA,NA,colectivo,no_especificado,NA,amenazas_criminalizacion,no_especificado,NA
+cita,H0231,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0211,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0212,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0032,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0063,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0168,NA,NA,colectivo,no_especificado,NA,colectivo_proceso_solo,no_especificado,NA
+cita,H0004,NA,NA,colectivo,no_especificado,NA,acudio_proceso,acudio_proceso,NA
+cita,H0126,NA,NA,colectivo,colectivo,NA,acudio_proceso,no_especificado,NA
+cita,H0125,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0018,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0233,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0157,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0242,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0169,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0120,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0200,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0213,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0044,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0170,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0201,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0202,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0203,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0205,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0204,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0158,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0045,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0171,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0172,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0046,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0159,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0253,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0005,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0160,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0188,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0033,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0173,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0019,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0217,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0121,NA,NA,autoridad,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0087,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0088,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0064,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0089,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0006,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0065,NA,NA,conjunto,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0066,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0226,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_con_retraso,no_especificado,NA
+cita,H0034,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0102,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0218,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0122,NA,NA,no_especificado,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0251,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0254,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0174,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0175,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0035,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0103,NA,NA,autoridad,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0020,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0227,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0176,NA,NA,colectivo,no_especificado,NA,acudio_con_retraso,acudio_con_retraso,NA
+cita,H0177,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0007,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0106,NA,NA,colectivo,no_especificado,NA,colectivo_proceso_solo,no_especificado,NA
+cita,H0178,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0090,NA,NA,colectivo,no_especificado,NA,no_acudio,no_especificado,NA
+cita,H0021,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0008,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0189,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0232,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,acudio_proceso,NA
+cita,H0009,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0197,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0148,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0127,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0022,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0255,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0256,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0023,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0206,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0198,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0230,NA,NA,conjunto,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0237,NA,NA,autoridad,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0091,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0236,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0010,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0036,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0190,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0161,NA,NA,colectivo,no_especificado,NA,acudio_con_retraso,acudio_proceso,NA
+cita,H0011,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0199,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0128,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0117,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0092,NA,NA,colectivo,no_especificado,NA,acudio_con_retraso,no_especificado,NA
+cita,H0149,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0037,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0195,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0129,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0067,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0150,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0179,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0093,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0047,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0130,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0162,NA,NA,colectivo,no_especificado,NA,no_acudio,acudio_proceso,NA
+cita,H0238,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0107,NA,NA,colectivo,no_especificado,NA,acudio_con_retraso,no_especificado,NA
+cita,H0151,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0243,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0214,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0024,NA,NA,colectivo,no_especificado,NA,acudio_proceso,acudio_proceso,NA
+cita,H0012,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0058,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0228,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0131,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0152,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0219,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0108,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0191,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0241,NA,NA,colectivo,autoridad,NA,acudio_proceso,acudio_proceso,NA
+cita,H0048,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0068,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0132,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0133,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0049,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0134,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0180,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0257,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0235,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0038,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0263,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0135,NA,NA,conjunto,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0136,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0069,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0240,NA,NA,colectivo,no_especificado,NA,acudio_con_retraso,no_especificado,NA
+cita,H0025,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0070,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0050,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0229,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0234,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0258,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0026,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0220,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0051,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0137,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0109,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0221,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0039,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0094,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0252,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0059,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0013,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0110,NA,NA,colectivo,colectivo,NA,no_especificado,no_especificado,NA
+cita,H0138,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0139,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0014,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0071,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0095,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0192,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0259,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0141,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0055,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0196,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0142,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0140,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0215,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0096,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0040,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0041,NA,NA,conjunto,no_especificado,NA,acudio_proceso,acudio_proceso,NA
+cita,H0052,NA,NA,autoridad,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0072,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0261,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0260,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0143,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0073,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0247,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0027,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0097,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0181,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0207,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0111,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0208,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0262,NA,NA,colectivo,colectivo,NA,acudio_proceso,no_especificado,NA
+cita,H0123,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0112,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0183,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0182,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0153,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0074,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0113,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0053,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0248,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0075,NA,NA,colectivo,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0239,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0076,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0077,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0056,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0098,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0114,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0054,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0115,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0144,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0116,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0249,NA,NA,colectivo,no_especificado,NA,no_especificado,acudio_proceso,NA
+cita,H0244,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0184,NA,NA,colectivo,colectivo,NA,colectivo_proceso_solo,no_especificado,NA
+cita,H0078,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0079,NA,NA,colectivo,colectivo,NA,no_especificado,no_especificado,NA
+cita,H0080,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0155,NA,NA,colectivo,no_especificado,NA,minimizo_nego,no_especificado,NA
+cita,H0081,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0154,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0061,NA,NA,no_especificado,autoridad,NA,acudio_proceso,no_especificado,NA
+cita,H0057,NA,NA,ciudadano_denuncia,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0118,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0028,NA,NA,colectivo,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0165,NA,NA,autoridad,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0185,NA,NA,conjunto,colectivo,NA,acudio_proceso,no_especificado,NA
+cita,H0222,NA,NA,no_especificado,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0245,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0223,NA,NA,no_especificado,no_especificado,NA,acudio_proceso,no_especificado,NA
+cita,H0082,NA,NA,colectivo,no_especificado,NA,no_especificado,no_especificado,NA
+cita,H0156,NA,NA,conjunto,no_especificado,NA,acudio_proceso,no_especificado,NA
+x_mismo_hallazgo,H0001,X @ElSoldeDurango,1746356459041132940,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0001,X @elnorte,1746323962995585478,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0001,X @fgjesonora,1746329678984417309,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0001,X @muralcom,1746332369584599457,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0001,X @ntrzacatecas,1746404273892602081,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0001,X @Pajaropolitico,1746626992722547164,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0001,X @Pajaropolitico,1746683734135394585,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0104,X @DiarioQro,1745994112296222938,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0104,X @ntrzacatecas,1745792431277175036,conjunto,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0104,X @proceso,1745898505506324727,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0104,X @ntrzacatecas,1746366530320007596,conjunto,autoridad,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0224,X @Milenio,1754379023969391001,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0224,X @lasillarota,1754356674511683869,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @AristeguiOnline,1760305001224671593,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @elpaismexico,1760377642937721025,ciudadano_denuncia,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @informador,1760333866944864556,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @lasillarota,1760354492518679033,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @proceso,1760366501800837405,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0145,X @TabascoHOY,1760567600755433520,ciudadano_denuncia,ciudadano_denuncia,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0193,X @AristeguiOnline,1763388729823998376,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0193,X @El_Universal_Mx,1763286945264754969,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0193,X @El_Universal_Mx,1763355973043835168,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0193,X @Excelsior,1763326025822580980,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0193,X @SOLTOLUCA,1763295575821471767,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0216,X @TabascoHOY,1762885405261881429,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0216,X @TabascoHOY,1762975454070460646,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0216,X @Pajaropolitico,1763280983132917979,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0246,X @Excelsior,1771030769785282684,no_especificado,autoridad,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0246,X @Milenio,1770971030879650177,no_especificado,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0246,X @Milenio,1771025696866889770,no_especificado,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0246,X @Reforma,1770960359555207537,no_especificado,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0246,X @SigloDurango,1770922078436196473,no_especificado,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0246,X @elnorte,1770957234505138405,no_especificado,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Reforma,1772106829104873668,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @elnorte,1772108732320583746,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @AristeguiOnline,1772264769501728915,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Milenio,1772329905516331080,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Milenio,1772435403162673177,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0083,X @elpaismexico,1772422635659379175,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0083,X @lajornadaonline,1772484187032797427,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Pajaropolitico,1772675564521889926,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @proceso,1772629623676813576,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Pajaropolitico,1772923516838457469,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0083,X @Pajaropolitico,1773174171855454597,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0084,X @muralcom,1781110522126942414,colectivo,colectivo,colectivo,no_especificado,no_especificado,no_especificado
+x_mismo_hallazgo,H0163,X @AristeguiOnline,1781898203035517047,colectivo,no_especificado,ciudadano_denuncia,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0225,X @lasillarota,1783278024248492360,conjunto,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0187,X @Milenio,1785480974433767876,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @TabascoHOY,1785507824908267773,colectivo,colectivo,colectivo,minimizo_nego,acudio_proceso,no_especificado
+x_mismo_hallazgo,H0187,X @Excelsior,1785714620486836420,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+x_mismo_hallazgo,H0187,X @Excelsior,1785734551253188998,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @Excelsior,1785761374750036255,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0187,X @Milenio,1785879646711529485,colectivo,autoridad,ciudadano_denuncia,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0187,X @Reforma,1785829734405878046,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @lajornadaonline,1785737643361173677,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @lasillarota,1785717644512907379,colectivo,no_especificado,no_especificado,minimizo_nego,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0187,X @Excelsior,1786161494646014274,colectivo,ciudadano_denuncia,ciudadano_denuncia,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0187,X @Milenio,1786206628234105093,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @Pajaropolitico,1786028476694192487,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0187,X @Pajaropolitico,1786209591635665275,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0187,X @Reforma,1786196671040254216,colectivo,no_especificado,ciudadano_denuncia,minimizo_nego,no_especificado,no_acudio
+x_mismo_hallazgo,H0187,X @Pajaropolitico,1786396634726687015,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0209,X @nvinoticiasoax,1785081814798811430,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0209,X @nvinoticiasoax,1786576620423098720,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0030,X @BCSnoticias,1787237534826918100,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0167,X @Milenio,1790173541658227056,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0167,X @Pajaropolitico,1790113035635380651,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0101,X @AFmedios,1798495238572634614,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0101,X @FiscaliaColima,1798489982849651026,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0101,X @Pajaropolitico,1798610824141095410,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0101,X @Pajaropolitico,1799175141789729214,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0101,X @Pajaropolitico,1799622443541082506,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0086,X @Milenio,1808377751637721565,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0086,X @muralcom,1809331629657108798,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0031,X @BCSnoticias,1815167543994352073,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0003,X @Pajaropolitico,1826937591834329180,colectivo,no_especificado,ciudadano_denuncia,amenazas_criminalizacion,no_especificado,no_acudio
+x_mismo_hallazgo,H0032,X @BCSnoticias,1840514541345784141,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0004,X @fgjesonora,1846310716988383474,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0044,X @diariodejuarez,1872378097984803087,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Reforma,1873208761185161455,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @elnorte,1873210145489973574,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @lasillarota,1873118767636475924,autoridad,no_especificado,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @muralcom,1873210967699419179,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @ntrzacatecas,1873225348214866187,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Excelsior,1873435450515575277,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @TabascoHOY,1873552885906354458,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Noticaribe,1873783649688314006,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Pajaropolitico,1873763174937403485,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Pajaropolitico,1873927075918135491,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @Pajaropolitico,1873940289452466387,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0201,X @lajornadaonline,1873784070679023642,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0201,X @lajornadaonline,1873821363007520942,autoridad,no_especificado,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0203,X @Milenio,1874298447223750764,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0171,X @Milenio,1880844856555384949,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0046,X @Reforma,1882179578141024506,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0046,X @netnoticiasmx,1882218839259451446,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0046,X @proceso,1882236862380511455,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0046,X @Pajaropolitico,1882629148063027529,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0046,X @Reforma,1882686102810583443,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0253,X @fgjesonora,1883027905963585825,no_especificado,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0005,X @Milenio,1884475506709434687,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0005,X @fgjesonora,1884434477080011022,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0005,X @Milenio,1884803785890873468,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0005,X @ntrzacatecas,1884622530021056910,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0005,X @fgjesonora,1885427761541767340,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0188,X @El_Universal_Mx,1887223407290278102,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @Milenio,1887327957271658777,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @lajornadaonline,1887223137374253136,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0188,X @lajornadaonline,1887298768007020551,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @lasillarota,1887223828423537103,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @lasillarota,1887275012098314722,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @lasillarota,1887293622095167903,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @lasillarota,1887332693450359202,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0188,X @proceso,1887355584019587430,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0033,X @BCSnoticias,1887996706803040624,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0033,X @BCSnoticias,1888719846336324062,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0019,X @Milenio,1889339318181023903,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0217,X @proceso,1890281116247986363,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0121,X @proceso,1891261416851599449,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0088,X @Milenio,1898215814425141298,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0088,X @proceso,1898244859040829557,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0088,X @El_Universal_Mx,1898514064927777154,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0064,X @proceso,1899337039306269091,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @El_Universal_Mx,1899635753719570687,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+x_mismo_hallazgo,H0064,X @Milenio,1899655645466374247,colectivo,no_especificado,ciudadano_denuncia,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @Noticaribe,1899643380378005712,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @ntrzacatecas,1899667751884464386,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @Milenio,1899800793924153558,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @Milenio,1899891537284116749,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0064,X @Milenio,1899976257699189037,colectivo,autoridad,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @Milenio,1900025156493357253,colectivo,colectivo,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @Reforma,1899811662808350790,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0064,X @Reforma,1899880292300603841,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @ZonaFrancaMX,1899975053221015773,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @e_consulta,1899986385257587088,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+x_mismo_hallazgo,H0064,X @elnorte,1899875758102712418,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @muralcom,1899811647067242685,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0064,X @muralcom,1899883018212298935,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @proceso,1899967551175528734,colectivo,autoridad,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0064,X @proceso,1900066900442337290,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,minimizo_nego
+x_mismo_hallazgo,H0006,X @fgjesonora,1899574982512095647,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0226,X @alcalorpolitico,1901338759813071232,ciudadano_denuncia,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0102,X @AFmedios,1904651885694640532,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0102,X @AFmedios,1904678839059357749,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0102,X @Diario_deColima,1904670797299618141,autoridad,autoridad,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0102,X @FiscaliaColima,1904650156370165790,autoridad,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @Reforma,1905109510168998398,ciudadano_denuncia,ciudadano_denuncia,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @DiariodeYucatan,1905321303457886264,ciudadano_denuncia,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @Milenio,1905302386995851643,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @Pajaropolitico,1905370745061941452,ciudadano_denuncia,autoridad,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @TabascoHOY,1905266056878555448,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0218,X @informador,1905481271620288881,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0251,X @lajornadaonline,1907098861266444345,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0035,X @BCSnoticias,1914073397698629919,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0103,X @AFmedios,1914426679914815766,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0103,X @FiscaliaColima,1914416607683612933,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @El_Universal_Mx,1914803902886944851,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @Pajaropolitico,1914873386485862572,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @SigloDurango,1914854302289453497,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @lasillarota,1914834822402277850,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @elnorte,1915169917025796523,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0020,X @lasillarota,1914952384771711450,conjunto,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0106,X @ntrzacatecas,1915792920642290083,colectivo,autoridad,no_especificado,colectivo_proceso_solo,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0008,X @fgjesonora,1917690214665052560,colectivo,no_especificado,no_especificado,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0008,X @Milenio,1918826528365744624,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0008,X @Pajaropolitico,1919112346233872674,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0008,X @Pajaropolitico,1919353991743283446,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0008,X @Pajaropolitico,1919609104756019415,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0232,X @e_consulta,1919594487543681330,ciudadano_denuncia,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0232,X @Diario_Cambio,1919781837548745041,ciudadano_denuncia,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0232,X @Diario_Cambio,1919836091848303082,ciudadano_denuncia,autoridad,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0232,X @e_consulta,1919781702299484461,ciudadano_denuncia,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0232,X @e_consulta,1919814922873028750,ciudadano_denuncia,colectivo,colectivo,acudio_proceso,minimizo_nego,acudio_proceso
+x_mismo_hallazgo,H0232,X @proceso,1920312790524305466,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0009,X @lajornadaonline,1921686028231819694,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0148,X @Milenio,1923510399770489229,ciudadano_denuncia,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0127,X @Milenio,1926073615339999397,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0127,X @Milenio,1926100886264176802,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0127,X @Milenio,1926107722476298285,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0127,X @El_Universal_Mx,1926458195880677418,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0127,X @proceso,1926745242499183036,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0127,X @Milenio,1927128315707465730,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0023,X @Pajaropolitico,1932513152739975215,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,minimizo_nego
+x_mismo_hallazgo,H0091,X @ntrzacatecas,1939119489792254385,colectivo,no_especificado,no_especificado,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0091,X @Milenio,1940177491299025084,colectivo,no_especificado,autoridad,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0091,X @muralcom,1941158042986234151,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0091,X @proceso,1941336270854087111,colectivo,no_especificado,colectivo,minimizo_nego,no_especificado,no_especificado
+x_mismo_hallazgo,H0236,X @El_Universal_Mx,1940407611909959841,ciudadano_denuncia,ciudadano_denuncia,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0236,X @Expresoweb,1940428849629814880,ciudadano_denuncia,ciudadano_denuncia,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0010,X @Pajaropolitico,1939869853315199097,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0036,X @BCSnoticias,1941633187635187879,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0036,X @BCSnoticias,1941954654709092541,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @Pajaropolitico,1944185037089325109,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @fgjesonora,1944147502728655345,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0011,X @El_Universal_Mx,1944301771603722615,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @El_Universal_Mx,1944426221443432664,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @Pajaropolitico,1944555019791114571,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @fgjesonora,1944555284455649755,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @lasillarota,1944547516122284261,colectivo,colectivo,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0011,X @El_Universal_Mx,1944654093047480394,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0011,X @Milenio,1944958051540259307,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0128,X @periodicoam,1951100868436075000,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0128,X @periodicoam,1951384378548035584,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0128,X @proceso,1951498232963432885,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0128,X @FGEGUANAJUATO,1951766602468188499,autoridad,no_especificado,ciudadano_denuncia,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0128,X @Noticaribe,1952583490966315163,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0128,X @TabascoHOY,1952602971189244119,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0128,X @proceso,1952570297854361759,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @Milenio,1956940707651838212,colectivo,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @informador,1956936575138341188,colectivo,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @muralcom,1956787024507150742,colectivo,colectivo,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @Milenio,1957110065975976178,colectivo,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @AFmedios,1957909661103051001,colectivo,autoridad,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0092,X @Milenio,1957871805005271465,colectivo,colectivo,colectivo,acudio_con_retraso,no_especificado,no_acudio
+x_mismo_hallazgo,H0092,X @Milenio,1957871893081473474,colectivo,colectivo,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0037,X @TabascoHOY,1960120702041719270,colectivo,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0130,X @poplabmx,1973920156180238773,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0130,X @proceso,1973946183237140812,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0107,X @ntrzacatecas,1974147432020586929,colectivo,autoridad,colectivo,acudio_con_retraso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0107,X @ntrzacatecas,1974527435539628432,colectivo,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0107,X @ntrzacatecas,1975586916775940350,colectivo,no_especificado,colectivo,acudio_con_retraso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0214,X @lajornadaonline,1986663905851285751,autoridad,autoridad,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0214,X @Noticaribe,1986974862162665519,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0024,X @Milenio,1987208467820548115,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0012,X @fgjesonora,1990502398645940490,colectivo,no_especificado,no_especificado,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0228,X @alcalorpolitico,1991890705992876083,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0228,X @proceso,1992060512964632945,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0228,X @alcalorpolitico,1992390643663208683,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0152,X @Pajaropolitico,1994806056799662154,conjunto,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0152,X @Pajaropolitico,1994941953620754543,conjunto,no_especificado,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0132,X @Diario_deColima,2008640065300558305,no_especificado,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0133,X @Milenio,2007968602541187151,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0133,X @Milenio,2009073844477415926,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0180,X @Milenio,2010481872627732742,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0235,X @lasillarota,2011570412547875045,ciudadano_denuncia,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0240,X @lasillarota,2016703648093393055,colectivo,colectivo,colectivo,acudio_con_retraso,no_especificado,no_acudio
+x_mismo_hallazgo,H0240,X @lasillarota,2016972240399520004,colectivo,conjunto,colectivo,acudio_con_retraso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0025,X @El_Universal_Mx,2019946714866855948,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0025,X @Milenio,2019856055807901787,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0025,X @Pajaropolitico,2019989496616386758,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0025,X @Reforma,2019931610351562870,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0025,X @elnorte,2019934593550356631,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0025,X @lajornadaonline,2019939177513525497,autoridad,no_especificado,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0025,X @muralcom,2019956670428836244,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0050,X @lasillarota,2019185174832185796,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0050,X @nortedigital,2020173574573539359,autoridad,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0026,X @Pajaropolitico,2023915365378687134,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0220,X @TabascoHOY,2024285527520805330,autoridad,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0220,X @proceso,2024192242873704893,autoridad,no_especificado,no_especificado,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0220,X @proceso,2024660320963239946,autoridad,autoridad,ciudadano_denuncia,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0051,X @nortedigital,2024179458320527469,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0039,X @BCSnoticias,2031050129793523756,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0039,X @Pajaropolitico,2031071267420516834,conjunto,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0094,X @muralcom,2046076413829149080,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0252,X @lasillarota,2031120900045549924,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0252,X @lasillarota,2031188414482059718,colectivo,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0252,X @lasillarota,2031843183454535949,colectivo,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0252,X @lasillarota,2031848847379460559,colectivo,autoridad,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0138,X @proceso,2039422599877259645,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,no_especificado
+x_mismo_hallazgo,H0138,X @ZonaFrancaMX,2040600314793918710,conjunto,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0014,X @lasillarota,2039900822574895609,colectivo,autoridad,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0095,X @informador,2041588294056542342,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0095,X @muralcom,2041612636974899359,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0215,X @DiariodeYucatan,2047075014696976431,colectivo,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0096,X @Milenio,2048261090375545253,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0096,X @Milenio,2048633991792652730,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0096,X @Diario_deColima,2048804369928278371,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,no_acudio
+x_mismo_hallazgo,H0096,X @Milenio,2048966872956113358,colectivo,colectivo,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0040,X @BCSnoticias,2048794514828202157,conjunto,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @Milenio,2056135194847936915,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @Pajaropolitico,2056200600841568270,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @proceso,2056243434055221409,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @El_Universal_Mx,2056457175908663504,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @Milenio,2056352350793785840,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @Pajaropolitico,2056283655207534879,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @informador,2056595757310865577,colectivo,colectivo,colectivo,minimizo_nego,minimizo_nego,no_especificado
+x_mismo_hallazgo,H0097,X @netnoticiasmx,2056575571413340621,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0097,X @Milenio,2056944140651213308,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,no_acudio
+x_mismo_hallazgo,H0097,X @ZonaFrancaMX,2056736634033607016,colectivo,colectivo,colectivo,minimizo_nego,acudio_proceso,no_especificado
+x_mismo_hallazgo,H0097,X @proceso,2056616047592026542,colectivo,colectivo,colectivo,minimizo_nego,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0182,X @lasillarota,2065475591608869248,conjunto,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0113,X @El_Universal_Mx,2069543520625680562,colectivo,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0116,X @ntrzacatecas,2091520432948072681,colectivo,no_especificado,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0116,X @ntrzacatecas,2091521929056313490,colectivo,colectivo,colectivo,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0081,X @Milenio,2104754415140036692,colectivo,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0118,X @lasillarota,2107596387227779547,autoridad,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0165,X @El_Universal_Mx,2110387653510304071,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0165,X @Pajaropolitico,2110453086619893847,autoridad,no_especificado,colectivo,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0165,X @lasillarota,2110392234575327320,autoridad,no_especificado,autoridad,acudio_proceso,acudio_proceso,acudio_proceso
+x_mismo_hallazgo,H0165,X @lasillarota,2110400362402226635,autoridad,no_especificado,colectivo,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0222,X @TabascoHOY,2112593808420389154,no_especificado,no_especificado,no_especificado,no_especificado,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0223,X @TabascoHOY,2113080928830660728,no_especificado,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0223,X @TabascoHOY,2113137019186737293,no_especificado,autoridad,autoridad,acudio_proceso,no_especificado,acudio_proceso
+x_mismo_hallazgo,H0223,X @lasillarota,2113344575469138121,no_especificado,no_especificado,no_especificado,acudio_proceso,no_especificado,acudio_proceso

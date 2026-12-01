@@ -1,0 +1,1195 @@
+id_hallazgo,llave,fecha_hallazgo,cve_ent,estado,cve_mun,municipio,n_cuentas_x,veredicto,confianza,coincide_con,version_prompt
+N0005,N0005 https://x.com/ZonaFrancaMX/status/1741933899922722874 | https://x.com/elpaismexico/status/1743093750203646329,2024-01-01,11,Guanajuato,11020,León,2,hallazgo_nuevo,media,NA,v1
+N0006,N0006 https://x.com/FGEChiapas/status/1742296629607010775,2024-01-02,07,Chiapas,07012,Berriozábal,1,hallazgo_nuevo,media,NA,v1
+N0007,N0007 https://x.com/ZonaFrancaMX/status/1744131804498678014 | https://x.com/ZonaFrancaMX/status/1743346629187682438,2024-01-02,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0009,N0009 https://x.com/ElSoldeDurango/status/1742613442714800265,2024-01-03,10,Durango,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0011,N0011 https://x.com/diariodejuarez/status/1743375910013751479,2024-01-05,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0013,N0013 https://x.com/informador/status/1743807204166111427,2024-01-06,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0014,N0014 https://x.com/ElSoldelCentro_/status/1744199747735334929,2024-01-07,12,Guerrero,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0015,N0015 https://x.com/TabascoHOY/status/1744059961100149001,2024-01-07,27,Tabasco,27010,Jalpa de Méndez,1,hallazgo_nuevo,media,NA,v1
+N0016,N0016 https://x.com/ntrzacatecas/status/1744952508600996030 | https://x.com/AristeguiOnline/status/1745981539047882994 | https://x.com/DiariodeYucatan/status/1745888267239874816,2024-01-09,32,Zacatecas,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0017,N0017 https://x.com/ntrzacatecas/status/1744936842007298437 | https://x.com/hidrocalidod/status/1745537853201735997,2024-01-09,32,Zacatecas,32010,Fresnillo,2,hallazgo_nuevo,media,NA,v1
+N0018,N0018 https://x.com/ZonaFrancaMX/status/1745932415116456171 | https://x.com/periodicoam/status/1747095075832922524,2024-01-12,11,Guanajuato,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0020,N0020 https://x.com/DiarioQro/status/1745994112296222938 | https://x.com/ntrzacatecas/status/1745792431277175036 | https://x.com/proceso/status/1745898505506324727 | https://x.com/ntrzacatecas/status/1746366530320007596,2024-01-12,32,Zacatecas,32025,Luis Moya,3,seguimiento,alta,H0104,v1
+N0022,N0022 https://x.com/AristeguiOnline/status/1746391729375211760 | https://x.com/ABCNoticiasMX/status/1746721709284000215 | https://x.com/lasillarota/status/1746736462895194297 | https://x.com/Milenio/status/1766256503248318738 | https://x.com/ElSoldelCentro_/status/1746804415158497415 | https://x.com/causaencomun/status/1747610347635126756,2024-01-13,26,Sonora,NA,NA,6,seguimiento,media,H0001,v1
+N0023,N0023 https://x.com/TabascoHOY/status/1746052351457386674 | https://x.com/TabascoHOY/status/1746234405063119190 | https://x.com/TabascoHOY/status/1746638323475517640 | https://x.com/TabascoHOY/status/1747761703234998691 | https://x.com/TabascoHOY/status/1747761959565758865,2024-01-13,27,Tabasco,27005,Comalcalco,1,hallazgo_nuevo,alta,NA,v1
+N0024,N0024 https://x.com/Expresoweb/status/1746266884935180621,2024-01-13,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0025,N0025 https://x.com/hidrocalidod/status/1746756933946626219,2024-01-14,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0026,N0026 https://x.com/ZonaFrancaMX/status/1746927432504926408 | https://x.com/ZonaFrancaMX/status/1747057327289831615,2024-01-15,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0027,N0027 https://x.com/Expresoweb/status/1746900084262904055,2024-01-15,26,Sonora,26042,Navojoa,1,seguimiento,media,H0001,v1
+N0028,N0028 https://x.com/elpaismexico/status/1747402932985745663,2024-01-16,05,Coahuila de Zaragoza,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0029,N0029 https://x.com/FGEChiapas/status/1747139246379467022,2024-01-16,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0030,N0030 https://x.com/FGEChiapas/status/1747271514586837299,2024-01-16,07,Chiapas,07020,La Concordia,1,seguimiento,media,NA,v1
+N0031,N0031 https://x.com/FiscaliaJal/status/1747311611998601675,2024-01-16,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0032,N0032 https://x.com/poplabmx/status/1747605339845931278,2024-01-17,11,Guanajuato,11027,Salamanca,1,seguimiento,alta,NA,v1
+N0033,N0033 https://x.com/Expresoweb/status/1748015777989771590,2024-01-18,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0034,N0034 https://x.com/ntrzacatecas/status/1748047602355171462,2024-01-18,32,Zacatecas,32025,Luis Moya,1,seguimiento,alta,H0104,v1
+N0035,N0035 https://x.com/ZonaFrancaMX/status/1748450256348709340,2024-01-19,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0036,N0036 https://x.com/e_consulta/status/1748414672305340617,2024-01-19,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0037,N0037 https://x.com/Pajaropolitico/status/1749182814463934945 | https://x.com/Pajaropolitico/status/1749621725275291881,2024-01-21,26,Sonora,26030,Hermosillo,1,hallazgo_nuevo,media,NA,v1
+N0039,N0039 https://x.com/Diario_deColima/status/1749935923163443688,2024-01-23,06,Colima,06006,Ixtlahuacán,1,seguimiento,media,H0099,v1
+N0040,N0040 https://x.com/nortedigital/status/1749906443770184011,2024-01-23,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N0041,N0041 https://x.com/ZonaFrancaMX/status/1749862060861870251,2024-01-23,11,Guanajuato,11003,San Miguel de Allende,1,hallazgo_nuevo,media,NA,v1
+N0042,N0042 https://x.com/PGJE_Hidalgo/status/1749925035182039320,2024-01-23,13,Hidalgo,13015,Cardonal,1,hallazgo_nuevo,media,NA,v1
+N0043,N0043 https://x.com/informador/status/1749977739098980499,2024-01-23,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0046,N0046 https://x.com/e_consulta/status/1751364462055944677,2024-01-27,21,Puebla,21157,Tehuitzingo,1,hallazgo_nuevo,media,NA,v1
+N0049,N0049 https://x.com/AFmedios/status/1752052153001410660,2024-01-29,06,Colima,06006,Ixtlahuacán,1,seguimiento,media,H0099,v1
+N0050,N0050 https://x.com/AFmedios/status/1752093626640060910,2024-01-29,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0051,N0051 https://x.com/ZonaFrancaMX/status/1752179831448764653,2024-01-29,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,baja,NA,v1
+N0052,N0052 https://x.com/informador/status/1752821884708704448 | https://x.com/muralcom/status/1754298471857979735,2024-01-31,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0053,N0053 https://x.com/Diario_Cambio/status/1752747603995812307 | https://x.com/Diario_Cambio/status/1753619520839676144 | https://x.com/Milenio/status/1753584642647581121 | https://x.com/e_consulta/status/1753593252534472782 | https://x.com/Diario_Cambio/status/1754564040515297362,2024-01-31,21,Puebla,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0054,N0054 https://x.com/Diario_Cambio/status/1753631620878201236 | https://x.com/e_consulta/status/1753571623062454297 | https://x.com/e_consulta/status/1753613513971396751 | https://x.com/SoldeTlaxcala/status/1753946473367003504 | https://x.com/ElSoldelCentro_/status/1754414565553590495 | https://x.com/e_consulta/status/1754555179519668629 | https://x.com/e_consulta/status/1754589263067304078,2024-02-02,21,Puebla,21110,Palmar de Bravo,4,hallazgo_nuevo,alta,NA,v1
+N0056,N0056 https://x.com/Milenio/status/1754379023969391001 | https://x.com/lasillarota/status/1754356674511683869,2024-02-04,30,Veracruz de Ignacio de la Llave,30175,Tihuatlán,2,seguimiento,media,H0224,v1
+N0057,N0057 https://x.com/hidrocalidod/status/1754744106419474815,2024-02-05,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0059,N0059 https://x.com/AristeguiOnline/status/1755061366866497637,2024-02-06,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0060,N0060 https://x.com/poplabmx/status/1755592807841231249,2024-02-08,11,Guanajuato,11028,Salvatierra,1,no_es_hallazgo,media,NA,v1
+N0062,N0062 https://x.com/periodicoam/status/1756165662374842666 | https://x.com/periodicoam/status/1757238162273771784 | https://x.com/periodicoam/status/1757926003534401986 | https://x.com/ZonaFrancaMX/status/1766599855487479961 | https://x.com/ZonaFrancaMX/status/1759359641920602527 | https://x.com/periodicoam/status/1759770622006026315,2024-02-09,11,Guanajuato,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0064,N0064 https://x.com/e_consulta/status/1757940433231982620,2024-02-14,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0065,N0065 https://x.com/Noticaribe/status/1758239264767148410,2024-02-15,21,Puebla,21156,Tehuacán,1,hallazgo_nuevo,media,NA,v1
+N0066,N0066 https://x.com/TabascoHOY/status/1758268403645903208 | https://x.com/TabascoHOY/status/1759295467350093910,2024-02-15,27,Tabasco,27002,Cárdenas,1,hallazgo_nuevo,alta,NA,v1
+N0067,N0067 https://x.com/FJEDD/status/1758204872581627958,2024-02-15,28,Tamaulipas,28013,Güémez,1,seguimiento,alta,NA,v1
+N0068,N0068 https://x.com/ZonaFrancaMX/status/1758644930958819615,2024-02-16,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0069,N0069 https://x.com/hidrocalidod/status/1759025902522871816,2024-02-17,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0071,N0071 https://x.com/El_Universal_Mx/status/1759048842463383919 | https://x.com/SigloDurango/status/1759027453635219613,2024-02-17,32,Zacatecas,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0072,N0072 https://x.com/Milenio/status/1759361401674481741 | https://x.com/Milenio/status/1759784944266555736,2024-02-18,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0073,N0073 https://x.com/AristeguiOnline/status/1759318000304333026,2024-02-18,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0074,N0074 https://x.com/Milenio/status/1759414501877964918,2024-02-18,11,Guanajuato,11020,León,1,hallazgo_nuevo,baja,NA,v1
+N0075,N0075 https://x.com/AFmedios/status/1759613304027431380,2024-02-19,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0077,N0077 https://x.com/AFmedios/status/1760438192279548136,2024-02-21,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0078,N0078 https://x.com/ntrzacatecas/status/1760524817827316098,2024-02-21,26,Sonora,26030,Hermosillo,1,seguimiento,media,NA,v1
+N0079,N0079 https://x.com/TabascoHOY/status/1760350479740244343 | https://x.com/TabascoHOY/status/1760692068387893267 | https://x.com/TabascoHOY/status/1760696540614848803 | https://x.com/TabascoHOY/status/1760700221238231481 | https://x.com/TabascoHOY/status/1760705018867634258 | https://x.com/TabascoHOY/status/1761411299802595626,2024-02-21,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0080,N0080 https://x.com/periodicoam/status/1760865814864105753,2024-02-22,26,Sonora,NA,NA,1,no_se_sabe,baja,NA,v1
+N0081,N0081 https://x.com/Excelsior/status/1761237262342475852,2024-02-23,09,Ciudad de México,09012,Tlalpan,1,hallazgo_nuevo,media,NA,v1
+N0083,N0083 https://x.com/BCSnoticias/status/1761909313260642475 | https://x.com/DiariodeYucatan/status/1762247564030800262 | https://x.com/El_Universal_Mx/status/1762142728786444631 | https://x.com/El_Universal_Mx/status/1762332982436864387 | https://x.com/SigloDurango/status/1762232318972903503 | https://x.com/informador/status/1762281581731807275 | https://x.com/FJEDD/status/1762545765161812449,2024-02-25,03,Baja California Sur,NA,NA,6,hallazgo_nuevo,media,NA,v1
+N0084,N0084 https://x.com/ABCNoticiasMX/status/1762257807116517523,2024-02-26,02,Baja California,02001,Ensenada,1,hallazgo_nuevo,media,NA,v1
+N0085,N0085 https://x.com/AristeguiOnline/status/1762297796571308103 | https://x.com/Pajaropolitico/status/1762219039131127879 | https://x.com/Pajaropolitico/status/1762258243395445018 | https://x.com/elpaismexico/status/1762289797479944702,2024-02-26,03,Baja California Sur,03008,Los Cabos,3,seguimiento,media,H0029,v1
+N0086,N0086 https://x.com/TabascoHOY/status/1762885405261881429 | https://x.com/TabascoHOY/status/1762975454070460646 | https://x.com/Pajaropolitico/status/1763280983132917979,2024-02-28,27,Tabasco,27002,Cárdenas,2,seguimiento,media,H0216,v1
+N0087,N0087 https://x.com/El_Universal_Mx/status/1762982581530689792,2024-02-28,32,Zacatecas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0088,N0088 https://x.com/ntrzacatecas/status/1762878578163679703,2024-02-28,32,Zacatecas,32055,Villanueva,1,hallazgo_nuevo,alta,NA,v1
+N0089,N0089 https://x.com/hidrocalidod/status/1763171873444028554 | https://x.com/hidrocalidod/status/1763279843209150671,2024-02-29,01,Aguascalientes,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0090,N0090 https://x.com/Milenio/status/1763322045650108862 | https://x.com/Pajaropolitico/status/1767182140146385165 | https://x.com/Pajaropolitico/status/1767400625296347327,2024-02-29,09,Ciudad de México,09012,Tlalpan,2,hallazgo_nuevo,media,NA,v1
+N0091,N0091 https://x.com/AristeguiOnline/status/1763388729823998376 | https://x.com/El_Universal_Mx/status/1763286945264754969 | https://x.com/El_Universal_Mx/status/1763355973043835168 | https://x.com/Excelsior/status/1763326025822580980 | https://x.com/SOLTOLUCA/status/1763295575821471767,2024-02-29,15,México,15055,Mexicaltzingo,4,seguimiento,alta,H0193,v1
+N0092,N0092 https://x.com/e_consulta/status/1763354677540684191 | https://x.com/e_consulta/status/1763354715088187681,2024-02-29,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0093,N0093 https://x.com/e_consulta/status/1763377870779338862 | https://x.com/e_consulta/status/1763586240513757641,2024-02-29,21,Puebla,21106,Ocoyucan,1,no_es_hallazgo,media,NA,v1
+N0094,N0094 https://x.com/ZonaFrancaMX/status/1763625254247887211,2024-03-01,11,Guanajuato,NA,NA,1,no_se_sabe,baja,NA,v1
+N0095,N0095 https://x.com/periodicoam/status/1763706721883619334 | https://x.com/ZonaFrancaMX/status/1764796716639834563 | https://x.com/ZonaFrancaMX/status/1764833208410193974,2024-03-01,11,Guanajuato,11017,Irapuato,2,hallazgo_nuevo,alta,NA,v1
+N0096,N0096 https://x.com/SOLTOLUCA/status/1763621635960279457 | https://x.com/SOLTOLUCA/status/1763626672677654795 | https://x.com/SOLTOLUCA/status/1764103397991440804,2024-03-01,15,México,15106,Toluca,1,hallazgo_nuevo,alta,NA,v1
+N0097,N0097 https://x.com/lasillarota/status/1764042999976071455 | https://x.com/lasillarota/status/1764747643207483674 | https://x.com/lasillarota/status/1764765261955989843,2024-03-02,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,hallazgo_nuevo,media,NA,v1
+N0099,N0099 https://x.com/informador/status/1765172998963671200,2024-03-05,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0100,N0100 https://x.com/SOLTOLUCA/status/1765082349555851685,2024-03-05,15,México,15055,Mexicaltzingo,1,seguimiento,media,H0193,v1
+N0101,N0101 https://x.com/SoldeTlaxcala/status/1765157846075723905,2024-03-05,29,Tlaxcala,29032,Tetlatlahuca,1,hallazgo_nuevo,alta,NA,v1
+N0102,N0102 https://x.com/El_Universal_Mx/status/1765602023028785197 | https://x.com/SigloDurango/status/1765618132138295435 | https://x.com/diariodejuarez/status/1765522795121750078 | https://x.com/AristeguiOnline/status/1765935560135258617 | https://x.com/AristeguiOnline/status/1766079013930287327 | https://x.com/AristeguiOnline/status/1766301681283633418,2024-03-06,08,Chihuahua,08037,Juárez,4,hallazgo_nuevo,alta,NA,v1
+N0103,N0103 https://x.com/ZonaFrancaMX/status/1765603283115376648,2024-03-06,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0105,N0105 https://x.com/FiscaliaCDMX/status/1767361970616086752 | https://x.com/Milenio/status/1767378707566501988 | https://x.com/Milenio/status/1767405919854338419,2024-03-11,09,Ciudad de México,09002,Azcapotzalco,2,hallazgo_nuevo,alta,NA,v1
+N0106,N0106 https://x.com/Pajaropolitico/status/1767339977610793323 | https://x.com/Pajaropolitico/status/1767688565859700903,2024-03-11,09,Ciudad de México,09012,Tlalpan,1,hallazgo_nuevo,media,NA,v1
+N0107,N0107 https://x.com/periodicoam/status/1767415224301507055,2024-03-11,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0108,N0108 https://x.com/periodicoam/status/1767362906990018799,2024-03-11,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0110,N0110 https://x.com/Diario_Cambio/status/1767638634860253527,2024-03-12,21,Puebla,21110,Palmar de Bravo,1,hallazgo_nuevo,media,NA,v1
+N0111,N0111 https://x.com/TabascoHOY/status/1767610380585767106,2024-03-12,27,Tabasco,27016,Teapa,1,hallazgo_nuevo,alta,NA,v1
+N0112,N0112 https://x.com/SOLTOLUCA/status/1767913517783683327,2024-03-13,15,México,15106,Toluca,1,seguimiento,media,H0193,v1
+N0113,N0113 https://x.com/diariodejuarez/status/1768357358474850473 | https://x.com/nortedigital/status/1768366301628473723,2024-03-14,08,Chihuahua,08037,Juárez,2,hallazgo_nuevo,media,NA,v1
+N0114,N0114 https://x.com/ABCNoticiasMX/status/1768433852245032971,2024-03-14,19,Nuevo León,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0116,N0116 https://x.com/e_consulta/status/1768793297353638058,2024-03-15,21,Puebla,NA,NA,1,seguimiento,media,NA,v1
+N0117,N0117 https://x.com/Diario_Cambio/status/1768732176470720681,2024-03-15,21,Puebla,21103,Nicolás Bravo,1,hallazgo_nuevo,alta,NA,v1
+N0118,N0118 https://x.com/CriterioHidalgo/status/1769185765169250397,2024-03-16,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0119,N0119 https://x.com/periodicoam/status/1769484627893256480 | https://x.com/ZonaFrancaMX/status/1770257136406139096 | https://x.com/ZonaFrancaMX/status/1771031551003746722,2024-03-17,11,Guanajuato,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0120,N0120 https://x.com/TabascoHOY/status/1769952843803378159 | https://x.com/lasillarota/status/1770188620387037365,2024-03-18,15,México,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0121,N0121 https://x.com/Milenio/status/1769921999650935062,2024-03-18,25,Sinaloa,25011,Guasave,1,hallazgo_nuevo,media,NA,v1
+N0123,N0123 https://x.com/Pajaropolitico/status/1770228004494450966 | https://x.com/SOLTOLUCA/status/1770111187835089012,2024-03-19,15,México,15014,Atlacomulco,2,hallazgo_nuevo,alta,NA,v1
+N0125,N0125 https://x.com/El_Universal_Mx/status/1770579972081471802,2024-03-20,15,México,15048,Jocotitlán,1,hallazgo_nuevo,alta,NA,v1
+N0126,N0126 https://x.com/El_Universal_Mx/status/1770523310670872856 | https://x.com/SOLTOLUCA/status/1770593664768848137,2024-03-20,15,México,15058,Nezahualcóyotl,2,hallazgo_nuevo,media,NA,v1
+N0127,N0127 https://x.com/Milenio/status/1770971030879650177 | https://x.com/elnorte/status/1770957234505138405 | https://x.com/Excelsior/status/1771030769785282684 | https://x.com/Milenio/status/1771025696866889770 | https://x.com/Reforma/status/1770960359555207537 | https://x.com/SigloDurango/status/1770922078436196473,2024-03-20,19,Nuevo León,19041,Pesquería,5,seguimiento,alta,H0246,v1
+N0128,N0128 https://x.com/ZonaFrancaMX/status/1770967376659370369,2024-03-21,11,Guanajuato,11020,León,1,no_se_sabe,baja,NA,v1
+N0129,N0129 https://x.com/Diario_Cambio/status/1770832414878597276,2024-03-21,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0131,N0131 https://x.com/Milenio/status/1772106819764146584 | https://x.com/ABCNoticiasMX/status/1772286005325824197 | https://x.com/DiariodeYucatan/status/1772305724724625883 | https://x.com/Expresoweb/status/1772382943463215113 | https://x.com/Milenio/status/1772474006483972575 | https://x.com/Milenio/status/1772853158546391302,2024-03-24,14,Jalisco,NA,NA,4,seguimiento,media,H0083,v1
+N0133,N0133 https://x.com/TabascoHOY/status/1772257619517837544,2024-03-25,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0134,N0134 https://x.com/DiariodeYucatan/status/1772370695231824194,2024-03-25,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0135,N0135 https://x.com/ZonaFrancaMX/status/1772701591734251674,2024-03-26,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0136,N0136 https://x.com/ABCNoticiasMX/status/1773417708979163451,2024-03-28,19,Nuevo León,19041,Pesquería,1,seguimiento,media,H0246,v1
+N0137,N0137 https://x.com/hidrocalidod/status/1773856205623947549,2024-03-29,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,alta,NA,v1
+N0139,N0139 https://x.com/alcalorpolitico/status/1775284474801959040,2024-04-02,30,Veracruz de Ignacio de la Llave,30085,Ixtaczoquitlán,1,hallazgo_nuevo,media,NA,v1
+N0140,N0140 https://x.com/periodicoam/status/1775569313102962824,2024-04-03,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0141,N0141 https://x.com/diariodejuarez/status/1775966567571825034,2024-04-04,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0143,N0143 https://x.com/Diario_Cambio/status/1776246014891945989 | https://x.com/Diario_Cambio/status/1776264244729700616 | https://x.com/Diario_Cambio/status/1776320388487577907 | https://x.com/DiariodeYucatan/status/1776349114583982209 | https://x.com/e_consulta/status/1776239833393897615 | https://x.com/e_consulta/status/1776260315816034759 | https://x.com/e_consulta/status/1776329188804284559,2024-04-05,21,Puebla,NA,NA,3,hallazgo_nuevo,alta,NA,v1
+N0144,N0144 https://x.com/Diario_Cambio/status/1776240299909452056 | https://x.com/Diario_Cambio/status/1776240992699458017 | https://x.com/e_consulta/status/1776236714681373172,2024-04-05,21,Puebla,21015,Amozoc,2,hallazgo_nuevo,alta,NA,v1
+N0145,N0145 https://x.com/AristeguiOnline/status/1776278689228943524,2024-04-05,21,Puebla,21114,Puebla,1,hallazgo_nuevo,media,NA,v1
+N0146,N0146 https://x.com/informador/status/1777056337580499138,2024-04-07,14,Jalisco,14098,San Pedro Tlaquepaque,1,hallazgo_nuevo,media,NA,v1
+N0147,N0147 https://x.com/Noticaribe/status/1777469749334536390 | https://x.com/Noticaribe/status/1777801350979457241,2024-04-08,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0148,N0148 https://x.com/Milenio/status/1777937613711704252 | https://x.com/muralcom/status/1777820511910727781,2024-04-09,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0149,N0149 https://x.com/Milenio/status/1778632131620790751,2024-04-11,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,alta,NA,v1
+N0150,N0150 https://x.com/FiscaliaEdomex/status/1778635475604979934 | https://x.com/SOLTOLUCA/status/1778780106804359201,2024-04-11,15,México,15106,Toluca,2,hallazgo_nuevo,alta,NA,v1
+N0151,N0151 https://x.com/proceso/status/1918543148877312130,2024-04-12,06,Colima,06006,Ixtlahuacán,1,seguimiento,media,NA,v1
+N0152,N0152 https://x.com/periodicoam/status/1780080717654897017,2024-04-15,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0153,N0153 https://x.com/Diario_Cambio/status/1780650656501510440,2024-04-17,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0155,N0155 https://x.com/muralcom/status/1781110522126942414,2024-04-18,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0156,N0156 https://x.com/alcalorpolitico/status/1781377175255478542,2024-04-19,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0157,N0157 https://x.com/SigloDurango/status/1781333182438072593 | https://x.com/informador/status/1781382977542377584,2024-04-19,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0158,N0158 https://x.com/TabascoHOY/status/1783250815236370712 | https://x.com/TabascoHOY/status/1783382936038850943,2024-04-19,15,México,15060,Nicolás Romero,1,seguimiento,alta,H0194,v1
+N0160,N0160 https://x.com/TabascoHOY/status/1781501996455153938,2024-04-19,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0161,N0161 https://x.com/SOLTOLUCA/status/1781753060488048957 | https://x.com/SOLTOLUCA/status/1781779093278921009,2024-04-20,15,México,15106,Toluca,1,hallazgo_nuevo,media,NA,v1
+N0163,N0163 https://x.com/lajornadaonline/status/1781789089307541689,2024-04-20,26,Sonora,26030,Hermosillo,1,hallazgo_nuevo,media,NA,v1
+N0164,N0164 https://x.com/TabascoHOY/status/1782144778077114444 | https://x.com/lasillarota/status/1782157360338722964 | https://x.com/FGETabasco/status/1782448961749475649,2024-04-21,27,Tabasco,27016,Teapa,3,hallazgo_nuevo,alta,NA,v1
+N0166,N0166 https://x.com/SOLTOLUCA/status/1783154867806319070,2024-04-24,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0167,N0167 https://x.com/TabascoHOY/status/1783205647611539740,2024-04-24,27,Tabasco,27014,Paraíso,1,hallazgo_nuevo,alta,NA,v1
+N0168,N0168 https://x.com/Milenio/status/1783291642968957134,2024-04-24,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,baja,NA,v1
+N0169,N0169 https://x.com/lasillarota/status/1783278024248492360,2024-04-24,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,seguimiento,media,H0225,v1
+N0170,N0170 https://x.com/periodicoam/status/1783720679323435439,2024-04-25,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N0171,N0171 https://x.com/lasillarota/status/1783587060613271565,2024-04-25,15,México,15060,Nicolás Romero,1,seguimiento,media,H0194,v1
+N0172,N0172 https://x.com/El_Universal_Mx/status/1783994466702921951,2024-04-26,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0173,N0173 https://x.com/CriterioHidalgo/status/1784305620981588354,2024-04-27,13,Hidalgo,13051,Mineral de la Reforma,1,hallazgo_nuevo,media,NA,v1
+N0174,N0174 https://x.com/lasillarota/status/1784987189081772165,2024-04-29,15,México,15060,Nicolás Romero,1,seguimiento,media,H0194,v1
+N0175,N0175 https://x.com/nvinoticiasoax/status/1785081814798811430,2024-04-29,20,Oaxaca,20044,Loma Bonita,1,seguimiento,media,H0209,v1
+N0181,N0181 https://x.com/Milenio/status/1785910572300525835 | https://x.com/alcalorpolitico/status/1785775308706038142 | https://x.com/El_Universal_Mx/status/1786005214954479813,2024-05-01,20,Oaxaca,NA,NA,3,seguimiento,media,H0209,v1
+N0182,N0182 https://x.com/TabascoHOY/status/1785894858026106898,2024-05-01,27,Tabasco,27002,Cárdenas,1,hallazgo_nuevo,media,NA,v1
+N0184,N0184 https://x.com/nvinoticiasoax/status/1786576620423098720,2024-05-03,20,Oaxaca,20044,Loma Bonita,1,seguimiento,media,H0209,v1
+N0185,N0185 https://x.com/alcalorpolitico/status/1786480078185955500,2024-05-03,30,Veracruz de Ignacio de la Llave,NA,NA,1,seguimiento,media,NA,v1
+N0186,N0186 https://x.com/DiariodeYucatan/status/1786538772940857683,2024-05-03,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0188,N0188 https://x.com/diariodejuarez/status/1787116617635098731,2024-05-05,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N0189,N0189 https://x.com/e_consulta/status/1792570684356305190 | https://x.com/e_consulta/status/1792588816722559460,2024-05-05,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0190,N0190 https://x.com/periodicoam/status/1787891508252737811,2024-05-07,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0191,N0191 https://x.com/Expresoweb/status/1788000868190851152,2024-05-07,26,Sonora,26030,Hermosillo,1,hallazgo_nuevo,alta,NA,v1
+N0192,N0192 https://x.com/ntrzacatecas/status/1787873620909298070,2024-05-07,32,Zacatecas,32017,Guadalupe,1,hallazgo_nuevo,alta,NA,v1
+N0193,N0193 https://x.com/Milenio/status/1788358272149262421,2024-05-08,09,Ciudad de México,09006,Iztacalco,1,seguimiento,media,H0187,v1
+N0196,N0196 https://x.com/Milenio/status/1788804572292460819,2024-05-09,15,México,15060,Nicolás Romero,1,seguimiento,media,H0194,v1
+N0197,N0197 https://x.com/Milenio/status/1788784425896919245,2024-05-09,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0199,N0199 https://x.com/ZonaFrancaMX/status/1789437035519877450,2024-05-11,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0202,N0202 https://x.com/AFmedios/status/1789854132989255948,2024-05-12,06,Colima,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0204,N0204 https://x.com/SOLTOLUCA/status/1789725045889069123 | https://x.com/SOLTOLUCA/status/1789732523792118145,2024-05-12,15,México,15039,Ixtapaluca,1,hallazgo_nuevo,media,NA,v1
+N0205,N0205 https://x.com/ElSoldeDurango/status/1789666842203525363 | https://x.com/ElSoldeDurango/status/1789747375675760963,2024-05-12,16,Michoacán de Ocampo,NA,NA,1,no_se_sabe,baja,NA,v1
+N0206,N0206 https://x.com/Pajaropolitico/status/1790248173232869402 | https://x.com/BCSnoticias/status/1791287785762210113 | https://x.com/BCSnoticias/status/1791684459684872470,2024-05-13,03,Baja California Sur,03003,La Paz,2,seguimiento,media,H0030,v1
+N0207,N0207 https://x.com/TabascoHOY/status/1790050397970653340 | https://x.com/TabascoHOY/status/1791342847175905616 | https://x.com/TabascoHOY/status/1791937917478228457 | https://x.com/TabascoHOY/status/1791940220793069890,2024-05-13,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0208,N0208 https://x.com/TabascoHOY/status/1790164773348548929,2024-05-13,27,Tabasco,27015,Tacotalpa,1,hallazgo_nuevo,alta,NA,v1
+N0210,N0210 https://x.com/e_consulta/status/1790847089930289437,2024-05-15,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0211,N0211 https://x.com/e_consulta/status/1790851631438795038,2024-05-15,21,Puebla,21114,Puebla,1,hallazgo_nuevo,media,NA,v1
+N0212,N0212 https://x.com/lasillarota/status/1791145334871060503,2024-05-16,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,no_se_sabe,baja,NA,v1
+N0213,N0213 https://x.com/Noticaribe/status/1791571789111271794,2024-05-17,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0214,N0214 https://x.com/ntrzacatecas/status/1791891504119636156,2024-05-18,32,Zacatecas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0215,N0215 https://x.com/BCSnoticias/status/1792275075846316255,2024-05-19,03,Baja California Sur,NA,NA,1,seguimiento,media,H0030,v1
+N0216,N0216 https://x.com/e_consulta/status/1792650202534310168 | https://x.com/e_consulta/status/1792699325392589109 | https://x.com/Diario_Cambio/status/1792929612248350780,2024-05-20,21,Puebla,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0217,N0217 https://x.com/Expresoweb/status/1792682952838758657,2024-05-20,26,Sonora,26043,Nogales,1,hallazgo_nuevo,media,NA,v1
+N0218,N0218 https://x.com/ZonaFrancaMX/status/1792949451323031735 | https://x.com/ZonaFrancaMX/status/1793794039533498452,2024-05-21,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,alta,NA,v1
+N0219,N0219 https://x.com/Milenio/status/1793157516844802420 | https://x.com/TabascoHOY/status/1793390125914669379,2024-05-21,14,Jalisco,14097,Tlajomulco de Zúñiga,2,hallazgo_nuevo,alta,NA,v1
+N0220,N0220 https://x.com/periodicoam/status/1793481728050483377 | https://x.com/Pajaropolitico/status/1794481066629124342,2024-05-22,11,Guanajuato,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0221,N0221 https://x.com/ntrzacatecas/status/1793778939153781000 | https://x.com/Reforma/status/1793998114329612366 | https://x.com/Reforma/status/1794179074488705517 | https://x.com/muralcom/status/1793998009711071529,2024-05-23,27,Tabasco,27005,Comalcalco,3,hallazgo_nuevo,alta,NA,v1
+N0224,N0224 https://x.com/Noticaribe/status/1794448108467728852 | https://x.com/Noticaribe/status/1794448670013768149,2024-05-25,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0225,N0225 https://x.com/SigloDurango/status/1794469741345599977,2024-05-25,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,media,NA,v1
+N0226,N0226 https://x.com/DiariodeYucatan/status/1794864378308923426,2024-05-26,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0228,N0228 https://x.com/Expresoweb/status/1795074026613653870,2024-05-27,28,Tamaulipas,NA,NA,1,no_es_hallazgo,alta,NA,v1
+N0229,N0229 https://x.com/TabascoHOY/status/1795554172730773565,2024-05-28,27,Tabasco,27015,Tacotalpa,1,hallazgo_nuevo,alta,NA,v1
+N0232,N0232 https://x.com/ZonaFrancaMX/status/1796315658839589133,2024-05-30,11,Guanajuato,NA,NA,1,no_se_sabe,baja,NA,v1
+N0233,N0233 https://x.com/CriterioHidalgo/status/1796239506552799696,2024-05-30,13,Hidalgo,13058,Tasquillo,1,hallazgo_nuevo,media,NA,v1
+N0235,N0235 https://x.com/informador/status/1797070763431752174,2024-06-01,09,Ciudad de México,NA,NA,1,seguimiento,media,N0231,v1
+N0237,N0237 https://x.com/FiscaliaColima/status/1798489982849651026 | https://x.com/Pajaropolitico/status/1798610824141095410 | https://x.com/Pajaropolitico/status/1799175141789729214 | https://x.com/Pajaropolitico/status/1799622443541082506,2024-06-05,06,Colima,06009,Tecomán,2,seguimiento,alta,H0101,v1
+N0239,N0239 https://x.com/netnoticiasmx/status/1798739380334641234,2024-06-06,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0240,N0240 https://x.com/Milenio/status/1798932853977407527,2024-06-06,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0241,N0241 https://x.com/ZonaFrancaMX/status/1799268041664192995,2024-06-07,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0244,N0244 https://x.com/Diario_Cambio/status/1799476559364948020,2024-06-08,21,Puebla,21041,Cuautlancingo,1,hallazgo_nuevo,media,NA,v1
+N0245,N0245 https://x.com/Diario_deColima/status/1799623953591480461 | https://x.com/El_Universal_Mx/status/1799616961686728799 | https://x.com/SigloDurango/status/1799662709681557576,2024-06-08,26,Sonora,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0247,N0247 https://x.com/AFmedios/status/1800230921058300269,2024-06-10,06,Colima,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0249,N0249 https://x.com/BCSnoticias/status/1800605456626593874,2024-06-11,03,Baja California Sur,NA,NA,1,seguimiento,media,N0238,v1
+N0250,N0250 https://x.com/lasillarota/status/1800626560145219767,2024-06-11,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,baja,NA,v1
+N0251,N0251 https://x.com/imagendelgolfo_/status/1800734827181711498,2024-06-11,30,Veracruz de Ignacio de la Llave,30173,Tezonapa,1,hallazgo_nuevo,alta,NA,v1
+N0254,N0254 https://x.com/netnoticiasmx/status/1801017376541970561,2024-06-12,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0256,N0256 https://x.com/SigloDurango/status/1801022923584553054,2024-06-12,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0257,N0257 https://x.com/TabascoHOY/status/1800937880250089533 | https://x.com/TabascoHOY/status/1801483920195916157,2024-06-12,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0258,N0258 https://x.com/Noticaribe/status/1801421418883682646 | https://x.com/Noticaribe/status/1801421774854193655,2024-06-13,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0259,N0259 https://x.com/proceso/status/1801837086107926789,2024-06-14,17,Morelos,17015,Miacatlán,1,hallazgo_nuevo,alta,NA,v1
+N0260,N0260 https://x.com/SoldeTlaxcala/status/1801751471672987705,2024-06-14,29,Tlaxcala,NA,NA,1,no_se_sabe,baja,NA,v1
+N0263,N0263 https://x.com/AristeguiOnline/status/1802383189048004611 | https://x.com/SigloDurango/status/1802495121365115379,2024-06-16,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0264,N0264 https://x.com/Expresoweb/status/1802502797298217250,2024-06-16,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,alta,NA,v1
+N0265,N0265 https://x.com/DiarioQro/status/1802536688595419507,2024-06-16,16,Michoacán de Ocampo,NA,NA,1,seguimiento,media,N0261,v1
+N0266,N0266 https://x.com/informador/status/1803493030671843411,2024-06-19,14,Jalisco,14006,Ameca,1,hallazgo_nuevo,media,NA,v1
+N0267,N0267 https://x.com/Milenio/status/1803645396184334445 | https://x.com/informador/status/1803548214609563733 | https://x.com/informador/status/1804318927717101956,2024-06-19,14,Jalisco,14120,Zapopan,2,hallazgo_nuevo,alta,NA,v1
+N0268,N0268 https://x.com/lajornadaonline/status/1804590383567089803,2024-06-21,12,Guerrero,12001,Acapulco de Juárez,1,hallazgo_nuevo,media,NA,v1
+N0269,N0269 https://x.com/CriterioHidalgo/status/1804604909762834819,2024-06-22,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0270,N0270 https://x.com/ntrzacatecas/status/1804600734622548364,2024-06-22,32,Zacatecas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0272,N0272 https://x.com/ZonaFrancaMX/status/1805807346523725924 | https://x.com/ZonaFrancaMX/status/1806103716405313996,2024-06-25,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0273,N0273 https://x.com/diariodejuarez/status/1806413598744297930,2024-06-27,08,Chihuahua,08005,Ascensión,1,hallazgo_nuevo,alta,NA,v1
+N0275,N0275 https://x.com/TabascoHOY/status/1806716298916970839 | https://x.com/TabascoHOY/status/1806817350945288447,2024-06-28,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0277,N0277 https://x.com/Milenio/status/1808377751637721565 | https://x.com/muralcom/status/1809331629657108798,2024-07-02,14,Jalisco,14044,Ixtlahuacán de los Membrillos,2,seguimiento,alta,H0086,v1
+N0278,N0278 https://x.com/SOLTOLUCA/status/1808251805194666460,2024-07-02,15,México,15058,Nezahualcóyotl,1,hallazgo_nuevo,media,NA,v1
+N0279,N0279 https://x.com/periodicoam/status/1808607397818024165,2024-07-03,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0280,N0280 https://x.com/ZonaFrancaMX/status/1808668955013230657 | https://x.com/periodicoam/status/1809014832064053732,2024-07-03,11,Guanajuato,11027,Salamanca,2,hallazgo_nuevo,alta,NA,v1
+N0281,N0281 https://x.com/lajornadaonline/status/1809305638993797238,2024-07-05,09,Ciudad de México,09007,Iztapalapa,1,hallazgo_nuevo,media,NA,v1
+N0282,N0282 https://x.com/lasillarota/status/1809779368513650949,2024-07-06,12,Guerrero,12001,Acapulco de Juárez,1,hallazgo_nuevo,media,NA,v1
+N0284,N0284 https://x.com/muralcom/status/1810164048442306585 | https://x.com/informador/status/1810432051117445303,2024-07-07,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0285,N0285 https://x.com/BCSnoticias/status/1810342399551709380 | https://x.com/El_Universal_Mx/status/1810799108111880407 | https://x.com/BCSnoticias/status/1811103677060632721,2024-07-08,03,Baja California Sur,03008,Los Cabos,2,hallazgo_nuevo,media,NA,v1
+N0286,N0286 https://x.com/imagendelgolfo_/status/1810519243781251494,2024-07-08,30,Veracruz de Ignacio de la Llave,30131,Poza Rica de Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N0287,N0287 https://x.com/ZonaFrancaMX/status/1810750771039981579,2024-07-09,11,Guanajuato,11020,León,1,no_es_hallazgo,media,NA,v1
+N0288,N0288 https://x.com/Pajaropolitico/status/1810611856211427403,2024-07-09,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,seguimiento,media,H0086,v1
+N0290,N0290 https://x.com/ZonaFrancaMX/status/1812578413196059025,2024-07-14,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,alta,NA,v1
+N0291,N0291 https://x.com/Milenio/status/1812697789127602186,2024-07-14,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N0293,N0293 https://x.com/muralcom/status/1812992669137690926,2024-07-15,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0294,N0294 https://x.com/El_Universal_Mx/status/1812932647464890770,2024-07-15,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,alta,NA,v1
+N0297,N0297 https://x.com/CriterioHidalgo/status/1813701016581468676,2024-07-17,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0298,N0298 https://x.com/lajornadaonline/status/1813772235447869907,2024-07-17,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,media,NA,v1
+N0299,N0299 https://x.com/SOLTOLUCA/status/1813748871312601377,2024-07-17,15,México,15040,Ixtapan de la Sal,1,hallazgo_nuevo,media,NA,v1
+N0300,N0300 https://x.com/SigloDurango/status/1814363326899445783,2024-07-19,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0301,N0301 https://x.com/fgjesonora/status/1818319505107612017,2024-07-20,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,media,NA,v1
+N0304,N0304 https://x.com/Milenio/status/1815213425083220011,2024-07-21,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0305,N0305 https://x.com/FJEDD/status/1815475736007897258,2024-07-22,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0306,N0306 https://x.com/ABCNoticiasMX/status/1816180676267499967 | https://x.com/ABCNoticiasMX/status/1816180726292963400,2024-07-24,19,Nuevo León,19006,Apodaca,1,hallazgo_nuevo,alta,NA,v1
+N0307,N0307 https://x.com/periodicoam/status/1817028173957378271,2024-07-26,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0309,N0309 https://x.com/muralcom/status/1823116850013602257,2024-07-28,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0310,N0310 https://x.com/Pajaropolitico/status/1818376032367312987 | https://x.com/AFmedios/status/1818003893688943007 | https://x.com/ElSoldeDurango/status/1817953233555386491 | https://x.com/Milenio/status/1818150324252688771 | https://x.com/Pajaropolitico/status/1817982927554195833,2024-07-28,14,Jalisco,14120,Zapopan,4,hallazgo_nuevo,alta,NA,v1
+N0312,N0312 https://x.com/Milenio/status/1818521782006997097 | https://x.com/informador/status/1818408146118844685 | https://x.com/muralcom/status/1818360903999385894,2024-07-30,14,Jalisco,14097,Tlajomulco de Zúñiga,3,hallazgo_nuevo,alta,NA,v1
+N0313,N0313 https://x.com/lajornadaonline/status/1822378746034491746,2024-07-30,15,México,15099,Texcoco,1,hallazgo_nuevo,media,NA,v1
+N0316,N0316 https://x.com/proceso/status/1818859349541867904,2024-07-31,06,Colima,06009,Tecomán,1,hallazgo_nuevo,alta,NA,v1
+N0317,N0317 https://x.com/lajornadaonline/status/1818868200982942056,2024-07-31,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0318,N0318 https://x.com/informador/status/1818840164329767389,2024-07-31,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,media,NA,v1
+N0319,N0319 https://x.com/Milenio/status/1819222082426675487,2024-08-01,14,Jalisco,NA,NA,1,no_se_sabe,baja,NA,v1
+N0321,N0321 https://x.com/muralcom/status/1820320300216512762,2024-08-04,14,Jalisco,14070,El Salto,1,hallazgo_nuevo,alta,NA,v1
+N0325,N0325 https://x.com/BCSnoticias/status/1820581724700762494,2024-08-05,03,Baja California Sur,NA,NA,1,seguimiento,media,H0031,v1
+N0326,N0326 https://x.com/imagendelgolfo_/status/1820839828939841710,2024-08-05,30,Veracruz de Ignacio de la Llave,30017,Apazapan,1,hallazgo_nuevo,media,NA,v1
+N0327,N0327 https://x.com/SOLTOLUCA/status/1820980677791117539,2024-08-06,15,México,15120,Zumpango,1,hallazgo_nuevo,media,NA,v1
+N0328,N0328 https://x.com/lajornadaonline/status/1820934787634233717,2024-08-06,22,Querétaro,22016,San Juan del Río,1,seguimiento,media,NA,v1
+N0329,N0329 https://x.com/ElSoldeDurango/status/1820847298471186568,2024-08-06,26,Sonora,NA,NA,1,seguimiento,baja,N0323,v1
+N0330,N0330 https://x.com/Diario_Cambio/status/1821631345140842723,2024-08-08,21,Puebla,NA,NA,1,seguimiento,media,NA,v1
+N0332,N0332 https://x.com/El_Universal_Mx/status/1822318240736956725,2024-08-10,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,media,NA,v1
+N0333,N0333 https://x.com/SoldeTlaxcala/status/1822339632702595151,2024-08-10,29,Tlaxcala,29034,Tlaxco,1,hallazgo_nuevo,media,NA,v1
+N0336,N0336 https://x.com/SigloDurango/status/1823842137273774262,2024-08-14,10,Durango,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0337,N0337 https://x.com/CriterioHidalgo/status/1823785270023426125,2024-08-14,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0339,N0339 https://x.com/Milenio/status/1825384570809655495 | https://x.com/Milenio/status/1825506247539638364,2024-08-18,26,Sonora,NA,NA,1,seguimiento,media,H0003,v1
+N0340,N0340 https://x.com/Pajaropolitico/status/1826937591834329180,2024-08-18,26,Sonora,26043,Nogales,1,seguimiento,alta,H0003,v1
+N0341,N0341 https://x.com/periodicoam/status/1825770991936766233,2024-08-19,11,Guanajuato,11020,León,1,hallazgo_nuevo,alta,NA,v1
+N0342,N0342 https://x.com/CriterioHidalgo/status/1825733701373747641,2024-08-19,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0344,N0344 https://x.com/ZonaFrancaMX/status/1825970718393196811,2024-08-20,11,Guanajuato,11031,San Francisco del Rincón,1,hallazgo_nuevo,alta,NA,v1
+N0345,N0345 https://x.com/SoldeTlaxcala/status/1826831732760604839,2024-08-22,29,Tlaxcala,NA,NA,1,no_se_sabe,baja,NA,v1
+N0346,N0346 https://x.com/imagendelgolfo_/status/1827093456071881041,2024-08-22,30,Veracruz de Ignacio de la Llave,30196,Yanga,1,hallazgo_nuevo,alta,NA,v1
+N0347,N0347 https://x.com/BCSnoticias/status/1827104845675086253,2024-08-23,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0349,N0349 https://x.com/e_consulta/status/1826999850027888926 | https://x.com/e_consulta/status/1827012514795630698,2024-08-23,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0350,N0350 https://x.com/DiarioQro/status/1827837885220860368,2024-08-25,22,Querétaro,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0353,N0353 https://x.com/El_Universal_Mx/status/1828983409336820086 | https://x.com/Pajaropolitico/status/1829051474690601292,2024-08-28,05,Coahuila de Zaragoza,NA,NA,2,seguimiento,media,N0354,v1
+N0355,N0355 https://x.com/Diario_deColima/status/1829016281628266874,2024-08-28,06,Colima,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0356,N0356 https://x.com/ZonaFrancaMX/status/1828855063990648952,2024-08-28,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N0357,N0357 https://x.com/TabascoHOY/status/1828845881535483972,2024-08-28,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0358,N0358 https://x.com/ABCNoticiasMX/status/1828792784649855423,2024-08-28,28,Tamaulipas,NA,NA,1,seguimiento,media,N0351,v1
+N0359,N0359 https://x.com/Milenio/status/1828980096637526288,2024-08-28,32,Zacatecas,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0360,N0360 https://x.com/ElSoldelCentro_/status/1829176628192391437 | https://x.com/ElSoldelCentro_/status/1829301981309284622,2024-08-29,01,Aguascalientes,01002,Asientos,1,hallazgo_nuevo,alta,NA,v1
+N0361,N0361 https://x.com/Diario_Cambio/status/1829531005541318836,2024-08-30,21,Puebla,NA,NA,1,seguimiento,media,NA,v1
+N0362,N0362 https://x.com/Diario_Cambio/status/1829512334236352966 | https://x.com/Diario_Cambio/status/1829539955682713864 | https://x.com/e_consulta/status/1829519803851461040 | https://x.com/e_consulta/status/1829539613343686905 | https://x.com/TabascoHOY/status/1830057989606174920 | https://x.com/e_consulta/status/1829995075956293867,2024-08-30,21,Puebla,21041,Cuautlancingo,3,hallazgo_nuevo,alta,NA,v1
+N0366,N0366 https://x.com/SOLTOLUCA/status/1830649022161531263,2024-09-02,15,México,15057,Naucalpan de Juárez,1,hallazgo_nuevo,media,NA,v1
+N0367,N0367 https://x.com/Milenio/status/1831159196340867083 | https://x.com/proceso/status/1831203110645043499 | https://x.com/Milenio/status/1831874010885545989 | https://x.com/ABCNoticiasMX/status/1832084840788955336,2024-09-03,12,Guerrero,NA,NA,3,hallazgo_nuevo,alta,NA,v1
+N0368,N0368 https://x.com/Diario_Cambio/status/1831175358944797125,2024-09-03,21,Puebla,21124,San Gabriel Chilac,1,hallazgo_nuevo,media,NA,v1
+N0369,N0369 https://x.com/Milenio/status/1831543893869129750,2024-09-04,03,Baja California Sur,NA,NA,1,seguimiento,alta,NA,v1
+N0370,N0370 https://x.com/Diario_Cambio/status/1831416645912494177,2024-09-04,21,Puebla,21098,Molcaxac,1,hallazgo_nuevo,media,NA,v1
+N0372,N0372 https://x.com/Milenio/status/1831860050702303606,2024-09-05,02,Baja California,NA,NA,1,seguimiento,media,NA,v1
+N0373,N0373 https://x.com/TabascoHOY/status/1831791536327278758,2024-09-05,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0374,N0374 https://x.com/Diario_Cambio/status/1832059906784211371,2024-09-06,21,Puebla,21115,Quecholac,1,hallazgo_nuevo,media,NA,v1
+N0375,N0375 https://x.com/periodicoam/status/1832648811220529463,2024-09-07,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0376,N0376 https://x.com/muralcom/status/1832985755326493136,2024-09-08,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0379,N0379 https://x.com/e_consulta/status/1833133279370776648,2024-09-09,21,Puebla,21041,Cuautlancingo,1,hallazgo_nuevo,media,NA,v1
+N0381,N0381 https://x.com/TabascoHOY/status/1833483058311295353,2024-09-10,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0382,N0382 https://x.com/ZonaFrancaMX/status/1834079699003425143,2024-09-11,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0383,N0383 https://x.com/SOLTOLUCA/status/1833897489805791493 | https://x.com/SOLTOLUCA/status/1833910744431448463,2024-09-11,15,México,15101,Tianguistenco,1,hallazgo_nuevo,media,NA,v1
+N0384,N0384 https://x.com/Noticaribe/status/1834032290693087275 | https://x.com/Noticaribe/status/1834235752227488149 | https://x.com/ntrzacatecas/status/1834441878877655257 | https://x.com/Noticaribe/status/1834653708367335723,2024-09-11,23,Quintana Roo,NA,NA,2,seguimiento,media,H0212,v1
+N0385,N0385 https://x.com/periodicoam/status/1834770290166964287 | https://x.com/periodicoam/status/1834823138892550566,2024-09-13,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,alta,NA,v1
+N0388,N0388 https://x.com/DiariodeYucatan/status/1836468878580551743 | https://x.com/elpaismexico/status/1836542606236332050 | https://x.com/elpaismexico/status/1836621236559921560 | https://x.com/ElSoldeDurango/status/1836777265084157954 | https://x.com/proceso/status/1836847778988716418,2024-09-18,23,Quintana Roo,NA,NA,4,hallazgo_nuevo,media,NA,v1
+N0389,N0389 https://x.com/Pajaropolitico/status/1836467965220524206 | https://x.com/lajornadaonline/status/1836539326454268048,2024-09-18,23,Quintana Roo,23005,Benito Juárez,2,seguimiento,media,H0212,v1
+N0390,N0390 https://x.com/ElSoldeDurango/status/1836833045225300427,2024-09-19,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0392,N0392 https://x.com/El_Universal_Mx/status/1836918198563917917 | https://x.com/El_Universal_Mx/status/1837343495939576202,2024-09-19,26,Sonora,26043,Nogales,1,hallazgo_nuevo,alta,NA,v1
+N0393,N0393 https://x.com/Milenio/status/1837332038371921967,2024-09-20,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0394,N0394 https://x.com/Diario_Cambio/status/1837562724907184228 | https://x.com/Diario_Cambio/status/1837568169776488641 | https://x.com/e_consulta/status/1837531518937202846 | https://x.com/e_consulta/status/1837544822325871089 | https://x.com/e_consulta/status/1837899367279186129 | https://x.com/e_consulta/status/1837942442554757294 | https://x.com/lasillarota/status/1838065759580569769,2024-09-21,21,Puebla,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0396,N0396 https://x.com/nortedigital/status/1838342282740637960,2024-09-23,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N0397,N0397 https://x.com/El_Universal_Mx/status/1838754040685171180 | https://x.com/lasillarota/status/1839001928522674425 | https://x.com/ZonaFrancaMX/status/1840036240474648646,2024-09-24,11,Guanajuato,11020,León,3,hallazgo_nuevo,media,NA,v1
+N0398,N0398 https://x.com/informador/status/1838757176451518618 | https://x.com/muralcom/status/1838712633769279792,2024-09-24,14,Jalisco,14120,Zapopan,2,hallazgo_nuevo,alta,NA,v1
+N0402,N0402 https://x.com/TabascoHOY/status/1839044902472307035,2024-09-25,27,Tabasco,27005,Comalcalco,1,hallazgo_nuevo,media,NA,v1
+N0404,N0404 https://x.com/Diario_Cambio/status/1839193577341039050 | https://x.com/Diario_Cambio/status/1839316104801562698 | https://x.com/e_consulta/status/1839394726577078361,2024-09-26,21,Puebla,21053,Chignahuapan,2,hallazgo_nuevo,alta,NA,v1
+N0405,N0405 https://x.com/El_Universal_Mx/status/1839585771105505596,2024-09-27,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0407,N0407 https://x.com/SoldeTlaxcala/status/1840466575851479126,2024-09-29,29,Tlaxcala,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0409,N0409 https://x.com/ZonaFrancaMX/status/1841580162590056838,2024-10-02,11,Guanajuato,11031,San Francisco del Rincón,1,hallazgo_nuevo,media,NA,v1
+N0410,N0410 https://x.com/informador/status/1841655724205555734,2024-10-02,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0411,N0411 https://x.com/CriterioHidalgo/status/1856702307293171781 | https://x.com/CriterioHidalgo/status/1843343030876844401,2024-10-05,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0412,N0412 https://x.com/Milenio/status/1843154648057929788,2024-10-06,05,Coahuila de Zaragoza,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0413,N0413 https://x.com/ZonaFrancaMX/status/1843499903252869162,2024-10-07,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0414,N0414 https://x.com/alcalorpolitico/status/1843439478720848338 | https://x.com/alcalorpolitico/status/1843456192875770248 | https://x.com/imagendelgolfo_/status/1843443935764729890 | https://x.com/imagendelgolfo_/status/1843724285925572834 | https://x.com/lasillarota/status/1843757760175059098,2024-10-07,30,Veracruz de Ignacio de la Llave,30087,Xalapa,3,hallazgo_nuevo,alta,NA,v1
+N0415,N0415 https://x.com/alcalorpolitico/status/1843424769775153652,2024-10-07,30,Veracruz de Ignacio de la Llave,30096,Landero y Coss,1,hallazgo_nuevo,alta,NA,v1
+N0416,N0416 https://x.com/lasillarota/status/1843707932862754904,2024-10-08,07,Chiapas,07040,Huixtla,1,hallazgo_nuevo,media,NA,v1
+N0417,N0417 https://x.com/El_Universal_Mx/status/1843789722209964283 | https://x.com/Milenio/status/1843785958367604764,2024-10-08,08,Chihuahua,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N0418,N0418 https://x.com/CriterioHidalgo/status/1843562068932546883,2024-10-08,13,Hidalgo,13052,San Agustín Tlaxiaca,1,hallazgo_nuevo,media,NA,v1
+N0420,N0420 https://x.com/TabascoHOY/status/1844037608151871658,2024-10-09,27,Tabasco,27014,Paraíso,1,hallazgo_nuevo,media,NA,v1
+N0421,N0421 https://x.com/TabascoHOY/status/1844618388167065948,2024-10-10,27,Tabasco,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0422,N0422 https://x.com/ZonaFrancaMX/status/1844770227613024741 | https://x.com/ZonaFrancaMX/status/1844958277001425114 | https://x.com/periodicoam/status/1844915537035526600,2024-10-11,11,Guanajuato,11020,León,2,hallazgo_nuevo,media,NA,v1
+N0423,N0423 https://x.com/alcalorpolitico/status/1844912333187055652 | https://x.com/Noticaribe/status/1845140017771061565,2024-10-11,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0424,N0424 https://x.com/BCSnoticias/status/1845205454911320236 | https://x.com/BCSnoticias/status/1845968374997843975 | https://x.com/BCSnoticias/status/1847136796041531447 | https://x.com/BCSnoticias/status/1848100890986828255,2024-10-12,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0425,N0425 https://x.com/CriterioHidalgo/status/1845751408966213864,2024-10-14,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0426,N0426 https://x.com/Milenio/status/1846012758359171106,2024-10-14,17,Morelos,17028,Xochitepec,1,hallazgo_nuevo,alta,NA,v1
+N0427,N0427 https://x.com/AFmedios/status/1846283194360021431,2024-10-15,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0430,N0430 https://x.com/TabascoHOY/status/1846243091826520319 | https://x.com/TabascoHOY/status/1846623393724125361,2024-10-15,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0432,N0432 https://x.com/ZonaFrancaMX/status/1846690759254151343 | https://x.com/periodicoam/status/1846627406721003665 | https://x.com/ZonaFrancaMX/status/1847089783186632971 | https://x.com/informador/status/1847491387630952486,2024-10-16,11,Guanajuato,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0433,N0433 https://x.com/informador/status/1846755497791160636,2024-10-16,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0434,N0434 https://x.com/alcalorpolitico/status/1846616103721881717,2024-10-16,30,Veracruz de Ignacio de la Llave,30118,Orizaba,1,hallazgo_nuevo,media,NA,v1
+N0435,N0435 https://x.com/CriterioHidalgo/status/1847127437433242008 | https://x.com/CriterioHidalgo/status/1847141505753903476 | https://x.com/CriterioHidalgo/status/1847276448945754307 | https://x.com/CriterioHidalgo/status/1847382147243659584,2024-10-17,13,Hidalgo,13052,San Agustín Tlaxiaca,1,hallazgo_nuevo,media,NA,v1
+N0437,N0437 https://x.com/Noticaribe/status/1847662550164324602,2024-10-19,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0438,N0438 https://x.com/muralcom/status/1848205518990397547 | https://x.com/muralcom/status/1849193875501371394,2024-10-20,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N0439,N0439 https://x.com/ABCNoticiasMX/status/1848462088542232881 | https://x.com/elnorte/status/1848355905923850403 | https://x.com/elnorte/status/1848392713000943697,2024-10-21,19,Nuevo León,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N0440,N0440 https://x.com/ABCNoticiasMX/status/1848360082997698740 | https://x.com/ABCNoticiasMX/status/1848369411251372062 | https://x.com/ABCNoticiasMX/status/1848465924506222944 | https://x.com/El_Universal_Mx/status/1848416460650987855,2024-10-21,19,Nuevo León,19039,Monterrey,2,hallazgo_nuevo,alta,NA,v1
+N0442,N0442 https://x.com/Milenio/status/1848941994325758230,2024-10-22,09,Ciudad de México,09016,Miguel Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N0443,N0443 https://x.com/Milenio/status/1849270152002461842,2024-10-23,07,Chiapas,07037,Huehuetán,1,hallazgo_nuevo,alta,NA,v1
+N0444,N0444 https://x.com/Excelsior/status/1849210692559323398,2024-10-23,11,Guanajuato,11020,León,1,seguimiento,baja,H0125,v1
+N0445,N0445 https://x.com/Diario_Cambio/status/1849147191048163754,2024-10-23,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0446,N0446 https://x.com/Noticaribe/status/1849271247890210948 | https://x.com/Noticaribe/status/1849273172660510725,2024-10-23,23,Quintana Roo,23003,Isla Mujeres,1,hallazgo_nuevo,alta,NA,v1
+N0447,N0447 https://x.com/diariodejuarez/status/1849601146182152284,2024-10-24,08,Chihuahua,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0448,N0448 https://x.com/lasillarota/status/1849581636339237124,2024-10-24,15,México,15025,Chalco,1,hallazgo_nuevo,media,NA,v1
+N0449,N0449 https://x.com/imagendelgolfo_/status/1849526276203389193,2024-10-24,30,Veracruz de Ignacio de la Llave,30108,Minatitlán,1,hallazgo_nuevo,media,NA,v1
+N0450,N0450 https://x.com/El_Universal_Mx/status/1850321511292314025 | https://x.com/lasillarota/status/1850338992178217303,2024-10-26,25,Sinaloa,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0452,N0452 https://x.com/Milenio/status/1852447515733602733,2024-11-01,12,Guerrero,12029,Chilpancingo de los Bravo,1,hallazgo_nuevo,alta,NA,v1
+N0455,N0455 https://x.com/muralcom/status/1853229233608282414,2024-11-03,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N0456,N0456 https://x.com/nvinoticiasoax/status/1853912674490273932,2024-11-04,20,Oaxaca,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0457,N0457 https://x.com/TabascoHOY/status/1853522813124333941,2024-11-04,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0458,N0458 https://x.com/AFmedios/status/1853990167402762650,2024-11-05,06,Colima,06010,Villa de Álvarez,1,hallazgo_nuevo,media,NA,v1
+N0459,N0459 https://x.com/Expresoweb/status/1854497923846848643 | https://x.com/lasillarota/status/1854177157578182990,2024-11-05,07,Chiapas,07065,Palenque,2,hallazgo_nuevo,alta,NA,v1
+N0460,N0460 https://x.com/Expresoweb/status/1854385624532271289,2024-11-05,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0461,N0461 https://x.com/Reforma/status/1854395858902548522,2024-11-06,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0462,N0462 https://x.com/Milenio/status/1854727172973322279,2024-11-06,12,Guerrero,12029,Chilpancingo de los Bravo,1,hallazgo_nuevo,media,NA,v1
+N0463,N0463 https://x.com/AFmedios/status/1854710694102679654 | https://x.com/AFmedios/status/1855391222799663483,2024-11-07,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0464,N0464 https://x.com/Excelsior/status/1854732074000773159,2024-11-07,11,Guanajuato,11020,León,1,no_se_sabe,baja,NA,v1
+N0465,N0465 https://x.com/ABCNoticiasMX/status/1854659735493988517,2024-11-07,19,Nuevo León,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0466,N0466 https://x.com/TabascoHOY/status/1854543002754306547 | https://x.com/TabascoHOY/status/1854603476640166007,2024-11-07,27,Tabasco,27005,Comalcalco,1,hallazgo_nuevo,alta,NA,v1
+N0467,N0467 https://x.com/BCSnoticias/status/1854927861154824469,2024-11-08,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0468,N0468 https://x.com/ZonaFrancaMX/status/1854945128273584507,2024-11-08,11,Guanajuato,11007,Celaya,1,hallazgo_nuevo,media,NA,v1
+N0469,N0469 https://x.com/Milenio/status/1855351383391601126,2024-11-09,02,Baja California,02002,Mexicali,1,hallazgo_nuevo,media,NA,v1
+N0470,N0470 https://x.com/periodicoam/status/1855321010712793144,2024-11-09,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0471,N0471 https://x.com/Expresoweb/status/1855419399101968785,2024-11-09,26,Sonora,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0472,N0472 https://x.com/El_Universal_Mx/status/1855470439172042852,2024-11-09,26,Sonora,26043,Nogales,1,hallazgo_nuevo,alta,NA,v1
+N0473,N0473 https://x.com/BCSnoticias/status/1856402961418858530,2024-11-12,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0474,N0474 https://x.com/Diario_Cambio/status/1856412165269241919,2024-11-12,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0475,N0475 https://x.com/AFmedios/status/1857140446168027186,2024-11-14,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0477,N0477 https://x.com/Diario_Cambio/status/1857845760756240776 | https://x.com/e_consulta/status/1858540715011129727 | https://x.com/Diario_Cambio/status/1858880444944535810 | https://x.com/Diario_Cambio/status/1859350745709150408,2024-11-16,09,Ciudad de México,09016,Miguel Hidalgo,2,hallazgo_nuevo,media,NA,v1
+N0478,N0478 https://x.com/e_consulta/status/1857793246921109744 | https://x.com/e_consulta/status/1857846094056628304 | https://x.com/e_consulta/status/1857860801761259862 | https://x.com/e_consulta/status/1857874056428634268 | https://x.com/e_consulta/status/1857955564669607938 | https://x.com/e_consulta/status/1858170734142800079,2024-11-16,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0480,N0480 https://x.com/Milenio/status/1858667027231371296,2024-11-18,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0482,N0482 https://x.com/Milenio/status/1859806718181753214,2024-11-21,11,Guanajuato,11007,Celaya,1,hallazgo_nuevo,media,NA,v1
+N0483,N0483 https://x.com/e_consulta/status/1859744294023856192,2024-11-21,21,Puebla,NA,NA,1,seguimiento,media,H0233,v1
+N0485,N0485 https://x.com/ZonaFrancaMX/status/1860479849468465497,2024-11-23,11,Guanajuato,11031,San Francisco del Rincón,1,hallazgo_nuevo,alta,NA,v1
+N0486,N0486 https://x.com/Diario_Cambio/status/1860796247843692880 | https://x.com/SoldeTlaxcala/status/1860748971125448907,2024-11-24,29,Tlaxcala,29032,Tetlatlahuca,2,hallazgo_nuevo,alta,NA,v1
+N0487,N0487 https://x.com/El_Universal_Mx/status/1861067319008428034,2024-11-25,09,Ciudad de México,09016,Miguel Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N0489,N0489 https://x.com/periodicoam/status/1861598460954243312,2024-11-26,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N0490,N0490 https://x.com/TabascoHOY/status/1861410332474028159 | https://x.com/TabascoHOY/status/1861411505889255466,2024-11-26,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0493,N0493 https://x.com/El_Universal_Mx/status/1862712700754620860 | https://x.com/Milenio/status/1862733355009150992,2024-11-29,15,México,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0494,N0494 https://x.com/ABCNoticiasMX/status/1862546105533116765,2024-11-29,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,alta,NA,v1
+N0495,N0495 https://x.com/El_Universal_Mx/status/1862846087377117664 | https://x.com/Reforma/status/1863269089436668306,2024-11-30,15,México,15060,Nicolás Romero,2,hallazgo_nuevo,media,NA,v1
+N0498,N0498 https://x.com/El_Universal_Mx/status/1863065484830159289 | https://x.com/alcalorpolitico/status/1863341861491859812 | https://x.com/lajornadaonline/status/1863294937988468990,2024-11-30,30,Veracruz de Ignacio de la Llave,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0500,N0500 https://x.com/AFmedios/status/1863758945145516126,2024-12-02,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0501,N0501 https://x.com/lasillarota/status/1864680137339420776 | https://x.com/lasillarota/status/1864739012457763139 | https://x.com/lasillarota/status/1865103916679233630 | https://x.com/lasillarota/status/1865149215057301658,2024-12-05,11,Guanajuato,11028,Salvatierra,1,seguimiento,alta,NA,v1
+N0503,N0503 https://x.com/Diario_Cambio/status/1865042351925710861,2024-12-06,09,Ciudad de México,09016,Miguel Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N0504,N0504 https://x.com/Noticaribe/status/1865159062016479608 | https://x.com/Noticaribe/status/1865159281483428235,2024-12-06,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0505,N0505 https://x.com/ElSoldelCentro_/status/1865444475691991377,2024-12-07,01,Aguascalientes,NA,NA,1,seguimiento,media,H0120,v1
+N0506,N0506 https://x.com/proceso/status/1866281721534054705,2024-12-09,25,Sinaloa,25008,Elota,1,hallazgo_nuevo,media,NA,v1
+N0507,N0507 https://x.com/alcalorpolitico/status/1866221332289278061,2024-12-09,30,Veracruz de Ignacio de la Llave,30102,Martínez de la Torre,1,hallazgo_nuevo,media,NA,v1
+N0508,N0508 https://x.com/SOLTOLUCA/status/1866945456481374408 | https://x.com/Milenio/status/1867062903532126292,2024-12-10,15,México,15101,Tianguistenco,2,hallazgo_nuevo,alta,NA,v1
+N0514,N0514 https://x.com/Milenio/status/1867806998911447045,2024-12-13,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N0515,N0515 https://x.com/DiariodeYucatan/status/1867630784817115534,2024-12-13,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0516,N0516 https://x.com/Noticaribe/status/1868880816560128299,2024-12-16,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0517,N0517 https://x.com/ABCNoticiasMX/status/1869112199672934550,2024-12-17,19,Nuevo León,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0518,N0518 https://x.com/diariodejuarez/status/1872378097984803087,2024-12-18,08,Chihuahua,08005,Ascensión,1,seguimiento,alta,H0044,v1
+N0519,N0519 https://x.com/Milenio/status/1869900239416472039,2024-12-19,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N0520,N0520 https://x.com/Diario_Cambio/status/1869778923028205923,2024-12-19,21,Puebla,21041,Cuautlancingo,1,hallazgo_nuevo,media,NA,v1
+N0521,N0521 https://x.com/diariodejuarez/status/1870195124153528602,2024-12-20,08,Chihuahua,NA,NA,1,seguimiento,media,NA,v1
+N0522,N0522 https://x.com/SOLTOLUCA/status/1870133959570710776,2024-12-20,15,México,15012,Atizapán,1,hallazgo_nuevo,media,NA,v1
+N0523,N0523 https://x.com/Milenio/status/1876760392975687901 | https://x.com/Milenio/status/1871325889222566395,2024-12-21,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0524,N0524 https://x.com/DiarioQro/status/1899966038768267408 | https://x.com/DiarioQro/status/1899974734378377357,2024-12-22,22,Querétaro,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0525,N0525 https://x.com/informador/status/1871375293660717148,2024-12-23,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N0526,N0526 https://x.com/periodicoam/status/1871756502371086586,2024-12-24,11,Guanajuato,11005,Apaseo el Grande,1,hallazgo_nuevo,media,NA,v1
+N0528,N0528 https://x.com/Reforma/status/1872423429854343525 | https://x.com/informador/status/1872492443901329809,2024-12-26,08,Chihuahua,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0529,N0529 https://x.com/Pajaropolitico/status/1872498644055679377 | https://x.com/elnorte/status/1872424506041471114 | https://x.com/ntrzacatecas/status/1872467436748058779 | https://x.com/Pajaropolitico/status/1872683866181296545,2024-12-26,08,Chihuahua,08005,Ascensión,3,seguimiento,media,H0044,v1
+N0530,N0530 https://x.com/DiariodeYucatan/status/1872447309709291634,2024-12-26,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0531,N0531 https://x.com/El_Universal_Mx/status/1873210992475423229 | https://x.com/Milenio/status/1873241096941387971 | https://x.com/informador/status/1873172128645738700 | https://x.com/CriterioHidalgo/status/1873500493827424290 | https://x.com/FGEChiapas/status/1873577531984818329 | https://x.com/Milenio/status/1873604322271097133 | https://x.com/Pajaropolitico/status/1873443916453712197 | https://x.com/ZonaFrancaMX/status/1873584606106268044 | https://x.com/AristeguiOnline/status/1873841541426315713 | https://x.com/Diario_deColima/status/1873936671429058708 | https://x.com/Reforma/status/1873905370751463672 | https://x.com/elnorte/status/1873905918485696530 | https://x.com/informador/status/1873753465215652067 | https://x.com/muralcom/status/1873932449882771866 | https://x.com/proceso/status/1873970919317578038 | https://x.com/AristeguiOnline/status/1874129254239117447,2024-12-28,07,Chiapas,NA,NA,13,seguimiento,media,H0201,v1
+N0534,N0534 https://x.com/El_Universal_Mx/status/1873504273495097391,2024-12-29,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,alta,NA,v1
+N0535,N0535 https://x.com/ntrzacatecas/status/1873814010665333081,2024-12-30,32,Zacatecas,32019,Jalpa,1,hallazgo_nuevo,media,NA,v1
+N0536,N0536 https://x.com/Milenio/status/1874298447223750764,2024-12-31,07,Chiapas,07065,Palenque,1,seguimiento,media,H0203,v1
+N0537,N0537 https://x.com/AristeguiOnline/status/1874199036476977631,2024-12-31,07,Chiapas,07078,San Cristóbal de las Casas,1,seguimiento,media,NA,v1
+N0538,N0538 https://x.com/lasillarota/status/1874181568908189964,2024-12-31,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0541,N0541 https://x.com/AFmedios/status/1875024564448858421,2025-01-02,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0547,N0547 https://x.com/Milenio/status/1876836585041281355,2025-01-07,07,Chiapas,NA,NA,1,no_se_sabe,baja,NA,v1
+N0548,N0548 https://x.com/FGEChiapas/status/1876648371399651763 | https://x.com/lajornadaonline/status/1876708785542033801,2025-01-07,07,Chiapas,07087,Suchiate,2,hallazgo_nuevo,alta,NA,v1
+N0549,N0549 https://x.com/Reforma/status/1876782968301133989,2025-01-07,07,Chiapas,07123,Emiliano Zapata,1,hallazgo_nuevo,media,NA,v1
+N0550,N0550 https://x.com/Reforma/status/1876786324138533111,2025-01-07,12,Guerrero,12001,Acapulco de Juárez,1,hallazgo_nuevo,alta,NA,v1
+N0552,N0552 https://x.com/Diario_Cambio/status/1876861257627640233,2025-01-07,21,Puebla,21156,Tehuacán,1,hallazgo_nuevo,alta,NA,v1
+N0553,N0553 https://x.com/Reforma/status/1876992254335689115,2025-01-08,07,Chiapas,07020,La Concordia,1,seguimiento,media,NA,v1
+N0554,N0554 https://x.com/DiarioQro/status/1878562641922117753,2025-01-08,22,Querétaro,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0556,N0556 https://x.com/CriterioHidalgo/status/1878163541674406053,2025-01-11,13,Hidalgo,13022,Epazoyucan,1,hallazgo_nuevo,alta,NA,v1
+N0557,N0557 https://x.com/lajornadaonline/status/1878653280722800708 | https://x.com/Milenio/status/1879327165600174189,2025-01-12,14,Jalisco,14120,Zapopan,2,hallazgo_nuevo,alta,NA,v1
+N0558,N0558 https://x.com/Milenio/status/1878633638452936824,2025-01-12,15,México,NA,NA,1,seguimiento,baja,NA,v1
+N0559,N0559 https://x.com/SOLTOLUCA/status/1879015585637368303,2025-01-13,15,México,15024,Cuautitlán,1,hallazgo_nuevo,media,NA,v1
+N0560,N0560 https://x.com/FiscaliaPuebla/status/1879407568071627239,2025-01-14,21,Puebla,21132,San Martín Texmelucan,1,hallazgo_nuevo,media,NA,v1
+N0561,N0561 https://x.com/DiariodeYucatan/status/1879294928502899160,2025-01-14,27,Tabasco,27013,Nacajuca,1,hallazgo_nuevo,alta,NA,v1
+N0562,N0562 https://x.com/Diario_Cambio/status/1879284288321130857,2025-01-14,29,Tlaxcala,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0564,N0564 https://x.com/alcalorpolitico/status/1879585001672708265 | https://x.com/Excelsior/status/1880079594897702938,2025-01-15,30,Veracruz de Ignacio de la Llave,30032,Catemaco,2,hallazgo_nuevo,alta,NA,v1
+N0565,N0565 https://x.com/CriterioHidalgo/status/1880265067939409966 | https://x.com/CriterioHidalgo/status/1881069116305371385,2025-01-17,13,Hidalgo,13022,Epazoyucan,1,no_se_sabe,media,NA,v1
+N0567,N0567 https://x.com/e_consulta/status/1880664042358128989,2025-01-18,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0568,N0568 https://x.com/Diario_Cambio/status/1880661069246718292 | https://x.com/Diario_Cambio/status/1880665530539159678 | https://x.com/e_consulta/status/1880651675016577276,2025-01-18,21,Puebla,21132,San Martín Texmelucan,2,hallazgo_nuevo,alta,NA,v1
+N0569,N0569 https://x.com/muralcom/status/1881114742971826683 | https://x.com/informador/status/1881824793579655392,2025-01-19,14,Jalisco,14097,Tlajomulco de Zúñiga,2,hallazgo_nuevo,alta,NA,v1
+N0570,N0570 https://x.com/AristeguiOnline/status/1881125792446308718 | https://x.com/Milenio/status/1881137329886122351 | https://x.com/Pajaropolitico/status/1881182371774378042 | https://x.com/Pajaropolitico/status/1881550285681590674,2025-01-19,14,Jalisco,14120,Zapopan,3,hallazgo_nuevo,alta,NA,v1
+N0571,N0571 https://x.com/Milenio/status/1881131804146667814 | https://x.com/SOLTOLUCA/status/1881884489921761689,2025-01-19,15,México,15109,Tultitlán,2,hallazgo_nuevo,media,NA,v1
+N0572,N0572 https://x.com/Milenio/status/1881507549343588488,2025-01-20,24,San Luis Potosí,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0574,N0574 https://x.com/ZonaFrancaMX/status/1881905428852093225,2025-01-21,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0575,N0575 https://x.com/informador/status/1882226180595528121 | https://x.com/lasillarota/status/1882171486435467517 | https://x.com/proceso/status/1882664676359639349 | https://x.com/informador/status/1883311442285183453 | https://x.com/ElSoldeDurango/status/1883582135577288859 | https://x.com/elpaismexico/status/1884400881505821168,2025-01-22,08,Chihuahua,NA,NA,5,seguimiento,media,H0046,v1
+N0576,N0576 https://x.com/e_consulta/status/1882171654031462531,2025-01-22,21,Puebla,21164,Tepeaca,1,hallazgo_nuevo,alta,NA,v1
+N0577,N0577 https://x.com/nortedigital/status/1882503617996828829,2025-01-23,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N0578,N0578 https://x.com/Noticaribe/status/1882422974265114973,2025-01-23,23,Quintana Roo,23009,Tulum,1,hallazgo_nuevo,alta,NA,v1
+N0579,N0579 https://x.com/ChiapasParalelo/status/1885130885403730263,2025-01-24,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0581,N0581 https://x.com/Milenio/status/1883381195045740681,2025-01-25,16,Michoacán de Ocampo,16008,Aquila,1,hallazgo_nuevo,alta,NA,v1
+N0582,N0582 https://x.com/Milenio/status/1883344991767986321,2025-01-25,18,Nayarit,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0583,N0583 https://x.com/Milenio/status/1883281792041709668,2025-01-25,18,Nayarit,18017,Tepic,1,hallazgo_nuevo,media,NA,v1
+N0584,N0584 https://x.com/CriterioHidalgo/status/1884009742051213345,2025-01-27,13,Hidalgo,13061,Tepeapulco,1,hallazgo_nuevo,alta,NA,v1
+N0585,N0585 https://x.com/CriterioHidalgo/status/1883963471789973513,2025-01-27,15,México,15106,Toluca,1,hallazgo_nuevo,media,NA,v1
+N0586,N0586 https://x.com/informador/status/1884413722568884515,2025-01-28,14,Jalisco,14098,San Pedro Tlaquepaque,1,hallazgo_nuevo,media,NA,v1
+N0587,N0587 https://x.com/Diario_Cambio/status/1884405825177018530 | https://x.com/Diario_Cambio/status/1884435740257374518 | https://x.com/Diario_Cambio/status/1885418172561437181 | https://x.com/Diario_Cambio/status/1886841021272859009,2025-01-28,21,Puebla,21041,Cuautlancingo,1,hallazgo_nuevo,alta,NA,v1
+N0589,N0589 https://x.com/Diario_Cambio/status/1884790797066711508 | https://x.com/Diario_Cambio/status/1885494212033987038,2025-01-29,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0590,N0590 https://x.com/AristeguiOnline/status/1884688014787371047 | https://x.com/Expresoweb/status/1884786461565673892 | https://x.com/informador/status/1885157751237623921,2025-01-29,26,Sonora,NA,NA,3,seguimiento,media,N0588,v1
+N0591,N0591 https://x.com/ChiapasParalelo/status/1885055388418269479,2025-01-30,07,Chiapas,NA,NA,1,no_se_sabe,baja,NA,v1
+N0592,N0592 https://x.com/ZonaFrancaMX/status/1885038841435689207,2025-01-30,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N0593,N0593 https://x.com/Diario_Cambio/status/1885352315231596772,2025-01-31,21,Puebla,21015,Amozoc,1,hallazgo_nuevo,alta,NA,v1
+N0594,N0594 https://x.com/lajornadaonline/status/1886498936258519210,2025-02-03,26,Sonora,NA,NA,1,seguimiento,media,N0595,v1
+N0596,N0596 https://x.com/ntrzacatecas/status/1886582394360357332,2025-02-03,32,Zacatecas,32057,Trancoso,1,hallazgo_nuevo,media,NA,v1
+N0597,N0597 https://x.com/nortedigital/status/1887296335558123952 | https://x.com/Milenio/status/1888084644983111741,2025-02-05,08,Chihuahua,NA,NA,2,seguimiento,media,H0046,v1
+N0598,N0598 https://x.com/El_Universal_Mx/status/1887223407290278102 | https://x.com/Milenio/status/1887327957271658777 | https://x.com/lajornadaonline/status/1887223137374253136 | https://x.com/lajornadaonline/status/1887298768007020551 | https://x.com/lasillarota/status/1887223828423537103 | https://x.com/lasillarota/status/1887275012098314722 | https://x.com/lasillarota/status/1887293622095167903 | https://x.com/lasillarota/status/1887332693450359202 | https://x.com/proceso/status/1887355584019587430,2025-02-05,09,Ciudad de México,09013,Xochimilco,5,seguimiento,alta,H0188,v1
+N0599,N0599 https://x.com/SigloDurango/status/1887360575472078888,2025-02-05,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0600,N0600 https://x.com/ABCNoticiasMX/status/1887201305145274565 | https://x.com/ABCNoticiasMX/status/1888413712173707535,2025-02-05,19,Nuevo León,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0602,N0602 https://x.com/Milenio/status/1887730525311250507,2025-02-06,24,San Luis Potosí,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0603,N0603 https://x.com/Milenio/status/1887660422997717094 | https://x.com/TabascoHOY/status/1887571771710439579,2025-02-06,27,Tabasco,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N0604,N0604 https://x.com/TabascoHOY/status/1887584802645417993,2025-02-06,27,Tabasco,27013,Nacajuca,1,hallazgo_nuevo,media,NA,v1
+N0606,N0606 https://x.com/Diario_Cambio/status/1888247856848384390 | https://x.com/Diario_Cambio/status/1888314169327231324,2025-02-08,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0608,N0608 https://x.com/CriterioHidalgo/status/1889105708966088755,2025-02-10,13,Hidalgo,13013,Atotonilco de Tula,1,hallazgo_nuevo,media,NA,v1
+N0610,N0610 https://x.com/e_consulta/status/1889310597722071151,2025-02-11,21,Puebla,21205,Yehualtepec,1,hallazgo_nuevo,alta,NA,v1
+N0613,N0613 https://x.com/Milenio/status/1890165923962646791,2025-02-13,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0614,N0614 https://x.com/AFmedios/status/1890163509562077364,2025-02-13,06,Colima,06009,Tecomán,1,seguimiento,media,NA,v1
+N0615,N0615 https://x.com/proceso/status/1890281116247986363,2025-02-14,27,Tabasco,27012,Macuspana,1,seguimiento,alta,H0217,v1
+N0616,N0616 https://x.com/informador/status/1890959367823876434,2025-02-15,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0617,N0617 https://x.com/proceso/status/1891261416851599449,2025-02-16,01,Aguascalientes,01009,Tepezalá,1,seguimiento,media,H0121,v1
+N0618,N0618 https://x.com/nvinoticiasoax/status/1891231081082523982,2025-02-16,20,Oaxaca,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0619,N0619 https://x.com/Diario_Cambio/status/1891233673657098644,2025-02-16,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0620,N0620 https://x.com/Milenio/status/1891255249412735010,2025-02-16,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,media,NA,v1
+N0621,N0621 https://x.com/Pajaropolitico/status/1891480443695849495 | https://x.com/Pajaropolitico/status/1891976490641760374,2025-02-17,09,Ciudad de México,NA,NA,1,seguimiento,media,NA,v1
+N0623,N0623 https://x.com/CriterioHidalgo/status/1892401285946540460 | https://x.com/Milenio/status/1892375203272876318,2025-02-19,14,Jalisco,NA,NA,2,seguimiento,media,N0624,v1
+N0625,N0625 https://x.com/BCSnoticias/status/1892653399881204217,2025-02-20,03,Baja California Sur,03003,La Paz,1,seguimiento,media,H0033,v1
+N0626,N0626 https://x.com/AristeguiOnline/status/1892741185527013718 | https://x.com/Milenio/status/1892724928052334713,2025-02-20,08,Chihuahua,NA,NA,2,seguimiento,media,H0046,v1
+N0627,N0627 https://x.com/DiarioQro/status/1892654369956368837 | https://x.com/DiarioQro/status/1892796138564055403,2025-02-20,22,Querétaro,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0628,N0628 https://x.com/BCSnoticias/status/1893001271524893113,2025-02-21,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0629,N0629 https://x.com/muralcom/status/1893822640324059590,2025-02-23,14,Jalisco,14006,Ameca,1,hallazgo_nuevo,alta,NA,v1
+N0630,N0630 https://x.com/ntrzacatecas/status/1893896137205264782,2025-02-23,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0632,N0632 https://x.com/Milenio/status/1894204057989873988,2025-02-24,08,Chihuahua,NA,NA,1,seguimiento,media,NA,v1
+N0633,N0633 https://x.com/proceso/status/1911094728273154298,2025-02-25,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0634,N0634 https://x.com/periodicoam/status/1894478905001623606,2025-02-25,15,México,15051,Lerma,1,hallazgo_nuevo,media,NA,v1
+N0635,N0635 https://x.com/ABCNoticiasMX/status/1894538669547225477,2025-02-25,19,Nuevo León,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0636,N0636 https://x.com/Diario_Cambio/status/1894389675600609485,2025-02-25,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0637,N0637 https://x.com/SOLTOLUCA/status/1894885159876329791,2025-02-26,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0638,N0638 https://x.com/SoldeTlaxcala/status/1895202247287677358,2025-02-27,15,México,15088,Tenancingo,1,hallazgo_nuevo,alta,NA,v1
+N0639,N0639 https://x.com/BCSnoticias/status/1895518894720500180,2025-02-28,03,Baja California Sur,03003,La Paz,1,seguimiento,media,N0601,v1
+N0642,N0642 https://x.com/SOLTOLUCA/status/1895936742500565161,2025-03-01,15,México,15104,Tlalnepantla de Baz,1,hallazgo_nuevo,media,NA,v1
+N0644,N0644 https://x.com/informador/status/1896787737102950506 | https://x.com/El_Universal_Mx/status/1897815363196485976 | https://x.com/Milenio/status/1897829968325075133 | https://x.com/lasillarota/status/1897779222397235625 | https://x.com/ABCNoticiasMX/status/1898087929911660567 | https://x.com/El_Universal_Mx/status/1898202008340861342 | https://x.com/Milenio/status/1897981304769052979 | https://x.com/Noticaribe/status/1898372661555728850 | https://x.com/lajornadaonline/status/1898472886383652870 | https://x.com/El_Universal_Mx/status/1899120562615578990 | https://x.com/Milenio/status/1899208356432162894 | https://x.com/Milenio/status/1899252135071482239 | https://x.com/CriterioHidalgo/status/1899518038409355449 | https://x.com/Milenio/status/1899587710634909913 | https://x.com/Milenio/status/1899662962643653071 | https://x.com/Reforma/status/1899467066752618596 | https://x.com/Milenio/status/1899965221801800058 | https://x.com/elpaismexico/status/1899886862530912329 | https://x.com/Milenio/status/1900237455963676719 | https://x.com/SigloDurango/status/1900706010303484071 | https://x.com/muralcom/status/1900521159596085653 | https://x.com/elpaismexico/status/1901048270551740437,2025-03-03,14,Jalisco,NA,NA,12,seguimiento,media,N0649,v1
+N0646,N0646 https://x.com/ZonaFrancaMX/status/1896989277252366811 | https://x.com/ZonaFrancaMX/status/1897023260753350875,2025-03-04,11,Guanajuato,11020,León,1,hallazgo_nuevo,alta,NA,v1
+N0650,N0650 https://x.com/elpaismexico/status/1897340239250628677 | https://x.com/elpaismexico/status/1897504920212799960 | https://x.com/elpaismexico/status/1897660200988889482 | https://x.com/muralcom/status/1897820772342653047,2025-03-05,14,Jalisco,14097,Tlajomulco de Zúñiga,2,seguimiento,media,H0089,v1
+N0651,N0651 https://x.com/DiarioQro/status/1897374502151184849,2025-03-05,22,Querétaro,22011,El Marqués,1,hallazgo_nuevo,media,NA,v1
+N0653,N0653 https://x.com/DiariodeYucatan/status/1897799362774024309,2025-03-06,23,Quintana Roo,23008,Playa del Carmen,1,hallazgo_nuevo,alta,NA,v1
+N0654,N0654 https://x.com/ZonaFrancaMX/status/1898229692878217572,2025-03-07,11,Guanajuato,NA,NA,1,seguimiento,media,NA,v1
+N0655,N0655 https://x.com/El_Universal_Mx/status/1898509036175470939,2025-03-08,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0656,N0656 https://x.com/lasillarota/status/1898478093876285918,2025-03-08,09,Ciudad de México,09015,Cuauhtémoc,1,hallazgo_nuevo,alta,NA,v1
+N0659,N0659 https://x.com/SigloDurango/status/1898875198826217613,2025-03-09,10,Durango,NA,NA,1,seguimiento,media,NA,v1
+N0660,N0660 https://x.com/muralcom/status/1898861504545349879,2025-03-09,14,Jalisco,14009,El Arenal,1,hallazgo_nuevo,alta,NA,v1
+N0661,N0661 https://x.com/DiariodeYucatan/status/1898931829064990803,2025-03-09,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0664,N0664 https://x.com/Milenio/status/1899624794884039043,2025-03-11,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,alta,NA,v1
+N0665,N0665 https://x.com/Diario_Cambio/status/1899528451834724632 | https://x.com/e_consulta/status/1899935934151614892 | https://x.com/e_consulta/status/1901067237328322636,2025-03-11,21,Puebla,NA,NA,2,no_es_hallazgo,alta,NA,v1
+N0666,N0666 https://x.com/Noticaribe/status/1899492295994425583,2025-03-11,23,Quintana Roo,NA,NA,1,seguimiento,media,NA,v1
+N0667,N0667 https://x.com/TabascoHOY/status/1899524110486548646 | https://x.com/TabascoHOY/status/1899830239481495908 | https://x.com/TabascoHOY/status/1900307798518378598,2025-03-11,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0668,N0668 https://x.com/Milenio/status/1899644691504632315 | https://x.com/Milenio/status/1899803311013831094 | https://x.com/ntrzacatecas/status/1900381385413554237 | https://x.com/ntrzacatecas/status/1900544170659647643,2025-03-11,32,Zacatecas,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0669,N0669 https://x.com/CriterioHidalgo/status/1899826463123066919,2025-03-12,13,Hidalgo,NA,NA,1,no_se_sabe,baja,NA,v1
+N0670,N0670 https://x.com/alcalorpolitico/status/1899946561439670347 | https://x.com/alcalorpolitico/status/1900720708289781775 | https://x.com/Milenio/status/1901433118982091093 | https://x.com/Milenio/status/1901620282944893034,2025-03-12,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0673,N0673 https://x.com/elpaismexico/status/1900336069981196339,2025-03-13,17,Morelos,17007,Cuernavaca,1,hallazgo_nuevo,alta,NA,v1
+N0674,N0674 https://x.com/El_Universal_Mx/status/1900716074305548588 | https://x.com/El_Universal_Mx/status/1900787796559942107,2025-03-14,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0675,N0675 https://x.com/Diario_Cambio/status/1900739485341561340,2025-03-14,21,Puebla,21074,Huejotzingo,1,hallazgo_nuevo,media,NA,v1
+N0676,N0676 https://x.com/ZonaFrancaMX/status/1900991873151340657,2025-03-15,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0678,N0678 https://x.com/Expresoweb/status/1900975217691779482,2025-03-15,26,Sonora,26043,Nogales,1,hallazgo_nuevo,alta,NA,v1
+N0679,N0679 https://x.com/Milenio/status/1901407139383386604,2025-03-16,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0681,N0681 https://x.com/Diario_Cambio/status/1901299093189636117,2025-03-16,09,Ciudad de México,NA,NA,1,no_es_hallazgo,media,NA,v1
+N0682,N0682 https://x.com/muralcom/status/1901503497498972448,2025-03-16,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N0684,N0684 https://x.com/alcalorpolitico/status/1901338759813071232,2025-03-16,30,Veracruz de Ignacio de la Llave,30006,Acultzingo,1,seguimiento,media,H0226,v1
+N0686,N0686 https://x.com/BCSnoticias/status/1901776226538389577 | https://x.com/DiariodeYucatan/status/1901795688758858208,2025-03-17,03,Baja California Sur,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0687,N0687 https://x.com/proceso/status/1901680711909679230,2025-03-17,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,media,NA,v1
+N0688,N0688 https://x.com/ZonaFrancaMX/status/1902060273026134070,2025-03-18,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N0691,N0691 https://x.com/DiarioQro/status/1902446037786137017,2025-03-19,22,Querétaro,22006,Corregidora,1,hallazgo_nuevo,media,NA,v1
+N0693,N0693 https://x.com/DiariodeYucatan/status/1902540600844423412,2025-03-19,31,Yucatán,NA,NA,1,no_se_sabe,baja,NA,v1
+N0694,N0694 https://x.com/TabascoHOY/status/1902840422042644982,2025-03-20,27,Tabasco,27005,Comalcalco,1,hallazgo_nuevo,media,NA,v1
+N0695,N0695 https://x.com/imagendelgolfo_/status/1902812393035452625,2025-03-20,30,Veracruz de Ignacio de la Llave,30138,Río Blanco,1,hallazgo_nuevo,media,NA,v1
+N0696,N0696 https://x.com/e_consulta/status/1903896859938074945,2025-03-23,21,Puebla,21134,San Matías Tlalancaleca,1,hallazgo_nuevo,alta,NA,v1
+N0697,N0697 https://x.com/ZonaFrancaMX/status/1904307760273019098,2025-03-24,11,Guanajuato,11044,Villagrán,1,hallazgo_nuevo,media,NA,v1
+N0698,N0698 https://x.com/lasillarota/status/1904337438576914523,2025-03-24,12,Guerrero,12001,Acapulco de Juárez,1,hallazgo_nuevo,media,NA,v1
+N0699,N0699 https://x.com/Noticaribe/status/1904327200788107332,2025-03-24,31,Yucatán,31050,Mérida,1,hallazgo_nuevo,media,NA,v1
+N0700,N0700 https://x.com/Milenio/status/1904736503390928905,2025-03-25,06,Colima,NA,NA,1,seguimiento,media,H0102,v1
+N0701,N0701 https://x.com/AFmedios/status/1904651885694640532 | https://x.com/AFmedios/status/1904678839059357749 | https://x.com/Diario_deColima/status/1904670797299618141 | https://x.com/FiscaliaColima/status/1904650156370165790,2025-03-25,06,Colima,06010,Villa de Álvarez,3,seguimiento,media,H0102,v1
+N0702,N0702 https://x.com/CriterioHidalgo/status/1904630259720531979,2025-03-25,13,Hidalgo,13052,San Agustín Tlaxiaca,1,hallazgo_nuevo,media,NA,v1
+N0703,N0703 https://x.com/Milenio/status/1905049641239847091,2025-03-26,15,México,15033,Ecatepec de Morelos,1,seguimiento,baja,H0251,v1
+N0704,N0704 https://x.com/Reforma/status/1905109510168998398 | https://x.com/DiariodeYucatan/status/1905321303457886264 | https://x.com/Milenio/status/1905302386995851643 | https://x.com/Pajaropolitico/status/1905370745061941452 | https://x.com/TabascoHOY/status/1905266056878555448 | https://x.com/informador/status/1905481271620288881,2025-03-26,27,Tabasco,27012,Macuspana,6,seguimiento,alta,H0218,v1
+N0707,N0707 https://x.com/proceso/status/1905766906029822263,2025-03-28,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,media,NA,v1
+N0708,N0708 https://x.com/proceso/status/1906223661855514762,2025-03-29,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0709,N0709 https://x.com/SOLTOLUCA/status/1906859053013238142 | https://x.com/SOLTOLUCA/status/1906867722614395081,2025-03-31,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0710,N0710 https://x.com/Pajaropolitico/status/1906914670813815240,2025-03-31,29,Tlaxcala,29005,Apizaco,1,hallazgo_nuevo,alta,NA,v1
+N0711,N0711 https://x.com/lajornadaonline/status/1907098861266444345,2025-04-01,15,México,15033,Ecatepec de Morelos,1,hallazgo_nuevo,media,NA,v1
+N0712,N0712 https://x.com/FGJ_Tam/status/1907170902531273060,2025-04-01,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0713,N0713 https://x.com/El_Universal_Mx/status/1907218923159699470 | https://x.com/Pajaropolitico/status/1907249376059080921 | https://x.com/lasillarota/status/1907259189505691714 | https://x.com/proceso/status/1907274346403332119,2025-04-01,28,Tamaulipas,28032,Reynosa,4,hallazgo_nuevo,media,NA,v1
+N0714,N0714 https://x.com/El_Universal_Mx/status/1908391651405357461,2025-04-04,09,Ciudad de México,09017,Venustiano Carranza,1,seguimiento,media,NA,v1
+N0715,N0715 https://x.com/Noticaribe/status/1908316164003901821,2025-04-04,23,Quintana Roo,23004,Othón P. Blanco,1,hallazgo_nuevo,media,NA,v1
+N0717,N0717 https://x.com/Excelsior/status/1908620911051145581,2025-04-05,15,México,15033,Ecatepec de Morelos,1,hallazgo_nuevo,media,NA,v1
+N0719,N0719 https://x.com/Pajaropolitico/status/1909654006760141056,2025-04-08,14,Jalisco,14095,Teuchitlán,1,seguimiento,media,N0690,v1
+N0721,N0721 https://x.com/Noticaribe/status/1909613527641301447 | https://x.com/Noticaribe/status/1909808257754898740,2025-04-08,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0723,N0723 https://x.com/Expresoweb/status/1909970867708100735,2025-04-09,26,Sonora,26029,Guaymas,1,seguimiento,media,N0722,v1
+N0724,N0724 https://x.com/imagendelgolfo_/status/1910036237118845359,2025-04-09,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0725,N0725 https://x.com/alcalorpolitico/status/1909988420832702891,2025-04-09,30,Veracruz de Ignacio de la Llave,30108,Minatitlán,1,hallazgo_nuevo,media,NA,v1
+N0727,N0727 https://x.com/lajornadaonline/status/1910926784406729119 | https://x.com/Excelsior/status/1911099744618975417 | https://x.com/Excelsior/status/1911388902813806741,2025-04-11,09,Ciudad de México,NA,NA,2,seguimiento,media,N0728,v1
+N0729,N0729 https://x.com/El_Universal_Mx/status/1910923332486389805 | https://x.com/lasillarota/status/1910779723241967696,2025-04-11,15,México,15058,Nezahualcóyotl,2,hallazgo_nuevo,alta,NA,v1
+N0731,N0731 https://x.com/Diario_Cambio/status/1911080545825472653 | https://x.com/Diario_Cambio/status/1911546153931309389 | https://x.com/e_consulta/status/1911936084352860617,2025-04-12,21,Puebla,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0732,N0732 https://x.com/Noticaribe/status/1911120757813641279,2025-04-12,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N0734,N0734 https://x.com/muralcom/status/1911578618091770083,2025-04-13,14,Jalisco,14098,San Pedro Tlaquepaque,1,hallazgo_nuevo,media,NA,v1
+N0736,N0736 https://x.com/BCSnoticias/status/1911832347764510851,2025-04-14,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0737,N0737 https://x.com/Expresoweb/status/1912020190227038261,2025-04-14,26,Sonora,NA,NA,1,no_se_sabe,baja,NA,v1
+N0739,N0739 https://x.com/lasillarota/status/1912294873173991603,2025-04-15,28,Tamaulipas,28033,Río Bravo,1,hallazgo_nuevo,alta,NA,v1
+N0742,N0742 https://x.com/lasillarota/status/1912664808413098330,2025-04-16,07,Chiapas,07065,Palenque,1,hallazgo_nuevo,media,NA,v1
+N0744,N0744 https://x.com/ABCNoticiasMX/status/1912667570794013058,2025-04-16,19,Nuevo León,19036,Mier y Noriega,1,hallazgo_nuevo,media,NA,v1
+N0745,N0745 https://x.com/Expresoweb/status/1912507210996818089,2025-04-16,26,Sonora,26029,Guaymas,1,no_se_sabe,baja,NA,v1
+N0746,N0746 https://x.com/SoldeTlaxcala/status/1913080050389221444,2025-04-17,29,Tlaxcala,29032,Tetlatlahuca,1,hallazgo_nuevo,media,NA,v1
+N0747,N0747 https://x.com/BCSnoticias/status/1914073397698629919,2025-04-20,03,Baja California Sur,03003,La Paz,1,seguimiento,media,H0035,v1
+N0748,N0748 https://x.com/Excelsior/status/1914502791814324539 | https://x.com/Pajaropolitico/status/1914726018159366202,2025-04-21,06,Colima,NA,NA,2,seguimiento,media,H0103,v1
+N0749,N0749 https://x.com/AFmedios/status/1914426679914815766 | https://x.com/FiscaliaColima/status/1914416607683612933,2025-04-21,06,Colima,06002,Colima,2,seguimiento,media,H0103,v1
+N0750,N0750 https://x.com/diariodejuarez/status/1914469517389934916,2025-04-21,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0751,N0751 https://x.com/SOLTOLUCA/status/1914446549855203382 | https://x.com/CriterioHidalgo/status/1914762336369312195,2025-04-21,15,México,15031,Chimalhuacán,2,hallazgo_nuevo,alta,NA,v1
+N0752,N0752 https://x.com/SOLTOLUCA/status/1914366438766158093,2025-04-21,15,México,15070,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0754,N0754 https://x.com/Diario_Cambio/status/1914849935272423809,2025-04-22,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0757,N0757 https://x.com/ZonaFrancaMX/status/1915198642354372839,2025-04-23,25,Sinaloa,NA,NA,1,seguimiento,media,N0755,v1
+N0758,N0758 https://x.com/alcalorpolitico/status/1915136723673075839,2025-04-23,30,Veracruz de Ignacio de la Llave,30118,Orizaba,1,hallazgo_nuevo,media,NA,v1
+N0759,N0759 https://x.com/alcalorpolitico/status/1915115462150750481,2025-04-23,30,Veracruz de Ignacio de la Llave,30124,Papantla,1,hallazgo_nuevo,media,NA,v1
+N0760,N0760 https://x.com/AFmedios/status/1915459327693119779,2025-04-24,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,media,NA,v1
+N0764,N0764 https://x.com/ntrzacatecas/status/1915792920642290083,2025-04-25,32,Zacatecas,32051,Villa de Cos,1,seguimiento,media,H0106,v1
+N0765,N0765 https://x.com/ntrzacatecas/status/1916357784389750989,2025-04-26,32,Zacatecas,32010,Fresnillo,1,hallazgo_nuevo,media,NA,v1
+N0766,N0766 https://x.com/AFmedios/status/1917682819385680201,2025-04-27,06,Colima,NA,NA,1,no_se_sabe,baja,NA,v1
+N0768,N0768 https://x.com/Milenio/status/1916994040416895407 | https://x.com/Milenio/status/1917079681108451573 | https://x.com/Milenio/status/1917431772347826656 | https://x.com/El_Universal_Mx/status/1917727044630450471,2025-04-28,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N0770,N0770 https://x.com/proceso/status/1917436314007326734,2025-04-29,14,Jalisco,NA,NA,1,seguimiento,media,H0090,v1
+N0772,N0772 https://x.com/Milenio/status/1918103379475132517 | https://x.com/lajornadaonline/status/1917996191607931309,2025-05-01,02,Baja California,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0775,N0775 https://x.com/AristeguiOnline/status/1918508376452977119 | https://x.com/ntrzacatecas/status/1918545808556744942 | https://x.com/lasillarota/status/1918817857313402900,2025-05-02,06,Colima,06006,Ixtlahuacán,3,hallazgo_nuevo,media,NA,v1
+N0777,N0777 https://x.com/CriterioHidalgo/status/1918523142437240994 | https://x.com/El_Universal_Mx/status/1918460496430452961 | https://x.com/CriterioHidalgo/status/1918697060829933983 | https://x.com/El_Universal_Mx/status/1918800235352175039 | https://x.com/CriterioHidalgo/status/1919346341534396878,2025-05-02,26,Sonora,NA,NA,2,seguimiento,media,H0008,v1
+N0779,N0779 https://x.com/SigloDurango/status/1918817903928840607,2025-05-03,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0780,N0780 https://x.com/ZonaFrancaMX/status/1918740774440615994,2025-05-03,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0783,N0783 https://x.com/e_consulta/status/1919594487543681330 | https://x.com/Diario_Cambio/status/1919781837548745041 | https://x.com/proceso/status/1920312790524305466 | https://x.com/Diario_Cambio/status/1919836091848303082 | https://x.com/e_consulta/status/1919781702299484461 | https://x.com/e_consulta/status/1919814922873028750 | https://x.com/Diario_Cambio/status/1920995131693408519,2025-05-05,21,Puebla,21110,Palmar de Bravo,3,seguimiento,alta,H0232,v1
+N0784,N0784 https://x.com/Milenio/status/1919962847573864731 | https://x.com/lasillarota/status/1919889918064787833,2025-05-06,21,Puebla,NA,NA,2,seguimiento,alta,H0232,v1
+N0785,N0785 https://x.com/Diario_Cambio/status/1919803349286977671,2025-05-06,21,Puebla,21063,Esperanza,1,seguimiento,alta,H0232,v1
+N0786,N0786 https://x.com/netnoticiasmx/status/1920176041714200824,2025-05-07,08,Chihuahua,NA,NA,1,seguimiento,media,NA,v1
+N0787,N0787 https://x.com/ZonaFrancaMX/status/1920291866492158382 | https://x.com/Milenio/status/1920493151380189407,2025-05-07,11,Guanajuato,11020,León,2,hallazgo_nuevo,media,NA,v1
+N0788,N0788 https://x.com/alcalorpolitico/status/1920500264982704240 | https://x.com/imagendelgolfo_/status/1921384765329981642,2025-05-07,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N0789,N0789 https://x.com/lajornadaonline/status/1921686028231819694,2025-05-10,26,Sonora,26030,Hermosillo,1,seguimiento,media,H0009,v1
+N0790,N0790 https://x.com/Noticaribe/status/1921994848896192611,2025-05-12,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0792,N0792 https://x.com/diariodejuarez/status/1923105717868802503,2025-05-13,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N0793,N0793 https://x.com/ZonaFrancaMX/status/1922330290027917378,2025-05-13,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0795,N0795 https://x.com/TabascoHOY/status/1923074905370694099,2025-05-14,27,Tabasco,27002,Cárdenas,1,hallazgo_nuevo,media,NA,v1
+N0796,N0796 https://x.com/AristeguiOnline/status/1922721204298736082,2025-05-14,32,Zacatecas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0797,N0797 https://x.com/diariodejuarez/status/1923179206063591552,2025-05-15,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0801,N0801 https://x.com/informador/status/1923476181686362297,2025-05-16,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0802,N0802 https://x.com/alcalorpolitico/status/1923529603362193570,2025-05-16,30,Veracruz de Ignacio de la Llave,NA,NA,1,seguimiento,media,NA,v1
+N0803,N0803 https://x.com/SigloDurango/status/1923864909017657740,2025-05-17,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0804,N0804 https://x.com/Milenio/status/1924843420557758529,2025-05-20,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N0806,N0806 https://x.com/Diario_Cambio/status/1925359977998262472,2025-05-21,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0807,N0807 https://x.com/periodicoam/status/1953124678500790635 | https://x.com/ZonaFrancaMX/status/1926643165957632360 | https://x.com/periodicoam/status/1927413340361425306,2025-05-23,11,Guanajuato,NA,NA,2,seguimiento,media,H0127,v1
+N0808,N0808 https://x.com/Milenio/status/1926073615339999397 | https://x.com/Milenio/status/1926100886264176802 | https://x.com/Milenio/status/1926107722476298285 | https://x.com/El_Universal_Mx/status/1926458195880677418 | https://x.com/proceso/status/1926745242499183036 | https://x.com/Milenio/status/1927128315707465730 | https://x.com/Pajaropolitico/status/1927421326169342294 | https://x.com/Reforma/status/1927273461119918325 | https://x.com/ZonaFrancaMX/status/1927539337534554499 | https://x.com/ZonaFrancaMX/status/1927573782794998047 | https://x.com/Milenio/status/1927889685440876718,2025-05-23,11,Guanajuato,11017,Irapuato,6,seguimiento,alta,H0127,v1
+N0811,N0811 https://x.com/BCSnoticias/status/1926788192671334519,2025-05-25,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0813,N0813 https://x.com/poplabmx/status/1928296823216558449,2025-05-29,11,Guanajuato,11028,Salvatierra,1,seguimiento,media,N0809,v1
+N0814,N0814 https://x.com/Milenio/status/1928220611647598978,2025-05-29,12,Guerrero,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0816,N0816 https://x.com/proceso/status/1932880568003227752,2025-06-01,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0819,N0819 https://x.com/ZonaFrancaMX/status/1929334454008664507,2025-06-01,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0821,N0821 https://x.com/lasillarota/status/1929704712913277319,2025-06-01,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,media,NA,v1
+N0824,N0824 https://x.com/netnoticiasmx/status/1929667386736615491,2025-06-02,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0829,N0829 https://x.com/imagendelgolfo_/status/1930117306249818576,2025-06-03,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0830,N0830 https://x.com/CriterioHidalgo/status/1930433137483637037,2025-06-04,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0831,N0831 https://x.com/Milenio/status/1930342580404867445 | https://x.com/Milenio/status/1930790636489240592 | https://x.com/Milenio/status/1930963633296822704,2025-06-04,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,media,NA,v1
+N0833,N0833 https://x.com/Diario_deColima/status/1930628837769167201,2025-06-05,06,Colima,06006,Ixtlahuacán,1,hallazgo_nuevo,media,NA,v1
+N0835,N0835 https://x.com/Milenio/status/1931192581620113520,2025-06-06,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0836,N0836 https://x.com/lasillarota/status/1931199562728812860,2025-06-06,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0837,N0837 https://x.com/CriterioHidalgo/status/1931035601895051363,2025-06-06,09,Ciudad de México,09017,Venustiano Carranza,1,hallazgo_nuevo,alta,NA,v1
+N0840,N0840 https://x.com/muralcom/status/1932286314960888251,2025-06-09,12,Guerrero,12076,Acatepec,1,hallazgo_nuevo,alta,NA,v1
+N0841,N0841 https://x.com/nvinoticiasoax/status/1932150706196316604,2025-06-09,20,Oaxaca,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0842,N0842 https://x.com/blogexpediente/status/1932220391671652771,2025-06-09,30,Veracruz de Ignacio de la Llave,30175,Tihuatlán,1,seguimiento,media,NA,v1
+N0843,N0843 https://x.com/Milenio/status/1932897545300156915,2025-06-11,05,Coahuila de Zaragoza,05030,Saltillo,1,hallazgo_nuevo,media,NA,v1
+N0844,N0844 https://x.com/lajornadaonline/status/1933948534211871199,2025-06-14,26,Sonora,26043,Nogales,1,hallazgo_nuevo,alta,NA,v1
+N0846,N0846 https://x.com/Milenio/status/1934737549299159243,2025-06-16,12,Guerrero,NA,NA,1,seguimiento,media,H0198,v1
+N0847,N0847 https://x.com/alcalorpolitico/status/1934633248644284523 | https://x.com/alcalorpolitico/status/1934992265421676597,2025-06-16,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,media,NA,v1
+N0848,N0848 https://x.com/e_consulta/status/1946344234686275588,2025-06-17,21,Puebla,21034,Coronango,1,hallazgo_nuevo,alta,NA,v1
+N0849,N0849 https://x.com/imagendelgolfo_/status/1935132855916491247,2025-06-17,30,Veracruz de Ignacio de la Llave,30031,Carrillo Puerto,1,hallazgo_nuevo,media,NA,v1
+N0850,N0850 https://x.com/proceso/status/1935522972296429786,2025-06-18,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0851,N0851 https://x.com/El_Universal_Mx/status/1935569490978251253,2025-06-18,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0852,N0852 https://x.com/alcalorpolitico/status/1936121755342717094 | https://x.com/imagendelgolfo_/status/1937232529385267488 | https://x.com/Milenio/status/1938365013980221846,2025-06-20,30,Veracruz de Ignacio de la Llave,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0853,N0853 https://x.com/alcalorpolitico/status/1936080407864230339 | https://x.com/imagendelgolfo_/status/1936077539597848741 | https://x.com/imagendelgolfo_/status/1936492637516869815,2025-06-20,30,Veracruz de Ignacio de la Llave,30087,Xalapa,2,hallazgo_nuevo,alta,NA,v1
+N0854,N0854 https://x.com/Milenio/status/1937363403355410824 | https://x.com/Diario_Cambio/status/1938050492325589255 | https://x.com/Diario_Cambio/status/1938082016446058531 | https://x.com/e_consulta/status/1938220705675694333 | https://x.com/Diario_Cambio/status/1939052839004692959 | https://x.com/e_consulta/status/1939069310657257667 | https://x.com/Milenio/status/1939797469329580088 | https://x.com/Milenio/status/1939863644361183684 | https://x.com/Milenio/status/1939907022171804066 | https://x.com/imagendelgolfo_/status/1939835966165860399 | https://x.com/Milenio/status/1940212038485049675 | https://x.com/e_consulta/status/1940800198965350413,2025-06-23,21,Puebla,NA,NA,4,hallazgo_nuevo,alta,NA,v1
+N0857,N0857 https://x.com/e_consulta/status/1938076933658427796,2025-06-25,21,Puebla,21114,Puebla,1,hallazgo_nuevo,alta,NA,v1
+N0859,N0859 https://x.com/e_consulta/status/1938248384873165113,2025-06-26,09,Ciudad de México,09016,Miguel Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N0862,N0862 https://x.com/lasillarota/status/1938764409893224888,2025-06-27,08,Chihuahua,NA,NA,1,seguimiento,media,N0858,v1
+N0863,N0863 https://x.com/Milenio/status/1938760177206927365,2025-06-27,14,Jalisco,NA,NA,1,seguimiento,media,N0860,v1
+N0865,N0865 https://x.com/AristeguiOnline/status/1938995860496404898,2025-06-28,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0866,N0866 https://x.com/BCSnoticias/status/1939418735464587322,2025-06-29,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N0867,N0867 https://x.com/SigloDurango/status/1939524342729105780,2025-06-29,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0869,N0869 https://x.com/e_consulta/status/1939769658355458294,2025-06-30,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0870,N0870 https://x.com/Milenio/status/1939840784825504033,2025-06-30,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,alta,NA,v1
+N0871,N0871 https://x.com/Reforma/status/1939755544924852597 | https://x.com/Reforma/status/1939904296562147673 | https://x.com/SOLTOLUCA/status/1940611456187486614,2025-06-30,15,México,15033,Ecatepec de Morelos,2,hallazgo_nuevo,media,NA,v1
+N0872,N0872 https://x.com/AristeguiOnline/status/1939889465473773612 | https://x.com/Diario_Cambio/status/1939757353898758248 | https://x.com/Diario_Cambio/status/1939796157154070537 | https://x.com/Diario_Cambio/status/1939844947353772480 | https://x.com/TabascoHOY/status/1939755953814904922 | https://x.com/e_consulta/status/1939764624900903124 | https://x.com/lasillarota/status/1939775941976162538 | https://x.com/lasillarota/status/1939851447006286034 | https://x.com/Diario_Cambio/status/1940282312161448185 | https://x.com/Diario_Cambio/status/1940422990862430339,2025-06-30,21,Puebla,21034,Coronango,5,hallazgo_nuevo,alta,NA,v1
+N0873,N0873 https://x.com/diariodejuarez/status/1940187807018098874 | https://x.com/Milenio/status/1940581975280029752,2025-07-01,08,Chihuahua,NA,NA,2,seguimiento,media,N0858,v1
+N0874,N0874 https://x.com/Excelsior/status/1943090292669964505,2025-07-01,14,Jalisco,14039,Guadalajara,1,seguimiento,media,H0091,v1
+N0875,N0875 https://x.com/Expresoweb/status/1940222356024435129,2025-07-01,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0876,N0876 https://x.com/alcalorpolitico/status/1940136852184523238,2025-07-01,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,media,NA,v1
+N0877,N0877 https://x.com/Noticaribe/status/1940570387521339541,2025-07-02,23,Quintana Roo,23002,Felipe Carrillo Puerto,1,hallazgo_nuevo,media,NA,v1
+N0878,N0878 https://x.com/El_Universal_Mx/status/1940407611909959841 | https://x.com/Expresoweb/status/1940428849629814880,2025-07-02,29,Tlaxcala,29023,Natívitas,2,seguimiento,media,H0236,v1
+N0879,N0879 https://x.com/periodicoam/status/1940965663733903531,2025-07-03,11,Guanajuato,11042,Valle de Santiago,1,hallazgo_nuevo,media,NA,v1
+N0880,N0880 https://x.com/Diario_Cambio/status/1940784645530177725 | https://x.com/Diario_Cambio/status/1940809513369842143,2025-07-03,21,Puebla,21103,Nicolás Bravo,1,hallazgo_nuevo,alta,NA,v1
+N0881,N0881 https://x.com/e_consulta/status/1940775033686610293,2025-07-03,21,Puebla,21132,San Martín Texmelucan,1,seguimiento,media,NA,v1
+N0882,N0882 https://x.com/imagendelgolfo_/status/1940853046977716338 | https://x.com/imagendelgolfo_/status/1941290932139176284,2025-07-03,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0883,N0883 https://x.com/AristeguiOnline/status/1941258267230871805 | https://x.com/Milenio/status/1941259669554725056 | https://x.com/Milenio/status/1941482947892347324,2025-07-04,14,Jalisco,14097,Tlajomulco de Zúñiga,2,hallazgo_nuevo,alta,NA,v1
+N0884,N0884 https://x.com/proceso/status/1941346988961804642,2025-07-04,25,Sinaloa,25018,Navolato,1,hallazgo_nuevo,media,NA,v1
+N0885,N0885 https://x.com/BCSnoticias/status/1941633187635187879 | https://x.com/BCSnoticias/status/1941954654709092541,2025-07-05,03,Baja California Sur,03003,La Paz,1,seguimiento,media,H0036,v1
+N0886,N0886 https://x.com/imagendelgolfo_/status/1941670937264337317,2025-07-05,30,Veracruz de Ignacio de la Llave,30155,Tantoyuca,1,hallazgo_nuevo,media,NA,v1
+N0888,N0888 https://x.com/nortedigital/status/1942247254020018318,2025-07-07,08,Chihuahua,NA,NA,1,seguimiento,media,N0858,v1
+N0889,N0889 https://x.com/lajornadaonline/status/1942381848157417659,2025-07-07,12,Guerrero,12001,Acapulco de Juárez,1,ficha_o_busqueda,media,NA,v1
+N0890,N0890 https://x.com/lajornadaonline/status/1942630712219427177,2025-07-08,08,Chihuahua,08037,Juárez,1,seguimiento,media,N0858,v1
+N0891,N0891 https://x.com/lasillarota/status/1942644980079571385 | https://x.com/lasillarota/status/1942746293530435998,2025-07-08,14,Jalisco,14095,Teuchitlán,1,seguimiento,alta,NA,v1
+N0892,N0892 https://x.com/Diario_Cambio/status/1942617819243512065 | https://x.com/Diario_Cambio/status/1943791960764166612,2025-07-08,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0893,N0893 https://x.com/AristeguiOnline/status/1943055107769205104 | https://x.com/muralcom/status/1943157459050270824 | https://x.com/Milenio/status/1943466116761657435,2025-07-09,14,Jalisco,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N0894,N0894 https://x.com/Milenio/status/1943447191856574881,2025-07-10,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N0895,N0895 https://x.com/AristeguiOnline/status/1943456502016102434 | https://x.com/AristeguiOnline/status/1943652803882193040 | https://x.com/Milenio/status/1943693609812762778,2025-07-10,12,Guerrero,NA,NA,2,no_se_sabe,baja,NA,v1
+N0896,N0896 https://x.com/proceso/status/1943904318203039853,2025-07-11,09,Ciudad de México,NA,NA,1,seguimiento,media,H0190,v1
+N0898,N0898 https://x.com/lasillarota/status/1945196794444419161,2025-07-14,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,media,NA,v1
+N0900,N0900 https://x.com/Expresoweb/status/1944769980479815748,2025-07-14,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,media,NA,v1
+N0901,N0901 https://x.com/lasillarota/status/1945136396500353181,2025-07-15,14,Jalisco,14120,Zapopan,1,seguimiento,media,H0091,v1
+N0903,N0903 https://x.com/Pajaropolitico/status/1945908874705518975,2025-07-17,14,Jalisco,14095,Teuchitlán,1,hallazgo_nuevo,alta,NA,v1
+N0905,N0905 https://x.com/Milenio/status/1946375511657062858,2025-07-18,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0906,N0906 https://x.com/lasillarota/status/1946752042581504127,2025-07-19,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N0908,N0908 https://x.com/lasillarota/status/1947431402670039470 | https://x.com/proceso/status/1947382372661404128,2025-07-21,17,Morelos,17007,Cuernavaca,2,hallazgo_nuevo,alta,NA,v1
+N0910,N0910 https://x.com/ElSoldeDurango/status/1948058471435317654,2025-07-23,10,Durango,10001,Canatlán,1,hallazgo_nuevo,media,NA,v1
+N0911,N0911 https://x.com/Expresoweb/status/1948022231163920852,2025-07-23,26,Sonora,26029,Guaymas,1,seguimiento,media,N0909,v1
+N0912,N0912 https://x.com/netnoticiasmx/status/1948501300939030571,2025-07-24,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0913,N0913 https://x.com/netnoticiasmx/status/1948423767207612868,2025-07-24,08,Chihuahua,08009,Bocoyna,1,hallazgo_nuevo,alta,NA,v1
+N0914,N0914 https://x.com/muralcom/status/1948564356234367387 | https://x.com/muralcom/status/1949289402598924720,2025-07-24,14,Jalisco,14101,Tonalá,1,hallazgo_nuevo,alta,NA,v1
+N0916,N0916 https://x.com/Milenio/status/1948903502123597850,2025-07-25,02,Baja California,NA,NA,1,seguimiento,media,NA,v1
+N0917,N0917 https://x.com/Diario_Cambio/status/1948839802524049625,2025-07-25,21,Puebla,21118,Los Reyes de Juárez,1,hallazgo_nuevo,media,NA,v1
+N0918,N0918 https://x.com/alcalorpolitico/status/1949213805998706719,2025-07-25,30,Veracruz de Ignacio de la Llave,30113,Naranjal,1,hallazgo_nuevo,media,NA,v1
+N0919,N0919 https://x.com/nvinoticiasoax/status/1949296182758609285,2025-07-26,20,Oaxaca,20568,Zapotitlán Palmas,1,hallazgo_nuevo,media,NA,v1
+N0920,N0920 https://x.com/diariodejuarez/status/1949147623153156584,2025-07-26,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0921,N0921 https://x.com/Reforma/status/1949145606942781905 | https://x.com/Reforma/status/1949265982779732103 | https://x.com/elnorte/status/1949147290364530814 | https://x.com/muralcom/status/1949227926597079272,2025-07-26,25,Sinaloa,25001,Ahome,3,hallazgo_nuevo,media,NA,v1
+N0923,N0923 https://x.com/alcalorpolitico/status/1949881815776579944,2025-07-28,30,Veracruz de Ignacio de la Llave,30006,Acultzingo,1,hallazgo_nuevo,alta,NA,v1
+N0924,N0924 https://x.com/Milenio/status/1950349623010230473,2025-07-29,08,Chihuahua,NA,NA,1,seguimiento,media,N0907,v1
+N0925,N0925 https://x.com/SOLTOLUCA/status/1950254423654949150,2025-07-29,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0927,N0927 https://x.com/FGEGUANAJUATO/status/1951766602468188499 | https://x.com/periodicoam/status/1951100868436075000 | https://x.com/periodicoam/status/1951384378548035584 | https://x.com/proceso/status/1951498232963432885 | https://x.com/Noticaribe/status/1952583490966315163 | https://x.com/TabascoHOY/status/1952602971189244119 | https://x.com/proceso/status/1952570297854361759 | https://x.com/Milenio/status/1953183850504568936 | https://x.com/lajornadaonline/status/1953140853053997552 | https://x.com/Milenio/status/1953441748648169850,2025-07-30,11,Guanajuato,11017,Irapuato,7,seguimiento,alta,H0128,v1
+N0928,N0928 https://x.com/Milenio/status/1950623304949325947,2025-07-30,14,Jalisco,14101,Tonalá,1,hallazgo_nuevo,media,NA,v1
+N0929,N0929 https://x.com/Expresoweb/status/1950567161073643830,2025-07-30,28,Tamaulipas,NA,NA,1,no_se_sabe,media,NA,v1
+N0931,N0931 https://x.com/Milenio/status/1951052624813289659,2025-07-31,14,Jalisco,NA,NA,1,no_se_sabe,baja,NA,v1
+N0932,N0932 https://x.com/muralcom/status/1951030594449576158,2025-07-31,14,Jalisco,14120,Zapopan,1,seguimiento,media,H0091,v1
+N0935,N0935 https://x.com/SigloDurango/status/1951379942127583536,2025-08-01,25,Sinaloa,25006,Culiacán,1,hallazgo_nuevo,media,NA,v1
+N0938,N0938 https://x.com/nortedigital/status/1953200720116625526,2025-08-06,08,Chihuahua,08050,Nuevo Casas Grandes,1,seguimiento,media,NA,v1
+N0939,N0939 https://x.com/poplabmx/status/1953327746538487884,2025-08-06,11,Guanajuato,11046,Yuriria,1,hallazgo_nuevo,media,NA,v1
+N0940,N0940 https://x.com/Noticaribe/status/1953158817061192086,2025-08-06,23,Quintana Roo,23008,Playa del Carmen,1,hallazgo_nuevo,alta,NA,v1
+N0942,N0942 https://x.com/El_Universal_Mx/status/1953461125506339207,2025-08-07,08,Chihuahua,NA,NA,1,seguimiento,media,N0936,v1
+N0943,N0943 https://x.com/Milenio/status/1953980435777642989,2025-08-08,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0946,N0946 https://x.com/DiariodeYucatan/status/1954331867907510716,2025-08-09,31,Yucatán,31089,Ticul,1,hallazgo_nuevo,media,NA,v1
+N0948,N0948 https://x.com/ZonaFrancaMX/status/1955490946604544169,2025-08-12,11,Guanajuato,NA,NA,1,seguimiento,baja,NA,v1
+N0950,N0950 https://x.com/e_consulta/status/1955411477575401586,2025-08-12,21,Puebla,21034,Coronango,1,hallazgo_nuevo,media,NA,v1
+N0951,N0951 https://x.com/Expresoweb/status/1955269034280210885,2025-08-12,26,Sonora,26042,Navojoa,1,seguimiento,media,N0947,v1
+N0952,N0952 https://x.com/Milenio/status/1955856952350650440,2025-08-13,09,Ciudad de México,09005,Gustavo A. Madero,1,hallazgo_nuevo,media,NA,v1
+N0954,N0954 https://x.com/Milenio/status/1956940707651838212 | https://x.com/informador/status/1956936575138341188 | https://x.com/muralcom/status/1956787024507150742 | https://x.com/Milenio/status/1957110065975976178 | https://x.com/AFmedios/status/1957909661103051001 | https://x.com/Milenio/status/1957871805005271465 | https://x.com/Milenio/status/1957871893081473474 | https://x.com/Pajaropolitico/status/1958671678659039596 | https://x.com/Pajaropolitico/status/1958846623640883620 | https://x.com/El_Universal_Mx/status/1960034077001830688 | https://x.com/El_Universal_Mx/status/1960228718225309893,2025-08-16,14,Jalisco,14098,San Pedro Tlaquepaque,6,seguimiento,alta,H0092,v1
+N0956,N0956 https://x.com/Milenio/status/1957581639560667572,2025-08-18,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,media,NA,v1
+N0959,N0959 https://x.com/e_consulta/status/1957925544470962315,2025-08-19,21,Puebla,21134,San Matías Tlalancaleca,1,hallazgo_nuevo,media,NA,v1
+N0960,N0960 https://x.com/alcalorpolitico/status/1957882823588687982 | https://x.com/SigloDurango/status/1958388596127182980,2025-08-19,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N0961,N0961 https://x.com/imagendelgolfo_/status/1957929031057166565,2025-08-19,30,Veracruz de Ignacio de la Llave,30034,Cerro Azul,1,hallazgo_nuevo,media,NA,v1
+N0962,N0962 https://x.com/SoldeTlaxcala/status/1958280386079072303,2025-08-20,29,Tlaxcala,NA,NA,1,no_se_sabe,baja,NA,v1
+N0963,N0963 https://x.com/ntrzacatecas/status/1958603616878530624,2025-08-20,32,Zacatecas,32049,Valparaíso,1,hallazgo_nuevo,alta,NA,v1
+N0964,N0964 https://x.com/ElSoldelCentro_/status/1958648860877721851,2025-08-21,01,Aguascalientes,01005,Jesús María,1,seguimiento,media,NA,v1
+N0965,N0965 https://x.com/TabascoHOY/status/1958722040183062613,2025-08-21,11,Guanajuato,11003,San Miguel de Allende,1,no_se_sabe,baja,NA,v1
+N0966,N0966 https://x.com/muralcom/status/1958585438832095415,2025-08-21,14,Jalisco,NA,NA,1,seguimiento,baja,H0092,v1
+N0967,N0967 https://x.com/TabascoHOY/status/1960120702041719270,2025-08-25,03,Baja California Sur,03003,La Paz,1,seguimiento,media,H0037,v1
+N0969,N0969 https://x.com/lajornadaonline/status/1960545304757068172,2025-08-26,08,Chihuahua,08037,Juárez,1,seguimiento,alta,N0936,v1
+N0970,N0970 https://x.com/elnorte/status/1960375024100975045,2025-08-26,19,Nuevo León,19006,Apodaca,1,hallazgo_nuevo,alta,NA,v1
+N0972,N0972 https://x.com/imagendelgolfo_/status/1960869953252544791,2025-08-27,30,Veracruz de Ignacio de la Llave,30117,Omealca,1,hallazgo_nuevo,alta,NA,v1
+N0973,N0973 https://x.com/Expresoweb/status/1967748921201213933,2025-08-28,11,Guanajuato,NA,NA,1,seguimiento,media,H0129,v1
+N0974,N0974 https://x.com/muralcom/status/1961141425711497431,2025-08-28,14,Jalisco,14120,Zapopan,1,seguimiento,media,NA,v1
+N0975,N0975 https://x.com/SOLTOLUCA/status/1961267563390001271,2025-08-28,15,México,NA,NA,1,seguimiento,media,H0195,v1
+N0976,N0976 https://x.com/TabascoHOY/status/1961439949699551519,2025-08-29,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0978,N0978 https://x.com/muralcom/status/1963015672826364230,2025-09-02,14,Jalisco,NA,NA,1,seguimiento,baja,NA,v1
+N0981,N0981 https://x.com/Milenio/status/1963750432448356389,2025-09-04,08,Chihuahua,NA,NA,1,seguimiento,media,NA,v1
+N0982,N0982 https://x.com/Milenio/status/1963736256329773230,2025-09-04,12,Guerrero,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0985,N0985 https://x.com/imagendelgolfo_/status/1964365426751590623,2025-09-06,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0986,N0986 https://x.com/alcalorpolitico/status/1964419454550577201,2025-09-06,30,Veracruz de Ignacio de la Llave,30038,Coatepec,1,seguimiento,alta,NA,v1
+N0989,N0989 https://x.com/Diario_Cambio/status/1965269085597716886,2025-09-08,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0990,N0990 https://x.com/Noticaribe/status/1965109889539399904,2025-09-08,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0993,N0993 https://x.com/imagendelgolfo_/status/1965913175280488615,2025-09-10,30,Veracruz de Ignacio de la Llave,30066,Espinal,1,hallazgo_nuevo,media,NA,v1
+N0997,N0997 https://x.com/alcalorpolitico/status/1966201192415113575,2025-09-11,30,Veracruz de Ignacio de la Llave,30099,Maltrata,1,hallazgo_nuevo,alta,NA,v1
+N0998,N0998 https://x.com/ABCNoticiasMX/status/1966542263871214036,2025-09-12,19,Nuevo León,19039,Monterrey,1,hallazgo_nuevo,alta,NA,v1
+N0999,N0999 https://x.com/lasillarota/status/1966502065233891824,2025-09-12,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1002,N1002 https://x.com/AFmedios/status/1967021852645355702 | https://x.com/AFmedios/status/1967039656090108335,2025-09-13,06,Colima,06010,Villa de Álvarez,1,hallazgo_nuevo,media,NA,v1
+N1004,N1004 https://x.com/BCSnoticias/status/1967367034729283717,2025-09-14,03,Baja California Sur,03003,La Paz,1,no_se_sabe,baja,NA,v1
+N1005,N1005 https://x.com/Milenio/status/1967354052335009867,2025-09-14,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N1007,N1007 https://x.com/Milenio/status/1967718111307567534 | https://x.com/proceso/status/1967790588431860221 | https://x.com/ZonaFrancaMX/status/1967996904769470676,2025-09-15,11,Guanajuato,NA,NA,3,seguimiento,media,H0129,v1
+N1008,N1008 https://x.com/lajornadaonline/status/1967744286415573419,2025-09-15,11,Guanajuato,11015,Guanajuato,1,hallazgo_nuevo,media,NA,v1
+N1009,N1009 https://x.com/Diario_Cambio/status/1967596325710798951 | https://x.com/e_consulta/status/1967933990767358095,2025-09-15,21,Puebla,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1010,N1010 https://x.com/periodicoam/status/1968122658459111504,2025-09-16,11,Guanajuato,11026,Romita,1,seguimiento,media,H0129,v1
+N1011,N1011 https://x.com/Milenio/status/1968081848497471708,2025-09-16,14,Jalisco,14101,Tonalá,1,no_se_sabe,baja,NA,v1
+N1013,N1013 https://x.com/Diario_deColima/status/1968323590946001000,2025-09-17,06,Colima,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1014,N1014 https://x.com/informador/status/1968383653613834383,2025-09-17,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1018,N1018 https://x.com/diariodejuarez/status/1968720359089140059,2025-09-18,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1019,N1019 https://x.com/ZonaFrancaMX/status/1968719502004142248,2025-09-18,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N1020,N1020 https://x.com/BCSnoticias/status/1969527481389760878 | https://x.com/BCSnoticias/status/1969893146151780821,2025-09-20,03,Baja California Sur,03003,La Paz,1,no_se_sabe,baja,NA,v1
+N1021,N1021 https://x.com/Pajaropolitico/status/1969461556879769857,2025-09-20,11,Guanajuato,11017,Irapuato,1,seguimiento,media,H0129,v1
+N1022,N1022 https://x.com/imagendelgolfo_/status/1969552157323248125,2025-09-20,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1023,N1023 https://x.com/proceso/status/1969632726488633521,2025-09-20,30,Veracruz de Ignacio de la Llave,30066,Espinal,1,hallazgo_nuevo,media,NA,v1
+N1024,N1024 https://x.com/alcalorpolitico/status/1969532395498942859,2025-09-20,30,Veracruz de Ignacio de la Llave,30110,Mixtla de Altamirano,1,hallazgo_nuevo,media,NA,v1
+N1026,N1026 https://x.com/ZonaFrancaMX/status/1969854143704764508,2025-09-21,11,Guanajuato,NA,NA,1,seguimiento,baja,NA,v1
+N1027,N1027 https://x.com/FiscaliaColima/status/1970239677551804641,2025-09-22,06,Colima,06010,Villa de Álvarez,1,hallazgo_nuevo,media,NA,v1
+N1028,N1028 https://x.com/Milenio/status/1970283393310171416 | https://x.com/Milenio/status/1970466426919018647,2025-09-22,26,Sonora,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1029,N1029 https://x.com/imagendelgolfo_/status/1970276927731556675,2025-09-22,30,Veracruz de Ignacio de la Llave,30196,Yanga,1,hallazgo_nuevo,alta,NA,v1
+N1030,N1030 https://x.com/Expresoweb/status/1970502049730339104,2025-09-23,26,Sonora,26030,Hermosillo,1,hallazgo_nuevo,media,NA,v1
+N1032,N1032 https://x.com/e_consulta/status/1971744095430496465,2025-09-26,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1033,N1033 https://x.com/Diario_Cambio/status/1971584035148165418,2025-09-26,21,Puebla,21034,Coronango,1,hallazgo_nuevo,media,NA,v1
+N1034,N1034 https://x.com/imagendelgolfo_/status/1972111518121472166 | https://x.com/imagendelgolfo_/status/1972688646479159556,2025-09-27,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1035,N1035 https://x.com/SigloDurango/status/1972521722361360433,2025-09-28,25,Sinaloa,25018,Navolato,1,hallazgo_nuevo,media,NA,v1
+N1036,N1036 https://x.com/alcalorpolitico/status/1972378038357967147 | https://x.com/alcalorpolitico/status/1972697921159069724,2025-09-28,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,seguimiento,media,NA,v1
+N1037,N1037 https://x.com/BCSnoticias/status/1972747657702776890,2025-09-29,03,Baja California Sur,NA,NA,1,seguimiento,media,N0977,v1
+N1038,N1038 https://x.com/Expresoweb/status/1972745837538398655,2025-09-29,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1040,N1040 https://x.com/imagendelgolfo_/status/1973166347023687812,2025-09-30,30,Veracruz de Ignacio de la Llave,30087,Xalapa,1,hallazgo_nuevo,alta,NA,v1
+N1042,N1042 https://x.com/proceso/status/1973533429137359331,2025-10-01,20,Oaxaca,20436,Santa María Texcatitlán,1,hallazgo_nuevo,alta,NA,v1
+N1043,N1043 https://x.com/Excelsior/status/1973819138398400538,2025-10-01,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1044,N1044 https://x.com/Diario_Cambio/status/1973506965155598338,2025-10-01,21,Puebla,21022,Atzitzihuacán,1,hallazgo_nuevo,alta,NA,v1
+N1045,N1045 https://x.com/poplabmx/status/1973920156180238773 | https://x.com/proceso/status/1973946183237140812,2025-10-02,11,Guanajuato,11017,Irapuato,2,seguimiento,media,H0130,v1
+N1047,N1047 https://x.com/ntrzacatecas/status/1975586916775940350 | https://x.com/ntrzacatecas/status/1974147432020586929 | https://x.com/ntrzacatecas/status/1974527435539628432,2025-10-02,32,Zacatecas,32046,Tepetongo,1,seguimiento,alta,H0107,v1
+N1048,N1048 https://x.com/El_Universal_Mx/status/1974212862781407371,2025-10-03,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1049,N1049 https://x.com/informador/status/1974640233757978912 | https://x.com/Milenio/status/1975684628855070850 | https://x.com/Milenio/status/1975718336198811897 | https://x.com/Milenio/status/1975899728069169655 | https://x.com/ntrzacatecas/status/1977207596512915823,2025-10-04,14,Jalisco,NA,NA,3,hallazgo_nuevo,media,NA,v1
+N1050,N1050 https://x.com/muralcom/status/1974574865664413739,2025-10-04,14,Jalisco,14120,Zapopan,1,seguimiento,media,N1031,v1
+N1052,N1052 https://x.com/alcalorpolitico/status/1974943770115531144,2025-10-05,30,Veracruz de Ignacio de la Llave,30044,Córdoba,1,hallazgo_nuevo,media,NA,v1
+N1053,N1053 https://x.com/DiariodeYucatan/status/1975055919596933277,2025-10-05,31,Yucatán,31032,Espita,1,seguimiento,media,H0238,v1
+N1055,N1055 https://x.com/Milenio/status/1976015125837697206 | https://x.com/Milenio/status/1976269665518452768,2025-10-08,14,Jalisco,14120,Zapopan,1,seguimiento,media,N1031,v1
+N1056,N1056 https://x.com/Diario_Cambio/status/1975938810547703968 | https://x.com/Diario_Cambio/status/1975953605544018292 | https://x.com/e_consulta/status/1975964404295315893 | https://x.com/e_consulta/status/1976003490389397729,2025-10-08,21,Puebla,21015,Amozoc,2,hallazgo_nuevo,alta,NA,v1
+N1058,N1058 https://x.com/alcalorpolitico/status/1975976424726200382,2025-10-08,30,Veracruz de Ignacio de la Llave,30118,Orizaba,1,hallazgo_nuevo,media,NA,v1
+N1059,N1059 https://x.com/ElSoldelCentro_/status/1976425942840115678,2025-10-09,01,Aguascalientes,01005,Jesús María,1,hallazgo_nuevo,media,NA,v1
+N1062,N1062 https://x.com/muralcom/status/1977136850465706312,2025-10-11,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,hallazgo_nuevo,alta,NA,v1
+N1066,N1066 https://x.com/muralcom/status/1978185676437831818,2025-10-14,14,Jalisco,14120,Zapopan,1,seguimiento,media,N1031,v1
+N1067,N1067 https://x.com/netnoticiasmx/status/1978869161922097648,2025-10-16,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,baja,NA,v1
+N1068,N1068 https://x.com/Pajaropolitico/status/1978902514532843964 | https://x.com/Pajaropolitico/status/1979027087571992952 | https://x.com/elnorte/status/1978980765716111466,2025-10-16,26,Sonora,26030,Hermosillo,2,seguimiento,media,NA,v1
+N1069,N1069 https://x.com/TabascoHOY/status/1978869798957400556,2025-10-16,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1070,N1070 https://x.com/Milenio/status/1979715281435210077,2025-10-18,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1071,N1071 https://x.com/BCSnoticias/status/1980063057591296379,2025-10-19,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1072,N1072 https://x.com/ElSoldeDurango/status/1979980718290723089 | https://x.com/SigloDurango/status/1980068989960093982,2025-10-19,10,Durango,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1073,N1073 https://x.com/Milenio/status/1980407609971659257 | https://x.com/Milenio/status/1980681459095466403,2025-10-20,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1075,N1075 https://x.com/imagendelgolfo_/status/1980689459168571517,2025-10-21,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1077,N1077 https://x.com/muralcom/status/1981462851324690775,2025-10-23,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1078,N1078 https://x.com/Pajaropolitico/status/1981581415801340094,2025-10-23,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,media,NA,v1
+N1080,N1080 https://x.com/ntrzacatecas/status/1981772676256739349,2025-10-24,11,Guanajuato,11030,San Felipe,1,hallazgo_nuevo,media,NA,v1
+N1081,N1081 https://x.com/Diario_Cambio/status/1981724753917247771 | https://x.com/Diario_Cambio/status/1981733656432402442 | https://x.com/Diario_Cambio/status/1981768252343652644 | https://x.com/e_consulta/status/1981770159674339584 | https://x.com/e_consulta/status/1981807908976492978 | https://x.com/e_consulta/status/1982614368815874504 | https://x.com/Diario_Cambio/status/1983253471706186191 | https://x.com/Diario_Cambio/status/1983956285679706236,2025-10-24,21,Puebla,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1082,N1082 https://x.com/SOLTOLUCA/status/1983322895066771880,2025-10-28,15,México,15046,Jilotzingo,1,hallazgo_nuevo,alta,NA,v1
+N1084,N1084 https://x.com/ZonaFrancaMX/status/1983592246273568814,2025-10-29,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1085,N1085 https://x.com/Diario_Cambio/status/1983635500264276054 | https://x.com/Diario_Cambio/status/1983696231642915275,2025-10-29,21,Puebla,21034,Coronango,1,hallazgo_nuevo,media,NA,v1
+N1086,N1086 https://x.com/Noticaribe/status/1983562548478644687,2025-10-29,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1088,N1088 https://x.com/ZonaFrancaMX/status/1985449082631176455,2025-11-03,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N1090,N1090 https://x.com/nortedigital/status/1985827210985386295,2025-11-04,08,Chihuahua,NA,NA,1,seguimiento,media,NA,v1
+N1091,N1091 https://x.com/El_Universal_Mx/status/1986131402241548312,2025-11-05,17,Morelos,17018,Temixco,1,hallazgo_nuevo,media,NA,v1
+N1093,N1093 https://x.com/proceso/status/1986559262999392553,2025-11-06,05,Coahuila de Zaragoza,05030,Saltillo,1,no_se_sabe,baja,NA,v1
+N1094,N1094 https://x.com/Noticaribe/status/1986635145990856818 | https://x.com/DiariodeYucatan/status/1986877130811351330,2025-11-06,23,Quintana Roo,NA,NA,2,seguimiento,media,H0214,v1
+N1095,N1095 https://x.com/lajornadaonline/status/1986663905851285751 | https://x.com/Noticaribe/status/1986974862162665519 | https://x.com/Noticaribe/status/1987899177641083055,2025-11-06,23,Quintana Roo,23011,Puerto Morelos,2,seguimiento,alta,H0214,v1
+N1096,N1096 https://x.com/ntrzacatecas/status/1986575109377716471 | https://x.com/ntrzacatecas/status/1986822224469221580,2025-11-06,32,Zacatecas,32046,Tepetongo,1,seguimiento,media,H0108,v1
+N1097,N1097 https://x.com/ElSoldeDurango/status/1986859213037969544 | https://x.com/SigloDurango/status/1986841089366495506,2025-11-07,10,Durango,10014,Mezquital,2,hallazgo_nuevo,alta,NA,v1
+N1099,N1099 https://x.com/alcalorpolitico/status/1986893822345855063,2025-11-07,30,Veracruz de Ignacio de la Llave,30087,Xalapa,1,no_se_sabe,media,NA,v1
+N1101,N1101 https://x.com/lajornadaonline/status/1987958438236770390,2025-11-10,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,alta,NA,v1
+N1103,N1103 https://x.com/Diario_Cambio/status/1988284777901031541,2025-11-11,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1104,N1104 https://x.com/Milenio/status/1988449934279143828 | https://x.com/lajornadaonline/status/1989428119963324662,2025-11-11,23,Quintana Roo,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1106,N1106 https://x.com/Diario_Cambio/status/1988702952308240873,2025-11-12,21,Puebla,21191,Tulcingo,1,hallazgo_nuevo,alta,NA,v1
+N1107,N1107 https://x.com/Milenio/status/1989516039886180866 | https://x.com/muralcom/status/1989476047461442036,2025-11-14,14,Jalisco,14098,San Pedro Tlaquepaque,2,hallazgo_nuevo,alta,NA,v1
+N1110,N1110 https://x.com/CriterioHidalgo/status/1991009472228045306,2025-11-18,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1111,N1111 https://x.com/Milenio/status/2021352502952612068,2025-11-19,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1112,N1112 https://x.com/Excelsior/status/1991997550539210888,2025-11-21,11,Guanajuato,11020,León,1,seguimiento,baja,NA,v1
+N1113,N1113 https://x.com/Milenio/status/1992025498000785448,2025-11-21,12,Guerrero,12001,Acapulco de Juárez,1,hallazgo_nuevo,alta,NA,v1
+N1114,N1114 https://x.com/alcalorpolitico/status/1991890705992876083 | https://x.com/proceso/status/1992060512964632945 | https://x.com/alcalorpolitico/status/1992390643663208683,2025-11-21,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,2,seguimiento,alta,H0228,v1
+N1115,N1115 https://x.com/AristeguiOnline/status/1992291443784691852 | https://x.com/AristeguiOnline/status/1992752574487749072,2025-11-22,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1116,N1116 https://x.com/informador/status/1992427960326873392,2025-11-22,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N1117,N1117 https://x.com/SOLTOLUCA/status/1993003999776457056,2025-11-24,15,México,15094,Tepetlixpa,1,hallazgo_nuevo,media,NA,v1
+N1118,N1118 https://x.com/Milenio/status/1993459976694907265 | https://x.com/causaencomun/status/1993338891240456628 | https://x.com/muralcom/status/1994130704053981450,2025-11-25,14,Jalisco,14120,Zapopan,3,hallazgo_nuevo,alta,NA,v1
+N1119,N1119 https://x.com/Diario_Cambio/status/1993405270123594082,2025-11-25,21,Puebla,21051,Chietla,1,hallazgo_nuevo,media,NA,v1
+N1120,N1120 https://x.com/Milenio/status/1993731109650309565 | https://x.com/ZonaFrancaMX/status/1993774767456014667 | https://x.com/proceso/status/1993900137588965887 | https://x.com/ZonaFrancaMX/status/1994526848534122985,2025-11-26,11,Guanajuato,NA,NA,3,seguimiento,alta,H0131,v1
+N1121,N1121 https://x.com/El_Universal_Mx/status/1993809491708792878,2025-11-26,14,Jalisco,14039,Guadalajara,1,no_es_hallazgo,media,NA,v1
+N1122,N1122 https://x.com/Milenio/status/1993844164027666778,2025-11-26,24,San Luis Potosí,24020,Matehuala,1,hallazgo_nuevo,alta,NA,v1
+N1127,N1127 https://x.com/ZonaFrancaMX/status/1994501549960434038,2025-11-28,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1131,N1131 https://x.com/e_consulta/status/1995639045376880953 | https://x.com/e_consulta/status/1995669495944241234,2025-12-01,21,Puebla,21099,Cañada Morelos,1,hallazgo_nuevo,alta,NA,v1
+N1132,N1132 https://x.com/alcalorpolitico/status/1995635981492650035 | https://x.com/imagendelgolfo_/status/1995654083097887044,2025-12-01,30,Veracruz de Ignacio de la Llave,30131,Poza Rica de Hidalgo,2,hallazgo_nuevo,alta,NA,v1
+N1136,N1136 https://x.com/e_consulta/status/1997039523469959191,2025-12-05,29,Tlaxcala,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1137,N1137 https://x.com/FiscaliaColima/status/1998125728718827793,2025-12-08,06,Colima,06003,Comala,1,hallazgo_nuevo,alta,NA,v1
+N1138,N1138 https://x.com/informador/status/1999313341961875916,2025-12-11,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N1140,N1140 https://x.com/BCSnoticias/status/2000342233527283976,2025-12-14,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1141,N1141 https://x.com/Expresoweb/status/2000327691019465212,2025-12-14,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1142,N1142 https://x.com/alcalorpolitico/status/2001473574268502483 | https://x.com/alcalorpolitico/status/2001487692069016024,2025-12-17,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,alta,NA,v1
+N1143,N1143 https://x.com/periodicoam/status/2001832180033679865 | https://x.com/ZonaFrancaMX/status/2002110687435501646,2025-12-18,11,Guanajuato,NA,NA,2,seguimiento,media,H0131,v1
+N1144,N1144 https://x.com/periodicoam/status/2002424690976190940,2025-12-20,11,Guanajuato,11024,Pueblo Nuevo,1,hallazgo_nuevo,alta,NA,v1
+N1147,N1147 https://x.com/Noticaribe/status/2003127023804588132 | https://x.com/Noticaribe/status/2003907561863762122,2025-12-22,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1150,N1150 https://x.com/Noticaribe/status/2005389428035055803,2025-12-28,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1152,N1152 https://x.com/alcalorpolitico/status/2005743938934825347,2025-12-29,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,alta,NA,v1
+N1154,N1154 https://x.com/Diario_Cambio/status/2006803512726798640 | https://x.com/Diario_Cambio/status/2006818432784978110 | https://x.com/e_consulta/status/2006781193149358164 | https://x.com/Diario_Cambio/status/2007988529838674406,2026-01-01,21,Puebla,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1155,N1155 https://x.com/Milenio/status/2006870480335053297,2026-01-01,21,Puebla,21015,Amozoc,1,hallazgo_nuevo,alta,NA,v1
+N1156,N1156 https://x.com/Diario_Cambio/status/2006805023171473812,2026-01-01,21,Puebla,21114,Puebla,1,hallazgo_nuevo,alta,NA,v1
+N1157,N1157 https://x.com/Milenio/status/2007968602541187151 | https://x.com/Milenio/status/2009073844477415926,2026-01-04,11,Guanajuato,11017,Irapuato,1,seguimiento,media,H0133,v1
+N1158,N1158 https://x.com/Milenio/status/2008336378925289642,2026-01-05,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1159,N1159 https://x.com/periodicoam/status/2008580668100669693,2026-01-05,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N1160,N1160 https://x.com/Diario_Cambio/status/2008291639476072626,2026-01-05,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1161,N1161 https://x.com/Diario_Cambio/status/2008201985728942576,2026-01-05,21,Puebla,21156,Tehuacán,1,hallazgo_nuevo,alta,NA,v1
+N1162,N1162 https://x.com/Expresoweb/status/2008595966518030339 | https://x.com/Milenio/status/2008970244186865675 | https://x.com/periodicoam/status/2009047004819890509 | https://x.com/proceso/status/2008886619114250657,2026-01-06,11,Guanajuato,NA,NA,4,seguimiento,media,H0134,v1
+N1163,N1163 https://x.com/Diario_deColima/status/2008640065300558305,2026-01-06,11,Guanajuato,11044,Villagrán,1,seguimiento,media,H0132,v1
+N1164,N1164 https://x.com/Noticaribe/status/2008561671024091378,2026-01-06,23,Quintana Roo,23008,Playa del Carmen,1,hallazgo_nuevo,media,NA,v1
+N1165,N1165 https://x.com/ntrzacatecas/status/2009043860350009404,2026-01-07,32,Zacatecas,32010,Fresnillo,1,no_es_hallazgo,alta,NA,v1
+N1170,N1170 https://x.com/e_consulta/status/2009467667690999880,2026-01-08,30,Veracruz de Ignacio de la Llave,30085,Ixtaczoquitlán,1,hallazgo_nuevo,media,NA,v1
+N1171,N1171 https://x.com/Diario_Cambio/status/2009735335391944989,2026-01-09,21,Puebla,NA,NA,1,no_es_hallazgo,media,NA,v1
+N1172,N1172 https://x.com/netnoticiasmx/status/2010129526995419399,2026-01-10,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1174,N1174 https://x.com/lasillarota/status/2010804133016510884,2026-01-12,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1175,N1175 https://x.com/lasillarota/status/2010880936292864118,2026-01-12,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1176,N1176 https://x.com/periodicoam/status/2010803514306674963,2026-01-12,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1177,N1177 https://x.com/Milenio/status/2010840089908138494,2026-01-12,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1178,N1178 https://x.com/lasillarota/status/2010899324738171115,2026-01-12,14,Jalisco,14095,Teuchitlán,1,seguimiento,media,NA,v1
+N1179,N1179 https://x.com/Noticaribe/status/2010871737928347785,2026-01-12,23,Quintana Roo,23003,Isla Mujeres,1,hallazgo_nuevo,media,NA,v1
+N1180,N1180 https://x.com/BCSnoticias/status/2011296092504416589,2026-01-13,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N1181,N1181 https://x.com/poplabmx/status/2011170125471240657,2026-01-13,11,Guanajuato,11044,Villagrán,1,seguimiento,media,H0132,v1
+N1182,N1182 https://x.com/Milenio/status/2011231014169743456,2026-01-13,14,Jalisco,NA,NA,1,seguimiento,alta,NA,v1
+N1185,N1185 https://x.com/Reforma/status/2011515778345157053 | https://x.com/SOLTOLUCA/status/2011502341875515596,2026-01-14,15,México,15109,Tultitlán,2,hallazgo_nuevo,alta,NA,v1
+N1186,N1186 https://x.com/Diario_Cambio/status/2011461044997124167,2026-01-14,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1187,N1187 https://x.com/lasillarota/status/2011570412547875045,2026-01-14,29,Tlaxcala,29024,Panotla,1,seguimiento,alta,H0235,v1
+N1188,N1188 https://x.com/proceso/status/2011951721967182224,2026-01-15,14,Jalisco,14120,Zapopan,1,seguimiento,media,NA,v1
+N1189,N1189 https://x.com/imagendelgolfo_/status/2011938949376458927,2026-01-15,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1190,N1190 https://x.com/alcalorpolitico/status/2012340674717266224,2026-01-16,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,seguimiento,media,NA,v1
+N1191,N1191 https://x.com/poplabmx/status/2012755673293980092,2026-01-17,11,Guanajuato,11044,Villagrán,1,seguimiento,media,H0132,v1
+N1194,N1194 https://x.com/poplabmx/status/2012993400367186145 | https://x.com/Milenio/status/2014130042851201499 | https://x.com/Pajaropolitico/status/2014121712455995452 | https://x.com/TabascoHOY/status/2014213939849216203 | https://x.com/ZonaFrancaMX/status/2014122557679468967 | https://x.com/periodicoam/status/2014103037757755589,2026-01-18,11,Guanajuato,NA,NA,6,seguimiento,media,H0135,v1
+N1195,N1195 https://x.com/Diario_Cambio/status/2013051267300418039 | https://x.com/Diario_Cambio/status/2013105676495499688,2026-01-18,21,Puebla,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1196,N1196 https://x.com/imagendelgolfo_/status/2013390880036528268,2026-01-19,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1198,N1198 https://x.com/Diario_deColima/status/2014379711338594432 | https://x.com/AFmedios/status/2014402603267072227,2026-01-21,06,Colima,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1199,N1199 https://x.com/netnoticiasmx/status/2014113276867776572,2026-01-21,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1204,N1204 https://x.com/ZonaFrancaMX/status/2015247162565603799,2026-01-24,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N1206,N1206 https://x.com/ZonaFrancaMX/status/2015551906353947085,2026-01-25,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1207,N1207 https://x.com/Expresoweb/status/2015470637150531943,2026-01-25,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1208,N1208 https://x.com/Milenio/status/2016278596290044155 | https://x.com/Milenio/status/2016665125910900968,2026-01-27,02,Baja California,02002,Mexicali,1,seguimiento,media,N1197,v1
+N1210,N1210 https://x.com/lasillarota/status/2016703648093393055 | https://x.com/lasillarota/status/2016972240399520004,2026-01-28,22,Querétaro,22016,San Juan del Río,1,seguimiento,alta,H0240,v1
+N1211,N1211 https://x.com/SoldeTlaxcala/status/2016730523780231431,2026-01-28,29,Tlaxcala,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1212,N1212 https://x.com/Diario_Cambio/status/2017301872302850243,2026-01-30,21,Puebla,21132,San Martín Texmelucan,1,hallazgo_nuevo,media,NA,v1
+N1214,N1214 https://x.com/Pajaropolitico/status/2017689340013383894,2026-01-31,02,Baja California,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1215,N1215 https://x.com/Milenio/status/2017760146760561008,2026-01-31,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1216,N1216 https://x.com/BCSnoticias/status/2018114631647248710 | https://x.com/BCSnoticias/status/2018750958466150814,2026-02-01,03,Baja California Sur,03003,La Paz,1,seguimiento,media,N1231,v1
+N1218,N1218 https://x.com/informador/status/2018794661339418942,2026-02-03,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1219,N1219 https://x.com/SigloDurango/status/2018802936881492134 | https://x.com/Milenio/status/2019936834831122590 | https://x.com/Milenio/status/2019982535212912996 | https://x.com/Milenio/status/2019990632253506039 | https://x.com/ntrzacatecas/status/2019931072218427732 | https://x.com/Noticaribe/status/2020152097732239707 | https://x.com/elpaismexico/status/2020230316049191307 | https://x.com/lajornadaonline/status/2020142291285889395 | https://x.com/Excelsior/status/2020680335931929087 | https://x.com/Noticaribe/status/2021061271345561817 | https://x.com/Reforma/status/2020993831903084788 | https://x.com/SigloDurango/status/2020931970688073960 | https://x.com/elnorte/status/2020994645384155452 | https://x.com/elpaismexico/status/2020933217470091424 | https://x.com/muralcom/status/2020995510937469358 | https://x.com/netnoticiasmx/status/2020931956775514343 | https://x.com/Excelsior/status/2021425654961762699 | https://x.com/Milenio/status/2021288600504021131 | https://x.com/SigloDurango/status/2021381185209770048 | https://x.com/lasillarota/status/2021320854853050511,2026-02-03,25,Sinaloa,NA,NA,12,seguimiento,media,H0025,v1
+N1221,N1221 https://x.com/Expresoweb/status/2018786231946207307,2026-02-03,28,Tamaulipas,NA,NA,1,seguimiento,media,H0070,v1
+N1222,N1222 https://x.com/Milenio/status/2019113742785515887,2026-02-04,07,Chiapas,07101,Tuxtla Gutiérrez,1,hallazgo_nuevo,media,NA,v1
+N1223,N1223 https://x.com/lasillarota/status/2019185174832185796 | https://x.com/nortedigital/status/2020173574573539359 | https://x.com/nortedigital/status/2020896225482956966 | https://x.com/nortedigital/status/2020972768909488320 | https://x.com/nortedigital/status/2020986932797321292,2026-02-04,08,Chihuahua,08037,Juárez,2,seguimiento,media,H0050,v1
+N1226,N1226 https://x.com/SigloDurango/status/2019950494081229200 | https://x.com/SigloDurango/status/2020207187788783879 | https://x.com/SigloDurango/status/2020297783022956931 | https://x.com/ElSoldeDurango/status/2021005898630434944 | https://x.com/SigloDurango/status/2021641644869603557,2026-02-06,10,Durango,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1227,N1227 https://x.com/FiscaliaColima/status/2020236147180568994 | https://x.com/AFmedios/status/2020975994178621677,2026-02-07,06,Colima,06010,Villa de Álvarez,2,hallazgo_nuevo,media,NA,v1
+N1228,N1228 https://x.com/alcalorpolitico/status/2021359553992868232 | https://x.com/imagendelgolfo_/status/2021403821964972054,2026-02-07,17,Morelos,17008,Emiliano Zapata,2,hallazgo_nuevo,media,NA,v1
+N1229,N1229 https://x.com/Milenio/status/2020192698322354243 | https://x.com/Milenio/status/2020215323069206901 | https://x.com/alcalorpolitico/status/2020220283949285508 | https://x.com/Milenio/status/2021065606368309696,2026-02-07,30,Veracruz de Ignacio de la Llave,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1230,N1230 https://x.com/Milenio/status/2020689961440182361,2026-02-08,03,Baja California Sur,03001,Comondú,1,hallazgo_nuevo,media,NA,v1
+N1233,N1233 https://x.com/Excelsior/status/2020661424045933013 | https://x.com/Excelsior/status/2020799844168978461,2026-02-08,25,Sinaloa,25018,Navolato,1,hallazgo_nuevo,alta,NA,v1
+N1234,N1234 https://x.com/Milenio/status/2020988694107455680 | https://x.com/Milenio/status/2021741604986360215,2026-02-09,02,Baja California,NA,NA,1,seguimiento,media,N1197,v1
+N1236,N1236 https://x.com/Diario_Cambio/status/2020966155394208137 | https://x.com/Diario_Cambio/status/2021634850860716036 | https://x.com/Diario_Cambio/status/2021643307273576585 | https://x.com/Diario_Cambio/status/2021660835316478349 | https://x.com/Diario_Cambio/status/2021697968571662374 | https://x.com/e_consulta/status/2021742633010249885 | https://x.com/proceso/status/2021801489031631181 | https://x.com/Diario_Cambio/status/2022076681411080316 | https://x.com/Diario_Cambio/status/2023140977058382315,2026-02-09,21,Puebla,NA,NA,3,seguimiento,alta,H0234,v1
+N1240,N1240 https://x.com/Milenio/status/2021380016823472488 | https://x.com/alcalorpolitico/status/2021657765387948175 | https://x.com/alcalorpolitico/status/2021706230415470656 | https://x.com/lajornadaonline/status/2021720882868105303 | https://x.com/proceso/status/2021721048811438304 | https://x.com/lajornadaonline/status/2022097925380403247,2026-02-10,30,Veracruz de Ignacio de la Llave,30089,Jáltipan,4,seguimiento,media,H0229,v1
+N1241,N1241 https://x.com/Excelsior/status/2022103604187086923 | https://x.com/alcalorpolitico/status/2022035816164348248 | https://x.com/alcalorpolitico/status/2022389373610901716 | https://x.com/alcalorpolitico/status/2022385926731919797 | https://x.com/lajornadaonline/status/2022424958614540463 | https://x.com/proceso/status/2022431000492404906,2026-02-12,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,4,hallazgo_nuevo,alta,NA,v1
+N1243,N1243 https://x.com/Diario_deColima/status/2023468197626658861 | https://x.com/poplabmx/status/2024121737730789479,2026-02-16,11,Guanajuato,NA,NA,2,seguimiento,media,H0135,v1
+N1244,N1244 https://x.com/lasillarota/status/2023556523524600234,2026-02-16,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1245,N1245 https://x.com/FJEDD/status/2023457339349557510,2026-02-16,28,Tamaulipas,28013,Güémez,1,seguimiento,alta,NA,v1
+N1246,N1246 https://x.com/Pajaropolitico/status/2023915365378687134,2026-02-17,25,Sinaloa,25004,Concordia,1,seguimiento,media,H0026,v1
+N1247,N1247 https://x.com/Diario_deColima/status/2024185274650259511,2026-02-18,06,Colima,06007,Manzanillo,1,hallazgo_nuevo,alta,NA,v1
+N1249,N1249 https://x.com/AristeguiOnline/status/2024303225143194101 | https://x.com/netnoticiasmx/status/2024255104040206702,2026-02-18,27,Tabasco,NA,NA,2,seguimiento,media,H0220,v1
+N1251,N1251 https://x.com/imagendelgolfo_/status/2024277752933724670 | https://x.com/alcalorpolitico/status/2024518831931081181,2026-02-18,30,Veracruz de Ignacio de la Llave,30089,Jáltipan,2,seguimiento,alta,H0229,v1
+N1252,N1252 https://x.com/poplabmx/status/2024700098798588161,2026-02-19,11,Guanajuato,11028,Salvatierra,1,seguimiento,media,NA,v1
+N1253,N1253 https://x.com/e_consulta/status/2024557477467938864 | https://x.com/Diario_Cambio/status/2024868746058248415 | https://x.com/Diario_Cambio/status/2024887657273184599 | https://x.com/e_consulta/status/2024884493497041236,2026-02-19,21,Puebla,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1255,N1255 https://x.com/proceso/status/2024992512763392398,2026-02-20,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1257,N1257 https://x.com/periodicoam/status/2025734311480098916,2026-02-22,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1258,N1258 https://x.com/imagendelgolfo_/status/2026420623086391539,2026-02-24,30,Veracruz de Ignacio de la Llave,30089,Jáltipan,1,seguimiento,media,H0229,v1
+N1259,N1259 https://x.com/AFmedios/status/2026694667983573121 | https://x.com/Diario_deColima/status/2028499885633220726,2026-02-25,06,Colima,06007,Manzanillo,2,hallazgo_nuevo,media,NA,v1
+N1260,N1260 https://x.com/poplabmx/status/2026854737312911635,2026-02-25,11,Guanajuato,NA,NA,1,seguimiento,alta,H0137,v1
+N1261,N1261 https://x.com/Reforma/status/2026722000257835382,2026-02-25,15,México,15108,Tultepec,1,hallazgo_nuevo,media,NA,v1
+N1262,N1262 https://x.com/elnorte/status/2027088720944369678,2026-02-26,09,Ciudad de México,09017,Venustiano Carranza,1,hallazgo_nuevo,media,NA,v1
+N1263,N1263 https://x.com/ABCNoticiasMX/status/2027121121468772582,2026-02-26,19,Nuevo León,19039,Monterrey,1,hallazgo_nuevo,alta,NA,v1
+N1264,N1264 https://x.com/Diario_Cambio/status/2027061294117908716,2026-02-26,21,Puebla,21140,San Pedro Cholula,1,hallazgo_nuevo,media,NA,v1
+N1266,N1266 https://x.com/ElSoldeDurango/status/2028550910344114614,2026-03-02,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1267,N1267 https://x.com/Diario_Cambio/status/2028536107978149976 | https://x.com/Diario_Cambio/status/2028551741709418865 | https://x.com/Diario_Cambio/status/2028862980847280268,2026-03-02,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1268,N1268 https://x.com/Diario_Cambio/status/2028510810335567994 | https://x.com/Diario_Cambio/status/2028574190542934305 | https://x.com/e_consulta/status/2028531509422940330,2026-03-02,21,Puebla,21114,Puebla,2,hallazgo_nuevo,alta,NA,v1
+N1270,N1270 https://x.com/nortedigital/status/2029636306582569185,2026-03-05,08,Chihuahua,08037,Juárez,1,seguimiento,media,NA,v1
+N1271,N1271 https://x.com/ZonaFrancaMX/status/2029608186769027359,2026-03-05,11,Guanajuato,11020,León,1,hallazgo_nuevo,alta,NA,v1
+N1272,N1272 https://x.com/DiariodeYucatan/status/2029738740571140226,2026-03-05,31,Yucatán,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1274,N1274 https://x.com/AFmedios/status/2030008778360328553,2026-03-06,06,Colima,06010,Villa de Álvarez,1,hallazgo_nuevo,alta,NA,v1
+N1275,N1275 https://x.com/Diario_Cambio/status/2030005367413841950,2026-03-06,21,Puebla,21157,Tehuitzingo,1,hallazgo_nuevo,media,NA,v1
+N1276,N1276 https://x.com/TabascoHOY/status/2029967995284369815,2026-03-06,27,Tabasco,NA,NA,1,seguimiento,alta,H0221,v1
+N1277,N1277 https://x.com/proceso/status/2030020648580292684,2026-03-06,27,Tabasco,27014,Paraíso,1,seguimiento,media,H0221,v1
+N1281,N1281 https://x.com/Milenio/status/2030723276226408705,2026-03-08,11,Guanajuato,11007,Celaya,1,seguimiento,media,NA,v1
+N1282,N1282 https://x.com/muralcom/status/2046076413829149080,2026-03-08,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,seguimiento,alta,H0094,v1
+N1283,N1283 https://x.com/lasillarota/status/2031120900045549924 | https://x.com/lasillarota/status/2031188414482059718 | https://x.com/lasillarota/status/2031843183454535949 | https://x.com/lasillarota/status/2031848847379460559,2026-03-09,15,México,15033,Ecatepec de Morelos,1,seguimiento,media,H0252,v1
+N1284,N1284 https://x.com/Diario_Cambio/status/2031006271072075960 | https://x.com/Diario_Cambio/status/2031029946512986612 | https://x.com/Diario_Cambio/status/2031034633446371759 | https://x.com/Diario_Cambio/status/2031364782041792699 | https://x.com/e_consulta/status/2031867492268749134,2026-03-09,21,Puebla,NA,NA,2,hallazgo_nuevo,alta,NA,v1
+N1285,N1285 https://x.com/e_consulta/status/2031018834274988119,2026-03-09,21,Puebla,21114,Puebla,1,hallazgo_nuevo,alta,NA,v1
+N1286,N1286 https://x.com/AFmedios/status/2031502941182435650,2026-03-10,06,Colima,06005,Cuauhtémoc,1,hallazgo_nuevo,media,NA,v1
+N1287,N1287 https://x.com/ChiapasParalelo/status/2031535579519922253,2026-03-10,07,Chiapas,NA,NA,1,no_se_sabe,baja,NA,v1
+N1288,N1288 https://x.com/e_consulta/status/2031459818465292778,2026-03-10,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1289,N1289 https://x.com/Diario_Cambio/status/2031427942975418783,2026-03-10,21,Puebla,21180,Tlahuapan,1,hallazgo_nuevo,media,NA,v1
+N1290,N1290 https://x.com/periodicoam/status/2031909337623322632,2026-03-11,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,alta,NA,v1
+N1293,N1293 https://x.com/Milenio/status/2033349464207802877,2026-03-15,03,Baja California Sur,NA,NA,1,seguimiento,media,N1294,v1
+N1296,N1296 https://x.com/alcalorpolitico/status/2033634156207280470 | https://x.com/imagendelgolfo_/status/2033698579009741250,2026-03-16,30,Veracruz de Ignacio de la Llave,30021,Atoyac,2,hallazgo_nuevo,alta,NA,v1
+N1297,N1297 https://x.com/proceso/status/2033634649994383407,2026-03-16,30,Veracruz de Ignacio de la Llave,30189,Tuxpan,1,hallazgo_nuevo,media,NA,v1
+N1298,N1298 https://x.com/Diario_Cambio/status/2034006696603922734,2026-03-17,21,Puebla,21023,Atzitzintla,1,hallazgo_nuevo,media,NA,v1
+N1299,N1299 https://x.com/periodicoam/status/2034415194831458392,2026-03-18,11,Guanajuato,11020,León,1,hallazgo_nuevo,alta,NA,v1
+N1300,N1300 https://x.com/Milenio/status/2035124063664828542,2026-03-20,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1302,N1302 https://x.com/e_consulta/status/2036187128300798252,2026-03-23,12,Guerrero,12035,Iguala de la Independencia,1,hallazgo_nuevo,media,NA,v1
+N1303,N1303 https://x.com/AristeguiOnline/status/2036424092459421987,2026-03-24,14,Jalisco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1306,N1306 https://x.com/Diario_Cambio/status/2036815778889023759 | https://x.com/AristeguiOnline/status/2037016717688275292,2026-03-24,26,Sonora,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1308,N1308 https://x.com/El_Universal_Mx/status/2037230602781360555,2026-03-25,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,alta,NA,v1
+N1309,N1309 https://x.com/AFmedios/status/2037333849173041641,2026-03-26,06,Colima,06005,Cuauhtémoc,1,hallazgo_nuevo,alta,NA,v1
+N1311,N1311 https://x.com/Diario_Cambio/status/2037361114686570873,2026-03-26,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1312,N1312 https://x.com/Milenio/status/2037610577049116686,2026-03-27,13,Hidalgo,13076,Tula de Allende,1,hallazgo_nuevo,media,NA,v1
+N1313,N1313 https://x.com/BCSnoticias/status/2037995137822036278,2026-03-28,03,Baja California Sur,03003,La Paz,1,no_se_sabe,baja,NA,v1
+N1315,N1315 https://x.com/ntrzacatecas/status/2038055085733773403 | https://x.com/ntrzacatecas/status/2038130142015316404,2026-03-28,32,Zacatecas,32010,Fresnillo,1,no_es_hallazgo,alta,NA,v1
+N1316,N1316 https://x.com/proceso/status/2038345591822881134 | https://x.com/Excelsior/status/2039526509489029331 | https://x.com/lasillarota/status/2039707386227667135,2026-03-29,25,Sinaloa,25004,Concordia,3,hallazgo_nuevo,media,NA,v1
+N1317,N1317 https://x.com/TabascoHOY/status/2038728350341181871,2026-03-30,09,Ciudad de México,NA,NA,1,no_es_hallazgo,media,NA,v1
+N1320,N1320 https://x.com/TabascoHOY/status/2039173049455415480,2026-03-31,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1322,N1322 https://x.com/SigloDurango/status/2039764821294366750,2026-04-02,10,Durango,NA,NA,1,seguimiento,media,NA,v1
+N1323,N1323 https://x.com/muralcom/status/2040573513363308657,2026-04-04,14,Jalisco,14035,Encarnación de Díaz,1,hallazgo_nuevo,alta,NA,v1
+N1327,N1327 https://x.com/El_Universal_Mx/status/2041511309649572178,2026-04-07,02,Baja California,02002,Mexicali,1,no_es_hallazgo,media,NA,v1
+N1328,N1328 https://x.com/informador/status/2041588294056542342 | https://x.com/muralcom/status/2041612636974899359 | https://x.com/Pajaropolitico/status/2042558207802118297 | https://x.com/lasillarota/status/2042610536869761279,2026-04-07,14,Jalisco,14097,Tlajomulco de Zúñiga,4,seguimiento,media,H0095,v1
+N1329,N1329 https://x.com/e_consulta/status/2041688083179991523,2026-04-07,21,Puebla,21114,Puebla,1,hallazgo_nuevo,media,NA,v1
+N1330,N1330 https://x.com/Pajaropolitico/status/2041440860072808599,2026-04-07,25,Sinaloa,NA,NA,1,seguimiento,media,NA,v1
+N1331,N1331 https://x.com/Milenio/status/2042088734322196949,2026-04-08,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,alta,NA,v1
+N1332,N1332 https://x.com/Milenio/status/2041949861256556765,2026-04-08,26,Sonora,26055,San Luis Río Colorado,1,no_se_sabe,baja,NA,v1
+N1335,N1335 https://x.com/Milenio/status/2042822150730715630 | https://x.com/lasillarota/status/2043441529176629544 | https://x.com/Milenio/status/2043756079625179148 | https://x.com/Milenio/status/2043845709502267775 | https://x.com/Milenio/status/2044036196284985850,2026-04-10,14,Jalisco,14095,Teuchitlán,2,hallazgo_nuevo,media,NA,v1
+N1338,N1338 https://x.com/Noticaribe/status/2042614882567098694,2026-04-10,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1340,N1340 https://x.com/periodicoam/status/2043132334229041484,2026-04-11,11,Guanajuato,11028,Salvatierra,1,hallazgo_nuevo,alta,NA,v1
+N1342,N1342 https://x.com/ElSoldelCentro_/status/2043690675607130376,2026-04-13,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1343,N1343 https://x.com/Diario_Cambio/status/2043707680984899822,2026-04-13,21,Puebla,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1344,N1344 https://x.com/e_consulta/status/2043776214284869791,2026-04-13,21,Puebla,21136,San Miguel Xoxtla,1,hallazgo_nuevo,alta,NA,v1
+N1345,N1345 https://x.com/Diario_Cambio/status/2043732274596766006,2026-04-13,21,Puebla,21181,Tlaltenango,1,hallazgo_nuevo,alta,NA,v1
+N1347,N1347 https://x.com/Pajaropolitico/status/2044154979007771093,2026-04-14,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N1348,N1348 https://x.com/Milenio/status/2044188617942106179 | https://x.com/Pajaropolitico/status/2045206943837389238,2026-04-14,09,Ciudad de México,09011,Tláhuac,2,seguimiento,media,N1334,v1
+N1349,N1349 https://x.com/Diario_Cambio/status/2044094494832804241,2026-04-14,21,Puebla,21034,Coronango,1,hallazgo_nuevo,media,NA,v1
+N1350,N1350 https://x.com/BCSnoticias/status/2044642729616167307,2026-04-15,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1351,N1351 https://x.com/AFmedios/status/2044963828371267593 | https://x.com/Diario_deColima/status/2045170841663459674,2026-04-16,06,Colima,06005,Cuauhtémoc,2,hallazgo_nuevo,alta,NA,v1
+N1352,N1352 https://x.com/e_consulta/status/2044882672242114720,2026-04-16,21,Puebla,21051,Chietla,1,hallazgo_nuevo,media,NA,v1
+N1354,N1354 https://x.com/Milenio/status/2045661491777491040,2026-04-18,15,México,NA,NA,1,seguimiento,media,H0196,v1
+N1355,N1355 https://x.com/alcalorpolitico/status/2045585478313992463,2026-04-18,30,Veracruz de Ignacio de la Llave,30204,Agua Dulce,1,hallazgo_nuevo,alta,NA,v1
+N1356,N1356 https://x.com/El_Universal_Mx/status/2045945527351800031 | https://x.com/El_Universal_Mx/status/2046094005654684001,2026-04-19,26,Sonora,26029,Guaymas,1,hallazgo_nuevo,media,NA,v1
+N1357,N1357 https://x.com/TabascoHOY/status/2045881985449570316 | https://x.com/TabascoHOY/status/2045926300188131797,2026-04-19,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1358,N1358 https://x.com/alcalorpolitico/status/2045921122152038912,2026-04-19,30,Veracruz de Ignacio de la Llave,30124,Papantla,1,hallazgo_nuevo,alta,NA,v1
+N1359,N1359 https://x.com/BCSnoticias/status/2046280486826508414,2026-04-20,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N1360,N1360 https://x.com/muralcom/status/2046380383155958084 | https://x.com/Milenio/status/2046974837730468168,2026-04-20,14,Jalisco,14097,Tlajomulco de Zúñiga,2,seguimiento,media,H0095,v1
+N1361,N1361 https://x.com/El_Universal_Mx/status/2046768449964081158,2026-04-21,12,Guerrero,12056,Tecoanapa,1,hallazgo_nuevo,alta,NA,v1
+N1363,N1363 https://x.com/Noticaribe/status/2047026934664536228,2026-04-22,23,Quintana Roo,NA,NA,1,seguimiento,media,H0215,v1
+N1364,N1364 https://x.com/DiariodeYucatan/status/2047075014696976431,2026-04-22,23,Quintana Roo,23004,Othón P. Blanco,1,seguimiento,alta,H0215,v1
+N1365,N1365 https://x.com/lasillarota/status/2047507143457136876 | https://x.com/muralcom/status/2047792699885965460 | https://x.com/informador/status/2055708998637076672,2026-04-23,14,Jalisco,NA,NA,3,seguimiento,media,N1370,v1
+N1366,N1366 https://x.com/Diario_Cambio/status/2047382118515491089,2026-04-23,21,Puebla,NA,NA,1,seguimiento,media,NA,v1
+N1368,N1368 https://x.com/SigloDurango/status/2048194098436165812,2026-04-25,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1369,N1369 https://x.com/ZonaFrancaMX/status/2048254594162086187,2026-04-25,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1373,N1373 https://x.com/BCSnoticias/status/2048794514828202157,2026-04-27,03,Baja California Sur,03003,La Paz,1,seguimiento,media,H0040,v1
+N1374,N1374 https://x.com/Diario_deColima/status/2049891592295645659,2026-04-30,06,Colima,06010,Villa de Álvarez,1,hallazgo_nuevo,media,NA,v1
+N1375,N1375 https://x.com/elnorte/status/2050021553996190071,2026-04-30,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1379,N1379 https://x.com/ElSoldelCentro_/status/2051305650483834972,2026-05-04,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1380,N1380 https://x.com/periodicoam/status/2051332081813221585,2026-05-04,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,alta,NA,v1
+N1383,N1383 https://x.com/Milenio/status/2051888287166419078,2026-05-05,25,Sinaloa,25013,Mocorito,1,hallazgo_nuevo,media,NA,v1
+N1384,N1384 https://x.com/ZonaFrancaMX/status/2052195544504643914 | https://x.com/ZonaFrancaMX/status/2052434218509082831,2026-05-06,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1385,N1385 https://x.com/CriterioHidalgo/status/2052447848432541818,2026-05-07,13,Hidalgo,NA,NA,1,no_es_hallazgo,alta,NA,v1
+N1387,N1387 https://x.com/AristeguiOnline/status/2052811339588907150 | https://x.com/El_Universal_Mx/status/2052973083644829892 | https://x.com/SigloDurango/status/2052980694469480469,2026-05-08,14,Jalisco,14039,Guadalajara,3,hallazgo_nuevo,alta,NA,v1
+N1388,N1388 https://x.com/Milenio/status/2053284474822029741 | https://x.com/muralcom/status/2053999495482839084,2026-05-09,14,Jalisco,14070,El Salto,2,seguimiento,media,H0096,v1
+N1389,N1389 https://x.com/lajornadaonline/status/2053906736134688952 | https://x.com/El_Universal_Mx/status/2054232633500959221,2026-05-10,12,Guerrero,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1391,N1391 https://x.com/periodicoam/status/2054392097348669558,2026-05-12,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1392,N1392 https://x.com/Pajaropolitico/status/2054207467945676952,2026-05-12,11,Guanajuato,11027,Salamanca,1,seguimiento,media,NA,v1
+N1393,N1393 https://x.com/SigloDurango/status/2054686890326986812,2026-05-13,10,Durango,NA,NA,1,hallazgo_nuevo,baja,NA,v1
+N1395,N1395 https://x.com/BCSnoticias/status/2055323992987480351,2026-05-15,03,Baja California Sur,03008,Los Cabos,1,hallazgo_nuevo,media,NA,v1
+N1396,N1396 https://x.com/muralcom/status/2055392958560514522 | https://x.com/muralcom/status/2056573508293910593 | https://x.com/muralcom/status/2057247739533029596,2026-05-15,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N1397,N1397 https://x.com/FGETabasco/status/2055493409352114232 | https://x.com/TabascoHOY/status/2055692287624052818,2026-05-15,27,Tabasco,27010,Jalpa de Méndez,2,hallazgo_nuevo,alta,NA,v1
+N1398,N1398 https://x.com/El_Universal_Mx/status/2055365095564185660 | https://x.com/El_Universal_Mx/status/2055534712878514244,2026-05-15,28,Tamaulipas,NA,NA,1,seguimiento,media,H0073,v1
+N1399,N1399 https://x.com/ZonaFrancaMX/status/2055830664273100996,2026-05-16,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1400,N1400 https://x.com/AristeguiOnline/status/2055808069594963970 | https://x.com/AristeguiOnline/status/2056200655891505209,2026-05-16,14,Jalisco,14070,El Salto,1,hallazgo_nuevo,media,NA,v1
+N1401,N1401 https://x.com/Pajaropolitico/status/2055936362617196744,2026-05-17,11,Guanajuato,11027,Salamanca,1,no_es_hallazgo,media,NA,v1
+N1402,N1402 https://x.com/Milenio/status/2056126532368666894,2026-05-17,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,alta,NA,v1
+N1403,N1403 https://x.com/Milenio/status/2056135194847936915 | https://x.com/Pajaropolitico/status/2056200600841568270 | https://x.com/proceso/status/2056243434055221409 | https://x.com/El_Universal_Mx/status/2056457175908663504 | https://x.com/Milenio/status/2056352350793785840 | https://x.com/Pajaropolitico/status/2056283655207534879 | https://x.com/informador/status/2056595757310865577 | https://x.com/netnoticiasmx/status/2056575571413340621 | https://x.com/Milenio/status/2056944140651213308 | https://x.com/ZonaFrancaMX/status/2056736634033607016 | https://x.com/proceso/status/2056616047592026542 | https://x.com/Milenio/status/2057674161158283733 | https://x.com/muralcom/status/2057514917180157960,2026-05-17,14,Jalisco,14053,Lagos de Moreno,8,seguimiento,alta,H0097,v1
+N1404,N1404 https://x.com/ElSoldelCentro_/status/2056499589847429214,2026-05-18,01,Aguascalientes,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1405,N1405 https://x.com/elpaismexico/status/2056532795913052290,2026-05-18,14,Jalisco,NA,NA,1,seguimiento,media,H0097,v1
+N1407,N1407 https://x.com/Diario_Cambio/status/2061817831080014284,2026-05-21,21,Puebla,21051,Chietla,1,hallazgo_nuevo,media,NA,v1
+N1409,N1409 https://x.com/informador/status/2058407692109058506 | https://x.com/muralcom/status/2059043303719317786,2026-05-23,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1410,N1410 https://x.com/informador/status/2058775137848070597,2026-05-24,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N1411,N1411 https://x.com/ZonaFrancaMX/status/2059102625811841410,2026-05-25,14,Jalisco,14053,Lagos de Moreno,1,seguimiento,media,H0097,v1
+N1412,N1412 https://x.com/SOLTOLUCA/status/2059054917197639846,2026-05-25,15,México,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1413,N1413 https://x.com/lasillarota/status/2058992926512873697,2026-05-25,15,México,15033,Ecatepec de Morelos,1,hallazgo_nuevo,media,NA,v1
+N1414,N1414 https://x.com/TabascoHOY/status/2059137455962698137 | https://x.com/TabascoHOY/status/2059683045905494180 | https://x.com/TabascoHOY/status/2059696831576014969 | https://x.com/El_Universal_Mx/status/2060818529268674587,2026-05-25,27,Tabasco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1415,N1415 https://x.com/Milenio/status/2059850523810185726,2026-05-27,07,Chiapas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1416,N1416 https://x.com/periodicoam/status/2060164603682709883,2026-05-28,11,Guanajuato,11044,Villagrán,1,hallazgo_nuevo,alta,NA,v1
+N1417,N1417 https://x.com/Excelsior/status/2060036954905804804,2026-05-28,15,México,15104,Tlalnepantla de Baz,1,hallazgo_nuevo,alta,NA,v1
+N1418,N1418 https://x.com/Diario_Cambio/status/2059995337968718077,2026-05-28,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1419,N1419 https://x.com/BCSnoticias/status/2060806264037494890,2026-05-30,03,Baja California Sur,NA,NA,1,no_se_sabe,baja,NA,v1
+N1420,N1420 https://x.com/e_consulta/status/2060845380888129877,2026-05-30,21,Puebla,21164,Tepeaca,1,hallazgo_nuevo,media,NA,v1
+N1421,N1421 https://x.com/Diario_Cambio/status/2061481775679861232 | https://x.com/e_consulta/status/2061524028033056941,2026-06-01,21,Puebla,21051,Chietla,2,hallazgo_nuevo,alta,NA,v1
+N1422,N1422 https://x.com/e_consulta/status/2061541677135729078,2026-06-01,21,Puebla,21183,Tlaola,1,hallazgo_nuevo,media,NA,v1
+N1423,N1423 https://x.com/muralcom/status/2061641117720817696,2026-06-01,26,Sonora,NA,NA,1,seguimiento,media,H0262,v1
+N1424,N1424 https://x.com/AFmedios/status/2061914643241595096,2026-06-02,06,Colima,06005,Cuauhtémoc,1,hallazgo_nuevo,media,NA,v1
+N1425,N1425 https://x.com/ElSoldeDurango/status/2061875494195192188,2026-06-02,10,Durango,NA,NA,1,seguimiento,media,NA,v1
+N1426,N1426 https://x.com/ZonaFrancaMX/status/2061991954838098174,2026-06-02,11,Guanajuato,NA,NA,1,no_se_sabe,baja,NA,v1
+N1427,N1427 https://x.com/periodicoam/status/2061840663780438163,2026-06-02,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,alta,NA,v1
+N1429,N1429 https://x.com/alcalorpolitico/status/2061940048522514767 | https://x.com/imagendelgolfo_/status/2061973521920557376 | https://x.com/imagendelgolfo_/status/2062244173432983810 | https://x.com/proceso/status/2062333565182877993,2026-06-02,30,Veracruz de Ignacio de la Llave,30006,Acultzingo,3,hallazgo_nuevo,alta,NA,v1
+N1430,N1430 https://x.com/informador/status/2062389804776493470,2026-06-03,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,hallazgo_nuevo,alta,NA,v1
+N1431,N1431 https://x.com/Noticaribe/status/2062324110089154606,2026-06-03,23,Quintana Roo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1433,N1433 https://x.com/proceso/status/2063460992059572324,2026-06-06,05,Coahuila de Zaragoza,05030,Saltillo,1,hallazgo_nuevo,media,NA,v1
+N1434,N1434 https://x.com/Milenio/status/2064147504267170135 | https://x.com/Pajaropolitico/status/2065210403253088673,2026-06-08,14,Jalisco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1435,N1435 https://x.com/informador/status/2064045313787113916,2026-06-08,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,hallazgo_nuevo,media,NA,v1
+N1436,N1436 https://x.com/muralcom/status/2064474957548023855,2026-06-09,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,alta,NA,v1
+N1437,N1437 https://x.com/Pajaropolitico/status/2064709168028955133,2026-06-10,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,media,NA,v1
+N1438,N1438 https://x.com/DiarioQro/status/2065248292829553066,2026-06-11,22,Querétaro,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1445,N1445 https://x.com/informador/status/2066721226035183652,2026-06-15,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N1446,N1446 https://x.com/El_Universal_Mx/status/2066673358855348685 | https://x.com/El_Universal_Mx/status/2066792900164194491,2026-06-15,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1447,N1447 https://x.com/periodicoam/status/2067035019546177804,2026-06-16,11,Guanajuato,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1448,N1448 https://x.com/lajornadaonline/status/2067057057014906997,2026-06-16,12,Guerrero,12001,Acapulco de Juárez,1,seguimiento,alta,NA,v1
+N1452,N1452 https://x.com/Diario_deColima/status/2068051807289348419,2026-06-17,15,México,15037,Huixquilucan,1,hallazgo_nuevo,media,NA,v1
+N1453,N1453 https://x.com/lasillarota/status/2067688445867094031,2026-06-18,09,Ciudad de México,09012,Tlalpan,1,hallazgo_nuevo,alta,NA,v1
+N1454,N1454 https://x.com/Pajaropolitico/status/2067706952331710610 | https://x.com/TabascoHOY/status/2067832244442472945 | https://x.com/proceso/status/2067741647488614462 | https://x.com/netnoticiasmx/status/2068106553518108923,2026-06-18,15,México,NA,NA,4,seguimiento,media,N1455,v1
+N1456,N1456 https://x.com/CriterioHidalgo/status/2068015956882796884,2026-06-19,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1457,N1457 https://x.com/alcalorpolitico/status/2068166518932660483,2026-06-19,30,Veracruz de Ignacio de la Llave,30003,Acayucan,1,seguimiento,media,NA,v1
+N1459,N1459 https://x.com/El_Universal_Mx/status/2068373309725479377 | https://x.com/El_Universal_Mx/status/2068610875070747099,2026-06-20,25,Sinaloa,25014,Rosario,1,hallazgo_nuevo,alta,NA,v1
+N1460,N1460 https://x.com/AFmedios/status/2068758550461989272,2026-06-21,06,Colima,06009,Tecomán,1,hallazgo_nuevo,media,NA,v1
+N1461,N1461 https://x.com/ZonaFrancaMX/status/2069227731343053060,2026-06-22,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1462,N1462 https://x.com/Pajaropolitico/status/2069269217740800021,2026-06-22,14,Jalisco,14039,Guadalajara,1,hallazgo_nuevo,alta,NA,v1
+N1463,N1463 https://x.com/lasillarota/status/2073202631690821881 | https://x.com/Diario_Cambio/status/2069803351475208565 | https://x.com/Diario_Cambio/status/2069819034481176725 | https://x.com/Diario_Cambio/status/2069831294951809094 | https://x.com/Milenio/status/2069864276982907210 | https://x.com/e_consulta/status/2069805147589341341 | https://x.com/e_consulta/status/2069834701204767118 | https://x.com/e_consulta/status/2069866845679620211 | https://x.com/lasillarota/status/2069878628876202332 | https://x.com/Diario_Cambio/status/2070141997931712990 | https://x.com/Diario_Cambio/status/2073106887306817909,2026-06-22,21,Puebla,NA,NA,4,hallazgo_nuevo,alta,NA,v1
+N1464,N1464 https://x.com/e_consulta/status/2069087354149556566,2026-06-22,21,Puebla,21046,Chapulco,1,hallazgo_nuevo,media,NA,v1
+N1465,N1465 https://x.com/ZonaFrancaMX/status/2069620660914004108,2026-06-23,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1467,N1467 https://x.com/SoldeTlaxcala/status/2069480786621813007,2026-06-23,29,Tlaxcala,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1468,N1468 https://x.com/El_Universal_Mx/status/2069543520625680562,2026-06-23,32,Zacatecas,32020,Jerez,1,seguimiento,media,H0113,v1
+N1469,N1469 https://x.com/proceso/status/2070220651802120591,2026-06-25,09,Ciudad de México,09016,Miguel Hidalgo,1,no_se_sabe,baja,NA,v1
+N1470,N1470 https://x.com/periodicoam/status/2070315663873163480,2026-06-25,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N1471,N1471 https://x.com/imagendelgolfo_/status/2070171407817015429,2026-06-25,30,Veracruz de Ignacio de la Llave,30131,Poza Rica de Hidalgo,1,hallazgo_nuevo,media,NA,v1
+N1474,N1474 https://x.com/netnoticiasmx/status/2070922609277939982,2026-06-27,08,Chihuahua,NA,NA,1,seguimiento,media,H0053,v1
+N1475,N1475 https://x.com/alcalorpolitico/status/2071040361720377852,2026-06-27,26,Sonora,26043,Nogales,1,seguimiento,media,NA,v1
+N1477,N1477 https://x.com/Milenio/status/2071742378763780591 | https://x.com/alcalorpolitico/status/2071681538597486804 | https://x.com/Milenio/status/2071931758610698473 | https://x.com/lajornadaonline/status/2073090774934167787 | https://x.com/proceso/status/2073089933519040759,2026-06-29,30,Veracruz de Ignacio de la Llave,NA,NA,4,hallazgo_nuevo,media,NA,v1
+N1480,N1480 https://x.com/BCSnoticias/status/2072021952961851721,2026-06-30,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1481,N1481 https://x.com/lasillarota/status/2072160072256348259,2026-06-30,22,Querétaro,22016,San Juan del Río,1,hallazgo_nuevo,media,NA,v1
+N1483,N1483 https://x.com/muralcom/status/2072429272803778791 | https://x.com/Milenio/status/2072863331057066191,2026-07-01,14,Jalisco,14097,Tlajomulco de Zúñiga,2,hallazgo_nuevo,media,NA,v1
+N1485,N1485 https://x.com/proceso/status/2072470419441922262,2026-07-01,22,Querétaro,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1486,N1486 https://x.com/El_Universal_Mx/status/2072787560829431819 | https://x.com/informador/status/2072807587632853340 | https://x.com/BCSnoticias/status/2073097276961243451 | https://x.com/El_Universal_Mx/status/2072925304125813035,2026-07-02,03,Baja California Sur,03008,Los Cabos,3,hallazgo_nuevo,alta,NA,v1
+N1487,N1487 https://x.com/AFmedios/status/2072876491021422731,2026-07-02,06,Colima,06005,Cuauhtémoc,1,hallazgo_nuevo,alta,NA,v1
+N1488,N1488 https://x.com/Excelsior/status/2072881076200968645,2026-07-02,20,Oaxaca,NA,NA,1,seguimiento,media,NA,v1
+N1489,N1489 https://x.com/e_consulta/status/2072722740134490404 | https://x.com/e_consulta/status/2072750341636911592 | https://x.com/e_consulta/status/2073233455530332660,2026-07-02,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1491,N1491 https://x.com/SOLTOLUCA/status/2073255479472796160,2026-07-03,15,México,15059,Nextlalpan,1,hallazgo_nuevo,media,NA,v1
+N1492,N1492 https://x.com/lajornadaonline/status/2073250446307946769 | https://x.com/lasillarota/status/2072923416672289217,2026-07-03,20,Oaxaca,20397,Heroica Ciudad de Tlaxiaco,2,seguimiento,media,NA,v1
+N1493,N1493 https://x.com/BCSnoticias/status/2073540838874062896,2026-07-04,03,Baja California Sur,NA,NA,1,no_se_sabe,baja,NA,v1
+N1494,N1494 https://x.com/BCSnoticias/status/2074177591075099120,2026-07-06,03,Baja California Sur,03003,La Paz,1,hallazgo_nuevo,media,NA,v1
+N1496,N1496 https://x.com/AristeguiOnline/status/2074954237151178766,2026-07-08,18,Nayarit,18008,Xalisco,1,seguimiento,media,NA,v1
+N1500,N1500 https://x.com/netnoticiasmx/status/2075678948701135163,2026-07-10,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1502,N1502 https://x.com/Diario_Cambio/status/2075672335516828020 | https://x.com/Diario_Cambio/status/2075976861440409866,2026-07-10,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1503,N1503 https://x.com/periodicoam/status/2076403355555967346,2026-07-12,11,Guanajuato,11042,Valle de Santiago,1,hallazgo_nuevo,media,NA,v1
+N1504,N1504 https://x.com/elnorte/status/2092040538878812612 | https://x.com/ABCNoticiasMX/status/2092257314510115173,2026-07-13,19,Nuevo León,NA,NA,2,seguimiento,media,NA,v1
+N1506,N1506 https://x.com/Milenio/status/2077168740085428455,2026-07-14,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1507,N1507 https://x.com/proceso/status/2077393199912341850,2026-07-15,09,Ciudad de México,09011,Tláhuac,1,seguimiento,media,NA,v1
+N1509,N1509 https://x.com/El_Universal_Mx/status/2077458172156223646,2026-07-15,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1510,N1510 https://x.com/ZonaFrancaMX/status/2077852017163489414,2026-07-16,11,Guanajuato,11027,Salamanca,1,hallazgo_nuevo,media,NA,v1
+N1513,N1513 https://x.com/Milenio/status/2078672580437737765 | https://x.com/periodicoam/status/2078581338915876924,2026-07-18,25,Sinaloa,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1514,N1514 https://x.com/El_Universal_Mx/status/2078532752769733026,2026-07-18,26,Sonora,NA,NA,1,seguimiento,media,N1512,v1
+N1515,N1515 https://x.com/El_Universal_Mx/status/2078917793357992205,2026-07-19,28,Tamaulipas,NA,NA,1,seguimiento,media,H0077,v1
+N1516,N1516 https://x.com/SigloDurango/status/2078932904969634106,2026-07-19,32,Zacatecas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1518,N1518 https://x.com/alcalorpolitico/status/2079376136845345264 | https://x.com/alcalorpolitico/status/2079635337341731045,2026-07-20,30,Veracruz de Ignacio de la Llave,30099,Maltrata,1,hallazgo_nuevo,alta,NA,v1
+N1519,N1519 https://x.com/alcalorpolitico/status/2079359937977688165,2026-07-20,30,Veracruz de Ignacio de la Llave,30118,Orizaba,1,hallazgo_nuevo,media,NA,v1
+N1522,N1522 https://x.com/imagendelgolfo_/status/2079631743577989568,2026-07-21,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1523,N1523 https://x.com/AFmedios/status/2080385817436950589,2026-07-23,06,Colima,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1524,N1524 https://x.com/Diario_Cambio/status/2080470197446566239,2026-07-23,21,Puebla,21069,Huaquechula,1,hallazgo_nuevo,alta,NA,v1
+N1525,N1525 https://x.com/proceso/status/2080342237443916202,2026-07-23,27,Tabasco,NA,NA,1,hallazgo_nuevo,baja,NA,v1
+N1526,N1526 https://x.com/DiariodeYucatan/status/2080820333427175748 | https://x.com/El_Universal_Mx/status/2080752378450698313 | https://x.com/muralcom/status/2081158292361867675 | https://x.com/Excelsior/status/2081941112780902788,2026-07-24,14,Jalisco,14017,Ayutla,4,hallazgo_nuevo,media,NA,v1
+N1527,N1527 https://x.com/e_consulta/status/2080708657671520766 | https://x.com/e_consulta/status/2080812019528184186,2026-07-24,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1528,N1528 https://x.com/Diario_Cambio/status/2080712930530599279 | https://x.com/e_consulta/status/2081119036369260870,2026-07-24,21,Puebla,21051,Chietla,2,hallazgo_nuevo,alta,NA,v1
+N1529,N1529 https://x.com/periodicoam/status/2081106039680688169,2026-07-25,11,Guanajuato,NA,NA,1,no_se_sabe,baja,NA,v1
+N1531,N1531 https://x.com/netnoticiasmx/status/2082470547028316385,2026-07-29,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N1532,N1532 https://x.com/muralcom/status/2082572012761862548,2026-07-29,14,Jalisco,NA,NA,1,no_se_sabe,baja,NA,v1
+N1536,N1536 https://x.com/PGJEBCS/status/2095356117220024664,2026-08-04,03,Baja California Sur,NA,NA,1,seguimiento,media,NA,v1
+N1538,N1538 https://x.com/TabascoHOY/status/2085023970487570880,2026-08-05,27,Tabasco,27005,Comalcalco,1,hallazgo_nuevo,media,NA,v1
+N1539,N1539 https://x.com/lajornadaonline/status/2085604349569388573,2026-08-06,08,Chihuahua,08013,Casas Grandes,1,seguimiento,media,NA,v1
+N1540,N1540 https://x.com/muralcom/status/2085871748944200136,2026-08-07,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N1541,N1541 https://x.com/lajornadaonline/status/2087017865190760857,2026-08-10,02,Baja California,02004,Tijuana,1,hallazgo_nuevo,media,NA,v1
+N1542,N1542 https://x.com/Milenio/status/2086984817418133883,2026-08-10,02,Baja California,02005,Playas de Rosarito,1,seguimiento,media,N1537,v1
+N1543,N1543 https://x.com/alcalorpolitico/status/2087002001922244621,2026-08-10,30,Veracruz de Ignacio de la Llave,30053,Cuitláhuac,1,hallazgo_nuevo,media,NA,v1
+N1546,N1546 https://x.com/TabascoHOY/status/2087355546693202302,2026-08-11,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1547,N1547 https://x.com/Milenio/status/2087613082402984260 | https://x.com/Milenio/status/2087871798256009358,2026-08-12,11,Guanajuato,11042,Valle de Santiago,1,hallazgo_nuevo,media,NA,v1
+N1548,N1548 https://x.com/e_consulta/status/2088038734973342037,2026-08-13,21,Puebla,21156,Tehuacán,1,hallazgo_nuevo,media,NA,v1
+N1550,N1550 https://x.com/periodicoam/status/2090269259142201357,2026-08-19,11,Guanajuato,11004,Apaseo el Alto,1,hallazgo_nuevo,alta,NA,v1
+N1551,N1551 https://x.com/alcalorpolitico/status/2090162739247243701,2026-08-19,28,Tamaulipas,28025,Miguel Alemán,1,seguimiento,media,H0078,v1
+N1552,N1552 https://x.com/Milenio/status/2090965691360747524,2026-08-21,08,Chihuahua,08013,Casas Grandes,1,hallazgo_nuevo,media,NA,v1
+N1553,N1553 https://x.com/El_Universal_Mx/status/2091264143257219320 | https://x.com/El_Universal_Mx/status/2091413125044261013 | https://x.com/Milenio/status/2092091165533245574 | https://x.com/Milenio/status/2092106111939960866 | https://x.com/Pajaropolitico/status/2092115939932135812 | https://x.com/ntrzacatecas/status/2092099648886579700,2026-08-22,03,Baja California Sur,03008,Los Cabos,4,seguimiento,media,N1545,v1
+N1554,N1554 https://x.com/El_Universal_Mx/status/2091538451153748416 | https://x.com/El_Universal_Mx/status/2091626531197947924,2026-08-23,02,Baja California,02005,Playas de Rosarito,1,hallazgo_nuevo,media,NA,v1
+N1555,N1555 https://x.com/informador/status/2091688236489818544,2026-08-23,14,Jalisco,14097,Tlajomulco de Zúñiga,1,hallazgo_nuevo,media,NA,v1
+N1556,N1556 https://x.com/ntrzacatecas/status/2091520432948072681 | https://x.com/ntrzacatecas/status/2091521929056313490,2026-08-23,32,Zacatecas,32020,Jerez,1,seguimiento,media,H0116,v1
+N1557,N1557 https://x.com/Milenio/status/2092087258434138571 | https://x.com/TabascoHOY/status/2092109714759049524,2026-08-24,03,Baja California Sur,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1558,N1558 https://x.com/netnoticiasmx/status/2091918458426425832,2026-08-24,08,Chihuahua,NA,NA,1,seguimiento,media,H0054,v1
+N1559,N1559 https://x.com/SigloDurango/status/2091959998314144109 | https://x.com/SigloDurango/status/2092371457607192849,2026-08-24,10,Durango,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1560,N1560 https://x.com/DiariodeYucatan/status/2092040783951995228,2026-08-24,25,Sinaloa,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1561,N1561 https://x.com/Expresoweb/status/2092056038786695607,2026-08-24,28,Tamaulipas,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1562,N1562 https://x.com/alcalorpolitico/status/2092079550674915358,2026-08-24,30,Veracruz de Ignacio de la Llave,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1564,N1564 https://x.com/periodicoam/status/2092771949336219653,2026-08-26,11,Guanajuato,11023,Pénjamo,1,hallazgo_nuevo,media,NA,v1
+N1565,N1565 https://x.com/informador/status/2093916674986553621,2026-08-29,14,Jalisco,14070,El Salto,1,hallazgo_nuevo,alta,NA,v1
+N1566,N1566 https://x.com/lasillarota/status/2094196364741587363,2026-08-30,02,Baja California,02004,Tijuana,1,seguimiento,alta,NA,v1
+N1567,N1567 https://x.com/lajornadaonline/status/2094414819642253773 | https://x.com/proceso/status/2094495496492433594,2026-08-31,12,Guerrero,12035,Iguala de la Independencia,2,hallazgo_nuevo,media,NA,v1
+N1569,N1569 https://x.com/ElSoldeDurango/status/2095220353723220019,2026-09-02,10,Durango,10004,Cuencamé,1,hallazgo_nuevo,media,NA,v1
+N1570,N1570 https://x.com/Noticaribe/status/2095597221789970607,2026-09-03,23,Quintana Roo,23008,Playa del Carmen,1,hallazgo_nuevo,media,NA,v1
+N1575,N1575 https://x.com/Diario_deColima/status/2098084210980290919,2026-09-10,06,Colima,06009,Tecomán,1,hallazgo_nuevo,media,NA,v1
+N1576,N1576 https://x.com/Milenio/status/2098204558971326719,2026-09-10,14,Jalisco,14053,Lagos de Moreno,1,hallazgo_nuevo,media,NA,v1
+N1577,N1577 https://x.com/lasillarota/status/2098003562198348052,2026-09-10,15,México,15031,Chimalhuacán,1,hallazgo_nuevo,media,NA,v1
+N1578,N1578 https://x.com/SigloDurango/status/2098939780138459614,2026-09-12,10,Durango,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1579,N1579 https://x.com/Diario_Cambio/status/2099369713809723640,2026-09-13,21,Puebla,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1580,N1580 https://x.com/Diario_Cambio/status/2105418345147490663,2026-09-13,21,Puebla,21085,Izúcar de Matamoros,1,hallazgo_nuevo,media,NA,v1
+N1581,N1581 https://x.com/BCSnoticias/status/2099562435141406913,2026-09-14,03,Baja California Sur,03008,Los Cabos,1,hallazgo_nuevo,media,NA,v1
+N1583,N1583 https://x.com/diariodejuarez/status/2100652721925714419,2026-09-17,08,Chihuahua,08037,Juárez,1,hallazgo_nuevo,media,NA,v1
+N1584,N1584 https://x.com/ZonaFrancaMX/status/2100682631633392057,2026-09-17,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N1585,N1585 https://x.com/muralcom/status/2101836176160161949,2026-09-20,14,Jalisco,14070,El Salto,1,hallazgo_nuevo,alta,NA,v1
+N1587,N1587 https://x.com/netnoticiasmx/status/2103212882720964840,2026-09-24,16,Michoacán de Ocampo,NA,NA,1,seguimiento,media,N1588,v1
+N1589,N1589 https://x.com/lajornadaonline/status/2104712771925332298 | https://x.com/lajornadaonline/status/2104949334680777124,2026-09-28,12,Guerrero,12035,Iguala de la Independencia,1,hallazgo_nuevo,media,NA,v1
+N1591,N1591 https://x.com/Milenio/status/2104754415140036692,2026-09-28,28,Tamaulipas,28032,Reynosa,1,seguimiento,media,H0081,v1
+N1593,N1593 https://x.com/ZonaFrancaMX/status/2105784823667409224,2026-10-01,11,Guanajuato,11017,Irapuato,1,hallazgo_nuevo,media,NA,v1
+N1594,N1594 https://x.com/Diario_Cambio/status/2105863783813931498 | https://x.com/Diario_Cambio/status/2107586856389136471,2026-10-01,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1595,N1595 https://x.com/SoldeTlaxcala/status/2105804293563387907,2026-10-01,29,Tlaxcala,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1596,N1596 https://x.com/alcalorpolitico/status/2105822188154536247,2026-10-01,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,alta,NA,v1
+N1597,N1597 https://x.com/lajornadaonline/status/2106166176359362923 | https://x.com/El_Universal_Mx/status/2106419002599715066,2026-10-02,21,Puebla,21071,Huauchinango,2,hallazgo_nuevo,alta,NA,v1
+N1599,N1599 https://x.com/El_Universal_Mx/status/2107637038199566387 | https://x.com/proceso/status/2107679810474352764,2026-10-03,18,Nayarit,NA,NA,2,seguimiento,media,H0118,v1
+N1602,N1602 https://x.com/poplabmx/status/2107299243526349164,2026-10-05,11,Guanajuato,NA,NA,1,seguimiento,media,NA,v1
+N1603,N1603 https://x.com/Diario_Cambio/status/2107475776727818567,2026-10-06,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1605,N1605 https://x.com/periodicoam/status/2107988557373526360,2026-10-07,11,Guanajuato,11007,Celaya,1,hallazgo_nuevo,alta,NA,v1
+N1606,N1606 https://x.com/lasillarota/status/2107888058515259789,2026-10-07,15,México,15081,Tecámac,1,hallazgo_nuevo,alta,NA,v1
+N1607,N1607 https://x.com/Milenio/status/2108414268353724576,2026-10-08,14,Jalisco,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1608,N1608 https://x.com/muralcom/status/2108196021209624618,2026-10-08,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,seguimiento,media,NA,v1
+N1609,N1609 https://x.com/ZonaFrancaMX/status/2108734239722356827,2026-10-09,11,Guanajuato,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1610,N1610 https://x.com/ZonaFrancaMX/status/2108597287358488878,2026-10-09,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1612,N1612 https://x.com/TabascoHOY/status/2109760373209387220 | https://x.com/El_Universal_Mx/status/2110221558367064393,2026-10-12,27,Tabasco,NA,NA,2,hallazgo_nuevo,media,NA,v1
+N1613,N1613 https://x.com/Excelsior/status/2109805491086037007,2026-10-12,28,Tamaulipas,28032,Reynosa,1,hallazgo_nuevo,media,NA,v1
+N1614,N1614 https://x.com/netnoticiasmx/status/2110118379088433427,2026-10-13,08,Chihuahua,08017,Cuauhtémoc,1,hallazgo_nuevo,media,NA,v1
+N1616,N1616 https://x.com/El_Universal_Mx/status/2110536131045675340 | https://x.com/CriterioHidalgo/status/2111187425653334201,2026-10-14,13,Hidalgo,NA,NA,2,seguimiento,media,H0165,v1
+N1617,N1617 https://x.com/El_Universal_Mx/status/2110387653510304071 | https://x.com/Pajaropolitico/status/2110453086619893847 | https://x.com/lasillarota/status/2110392234575327320 | https://x.com/lasillarota/status/2110400362402226635,2026-10-14,13,Hidalgo,13013,Atotonilco de Tula,3,seguimiento,alta,H0165,v1
+N1618,N1618 https://x.com/El_Universal_Mx/status/2111210575283794264,2026-10-16,20,Oaxaca,NA,NA,1,seguimiento,media,NA,v1
+N1619,N1619 https://x.com/El_Universal_Mx/status/2112010848377971177,2026-10-18,27,Tabasco,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1620,N1620 https://x.com/FGETabasco/status/2111906972425466000,2026-10-18,27,Tabasco,27009,Jalapa,1,hallazgo_nuevo,media,NA,v1
+N1621,N1621 https://x.com/Milenio/status/2112313402697658719 | https://x.com/ZonaFrancaMX/status/2112287303582531700 | https://x.com/Milenio/status/2112514176245526774 | https://x.com/Milenio/status/2112881586358174020 | https://x.com/ZonaFrancaMX/status/2112998695776235943 | https://x.com/El_Universal_Mx/status/2113467949805965803 | https://x.com/ZonaFrancaMX/status/2113472279690568050,2026-10-19,11,Guanajuato,11020,León,3,hallazgo_nuevo,alta,NA,v1
+N1622,N1622 https://x.com/TabascoHOY/status/2112593808420389154,2026-10-19,27,Tabasco,27002,Cárdenas,1,seguimiento,alta,H0222,v1
+N1623,N1623 https://x.com/TabascoHOY/status/2113080928830660728 | https://x.com/TabascoHOY/status/2113137019186737293 | https://x.com/lasillarota/status/2113344575469138121,2026-10-21,27,Tabasco,27008,Huimanguillo,2,seguimiento,alta,H0223,v1
+N1624,N1624 https://x.com/El_Universal_Mx/status/2113412588188901797,2026-10-22,03,Baja California Sur,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1625,N1625 https://x.com/El_Universal_Mx/status/2113490599160541637,2026-10-22,27,Tabasco,NA,NA,1,seguimiento,media,H0223,v1
+N1626,N1626 https://x.com/El_Universal_Mx/status/2113857013344063822,2026-10-23,17,Morelos,17008,Emiliano Zapata,1,hallazgo_nuevo,alta,NA,v1
+N1629,N1629 https://x.com/TabascoHOY/status/2115099873003381238,2026-10-27,27,Tabasco,NA,NA,1,no_es_hallazgo,media,NA,v1
+N1630,N1630 https://x.com/muralcom/status/2115957605076004870,2026-10-29,14,Jalisco,14098,San Pedro Tlaquepaque,1,hallazgo_nuevo,alta,NA,v1
+N1632,N1632 https://x.com/SoldeTlaxcala/status/2115888903706350019,2026-10-29,29,Tlaxcala,29032,Tetlatlahuca,1,hallazgo_nuevo,alta,NA,v1
+N1633,N1633 https://x.com/alcalorpolitico/status/2115895070893240792,2026-10-29,30,Veracruz de Ignacio de la Llave,30039,Coatzacoalcos,1,hallazgo_nuevo,alta,NA,v1
+N1634,N1634 https://x.com/ZonaFrancaMX/status/2116241354867310964 | https://x.com/ZonaFrancaMX/status/2116270184159731743,2026-10-30,11,Guanajuato,11017,Irapuato,1,seguimiento,media,NA,v1
+N1635,N1635 https://x.com/Diario_Cambio/status/2116621630965461407,2026-10-31,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1638,N1638 https://x.com/imagendelgolfo_/status/2118040587517689971,2026-11-04,30,Veracruz de Ignacio de la Llave,30089,Jáltipan,1,seguimiento,media,NA,v1
+N1639,N1639 https://x.com/ZonaFrancaMX/status/2118418337466388501,2026-11-05,11,Guanajuato,11046,Yuriria,1,hallazgo_nuevo,media,NA,v1
+N1641,N1641 https://x.com/causaencomun/status/2118371935562223918,2026-11-05,16,Michoacán de Ocampo,16107,Zacapu,1,seguimiento,media,NA,v1
+N1642,N1642 https://x.com/ZonaFrancaMX/status/2118729165402972548,2026-11-06,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N1643,N1643 https://x.com/lasillarota/status/2118908139961532593,2026-11-06,27,Tabasco,NA,NA,1,no_es_hallazgo,media,NA,v1
+N1644,N1644 https://x.com/Diario_Cambio/status/2119091125872926735,2026-11-07,21,Puebla,21106,Ocoyucan,1,no_es_hallazgo,alta,NA,v1
+N1645,N1645 https://x.com/imagendelgolfo_/status/2119943116866060665,2026-11-09,26,Sonora,26043,Nogales,1,no_se_sabe,media,NA,v1
+N1646,N1646 https://x.com/El_Universal_Mx/status/2119827631252131964,2026-11-09,30,Veracruz de Ignacio de la Llave,NA,NA,1,no_es_hallazgo,media,NA,v1
+N1647,N1647 https://x.com/diariodejuarez/status/2120253085922783627,2026-11-10,08,Chihuahua,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1648,N1648 https://x.com/lasillarota/status/2120338864589906067,2026-11-10,09,Ciudad de México,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1650,N1650 https://x.com/El_Universal_Mx/status/2120682994910584975 | https://x.com/FGEChiapas/status/2120673920173154666,2026-11-11,07,Chiapas,07094,Teopisca,2,hallazgo_nuevo,alta,NA,v1
+N1651,N1651 https://x.com/ZonaFrancaMX/status/2120987499065741410 | https://x.com/periodicoam/status/2121013530593997074,2026-11-12,11,Guanajuato,11017,Irapuato,2,hallazgo_nuevo,alta,NA,v1
+N1652,N1652 https://x.com/Excelsior/status/2123187412742582596,2026-11-13,13,Hidalgo,13005,Ajacuba,1,hallazgo_nuevo,alta,NA,v1
+N1653,N1653 https://x.com/Pajaropolitico/status/2122886247840367076,2026-11-17,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,no_se_sabe,baja,NA,v1
+N1654,N1654 https://x.com/Milenio/status/2123180038182858890,2026-11-18,05,Coahuila de Zaragoza,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1655,N1655 https://x.com/ZonaFrancaMX/status/2123126593010753896,2026-11-18,11,Guanajuato,11005,Apaseo el Grande,1,hallazgo_nuevo,media,NA,v1
+N1657,N1657 https://x.com/Excelsior/status/2123262488556757176 | https://x.com/Expresoweb/status/2123274526167281883,2026-11-18,29,Tlaxcala,29016,Ixtenco,2,hallazgo_nuevo,alta,NA,v1
+N1660,N1660 https://x.com/ElSoldeDurango/status/2123858918594027723,2026-11-20,10,Durango,NA,NA,1,seguimiento,media,NA,v1
+N1661,N1661 https://x.com/lajornadaonline/status/2123921835934757002,2026-11-20,14,Jalisco,NA,NA,1,seguimiento,media,NA,v1
+N1662,N1662 https://x.com/informador/status/2124266661553328209,2026-11-21,14,Jalisco,14120,Zapopan,1,hallazgo_nuevo,media,NA,v1
+N1664,N1664 https://x.com/CriterioHidalgo/status/2125087010918707543,2026-11-23,13,Hidalgo,13005,Ajacuba,1,hallazgo_nuevo,media,NA,v1
+N0995,N0995 https://x.com/e_consulta/status/1938076933658427796,2025-06-25,21,Puebla,21114,Puebla,1,hallazgo_nuevo,alta,NA,v1
+N1375,N1375 https://x.com/Milenio/status/2010840089908138494,2026-01-12,11,Guanajuato,11020,León,1,hallazgo_nuevo,media,NA,v1
+N0396,N0396 https://x.com/CriterioHidalgo/status/1825733701373747641,2024-08-19,13,Hidalgo,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N1584,N1584 https://x.com/ElSoldeDurango/status/2046265237502910849,2026-04-20,10,Durango,NA,NA,1,ficha_o_busqueda,media,NA,v1
+N0206,N0206 https://x.com/ABCNoticiasMX/status/1786169589941903629,2024-05-02,19,Nuevo León,NA,NA,1,no_se_sabe,baja,NA,v1
+N1671,N1671 https://x.com/informador/status/2064045313787113916,2026-06-08,14,Jalisco,14044,Ixtlahuacán de los Membrillos,1,hallazgo_nuevo,media,NA,v1
+N0520,N0520 https://x.com/Diario_Cambio/status/1849147191048163754,2024-10-23,21,Puebla,NA,NA,1,hallazgo_nuevo,media,NA,v1
+N0388,N0388 https://x.com/SigloDurango/status/1823842137273774262,2024-08-14,10,Durango,NA,NA,1,hallazgo_nuevo,alta,NA,v1
+N1105,N1105 https://x.com/DiariodeYucatan/status/1954331867907510716,2025-08-09,31,Yucatán,31089,Ticul,1,hallazgo_nuevo,media,NA,v1
+N0424,N0424 https://x.com/fgjesonora/status/1829575703547052227,2024-08-30,26,Sonora,26030,Hermosillo,1,seguimiento,media,NA,v1

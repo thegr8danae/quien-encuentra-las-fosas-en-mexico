@@ -1,0 +1,36 @@
+criterio,indicador,valor
+Periodo (2024 a la fecha),Nota más vieja,2024-01-02
+Periodo (2024 a la fecha),Nota más nueva,2026-11-24
+Periodo (2024 a la fecha),Notas publicadas antes de 2024,0
+Periodo (2024 a la fecha),Hallazgos en las cifras con fecha antes de 2024,0
+Embudo de notas (siete medios),Bajadas por las 5 búsquedas (01b),2332
+Embudo de notas (siete medios),Pasan el filtro de relevancia (02),1967
+Embudo de notas (siete medios),Cuentan un hallazgo según la regla de 03,864
+Embudo de notas (siete medios),Siguen contando un hallazgo según D (05),751
+Embudo de notas (siete medios),Hallazgos del scraper en las cifras (06),418
+"Filtro de 02: término ""fosas?\b""",Notas que lo traen,1057
+"Filtro de 02: término ""fosas?\b""",Notas que solo traen este término,534
+"Filtro de 02: término ""fosas?\b""","De esas, % que cuentan un hallazgo (regla 03)",25.8
+"Filtro de 02: término ""fosas?\b""","De las que la regla 03 cuenta, % que D confirma",79
+"Filtro de 02: término ""restos humanos""",Notas que lo traen,911
+"Filtro de 02: término ""restos humanos""",Notas que solo traen este término,484
+"Filtro de 02: término ""restos humanos""","De esas, % que cuentan un hallazgo (regla 03)",52.9
+"Filtro de 02: término ""restos humanos""","De las que la regla 03 cuenta, % que D confirma",84.8
+"Filtro de 02: término ""osamenta""",Notas que lo traen,363
+"Filtro de 02: término ""osamenta""",Notas que solo traen este término,126
+"Filtro de 02: término ""osamenta""","De esas, % que cuentan un hallazgo (regla 03)",63.5
+"Filtro de 02: término ""osamenta""","De las que la regla 03 cuenta, % que D confirma",95
+"Filtro de 02: término ""crematorio""",Notas que lo traen,182
+"Filtro de 02: término ""crematorio""",Notas que solo traen este término,23
+"Filtro de 02: término ""crematorio""","De esas, % que cuentan un hallazgo (regla 03)",60.9
+"Filtro de 02: término ""crematorio""","De las que la regla 03 cuenta, % que D confirma",85.7
+"Filtro de 02: término ""exterminio""",Notas que lo traen,310
+"Filtro de 02: término ""exterminio""",Notas que solo traen este término,127
+"Filtro de 02: término ""exterminio""","De esas, % que cuentan un hallazgo (regla 03)",11.8
+"Filtro de 02: término ""exterminio""","De las que la regla 03 cuenta, % que D confirma",86.7
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 1 días,535
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 2 días,500
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 3 días,482
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 5 días,454
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 7 días,431
+Regla de mismo hallazgo (05),Hallazgos del scraper con ventana de 14 días,379

@@ -1,0 +1,206 @@
+medio,id,colectivo_real,modelo,prob_si,pred
+A dónde van los desaparecidos,24616,no,arbol,0.111,no
+Zeta Tijuana,395762,si,arbol,0.792,si
+Zeta Tijuana,409326,si,arbol,0.792,si
+Zeta Tijuana,415278,si,arbol,0.111,no
+Zeta Tijuana,427537,si,arbol,0.792,si
+Zeta Tijuana,459793,si,arbol,0.792,si
+Zeta Tijuana,504040,si,arbol,0.792,si
+Zeta Tijuana,522818,si,arbol,0.792,si
+Proyecto Puente,803837,si,arbol,0.111,no
+La Voz de Michoacán,1151109,si,arbol,0.792,si
+La Voz de Michoacán,1151309,si,arbol,0.111,no
+Pie de Página,145053,si,arbol,0.792,si
+Proyecto Puente,812564,si,arbol,0.792,si
+Zeta Tijuana,385372,si,arbol,0.111,no
+La Voz de Michoacán,1163650,si,arbol,0.792,si
+Pie de Página,153684,si,arbol,0.792,si
+Zona Docs,133702,si,arbol,0.792,si
+Revista Espejo,36609,si,arbol,0.792,si
+Zeta Tijuana,409323,si,arbol,0.792,si
+Zeta Tijuana,409363,si,arbol,0.792,si
+Zeta Tijuana,409387,si,arbol,0.792,si
+Zeta Tijuana,409489,si,arbol,0.792,si
+Zeta Tijuana,409506,si,arbol,0.792,si
+Proyecto Puente,846691,si,arbol,0.792,si
+Zeta Tijuana,415363,si,arbol,0.792,si
+Proyecto Puente,863702,no,arbol,0.111,no
+Proyecto Puente,863969,no,arbol,0.111,no
+Zeta Tijuana,426798,si,arbol,0.792,si
+Zeta Tijuana,438741,si,arbol,0.792,si
+Proyecto Puente,884172,si,arbol,0.792,si
+Revista Espejo,97905,no,arbol,0.792,si
+Proyecto Puente,940186,no,arbol,0.792,si
+Zona Docs,148303,no,arbol,0.792,si
+Zeta Tijuana,504498,si,arbol,0.792,si
+Zeta Tijuana,525698,si,arbol,0.111,no
+La Voz de Michoacán,1349078,si,arbol,0.792,si
+La Voz de Michoacán,1349595,si,arbol,0.111,no
+La Voz de Michoacán,1351354,no,arbol,0.792,si
+Proyecto Puente,1002464,no,arbol,0.792,si
+Zeta Tijuana,528519,no,arbol,0.111,no
+Revista Espejo,121935,si,arbol,0.111,no
+A dónde van los desaparecidos,24616,no,random_forest,0.669,si
+Zeta Tijuana,395762,si,random_forest,0.639,si
+Zeta Tijuana,409326,si,random_forest,0.56,si
+Zeta Tijuana,415278,si,random_forest,0.676,si
+Zeta Tijuana,427537,si,random_forest,0.692,si
+Zeta Tijuana,459793,si,random_forest,0.676,si
+Zeta Tijuana,504040,si,random_forest,0.513,si
+Zeta Tijuana,522818,si,random_forest,0.52,si
+Proyecto Puente,803837,si,random_forest,0.54,si
+La Voz de Michoacán,1151109,si,random_forest,0.508,si
+La Voz de Michoacán,1151309,si,random_forest,0.458,no
+Pie de Página,145053,si,random_forest,0.56,si
+Proyecto Puente,812564,si,random_forest,0.468,no
+Zeta Tijuana,385372,si,random_forest,0.523,si
+La Voz de Michoacán,1163650,si,random_forest,0.469,no
+Pie de Página,153684,si,random_forest,0.52,si
+Zona Docs,133702,si,random_forest,0.515,si
+Revista Espejo,36609,si,random_forest,0.517,si
+Zeta Tijuana,409323,si,random_forest,0.483,no
+Zeta Tijuana,409363,si,random_forest,0.508,si
+Zeta Tijuana,409387,si,random_forest,0.533,si
+Zeta Tijuana,409489,si,random_forest,0.476,no
+Zeta Tijuana,409506,si,random_forest,0.465,no
+Proyecto Puente,846691,si,random_forest,0.524,si
+Zeta Tijuana,415363,si,random_forest,0.5,si
+Proyecto Puente,863702,no,random_forest,0.491,no
+Proyecto Puente,863969,no,random_forest,0.493,no
+Zeta Tijuana,426798,si,random_forest,0.511,si
+Zeta Tijuana,438741,si,random_forest,0.532,si
+Proyecto Puente,884172,si,random_forest,0.476,no
+Revista Espejo,97905,no,random_forest,0.478,no
+Proyecto Puente,940186,no,random_forest,0.448,no
+Zona Docs,148303,no,random_forest,0.57,si
+Zeta Tijuana,504498,si,random_forest,0.468,no
+Zeta Tijuana,525698,si,random_forest,0.486,no
+La Voz de Michoacán,1349078,si,random_forest,0.448,no
+La Voz de Michoacán,1349595,si,random_forest,0.395,no
+La Voz de Michoacán,1351354,no,random_forest,0.527,si
+Proyecto Puente,1002464,no,random_forest,0.479,no
+Zeta Tijuana,528519,no,random_forest,0.5,si
+Revista Espejo,121935,si,random_forest,0.533,si
+A dónde van los desaparecidos,24616,no,xgboost,0.563,si
+Zeta Tijuana,395762,si,xgboost,0.633,si
+Zeta Tijuana,409326,si,xgboost,0.397,no
+Zeta Tijuana,415278,si,xgboost,0.186,no
+Zeta Tijuana,427537,si,xgboost,0.685,si
+Zeta Tijuana,459793,si,xgboost,0.728,si
+Zeta Tijuana,504040,si,xgboost,0.298,no
+Zeta Tijuana,522818,si,xgboost,0.26,no
+Proyecto Puente,803837,si,xgboost,0.245,no
+La Voz de Michoacán,1151109,si,xgboost,0.138,no
+La Voz de Michoacán,1151309,si,xgboost,0.309,no
+Pie de Página,145053,si,xgboost,0.16,no
+Proyecto Puente,812564,si,xgboost,0.284,no
+Zeta Tijuana,385372,si,xgboost,0.284,no
+La Voz de Michoacán,1163650,si,xgboost,0.3,no
+Pie de Página,153684,si,xgboost,0.284,no
+Zona Docs,133702,si,xgboost,0.284,no
+Revista Espejo,36609,si,xgboost,0.485,no
+Zeta Tijuana,409323,si,xgboost,0.268,no
+Zeta Tijuana,409363,si,xgboost,0.284,no
+Zeta Tijuana,409387,si,xgboost,0.195,no
+Zeta Tijuana,409489,si,xgboost,0.309,no
+Zeta Tijuana,409506,si,xgboost,0.284,no
+Proyecto Puente,846691,si,xgboost,0.284,no
+Zeta Tijuana,415363,si,xgboost,0.245,no
+Proyecto Puente,863702,no,xgboost,0.284,no
+Proyecto Puente,863969,no,xgboost,0.284,no
+Zeta Tijuana,426798,si,xgboost,0.284,no
+Zeta Tijuana,438741,si,xgboost,0.284,no
+Proyecto Puente,884172,si,xgboost,0.284,no
+Revista Espejo,97905,no,xgboost,0.284,no
+Proyecto Puente,940186,no,xgboost,0.284,no
+Zona Docs,148303,no,xgboost,0.146,no
+Zeta Tijuana,504498,si,xgboost,0.284,no
+Zeta Tijuana,525698,si,xgboost,0.228,no
+La Voz de Michoacán,1349078,si,xgboost,0.284,no
+La Voz de Michoacán,1349595,si,xgboost,0.245,no
+La Voz de Michoacán,1351354,no,xgboost,0.359,no
+Proyecto Puente,1002464,no,xgboost,0.284,no
+Zeta Tijuana,528519,no,xgboost,0.163,no
+Revista Espejo,121935,si,xgboost,0.245,no
+A dónde van los desaparecidos,24616,no,glmnet,0.985,si
+Zeta Tijuana,395762,si,glmnet,0.968,si
+Zeta Tijuana,409326,si,glmnet,0.999,si
+Zeta Tijuana,415278,si,glmnet,0.844,si
+Zeta Tijuana,427537,si,glmnet,0.992,si
+Zeta Tijuana,459793,si,glmnet,0.985,si
+Zeta Tijuana,504040,si,glmnet,0.753,si
+Zeta Tijuana,522818,si,glmnet,0.903,si
+Proyecto Puente,803837,si,glmnet,0.871,si
+La Voz de Michoacán,1151109,si,glmnet,0.818,si
+La Voz de Michoacán,1151309,si,glmnet,0.166,no
+Pie de Página,145053,si,glmnet,0.775,si
+Proyecto Puente,812564,si,glmnet,0.917,si
+Zeta Tijuana,385372,si,glmnet,0.973,si
+La Voz de Michoacán,1163650,si,glmnet,0.439,no
+Pie de Página,153684,si,glmnet,0.815,si
+Zona Docs,133702,si,glmnet,0.785,si
+Revista Espejo,36609,si,glmnet,0.7,si
+Zeta Tijuana,409323,si,glmnet,1,si
+Zeta Tijuana,409363,si,glmnet,0.995,si
+Zeta Tijuana,409387,si,glmnet,0.999,si
+Zeta Tijuana,409489,si,glmnet,0.21,no
+Zeta Tijuana,409506,si,glmnet,0.08,no
+Proyecto Puente,846691,si,glmnet,0.766,si
+Zeta Tijuana,415363,si,glmnet,0.672,si
+Proyecto Puente,863702,no,glmnet,0.295,no
+Proyecto Puente,863969,no,glmnet,0.806,si
+Zeta Tijuana,426798,si,glmnet,0.306,no
+Zeta Tijuana,438741,si,glmnet,0.945,si
+Proyecto Puente,884172,si,glmnet,0.627,si
+Revista Espejo,97905,no,glmnet,0.171,no
+Proyecto Puente,940186,no,glmnet,0.635,si
+Zona Docs,148303,no,glmnet,0.94,si
+Zeta Tijuana,504498,si,glmnet,0.981,si
+Zeta Tijuana,525698,si,glmnet,0.351,no
+La Voz de Michoacán,1349078,si,glmnet,0.559,si
+La Voz de Michoacán,1349595,si,glmnet,0.006,no
+La Voz de Michoacán,1351354,no,glmnet,0.513,si
+Proyecto Puente,1002464,no,glmnet,0.81,si
+Zeta Tijuana,528519,no,glmnet,0.13,no
+Revista Espejo,121935,si,glmnet,0.998,si
+A dónde van los desaparecidos,24616,no,stack,0.897,si
+Zeta Tijuana,395762,si,stack,0.896,si
+Zeta Tijuana,409326,si,stack,0.889,si
+Zeta Tijuana,415278,si,stack,0.857,si
+Zeta Tijuana,427537,si,stack,0.889,si
+Zeta Tijuana,459793,si,stack,0.895,si
+Zeta Tijuana,504040,si,stack,0.851,si
+Zeta Tijuana,522818,si,stack,0.814,si
+Proyecto Puente,803837,si,stack,0.9,si
+La Voz de Michoacán,1151109,si,stack,0.873,si
+La Voz de Michoacán,1151309,si,stack,0.56,si
+Pie de Página,145053,si,stack,0.751,si
+Proyecto Puente,812564,si,stack,0.599,si
+Zeta Tijuana,385372,si,stack,0.901,si
+La Voz de Michoacán,1163650,si,stack,0.74,si
+Pie de Página,153684,si,stack,0.815,si
+Zona Docs,133702,si,stack,0.807,si
+Revista Espejo,36609,si,stack,0.79,si
+Zeta Tijuana,409323,si,stack,0.895,si
+Zeta Tijuana,409363,si,stack,0.881,si
+Zeta Tijuana,409387,si,stack,0.903,si
+Zeta Tijuana,409489,si,stack,0.86,si
+Zeta Tijuana,409506,si,stack,0.892,si
+Proyecto Puente,846691,si,stack,0.861,si
+Zeta Tijuana,415363,si,stack,0.657,si
+Proyecto Puente,863702,no,stack,0.892,si
+Proyecto Puente,863969,no,stack,0.863,si
+Zeta Tijuana,426798,si,stack,0.611,si
+Zeta Tijuana,438741,si,stack,0.903,si
+Proyecto Puente,884172,si,stack,0.756,si
+Revista Espejo,97905,no,stack,0.636,si
+Proyecto Puente,940186,no,stack,0.576,si
+Zona Docs,148303,no,stack,0.741,si
+Zeta Tijuana,504498,si,stack,0.893,si
+Zeta Tijuana,525698,si,stack,0.687,si
+La Voz de Michoacán,1349078,si,stack,0.461,no
+La Voz de Michoacán,1349595,si,stack,0.461,no
+La Voz de Michoacán,1351354,no,stack,0.819,si
+Proyecto Puente,1002464,no,stack,0.64,si
+Zeta Tijuana,528519,no,stack,0.538,si
+Revista Espejo,121935,si,stack,0.889,si
