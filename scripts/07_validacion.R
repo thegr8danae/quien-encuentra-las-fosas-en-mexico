@@ -19,6 +19,9 @@
 #           outputs/modelo_c_curva_roc.csv   puntos de la curva ROC (para la gráfica interactiva del reporte)
 #           outputs/validacion_etiquetado_manual.csv  modelos contra la plantilla de 07b
 #           outputs/criterios_revision.csv   cifras para revisar los criterios de investigación
+#           outputs/validacion_binaria.csv   A, D y E en sí/no "colectivo", con intervalos
+#           outputs/validacion_d_vs_a.csv    D contra A: McNemar e intervalo de la diferencia
+#           outputs/correccion_colectivos.csv  % de colectivos del scraper corregido y descomposición
 #           (y todo en consola)
 #
 # 1. Modelo de texto (04 y 04b): exactitud, precisión y recall por categoría
@@ -33,6 +36,10 @@
 # 1c. Fosas, cuerpos y fecha de la regex de 03 y de D y E contra la base.
 # 1d. Etiquetado manual: si el equipo ya llenó la plantilla de 07b, mide el
 #    filtro de 02, la regla de 03 y los modelos en esas notas.
+# 1e. Pregunta sí/no "colectivo" en las 123 notas del mismo hallazgo, con
+#    intervalos del 95% (bootstrap agrupado por hallazgo); D contra A con
+#    McNemar; y la corrección del % de colectivos del scraper por lo que el
+#    modelo deja pasar, con la descomposición de la diferencia base-scraper.
 # 2. Cobertura: hallazgos por estado (2024 + 2025) contra las fosas de la
 #    Plataforma (prensa y fiscalías). Correlación de Spearman por estado:
 #    cor(x, y, method = "spearman"). Referencia del Excel (hoja Verificacion):
@@ -55,6 +62,7 @@
 # Estado: LISTO.
 
 library(yardstick)  # métricas de clasificación de tidymodels (sesión 15)
+library(rsample)    # group_bootstraps(): intervalos por hallazgo (sección 1e)
 library(readr)
 library(dplyr)
 library(stringr)    # str_detect() en la sección 6
@@ -76,6 +84,12 @@ archivo_notas_clas <- here("data", "processed", "notas_clasificadas.csv")
 archivo_etiquetado <- here("data", "raw", "etiquetas", "etiquetado_manual.csv")
 salida_etiquetado <- here("outputs", "validacion_etiquetado_manual.csv")
 salida_cifras     <- here("outputs", "validacion_cifras.csv")
+# Sección 1e: bootstrap agrupado por hallazgo
+repeticiones_boot <- 1000
+semilla_boot      <- 2026
+salida_binaria    <- here("outputs", "validacion_binaria.csv")
+salida_d_vs_a     <- here("outputs", "validacion_d_vs_a.csv")
+salida_correccion <- here("outputs", "correccion_colectivos.csv")
 # Criterios de investigación (sección 6)
 dir_notas_raw     <- here("data", "raw", "notas")
 archivo_notas_02  <- here("data", "processed", "notas.csv")
@@ -441,6 +455,120 @@ if (nrow(etiquetas) == 0) {
   message("(habla_de_fosas: de las notas que dejó pasar 02, cuántas sí tratan de fosas)")
   print(validacion_etiquetado, n = Inf)
 }
+
+# ---- 1e. Colectivo sí/no en las notas del mismo hallazgo, con intervalos ----
+# La prueba más grande son las notas de los siete medios que cuentan un
+# hallazgo de la base (texto_usado = "mismo_hallazgo"). Varias notas cuentan
+# el mismo hallazgo, así que no son independientes. Por eso los intervalos
+# salen de un bootstrap agrupado: group_bootstraps() (rsample) sortea
+# hallazgos completos con reemplazo, 1,000 veces, y en cada sorteo se
+# recalcula todo. El intervalo del 95% va del percentil 2.5 al 97.5.
+es_colectivo <- function(x) x %in% c("colectivo", "conjunto")
+binaria <- prueba %>%
+  filter(texto_usado == "mismo_hallazgo", !is.na(quien_d), !is.na(quien_e)) %>%
+  mutate(real = es_colectivo(quien_real), pred_a = es_colectivo(quien_a),
+         pred_d = es_colectivo(quien_d), pred_e = es_colectivo(quien_e),
+         ok_quien_a = quien_a == quien_real, ok_quien_d = quien_d == quien_real,
+         ok_resp_a = respuesta_a == respuesta_real, ok_resp_d = respuesta_d == respuesta_real)
+
+# % de colectivos en la base revisada y en el scraper (cifras del reporte)
+mapa_1e <- read_csv(archivo_mapa, col_types = cols(.default = col_character())) %>%
+  filter(fuente != "x")
+pct_base    <- mean(es_colectivo(mapa_1e$quien_encontro[mapa_1e$fuente == "base_reportajes"]))
+pct_scraper <- mean(es_colectivo(mapa_1e$quien_encontro[mapa_1e$fuente == "scraper"]))
+
+# Recibe: una tabla de notas como binaria (la completa o un sorteo).
+# Regresa: una fila por cifra: precisión, sensibilidad, especificidad y
+#          exactitud de A, D y E; diferencia de aciertos D - A en quién y en
+#          respuesta; y la corrección del % de colectivos del scraper.
+# Corrección: como D casi nunca marca un colectivo que no lo es (precisión
+# cerca de 1), el % real del scraper es más o menos observado / sensibilidad.
+# Se topa en 100%. Solo se sortean las notas de prueba: el % observado del
+# scraper y el de la base se dejan fijos, así que el intervalo refleja lo que
+# no sabemos de la sensibilidad, no el tamaño de la muestra de hallazgos.
+cifras_1e <- function(datos) {
+  filas <- lapply(c("a", "d", "e"), function(m) {
+    pred <- datos[[paste0("pred_", m)]]
+    tibble(cifra = paste0(c("precision_", "sensibilidad_", "especificidad_", "exactitud_"), m),
+           valor = c(sum(pred & datos$real) / sum(pred), sum(pred & datos$real) / sum(datos$real),
+                     sum(!pred & !datos$real) / sum(!datos$real), mean(pred == datos$real)))
+  })
+  sens_d <- sum(datos$pred_d & datos$real) / sum(datos$real)
+  corregido <- min(1, pct_scraper / sens_d)
+  bind_rows(filas, tibble(
+    cifra = c("dif_quien_d_menos_a", "dif_respuesta_d_menos_a", "pct_scraper_corregido",
+              "explica_modelo", "explica_fuente"),
+    valor = c(mean(datos$ok_quien_d) - mean(datos$ok_quien_a),
+              mean(datos$ok_resp_d) - mean(datos$ok_resp_a),
+              corregido, corregido - pct_scraper, pct_base - corregido)))
+}
+
+puntual <- cifras_1e(binaria)
+set.seed(semilla_boot)
+sorteos <- group_bootstraps(binaria, group = id_base, times = repeticiones_boot)
+boot <- bind_rows(lapply(sorteos$splits, function(sp) cifras_1e(analysis(sp))))
+intervalos <- boot %>%
+  group_by(cifra) %>%
+  summarise(li = quantile(valor, 0.025, na.rm = TRUE), ls = quantile(valor, 0.975, na.rm = TRUE))
+resultado_1e <- puntual %>% left_join(intervalos, by = "cifra")
+
+# Tabla 1: métricas sí/no de A, D y E, con los conteos que las forman.
+conteos <- bind_rows(lapply(c("a", "d", "e"), function(m) {
+  pred <- binaria[[paste0("pred_", m)]]
+  tibble(modelo = toupper(m),
+         metrica = c("precision", "sensibilidad", "especificidad", "exactitud"),
+         aciertos = c(sum(pred & binaria$real), sum(pred & binaria$real),
+                      sum(!pred & !binaria$real), sum(pred == binaria$real)),
+         total = c(sum(pred), sum(binaria$real), sum(!binaria$real), nrow(binaria)))
+}))
+validacion_binaria <- resultado_1e %>%
+  filter(str_detect(cifra, "^(precision|sensibilidad|especificidad|exactitud)_")) %>%
+  mutate(modelo = toupper(str_extract(cifra, "[ade]$")),
+         metrica = str_remove(cifra, "_[ade]$")) %>%
+  left_join(conteos, by = c("modelo", "metrica")) %>%
+  transmute(modelo, metrica, aciertos, total, notas = nrow(binaria),
+            hallazgos = n_distinct(binaria$id_base),
+            valor = round(valor, 3), li = round(li, 3), ls = round(ls, 3))
+write_csv(validacion_binaria, salida_binaria)
+
+# Tabla 2: D contra A. McNemar compara los dos modelos en las mismas notas
+# usando solo las notas donde uno acierta y el otro no (mcnemar.test()).
+# Como trata las notas como independientes, al lado va el intervalo de la
+# diferencia de aciertos sacado del bootstrap por hallazgo.
+d_vs_a <- tibble(
+  variable = c("quien", "respuesta"),
+  notas = nrow(binaria),
+  aciertos_d = c(sum(binaria$ok_quien_d), sum(binaria$ok_resp_d)),
+  aciertos_a = c(sum(binaria$ok_quien_a), sum(binaria$ok_resp_a)),
+  mcnemar_p = c(mcnemar.test(table(binaria$ok_quien_d, binaria$ok_quien_a))$p.value,
+                mcnemar.test(table(binaria$ok_resp_d, binaria$ok_resp_a))$p.value)) %>%
+  left_join(resultado_1e %>%
+              filter(cifra %in% c("dif_quien_d_menos_a", "dif_respuesta_d_menos_a")) %>%
+              mutate(variable = if_else(str_detect(cifra, "quien"), "quien", "respuesta")) %>%
+              select(variable, diferencia = valor, li, ls), by = "variable") %>%
+  mutate(across(c(mcnemar_p, diferencia, li, ls), ~ round(.x, 3)))
+write_csv(d_vs_a, salida_d_vs_a)
+
+# Tabla 3: corrección del % de colectivos del scraper y descomposición de la
+# diferencia con la base: cuántos puntos explica el modelo (lo que deja
+# pasar) y cuántos la fuente (las notas cuentan otros hallazgos).
+correccion <- tibble(
+  cifra = c("pct_base", "pct_scraper_observado", "sensibilidad_d", "pct_scraper_corregido",
+            "diferencia_base_scraper", "explica_modelo", "explica_fuente"),
+  valor = c(pct_base, pct_scraper, puntual$valor[puntual$cifra == "sensibilidad_d"],
+            puntual$valor[puntual$cifra == "pct_scraper_corregido"], pct_base - pct_scraper,
+            puntual$valor[puntual$cifra == "explica_modelo"],
+            puntual$valor[puntual$cifra == "explica_fuente"])) %>%
+  left_join(intervalos, by = "cifra") %>%
+  mutate(across(c(valor, li, ls), ~ round(.x, 3)),
+         medida_en = "notas del mismo hallazgo que la base (prueba de 04)")
+write_csv(correccion, salida_correccion)
+
+message("== 1e. Colectivo sí/no en ", nrow(binaria), " notas de ", n_distinct(binaria$id_base),
+        " hallazgos, con intervalos del 95% (bootstrap por hallazgo) ==")
+print(validacion_binaria, n = Inf)
+print(d_vs_a)
+print(correccion)
 
 # ---- 2. Cobertura por estado y Spearman ----
 # Hallazgos por estado en 2024 + 2025: base de reportajes sola (como el Excel)

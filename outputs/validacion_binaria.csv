@@ -1,0 +1,13 @@
+modelo,metrica,aciertos,total,notas,hallazgos,valor,li,ls
+A,precision,70,74,123,56,0.946,0.871,1
+A,sensibilidad,70,95,123,56,0.737,0.612,0.862
+A,especificidad,24,28,123,56,0.857,0.708,1
+A,exactitud,94,123,123,56,0.764,0.659,0.87
+D,precision,75,75,123,56,1,1,1
+D,sensibilidad,75,95,123,56,0.789,0.633,0.933
+D,especificidad,28,28,123,56,1,1,1
+D,exactitud,103,123,123,56,0.837,0.699,0.952
+E,precision,74,76,123,56,0.974,0.929,1
+E,sensibilidad,74,95,123,56,0.779,0.638,0.912
+E,especificidad,26,28,123,56,0.929,0.812,1
+E,exactitud,100,123,123,56,0.813,0.691,0.919

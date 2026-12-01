@@ -62,6 +62,13 @@ pcdf      <- read_csv(here("data", "processed", "pcdf_estatal_2024_2025.csv"),
                       col_types = cols(cve_ent = col_character()))
 val_modelo  <- read_csv(here("outputs", "validacion_modelo.csv"), show_col_types = FALSE)
 val_estados <- read_csv(here("outputs", "validacion_estados.csv"), show_col_types = FALSE)
+# Pregunta sí/no con intervalos, D contra A y corrección del % de colectivos
+# del scraper (07, sección 1e)
+val_binaria <- read_csv(here("outputs", "validacion_binaria.csv"), show_col_types = FALSE)
+val_d_vs_a  <- read_csv(here("outputs", "validacion_d_vs_a.csv"), show_col_types = FALSE)
+correccion  <- read_csv(here("outputs", "correccion_colectivos.csv"), show_col_types = FALSE)
+val_neg_d   <- read_csv(here("outputs", "validacion_negativas.csv"), show_col_types = FALSE) %>%
+  filter(texto_usado == "mismo_hallazgo", modelo == "D")
 topicos_nota <- read_csv(here("outputs", "texto_topicos_por_nota.csv"), show_col_types = FALSE)
 
 # Textos para leer las categorías
@@ -95,6 +102,25 @@ pct_colect_base    <- round(100 * mean(es_col[de_base]))
 pct_colect_scraper <- round(100 * mean(es_col[!de_base]))
 pct_aut_base       <- round(100 * mean(es_aut[de_base]))
 pct_aut_scraper    <- round(100 * mean(es_aut[!de_base]))
+# Lo que el modelo deja pasar (07, sección 1e). D casi nunca marca un
+# colectivo que no lo es, pero encuentra cerca de 8 de cada 10. Corregir es
+# dividir el % observado entre esa sensibilidad. Se presenta como rango, del
+# observado al corregido, nunca como cifra nueva.
+# Recibe el nombre de una cifra de correccion_colectivos.csv y la columna
+# (valor, li o ls); regresa el porcentaje redondeado.
+de_correccion <- function(cifra, col = "valor") round(100 * correccion[[col]][correccion$cifra == cifra])
+pct_colect_corr    <- de_correccion("pct_scraper_corregido")
+pct_colect_corr_li <- de_correccion("pct_scraper_corregido", "li")
+pct_colect_corr_ls <- de_correccion("pct_scraper_corregido", "ls")
+sens_d    <- de_correccion("sensibilidad_d")
+sens_d_li <- de_correccion("sensibilidad_d", "li")
+sens_d_ls <- de_correccion("sensibilidad_d", "ls")
+pts_dif    <- de_correccion("diferencia_base_scraper")
+pts_modelo <- de_correccion("explica_modelo")
+pts_fuente <- de_correccion("explica_fuente")
+pts_modelo_li <- de_correccion("explica_modelo", "li")
+pts_modelo_ls <- de_correccion("explica_modelo", "ls")
+pct_neg_d <- round(100 * val_neg_d$aciertos / val_neg_d$negativas_reales)
 pct_nodicho <- round(100 * mean(hallazgos$quien_encontro == "no_especificado"))
 pct_negat   <- round(100 * mean(hallazgos$respuesta_autoridad %in% negativas))
 ultimo      <- max(hallazgos$fecha_hallazgo)
@@ -239,7 +265,7 @@ Del 1 de enero de 2024 al `r format(ultimo, "%d/%m/%Y")` reunimos `r n_base` hal
 ::: {.tarjeta .t-naranja}
 <i class="bi bi-people-fill icono"></i>
 [`r pct_colect_base`%]{.numero}
-[de los hallazgos de la base revisada a mano los hicieron colectivos de familias, solos o con la autoridad. En los que clasificó el modelo son al menos el `r pct_colect_scraper`%]{.etiqueta}
+[de los hallazgos de la base revisada a mano los hicieron colectivos de familias, solos o con la autoridad. En los que clasificó el modelo, entre `r pct_colect_scraper`% y `r pct_colect_corr`%]{.etiqueta}
 :::
 :::
 
@@ -661,10 +687,14 @@ La línea ciruela es la tendencia, una regresión lineal de los hallazgos de cad
 ## <i class="bi bi-people-fill"></i> Quién encuentra las fosas
 
 ::: {.destacado}
-En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgos los hicieron colectivos de familias buscadoras, solos o junto con la autoridad. En los hallazgos que salieron de las notas que leyó el modelo son al menos el [`r pct_colect_scraper`%]{.grande}.
+En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgos los hicieron colectivos de familias buscadoras, solos o junto con la autoridad. En los hallazgos que salieron de las notas que leyó el modelo son entre [`r pct_colect_scraper`%]{.grande} y [`r pct_colect_corr`%]{.grande}.
 :::
 
-Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo, y el modelo deja pasar algunos colectivos (ver "Qué tan bien funciona"), así que su cifra es un mínimo. Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
+Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo D. Cuando D dice que fue un colectivo, casi siempre acierta, pero se le escapan algunos: en nuestra prueba encontró `r sens_d`% de los colectivos (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%). Por eso el `r pct_colect_scraper`% que observamos es un mínimo. Si lo corregimos por lo que se le escapa (dividirlo entre ese `r sens_d`%), llega a `r pct_colect_corr`% (intervalo: `r pct_colect_corr_li`% a `r pct_colect_corr_ls`%). Damos el rango entre las dos cifras, no una cifra nueva.
+
+Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con 100 notas del scraper que estamos etiquetando a mano.
+
+Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
 
 ::: {.panel-tabset}
 
@@ -815,6 +845,8 @@ pct_retraso <- round(100 * mean(hallazgos$respuesta_autoridad == "acudio_con_ret
 ::: {.destacado}
 En el [`r pct_negat`%]{.grande} de los hallazgos la autoridad respondió mal: no llegó, minimizó o negó el hallazgo, dejó que el colectivo procesara solo el sitio o amenazó a las buscadoras. En otro [`r pct_retraso`%]{.grande} llegó tarde. Estas respuestas son las que más nos interesan y por eso van en rojo.
 :::
+
+Ese `r pct_negat`% es un mínimo por dos razones. La nota casi nunca cuenta lo que salió mal, y el modelo también deja pasar respuestas negativas: en nuestra prueba encontró `r val_neg_d$aciertos` de `r val_neg_d$negativas_reales` (`r pct_neg_d`%).
 
 ```{r}
 #| label: respuesta
@@ -1527,6 +1559,9 @@ acuerdo_quien     <- round(100 * mean(d_y_e$quien_d == d_y_e$quien_e))
 acuerdo_respuesta <- round(100 * mean(d_y_e$respuesta_d == d_y_e$respuesta_e))
 bitacora_claude   <- read_csv(here("data", "processed", "bitacora_claude.csv"), show_col_types = FALSE)
 gasto_e <- format(round(sum(bitacora_claude$usd[bitacora_claude$modelo == "claude-opus-5-5"]), 2), nsmall = 2)
+# Recibe una métrica (precision, sensibilidad, especificidad o exactitud);
+# regresa su valor para D en la pregunta sí/no (07, sección 1e).
+bin_d <- function(m) val_binaria$valor[val_binaria$modelo == "D" & val_binaria$metrica == m]
 negativas_de <- function(m) {
   x <- val_neg %>% filter(texto_usado == "mismo_hallazgo", modelo == m)
   paste0(x$aciertos, " de ", x$negativas_reales)
@@ -1568,6 +1603,8 @@ tibble::tribble(
 ```
 
 Antes de correr el modelo D pusimos una regla: solo iba a reemplazar al diccionario (A) si le ganaba en tres cosas, que son quién encontró el sitio, qué hizo la autoridad y, sobre todo, encontrar las respuestas negativas. Le ganó en las tres. Como lee la nota completa, ve respuestas negativas que el diccionario no alcanza a ver, y cuando el texto no dice algo contesta "no lo dice" en lugar de adivinar. En las pocas notas que D no leyó usamos la respuesta de A. Clasificar todas las notas y posts con D costó unos 3 dólares.
+
+En la pregunta de sí o no (¿lo encontró un colectivo?), en las `r val_binaria$notas[1]` notas del mismo hallazgo, D casi nunca se equivoca cuando dice que sí: su precisión es `r round(100 * bin_d("precision"))`%. Pero no encuentra todos: su sensibilidad es `r sens_d`% (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%), y su exactitud, `r round(100 * bin_d("exactitud"))`%. Los intervalos salen de sortear hallazgos completos 1,000 veces (bootstrap agrupado), porque varias notas cuentan el mismo hallazgo y no son independientes. Esa sensibilidad es la que usamos para dar el rango del % de colectivos del scraper (ver "Quién encuentra las fosas").
 
 Después probamos el modelo E, Claude Opus 5.5, que es más grande y cuesta el doble. Le dimos el mismo texto y las mismas instrucciones que a D, y le pusimos la misma regla: solo reemplazaría a D si le ganaba en las tres cosas. En las notas del mismo hallazgo acertó un poco más en quién encontró el sitio (`r exactitud("E", "quien")` contra `r exactitud("D", "quien")`) y encontró una respuesta negativa más, pero empató en la respuesta de la autoridad, y en la pregunta de sí o no sacó menos que D. Así que nos quedamos con D. Lo que sí nos dio E es una segunda opinión: en los `r format(n_textos_e, big.mark = ",")` textos que leyeron los dos, coinciden en quién encontró el sitio en el `r acuerdo_quien`% y en la respuesta de la autoridad en el `r acuerdo_respuesta`%. Las cifras del reporte no cambiarían mucho con otro modelo grande. Leer todo con E costó `r gasto_e` dólares.
 
@@ -1844,7 +1881,7 @@ Regresamos a la pregunta del principio. Todas las cifras son de la muestra de lo
 ::: {.g-col-12 .g-col-md-6}
 ::: {.tarjeta .t-naranja}
 <i class="bi bi-people-fill icono"></i>
-**¿Quién?** En la base que revisamos a mano, los colectivos de familias buscadoras hicieron el `r pct_colect_base`% de los hallazgos, solos o con la autoridad, contra `r pct_aut_base`% de la autoridad por su cuenta. En las notas que leyó el modelo son al menos el `r pct_colect_scraper`% (la autoridad sola, `r pct_aut_scraper`%). Juntas dan `r pct_colect`%, pero ese total depende de cuántas notas bajemos de cada fuente. Por estado hay mucha diferencia, aunque en parte se explica por cuánto viene del modelo en cada uno (ver "Por estado").
+**¿Quién?** En la base que revisamos a mano, los colectivos de familias buscadoras hicieron el `r pct_colect_base`% de los hallazgos, solos o con la autoridad, contra `r pct_aut_base`% de la autoridad por su cuenta. En las notas que leyó el modelo son entre `r pct_colect_scraper`% y `r pct_colect_corr`% (la autoridad sola, `r pct_aut_scraper`%), porque el modelo deja pasar algunos colectivos. Juntas dan `r pct_colect`%, pero ese total depende de cuántas notas bajemos de cada fuente. Por estado hay mucha diferencia, aunque en parte se explica por cuánto viene del modelo en cada uno (ver "Por estado").
 :::
 :::
 
@@ -2026,11 +2063,23 @@ tabla_validacion <- bind_rows(
               `Qué se mide` = c(num_fosas = "Número de fosas", num_cuerpos = "Número de cuerpos",
                                 `fecha_hallazgo (3 días o menos)` = "Fecha del hallazgo (3 días o menos)")[variable],
               Textos = notas,
-              Exactitud = exactitud)
-)
+              Exactitud = exactitud),
+  # Colectivo sí/no en las notas del mismo hallazgo, con intervalo del 95%
+  # (bootstrap por hallazgo, 07 sección 1e)
+  val_binaria %>%
+    transmute(Prueba = "Otra nota del mismo hallazgo",
+              Modelo = c(A = "A (regex)", D = "D (Claude Sonnet 5.5)", E = "E (Claude Opus 5.5)")[modelo],
+              `Qué se mide` = paste0("¿Lo encontró un colectivo? (",
+                                     c(precision = "precisión", sensibilidad = "sensibilidad",
+                                       especificidad = "especificidad", exactitud = "exactitud")[metrica], ")"),
+              Textos = notas,
+              Exactitud = valor,
+              `Intervalo 95%` = paste0(round(100 * li), "% a ", round(100 * ls), "%"))
+) %>%
+  mutate(`Intervalo 95%` = coalesce(`Intervalo 95%`, "-"))
 DT::datatable(tabla_validacion, rownames = FALSE, class = "compact stripe hover",
-              options = list(order = list(list(4, "desc")), pageLength = 25, dom = "t",
-                             columnDefs = list(list(className = "dt-right", targets = 3:4)))) %>%
+              options = list(order = list(list(4, "desc")), pageLength = 25, dom = "tp",
+                             columnDefs = list(list(className = "dt-right", targets = 3:5)))) %>%
   DT::formatPercentage("Exactitud", digits = 0)
 ```
 
