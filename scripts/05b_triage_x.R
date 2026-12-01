@@ -129,11 +129,14 @@ if (file.exists(archivo_salida)) {
 } else {
   anteriores <- tibble(id_hallazgo = character(), llave = character(), version_prompt = character())
 }
-# Las pistas se reconocen por su id de 05 y por sus ligas: si 05 renumera, el
-# id cambia, así que se compara la combinación id + ligas.
+# Las pistas se reconocen por las ligas de sus posts, no por su id: 05
+# numera en orden y los números se recorren cuando cambia algo. La llave que
+# se guarda sigue siendo "id ligas"; para comparar, str_remove() le quita el id.
 pistas <- pistas %>% mutate(llave = paste(id_hallazgo, urls))
-hechas <- anteriores %>% filter(version_prompt == version_actual)
-pendientes <- pistas %>% filter(!llave %in% hechas$llave)
+hechas <- anteriores %>%
+  filter(version_prompt == version_actual) %>%
+  mutate(ligas_pista = str_remove(llave, "^\\S+ "))
+pendientes <- pistas %>% filter(!urls %in% hechas$ligas_pista)
 
 if (modo == "piloto") {
   set.seed(semilla)
@@ -141,7 +144,7 @@ if (modo == "piloto") {
 } else if (modo != "todo") {
   stop("TRIAGE_MODO tiene que ser piloto o todo.", call. = FALSE)
 }
-message("Pistas solo de X: ", nrow(pistas), " | ya revisadas: ", sum(pistas$llave %in% hechas$llave),
+message("Pistas solo de X: ", nrow(pistas), " | ya revisadas: ", sum(pistas$urls %in% hechas$ligas_pista),
         " | por mandar ahora: ", nrow(pendientes))
 
 # ---- Armar los textos ----

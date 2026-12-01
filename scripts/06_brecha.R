@@ -97,18 +97,25 @@ if (file.exists(archivo_ligas)) {
   ligas_ok <- character()
 }
 
-# Veredicto del triage de las pistas de X (05b). La llave es el id de 05 más
-# sus ligas: si 05 renumera los hallazgos, un veredicto viejo ya no se pega.
+# Veredicto del triage de las pistas de X (05b). Se pega por las ligas de los
+# posts de cada pista, no por su id: 05 numera los hallazgos en orden, y si
+# cambia una regla o llegan notas nuevas los números se recorren. Si una pista
+# cambió de posts, ya no se pega y queda sin revisar.
+# La llave de 05b es "id ligas"; str_remove() quita el id del principio:
+#   "N0005 https://x.com/... | https://x.com/..." -> "https://x.com/... | https://x.com/..."
 if (file.exists(archivo_triage)) {
   triage <- read_csv(archivo_triage, col_types = cols(.default = col_character())) %>%
     filter(version_prompt == version_claude) %>%
-    select(llave, veredicto_modelo = veredicto, confianza_modelo = confianza)
+    transmute(ligas_pista = str_remove(llave, "^\\S+ "), veredicto_modelo = veredicto,
+              confianza_modelo = confianza) %>%
+    distinct(ligas_pista, .keep_all = TRUE)
 } else {
-  triage <- tibble(llave = character(), veredicto_modelo = character(), confianza_modelo = character())
+  triage <- tibble(ligas_pista = character(), veredicto_modelo = character(), confianza_modelo = character())
 }
 nuevos <- nuevos %>%
-  mutate(llave = paste(id_hallazgo, urls)) %>%
-  left_join(triage, by = "llave")
+  mutate(ligas_pista = urls) %>%
+  left_join(triage, by = "ligas_pista") %>%
+  select(-ligas_pista)
 pcdf <- read_csv(archivo_pcdf, col_types = cols(cve_ent = col_character(),
                                                 respuesta_fiscalia_documentada = col_character()))
 municipios <- read_csv(archivo_municipios,
