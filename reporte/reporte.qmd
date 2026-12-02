@@ -728,7 +728,7 @@ En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgo
 
 Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo D. Cuando D dice que fue un colectivo, casi siempre acierta, pero se le escapan algunos: en nuestra prueba encontró `r sens_d`% de los colectivos (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%). Por eso el `r pct_colect_scraper`% que observamos es un mínimo. Si lo corregimos por lo que se le escapa (dividirlo entre ese `r sens_d`%), llega a `r pct_colect_corr`% (intervalo: `r pct_colect_corr_li`% a `r pct_colect_corr_ls`%). Damos el rango entre las dos cifras, no una cifra nueva.
 
-Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con las notas del scraper que estamos etiquetando a mano (ver "Etiquetado manual" en la Metodología).
+Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con las notas del scraper que estamos etiquetando (ver "Etiquetado de 100 notas del scraper" en la Metodología).
 
 Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
 
@@ -1610,7 +1610,7 @@ Para saber si un modelo acierta necesitamos una etiqueta hecha a mano: alguien l
 | Quién encontró el sitio (`quien_encontro`, 5 categorías) | ¿Lo encontró un colectivo, la autoridad, los dos juntos o un vecino, o la nota no lo dice? | A, B, D y E | El porcentaje de hallazgos de colectivos y el mapa | La base de 262 hallazgos |
 | Qué hizo la autoridad (`respuesta_autoridad`, 7 categorías) | ¿Acudió, llegó tarde, no llegó, negó el hallazgo o amenazó a las buscadoras? | A, B, D y E | El porcentaje de respuestas negativas | La base |
 | ¿Lo encontró un colectivo? (`colectivo`, sí o no) | La misma pregunta de quién, pero de sí o no | C y los cinco modelos clásicos. A, B, D y E se convierten a sí o no para compararlos | Comparar los modelos que aprenden de ejemplos | Sale de la etiqueta de la base |
-| ¿Reporta un hallazgo? (`cuenta_hallazgo`, sí o no) | ¿Habla de un sitio concreto, o es opinión, aniversario o cifras generales? | La regla de regex de 03, D y E | Decidir qué notas se cuentan | Pendiente: una plantilla de 100 notas que el equipo está etiquetando |
+| ¿Reporta un hallazgo? (`cuenta_hallazgo`, sí o no) | ¿Habla de un sitio concreto, o es opinión, aniversario o cifras generales? | La regla de regex de 03, D y E | Decidir qué notas se cuentan | 100 notas del scraper: el modelo E propone la etiqueta y el equipo la revisa (ver la Metodología) |
 | Fosas, cuerpos y fecha (`num_fosas`, `num_cuerpos`, `fecha_hallazgo`) | ¿Cuántas fosas y cuerpos hubo y cuándo? | La regex de 03, D y E | Contar fosas como la Plataforma y armar la serie por mes | La base |
 | Estado y municipio (`cve_ent`, `cve_mun`) | ¿Dónde fue? | La regex de 03 con el catálogo del INEGI | El mapa | La base |
 
@@ -1653,7 +1653,9 @@ n_textos_e        <- nrow(d_y_e)
 acuerdo_quien     <- round(100 * mean(d_y_e$quien_d == d_y_e$quien_e))
 acuerdo_respuesta <- round(100 * mean(d_y_e$respuesta_d == d_y_e$respuesta_e))
 bitacora_claude   <- read_csv(here("data", "processed", "bitacora_claude.csv"), show_col_types = FALSE)
-gasto_e <- format(round(sum(bitacora_claude$usd[bitacora_claude$modelo == "claude-opus-5-5"]), 2), nsmall = 2)
+# Solo las corridas de 04b (la propuesta de etiquetas de 07c va aparte).
+gasto_e <- format(round(sum(bitacora_claude$usd[bitacora_claude$modelo == "claude-opus-5-5" &
+                                                bitacora_claude$modo %in% c("piloto", "prueba", "todo")]), 2), nsmall = 2)
 # Recibe una métrica (precision, sensibilidad, especificidad o exactitud);
 # regresa su valor para D en la pregunta sí/no (07, sección 1e).
 bin_d <- function(m) val_binaria$valor[val_binaria$modelo == "D" & val_binaria$metrica == m]
@@ -2234,8 +2236,9 @@ El filtro de relevancia está hecho para no perder hallazgos, aunque deje pasar 
 
 ```{r}
 #| label: etiquetado-manual
-# Resultados del etiquetado manual (07, sección 1d). Si el equipo todavía no
-# llena los archivos, la tabla viene vacía y el texto dice "pendiente".
+# Resultados del etiquetado (07, sección 1d). Solo cuentan las notas que el
+# equipo ya revisó; si no hay ninguna, la tabla viene vacía y el texto dice
+# "pendiente".
 val_etiq <- read_csv(here("outputs", "validacion_etiquetado_manual.csv"), show_col_types = FALSE)
 etiq_lista <- nrow(val_etiq) > 0
 # Cuántas notas hay de cada grupo y en cuántos archivos (07b).
@@ -2245,11 +2248,17 @@ etiq_grupo   <- function(g) sum(muestra_etiq$grupo == g)
 etiq_partes  <- n_distinct(muestra_etiq$parte)
 # Recibe el nombre de una cifra; regresa su fila de la tabla.
 de_etiq <- function(cifra) val_etiq[val_etiq$cifra == cifra, ]
+# Lo que costó la propuesta del modelo E (07c), de la bitácora de gasto.
+gasto_etiq <- format(round(sum(bitacora_claude$usd[bitacora_claude$modo == "etiquetado"]), 2), nsmall = 2)
 ```
 
 ::: {.callout-note}
-## Etiquetado manual
-Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqueta hecha a mano: si una nota reporta un hallazgo concreto, y qué tan bien encuentra D a los colectivos en notas que no son de la base. Para medirlas sacamos al azar `r etiq_n` notas de los siete medios: `r etiq_grupo("descartada_regla_03")` que descartó la regla de 03, `r etiq_grupo("descartada_modelo_d")` que descartó el modelo D y `r etiq_grupo("aceptada")` que sí se contaron (una por hallazgo). Las repartimos en `r etiq_partes` archivos de `r etiq_n / etiq_partes`, uno por integrante, sin decir de qué grupo salió cada nota ni qué contestó el modelo, para que eso no influya. `r if (etiq_lista) paste0("Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: cuando el equipo llene los archivos, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
+## Etiquetado de 100 notas del scraper
+Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqueta de referencia: si una nota reporta un hallazgo concreto, y qué tan bien encuentra D a los colectivos en notas que no son de la base. Para medirlas sacamos al azar `r etiq_n` notas de los siete medios: `r etiq_grupo("descartada_regla_03")` que descartó la regla de 03, `r etiq_grupo("descartada_modelo_d")` que descartó el modelo D y `r etiq_grupo("aceptada")` que sí se contaron (una por hallazgo). Las repartimos en `r etiq_partes` archivos de `r etiq_n / etiq_partes`, uno por integrante. Los archivos no dicen de qué grupo salió cada nota ni qué contestó D.
+
+Para terminar a tiempo, no etiquetamos desde cero. El modelo E (Claude Opus 5.5, por la API de Anthropic) leyó cada nota y llenó una propuesta, que costó `r gasto_etiq` dólares. Después cada integrante lee la nota en su liga, corrige lo que esté mal y marca la fila como revisada. Solo cuentan las filas revisadas. Esto tiene dos límites. Uno: ver la propuesta antes de leer la nota puede hacer que la aceptemos aunque tengamos dudas (a esto se le llama sesgo de anclaje). Dos: E y D son modelos de la misma empresa y pueden equivocarse en las mismas notas; si eso pasa, D sale mejor de lo que es.
+
+`r if (etiq_lista) paste0("Llevamos ", de_etiq("propuestas_e_sin_cambios")$notas, " notas revisadas y corregimos ", de_etiq("propuestas_e_sin_cambios")$notas - de_etiq("propuestas_e_sin_cambios")$aciertos, " propuestas de E. Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: las propuestas ya están en los archivos y falta que el equipo las revise. Cuando lo haga, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
 :::
 
 ::: {.callout-caution}

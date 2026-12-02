@@ -7,7 +7,8 @@
 #           data/processed/notas_claude.csv y notas_opus.csv (04b: modelos D y E)
 #           data/processed/prueba_ml_clasico.csv    (04c: modelos clásicos de ML)
 #           data/processed/notas_clasificadas.csv   (04: todas las notas)
-#           data/raw/etiquetas/etiquetado_1.csv a _4.csv (07b, llenados a mano por el equipo)
+#           data/raw/etiquetas/etiquetado_1.csv a _4.csv (07b, con la propuesta de 07c revisada por el equipo)
+#           data/processed/etiquetado_propuesta.csv (07c: lo que propuso el modelo E, sin cambios)
 #           data/processed/etiquetado_muestra.csv (07b: de qué grupo salió cada nota)
 #           data/raw/reportajes/hallazgos_reportajes_2024_2026.csv
 #           data/processed/pcdf_estatal_2024_2025.csv y pcdf_desde_2024.csv (01a)
@@ -35,11 +36,13 @@
 #    logística) y los clásicos de 04c (árbol, random forest, XGBoost, glmnet
 #    tuneado y stacking), con la curva ROC del modelo C, como en la sesión 15.
 # 1c. Fosas, cuerpos y fecha de la regex de 03 y de D y E contra la base.
-# 1d. Etiquetado manual: cuando el equipo llene los archivos de 07b, mide
-#    cuántos hallazgos reales tiran la regla de 03 y el modelo D, la
-#    sensibilidad de D en notas del scraper (y con ella vuelve a corregir el %
-#    de colectivos) y qué tanto coinciden fosas, cuerpos y fecha. Si están
-#    vacíos, deja la salida vacía y el reporte dice "pendiente".
+# 1d. Etiquetado de 100 notas (07b y 07c): solo cuentan las notas que el
+#    equipo ya revisó (revisado = "si"). Mide cuántos hallazgos reales tiran
+#    la regla de 03 y el modelo D, la sensibilidad de D en notas del scraper
+#    (y con ella vuelve a corregir el % de colectivos), qué tanto coinciden
+#    fosas, cuerpos y fecha, y cuántas propuestas del modelo E corrigió el
+#    equipo. Si no hay ninguna revisada, deja la salida vacía y el reporte
+#    dice "pendiente".
 # 1e. Pregunta sí/no "colectivo" en las 123 notas del mismo hallazgo, con
 #    intervalos del 95% (bootstrap agrupado por hallazgo); D contra A con
 #    McNemar; y la corrección del % de colectivos del scraper por lo que el
@@ -88,6 +91,7 @@ archivo_notas_clas <- here("data", "processed", "notas_clasificadas.csv")
 # Etiquetado manual (07b): 4 archivos de 25 notas y la clave con el grupo de cada nota
 dir_etiquetas     <- here("data", "raw", "etiquetas")
 archivo_muestra_etiq <- here("data", "processed", "etiquetado_muestra.csv")
+archivo_propuesta_etiq <- here("data", "processed", "etiquetado_propuesta.csv")   # 07c
 salida_etiquetado <- here("outputs", "validacion_etiquetado_manual.csv")
 salida_cifras     <- here("outputs", "validacion_cifras.csv")
 # Sección 1e: bootstrap agrupado por hallazgo
@@ -393,17 +397,30 @@ write_csv(validacion_cifras, salida_cifras)
 message("== 1c. Fosas, cuerpos y fecha contra la base (hecha a mano) ==")
 print(validacion_cifras, n = Inf)
 
-# ---- 1d. Etiquetado manual (muestra de 07b) ----
+# ---- 1d. Etiquetado de 100 notas (07b y 07c) ----
 # Se leen los 4 archivos del equipo y se les pega el grupo de cada nota (la
-# clave de 07b). Solo cuentan las notas donde ya se llenó reporta_hallazgo.
-# Las columnas que llenó el equipo llevan "real_" adelante para no
+# clave de 07b). Los archivos traen la propuesta del modelo E (07c); solo
+# cuentan las notas que el equipo ya revisó (revisado = "si").
+# Las columnas que revisó el equipo llevan "real_" adelante para no
 # confundirlas con lo que dijo cada modelo.
+
+# Recibe: texto que escribió el equipo. Regresa: en minúsculas, sin espacios
+#         de más y con "sí" como "si".
+normalizar <- function(x) str_replace_all(str_to_lower(str_squish(x)), "í", "i")
+# Recibe: fechas como texto. Regresa: fechas. Acepta AAAA-MM-DD y también
+#         DD/MM/AAAA, que es como Excel las guarda a veces.
+leer_fecha <- function(x) coalesce(as.Date(x, format = "%Y-%m-%d"), as.Date(x, format = "%d/%m/%Y"))
+
 archivos_etiq <- list.files(dir_etiquetas, pattern = "^etiquetado_[1-4][.]csv$", full.names = TRUE)
 etiquetas <- tibble()
 if (length(archivos_etiq) > 0 && file.exists(archivo_muestra_etiq)) {
   etiquetas <- bind_rows(lapply(archivos_etiq, read_csv,
-                                col_types = cols(.default = col_character()))) %>%
-    filter(!is.na(reporta_hallazgo)) %>%
+                                col_types = cols(.default = col_character())))
+  # Plantillas sin la columna revisado (antes de 07c): ninguna cuenta.
+  if (!"revisado" %in% names(etiquetas)) etiquetas$revisado <- NA_character_
+  etiquetas <- etiquetas %>%
+    mutate(across(c(reporta_hallazgo, quien_encontro, respuesta_autoridad, revisado), normalizar)) %>%
+    filter(revisado %in% "si", !is.na(reporta_hallazgo)) %>%
     rename_with(~ paste0("real_", .x), c(reporta_hallazgo, quien_encontro, respuesta_autoridad,
                                          num_fosas, num_cuerpos, fecha_hallazgo, municipio)) %>%
     left_join(read_csv(archivo_muestra_etiq, col_types = cols(.default = col_character())) %>%
@@ -414,7 +431,7 @@ validacion_etiquetado <- tibble(cifra = character(), notas = integer(), aciertos
                                 valor = numeric(), li = numeric(), ls = numeric(),
                                 extrapolado = numeric())
 if (nrow(etiquetas) == 0) {
-  message("== 1d. Etiquetado manual: pendiente (los archivos de 07b siguen vacíos) ==")
+  message("== 1d. Etiquetado: pendiente (ninguna nota marcada como revisada) ==")
 } else {
   notas_et <- read_csv(archivo_notas_clas, col_types = cols(.default = col_character()))
   revisadas <- etiquetas %>%
@@ -457,9 +474,32 @@ if (nrow(etiquetas) == 0) {
   # contra D y contra la regex de 03, en las notas con cifra etiquetada.
   coincide <- function(cifra, real, predicho, dias = FALSE) {
     con_dato <- !is.na(real)
-    ok <- if (dias) abs(as.numeric(as.Date(predicho[con_dato]) - as.Date(real[con_dato]))) <= 3
-          else predicho[con_dato] == real[con_dato]
+    ok <- if (dias) abs(as.numeric(leer_fecha(predicho[con_dato]) - leer_fecha(real[con_dato]))) <= 3
+          else as.numeric(predicho[con_dato]) == as.numeric(real[con_dato])
     proporcion(cifra, sum(coalesce(ok, FALSE)), sum(con_dato))
+  }
+  # ¿Cuántas propuestas de E corrigió el equipo? Se comparan las 6 columnas
+  # que usan las cifras (el municipio no): números como números y fechas como
+  # fechas. igual() cuenta dos vacíos como iguales.
+  igual <- function(a, b) coalesce(a == b, is.na(a) & is.na(b))
+  fila_propuesta <- proporcion("propuestas_e_sin_cambios", 0, 0)
+  if (file.exists(archivo_propuesta_etiq)) {
+    cambios <- revisadas %>%
+      left_join(read_csv(archivo_propuesta_etiq, col_types = cols(.default = col_character())) %>%
+                  select(id_etiqueta, p_reporta = reporta_hallazgo, p_quien = quien_encontro,
+                         p_respuesta = respuesta_autoridad, p_fosas = num_fosas,
+                         p_cuerpos = num_cuerpos, p_fecha = fecha_hallazgo),
+                by = "id_etiqueta") %>%
+      mutate(cambio_reporta   = !igual(real_reporta_hallazgo, p_reporta),
+             cambio_quien     = !igual(real_quien_encontro, p_quien),
+             cambio_respuesta = !igual(real_respuesta_autoridad, p_respuesta),
+             cambio_fosas     = !igual(as.numeric(real_num_fosas), as.numeric(p_fosas)),
+             cambio_cuerpos   = !igual(as.numeric(real_num_cuerpos), as.numeric(p_cuerpos)),
+             cambio_fecha     = !igual(leer_fecha(real_fecha_hallazgo), leer_fecha(p_fecha)))
+    sin_cambios <- rowSums(select(cambios, starts_with("cambio_"))) == 0
+    fila_propuesta <- proporcion("propuestas_e_sin_cambios", sum(sin_cambios), nrow(cambios))
+    message("Propuestas de E corregidas por el equipo, por columna:")
+    print(colSums(select(cambios, starts_with("cambio_"))))
   }
   validacion_etiquetado <- bind_rows(
     proporcion("hallazgos_reales_que_tira_la_regla_03", sum(g03$real_reporta_hallazgo == "si"),
@@ -471,10 +511,11 @@ if (nrow(etiquetas) == 0) {
     coincide("num_fosas_regex_03", revisadas$real_num_fosas, revisadas$num_fosas),
     coincide("num_cuerpos_d", revisadas$real_num_cuerpos, revisadas$num_cuerpos_d),
     coincide("num_cuerpos_regex_03", revisadas$real_num_cuerpos, revisadas$num_cuerpos),
-    coincide("fecha_hallazgo_d_3_dias", revisadas$real_fecha_hallazgo, revisadas$fecha_hallazgo_d, dias = TRUE)
+    coincide("fecha_hallazgo_d_3_dias", revisadas$real_fecha_hallazgo, revisadas$fecha_hallazgo_d, dias = TRUE),
+    fila_propuesta
   ) %>%
     mutate(across(c(valor, li, ls), ~ round(.x, 3)))
-  message("== 1d. Etiquetado manual: ", nrow(etiquetas), " notas etiquetadas ==")
+  message("== 1d. Etiquetado: ", nrow(etiquetas), " notas revisadas por el equipo ==")
   print(validacion_etiquetado, n = Inf)
 }
 write_csv(validacion_etiquetado, salida_etiquetado)

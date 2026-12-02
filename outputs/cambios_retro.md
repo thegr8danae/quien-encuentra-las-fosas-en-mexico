@@ -157,9 +157,19 @@ En `08_analisis_texto.R`.
 - Revisamos el texto nuevo del reporte y pasamos a código en línea las cifras que habían quedado escritas a mano: las 41 notas de prueba, las 1,000 repeticiones del bootstrap, el diseño del etiquetado (100, 40, 30, 30 y 4 archivos de 25), las reglas de duplicados (3 y 30 días, 3 cuerpos) y el número de hallazgos del crematorio de Juárez. Las reglas se definen una sola vez al principio del reporte, con un comentario que dice de qué script salen.
 - Corregimos una frase de la Metodología que decía que el crematorio de Ciudad Juárez ya no salía tres veces. Sí sigue saliendo así (ver Pendiente).
 
+## Después de la retro: propuesta de etiquetas (2 de diciembre de 2026)
+
+No alcanzaba el tiempo para etiquetar las 100 notas desde cero. Ahora el modelo E (Claude Opus 5.5) propone la etiqueta de cada nota y el equipo la revisa.
+
+- `07c_propuesta_etiquetas.R` (nuevo) le manda cada nota a E con las mismas reglas que sigue el equipo. Guarda la propuesta en `data/processed/etiquetado_propuesta.csv` y la escribe en los cuatro archivos, con una columna nueva, `revisado`. Costó USD 1.39.
+- Usamos E y no D porque D es el modelo que se está midiendo.
+- 07 solo cuenta las filas con `revisado = si` y dice cuántas propuestas corrigió el equipo. Lo que E propone y nadie revisa no entra a ninguna cifra.
+- El reporte lo dice así, con dos límites: ver la propuesta antes de leer la nota puede hacer que la aceptemos aunque tengamos dudas (sesgo de anclaje), y E y D son de la misma empresa, así que pueden fallar en las mismas notas.
+- La frase del reporte sobre lo que costó leer todo con E ahora cuenta solo las corridas de 04b.
+
 ## Pendiente
 
-- Llenar las 100 notas de etiquetado (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`) y correr 07. Hasta entonces la sensibilidad de D en el scraper y lo que tiran los filtros siguen sin medirse.
+- Revisar las propuestas de las 100 notas (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`): leer cada nota en su liga, corregir lo que esté mal, poner `si` en `revisado` y correr 07. Hasta entonces la sensibilidad de D en el scraper y lo que tiran los filtros siguen sin medirse.
 - Revisar a mano `outputs/revision_duplicados.csv`. El crematorio de Ciudad Juárez sigue saliendo como 3 hallazgos: dos dicen 386 cuerpos pero están a 49 días, y el de en medio dice 383. La regla de cifras iguales no los junta.
 - Las 45 pistas de X sin veredicto se revisan la próxima vez que se corra 05b, que usa la API.
 - `data/raw/etiquetas/etiquetado_manual.csv`, la plantilla anterior, sigue en la carpeta. 07 ya no la lee.

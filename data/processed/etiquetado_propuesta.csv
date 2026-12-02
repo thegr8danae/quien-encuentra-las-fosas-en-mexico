@@ -1,0 +1,101 @@
+id_etiqueta,medio,id,version_prompt,modelo,esfuerzo,reporta_hallazgo,quien_encontro,respuesta_autoridad,num_fosas,num_cuerpos,fecha_hallazgo,municipio
+E001,Zeta Tijuana,446632,etiq_v1,claude-opus-5-5,high,si,conjunto,acudio_con_retraso,1,1,2025-06-16,Tijuana
+E002,Zeta Tijuana,518691,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E003,La Voz de Michoacán,1283583,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E004,La Voz de Michoacán,1357926,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E005,Zeta Tijuana,508898,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E006,Zeta Tijuana,528344,etiq_v1,claude-opus-5-5,high,si,conjunto,acudio_proceso,,5,2026-10-07,
+E007,Zeta Tijuana,430193,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E008,Revista Espejo,116040,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E009,Zeta Tijuana,398546,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E010,Zeta Tijuana,405551,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E011,A dónde van los desaparecidos,22417,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E012,Zeta Tijuana,481275,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,15,19,,Mexicali
+E013,Proyecto Puente,873633,etiq_v1,claude-opus-5-5,high,si,colectivo,acudio_proceso,,,2025-03-07,Teuchitlán
+E014,Revista Espejo,28767,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E015,Zeta Tijuana,472060,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,,2,2025-12-04,Ensenada
+E016,Pie de Página,143976,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E017,Revista Espejo,71182,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E018,Proyecto Puente,855674,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,,2,2024-12-02,Culiacán
+E019,Zeta Tijuana,444536,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E020,Zeta Tijuana,409708,etiq_v1,claude-opus-5-5,high,si,colectivo,acudio_proceso,1,3,2024-10-13,La Paz
+E021,A dónde van los desaparecidos,21894,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E022,Zona Docs,139974,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E023,Zeta Tijuana,501967,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,,3,2026-06-04,Chilpancingo
+E024,La Voz de Michoacán,1210460,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E025,Revista Espejo,30215,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E026,Zeta Tijuana,360889,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E027,Revista Espejo,56183,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E028,Revista Espejo,96469,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,,10,,Concordia
+E029,Zeta Tijuana,416109,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E030,Proyecto Puente,815173,etiq_v1,claude-opus-5-5,high,si,colectivo,acudio_proceso,1,18,2024-05-08,Abasolo
+E031,La Voz de Michoacán,1249446,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E032,Zona Docs,126872,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E033,Zona Docs,138867,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E034,Zeta Tijuana,443530,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,,,2025-06-02,Tijuana
+E035,Revista Espejo,105097,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E036,Proyecto Puente,874066,etiq_v1,claude-opus-5-5,high,si,autoridad,minimizo_nego,,,2024-09-18,Teuchitlán
+E037,Zeta Tijuana,412473,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,1,,,Mexicali
+E038,Revista Espejo,93448,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E039,Revista Espejo,37107,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,1,3,2024-09-25,Culiacán
+E040,Proyecto Puente,879334,etiq_v1,claude-opus-5-5,high,si,conjunto,acudio_proceso,,4,,Hermosillo
+E041,Proyecto Puente,1007688,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E042,La Voz de Michoacán,1203847,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,,1,2024-11-30,Queréndaro
+E043,Proyecto Puente,877648,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E044,Zeta Tijuana,476372,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E045,Zona Docs,132446,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E046,Proyecto Puente,893538,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E047,Revista Espejo,78504,etiq_v1,claude-opus-5-5,high,si,no_especificado,no_especificado,,1,2025-09-02,Ahome
+E048,La Voz de Michoacán,1219502,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,,1,2025-02-18,Nahuatzen
+E049,Revista Espejo,122607,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E050,La Voz de Michoacán,1170243,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,1,8,,Tarímbaro
+E051,La Voz de Michoacán,1357638,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,,,2026-11-05,Tacámbaro
+E052,Zeta Tijuana,419873,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E053,Pie de Página,158333,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E054,Revista Espejo,93041,etiq_v1,claude-opus-5-5,high,si,no_especificado,no_especificado,,1,2026-01-13,Juan José Ríos
+E055,Zona Docs,151672,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E056,Proyecto Puente,812468,etiq_v1,claude-opus-5-5,high,si,colectivo,minimizo_nego,,,,
+E057,Revista Espejo,107058,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E058,Zeta Tijuana,402592,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E059,Revista Espejo,99107,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E060,La Voz de Michoacán,1285223,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,,,2025-12-05,Zamora
+E061,Zeta Tijuana,422342,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E062,Zeta Tijuana,498610,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E063,La Voz de Michoacán,1151043,etiq_v1,claude-opus-5-5,high,si,ciudadano_denuncia,acudio_proceso,,3,2024-04-30,José Sixto Verduzco
+E064,Zeta Tijuana,431289,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,,1,2025-02-07,Tijuana
+E065,Proyecto Puente,941010,etiq_v1,claude-opus-5-5,high,si,colectivo,acudio_proceso,,5,,Juventino Rosas
+E066,Revista Espejo,32391,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E067,Zona Docs,143553,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E068,La Voz de Michoacán,1169718,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E069,Revista Espejo,80638,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E070,Revista Espejo,116498,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E071,A dónde van los desaparecidos,21312,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E072,Revista Espejo,99262,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E073,La Voz de Michoacán,1154392,etiq_v1,claude-opus-5-5,high,si,no_especificado,no_especificado,1,11,2024-05-08,Tarímbaro
+E074,Revista Espejo,122579,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E075,Zeta Tijuana,538935,etiq_v1,claude-opus-5-5,high,si,colectivo,no_especificado,,5,2026-11-19,Tecate
+E076,La Voz de Michoacán,1353000,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E077,Zeta Tijuana,426717,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,,1,2025-02-08,Tijuana
+E078,La Voz de Michoacán,1318027,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E079,Revista Espejo,55777,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E080,La Voz de Michoacán,1205099,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E081,Revista Espejo,29609,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E082,La Voz de Michoacán,1268768,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E083,Proyecto Puente,963245,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E084,Zeta Tijuana,429267,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E085,Proyecto Puente,954692,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E086,Proyecto Puente,964380,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E087,A dónde van los desaparecidos,22866,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E088,Zona Docs,148028,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E089,La Voz de Michoacán,1312597,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E090,Proyecto Puente,950867,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E091,Revista Espejo,71833,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E092,La Voz de Michoacán,1316107,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E093,Proyecto Puente,859379,etiq_v1,claude-opus-5-5,high,si,no_especificado,acudio_proceso,,1,2024-12-28,San Luis Río Colorado
+E094,Proyecto Puente,897792,etiq_v1,claude-opus-5-5,high,si,conjunto,acudio_proceso,,6,,Pitiquito
+E095,Revista Espejo,81798,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E096,La Voz de Michoacán,1314327,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E097,Zeta Tijuana,442252,etiq_v1,claude-opus-5-5,high,si,no_especificado,no_especificado,,1,2025-05-25,Tijuana
+E098,La Voz de Michoacán,1180918,etiq_v1,claude-opus-5-5,high,no,,,,,,
+E099,Proyecto Puente,915905,etiq_v1,claude-opus-5-5,high,si,autoridad,acudio_proceso,,,,Tijuana
+E100,Zona Docs,156379,etiq_v1,claude-opus-5-5,high,no,,,,,,

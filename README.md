@@ -49,7 +49,8 @@ reto-fosas/
 │   ├── 05c_ligas_claude.R    revisa si las ligas traen nombres antes de publicarlas
 │   ├── 06_brecha.R           suma la base de reportajes y arma el panel y el mapa
 │   ├── 07_validacion.R       compara los modelos contra las etiquetas hechas a mano y revisa los criterios
-│   ├── 07b_plantilla_etiquetado.R  100 notas al azar para etiquetar a mano
+│   ├── 07b_plantilla_etiquetado.R  100 notas al azar para etiquetar
+│   ├── 07c_propuesta_etiquetas.R   propuesta de etiqueta del modelo E para esas notas (la revisa el equipo)
 │   ├── 08_analisis_texto.R   lematización, frecuencias, TF-IDF y tópicos LDA
 │   ├── 08b_numero_topicos.R  métricas y estabilidad para el número de tópicos (no es mensual)
 │   ├── 09_figuras_presentacion.R imágenes de la presentación (outputs/figuras/ppt_*.png)
@@ -86,7 +87,7 @@ El catálogo de municipios del INEGI (con su centroide), el contorno de los muni
    - `install.packages(c("httr", "jsonlite", "dplyr", "readr", "tidyr", "stringr", "here", "sf", "ggplot2", "leaflet", "classInt", "plotly", "DT", "ellmer", "quarto"))`. DT hace las tablas del reporte que se ordenan con un clic.
    - Para el NLP (04, 04c y 08): `install.packages(c("tidyverse", "tidymodels", "textrecipes", "themis", "glmnet", "stopwords", "SnowballC", "tm", "tidytext", "topicmodels", "udpipe", "ranger", "xgboost", "stacks"))`. Para 08b hace falta ldatuning, que ya no está en CRAN para R 4.6: `install.packages("Rmpfr")` y después `install.packages("https://cran.r-project.org/src/contrib/Archive/ldatuning/ldatuning_1.0.2.tar.gz", repos = NULL, type = "source")`.
 3. Descargas (una vez): `01a_descarga_pcdf.R`, `01b_descarga_notas.R` y `01c_descarga_inegi.R`.
-4. Correr `02` a `08` en orden (`04b` antes de `04`; `04c` y `07b` después de `04`) y renderizar `reporte/reporte.qmd`. La primera vez, 08 tarda unos 25 minutos en lematizar; después usa lo que ya guardó.
+4. Correr `02` a `08` en orden (`04b` antes de `04`; `04c` y `07b` después de `04`; `07c` después de `07b`) y renderizar `reporte/reporte.qmd`. La primera vez, 08 tarda unos 25 minutos en lematizar; después usa lo que ya guardó.
 5. Cada mes, correr `00_actualizar_mes.R`. Para rehacer las imágenes de la presentación con los datos nuevos, correr también `09_figuras_presentacion.R`.
 6. Opcional: el modelo B de `04` usa un LLM local con [Ollama](https://ollama.com) (`ollama pull gemma3:4b`, unos 3 GB). Sin Ollama, 04 se salta el modelo B.
 7. Opcional, X: ver la sección siguiente. Sin la llave, 00 se salta 01d y 01e y lo demás funciona igual.
@@ -114,11 +115,12 @@ El profesor nos pidió agregar redes sociales, así que el proyecto también lee
 Usamos Claude Sonnet 5.5 (`claude-sonnet-5-5`, modelo D) y, para compararlo, Claude Opus 5.5 (`claude-opus-5-5`, modelo E) con `ellmer`, que vimos en clase: `chat_anthropic()` y, para mandar muchos textos, `batch_chat_structured()` (la Batch API, que cuesta la mitad).
 
 - La llave va en el `.Renviron` del proyecto como `ANTHROPIC_API_KEY`; ellmer la lee sola. Nunca va en el código.
-- Lo usamos en cuatro scripts:
+- Lo usamos en cinco scripts:
   - `04b_modelo_claude.R` (modelos D y E) lee cada nota o post y contesta en JSON quién encontró el sitio, qué hizo la autoridad, si reporta un hallazgo concreto, cuántas fosas y cuerpos, si la cifra es acumulada y la fecha. D es la columna final: en la prueba gana con claridad en la respuesta de la autoridad (McNemar p = 0.012); en quién encontró la ventaja va en la misma dirección pero no es significativa con una prueba tan pequeña (p = 0.089). E (Opus) lee los mismos textos con las mismas instrucciones (`CLAUDE_MODELO=E`) y se compara con D en 07.
   - `05b_triage_x.R` revisa las pistas que solo vienen de X (hallazgo nuevo, seguimiento, ficha, etc.).
   - `05c_ligas_claude.R` revisa si las ligas de las notas traen el nombre de una víctima antes de publicarlas.
   - `01f_privacidad_x.R` hace una segunda revisión de privacidad de los posts de X.
+  - `07c_propuesta_etiquetas.R` usa E para proponer la etiqueta de las 100 notas de 07b; el equipo la revisa y 07 solo cuenta las filas revisadas. Costó USD 1.39.
 - Privacidad: mandamos el texto de notas y posts, que ya son públicos (lo aprobó el equipo). De las respuestas solo guardamos categorías, números y fechas, nunca nombres ni texto.
 - Gasto: cada corrida anota tokens y USD en `data/processed/bitacora_claude.csv`. 04b no manda nada si la corrida haría que ese modelo pase de su tope (`CLAUDE_TOPE_USD`, USD 30 por omisión; el equipo fijó USD 30 para Opus). La primera corrida completa (piloto, prueba, unas 4,000 notas y posts, 1,400 pistas, 860 ligas y 4,500 posts) costó menos de USD 10. Cada mes solo se manda lo nuevo.
 - Para correrlo a mano: `Sys.setenv(CLAUDE_MODO = "piloto")` (20 textos), `"prueba"` (los textos con etiqueta hecha a mano) o `"todo"`; `TRIAGE_MODO = "piloto"` o `"todo"`. Si un lote se corta (por ejemplo, sin internet), se vuelve a correr el script y recoge los resultados sin pagar otra vez.

@@ -32,7 +32,7 @@ Desde noviembre de 2026 hay una segunda entrada de texto, los posts de X:
 - 01e quita cada mes los posts que sus autores borraron.
 - De 02 a 06 los posts siguen el mismo camino que las notas, pero llevan `fuente = "x"`. Si un hallazgo solo viene de X, queda aparte (`solo_x`).
 
-La Plataforma entra por 01a. El catálogo del INEGI (01c) sirve para encontrar municipios en el texto (03), para poner cada hallazgo en el centro de su municipio (06) y para pintar el mapa de calor por municipio (reporte). La base de reportajes es el conjunto de prueba y de entrenamiento del modelo (04) y se suma en 06. Seis scripts quedan fuera del dibujo: 04c entrena los modelos clásicos de machine learning, 07 revisa los resultados, 07b arma la plantilla del etiquetado manual, 08 hace el análisis de texto (palabras, TF-IDF y tópicos), 09 hace las imágenes de la presentación y 00 corre todo cada mes.
+La Plataforma entra por 01a. El catálogo del INEGI (01c) sirve para encontrar municipios en el texto (03), para poner cada hallazgo en el centro de su municipio (06) y para pintar el mapa de calor por municipio (reporte). La base de reportajes es el conjunto de prueba y de entrenamiento del modelo (04) y se suma en 06. Siete scripts quedan fuera del dibujo: 04c entrena los modelos clásicos de machine learning, 07 revisa los resultados, 07b arma la muestra de 100 notas para etiquetar, 07c le pide al modelo E una propuesta de etiqueta para cada una, 08 hace el análisis de texto (palabras, TF-IDF y tópicos), 09 hace las imágenes de la presentación y 00 corre todo cada mes.
 
 ### Dónde está el NLP (procesamiento de lenguaje natural)
 
@@ -167,7 +167,8 @@ Todo lo que está en data/raw se trata como original: los scripts lo leen pero n
 | data/raw/inegi/estados_inegi.geojson | Contorno simplificado de los 32 estados. | La descarga 01c | Reporte (mapa) |
 | data/raw/inegi/municipios_inegi.geojson | Contorno simplificado (unos 500 m) de los 2,478 municipios; 4.6 MB. | La descarga 01c | Reporte (mapa de calor por municipio) |
 | data/raw/udpipe/ | Modelo de udpipe para español (lematiza y etiqueta el tipo de palabra). No se sube. | 08 lo baja la primera vez | 08 |
-| data/raw/etiquetas/etiquetado_manual.csv | 100 notas al azar de los siete medios para etiquetar a mano: si hablan de fosas, si cuentan un hallazgo, quién, respuesta, fosas, cuerpos y fecha. Trae las ligas, así que no se sube. | La arma 07b; las etiquetas las pone el equipo | 07 (sección 1d) |
+| data/raw/etiquetas/etiquetado_1.csv a _4.csv | Las 100 notas de 07b, 25 por archivo, con la propuesta del modelo E (07c) y la columna `revisado`. Traen las ligas, así que no se suben. La plantilla anterior, `etiquetado_manual.csv`, sigue en la carpeta y ya no se usa. | La arma 07b, la llena 07c y la revisa el equipo | 07 (sección 1d) |
+| data/processed/etiquetado_propuesta.csv | Lo que propuso el modelo E para cada una de las 100 notas, sin cambios: categorías, números, fecha y municipio, sin título ni liga. | 07c | 07 (cuenta cuántas propuestas corrigió el equipo) |
 | data/processed/pcdf_estatal_2024_2025.csv | Fosas y cuerpos por estado según fiscalías, FGR y prensa, con la brecha y una columna que señala dónde la fiscalía no respondió. | Plataforma Ciudadana de Fosas, agregada por estado | 06, 07, reporte |
 | data/processed/pcdf_desde_2024.csv | Lo mismo pero por municipio. | Lo crea 01a | 07 (control) |
 | data/processed/notas.csv | Notas que sí hablan de fosas o restos, una por fila, con el texto sin HTML (`texto`) y en minúsculas sin acentos (`texto_min`). No se sube a GitHub. | Lo crea 02 | 03 |
@@ -947,6 +948,10 @@ Revisa que los resultados tengan sentido. No es parte de la corrida mensual.
 4. Sección 1d (nueva): si el equipo ya llenó la plantilla de 07b, compara cada etiqueta con la regla de 03, A, D y E (`habla_de_fosas`, `cuenta_hallazgo`, quién, respuesta, fosas y cuerpos) y guarda `outputs/validacion_etiquetado_manual.csv`. Si la plantilla sigue vacía, solo lo avisa.
 5. Sección 6 (nueva): criterios de investigación. Periodo, cuántas notas deja pasar cada paso, qué tan útil es cada término del filtro de 02 y cuántos hallazgos salen con ventanas de 1, 2, 3, 5, 7 y 14 días. Guarda `outputs/criterios_revision.csv`. Los resultados y lo que concluimos están en "Criterios de investigación", al principio de este documento.
 
+#### Etiquetado con propuesta de E (2 de diciembre de 2026)
+
+La sección 1d ahora solo cuenta las filas con `revisado = si` (acepta también "Sí", con acento o mayúscula). Agrega la cifra `propuestas_e_sin_cambios`: de las notas revisadas, cuántas quedaron igual que la propuesta de E en las seis columnas que usan las cifras (el municipio no cuenta). Las fechas se leen en AAAA-MM-DD o en DD/MM/AAAA, por si Excel las cambia, y fosas y cuerpos se comparan como números. Lo probamos marcando 5 filas como revisadas, con una corrección (salieron 4 sin cambios y 1 corregida), y después regresamos el archivo a como estaba.
+
 ### 07b_plantilla_etiquetado.R
 
 Arma la muestra del etiquetado manual. La primera versión (30 de noviembre de 2026) sacaba 100 notas al azar de todas; la retroalimentación del 1 de diciembre pidió medir los filtros y la sensibilidad de D en notas del scraper, así que ahora la muestra sale de tres grupos.
@@ -957,15 +962,15 @@ Arma la muestra del etiquetado manual. La primera versión (30 de noviembre de 2
    - 30 notas que descartó D (`cuenta_hallazgo_d = FALSE`, hay 113);
    - 30 notas que sí se contaron: primero sortea 30 hallazgos del scraper y después una nota de cada uno, para no repetir caso.
 3. Revuelve las 100 (`slice_sample(prop = 1)`), les pone un id (E001 a E100) y las reparte en 4 archivos de 25, uno por integrante: `data/raw/etiquetas/etiquetado_1.csv` a `etiquetado_4.csv`.
-4. Cada archivo trae id, medio, fecha de publicación, título y liga, y las columnas vacías por llenar. No dice de qué grupo salió la nota ni qué contestó el modelo, para que eso no influya al etiquetar.
+4. Cada archivo trae id, medio, fecha de publicación, título y liga, y las columnas por llenar. No dice de qué grupo salió la nota ni qué contestó D. Desde el 2 de diciembre de 2026 esas columnas traen la propuesta del modelo E (ver 07c) y hay una columna más al final, `revisado`.
 5. La clave (id, archivo, grupo, medio e id de la nota) se guarda aparte en `data/processed/etiquetado_muestra.csv`. 07 la usa para saber el grupo de cada nota.
 6. Si los archivos ya existen, no los toca. Revisión: notas por archivo y grupo, por medio, NA y una muestra de 5 sin título ni liga.
 
 Salieron 26 notas de Zeta Tijuana, 23 de Revista Espejo, 20 de La Voz de Michoacán, 17 de Proyecto Puente, 8 de Zona Docs, 4 de A dónde van los desaparecidos y 2 de Pie de Página. La plantilla anterior (`etiquetado_manual.csv`) sigue en la carpeta, pero 07 ya no la lee.
 
-#### Cómo llenarla
+#### Cómo revisarla
 
-Se abre en Excel. Por cada fila se lee la nota en su liga y se llenan estas columnas:
+Se abre en Excel. Cada fila ya trae la propuesta del modelo E (07c). Por cada fila se lee la nota en su liga, se corrige lo que esté mal en estas columnas y, al terminar, se pone `si` en `revisado`. Solo cuentan las filas con `revisado = si`; una nota que no se alcanzó a leer se deja sin marcar.
 
 | Columna | Qué poner |
 | --- | --- |
@@ -976,8 +981,24 @@ Se abre en Excel. Por cada fila se lee la nota en su liga y se llenan estas colu
 | `fecha_hallazgo` | AAAA-MM-DD si la nota permite saberla; vacío si no |
 | `municipio` | El nombre del municipio, si la nota lo dice |
 | `comentario` | Dudas. Sin nombres de víctimas |
+| `revisado` | `si` cuando ya se leyó la nota y se corrigió la fila |
 
-Reglas: usar exactamente las palabras de las categorías (sin acentos ni mayúsculas), no adivinar lo que la nota no dice, y si hay varios hallazgos, etiquetar el principal (el del título). Cuando estén listos los cuatro archivos, se corre 07 y la sección 1d da los resultados; el reporte los muestra solo.
+Reglas: usar exactamente las palabras de las categorías (sin acentos ni mayúsculas), no adivinar lo que la nota no dice, y si hay varios hallazgos, etiquetar el principal (el del título). No hay que aceptar la propuesta por estar ahí: si la nota no la confirma, se corrige. Al guardar en Excel se elige "CSV UTF-8" para no perder los acentos; si Excel cambia las fechas a DD/MM/AAAA, 07 las lee igual. 07 se puede correr en cualquier momento: cuenta las filas revisadas hasta ese momento y el reporte dice cuántas son.
+
+### 07c_propuesta_etiquetas.R
+
+Lo agregamos el 2 de diciembre de 2026 porque no alcanzaba el tiempo para etiquetar las 100 notas desde cero. El modelo E (Claude Opus 5.5) lee cada nota y propone la etiqueta, y el equipo la revisa. Usamos E y no D porque D es el modelo que se está midiendo.
+
+1. Lee la clave de 07b (`etiquetado_muestra.csv`) y el texto de cada nota (`notas_clasificadas.csv`).
+2. Le manda a E cada nota con su fecha de publicación y las mismas reglas que sigue el equipo (las de "Cómo revisarla", con las definiciones del diccionario). E contesta en JSON con las columnas de la plantilla: `reporta_hallazgo`, `quien_encontro`, `respuesta_autoridad`, `num_fosas`, `num_cuerpos`, `fecha_hallazgo` y `municipio`. Quién y respuesta solo van si `reporta_hallazgo` es `si`. Se le pide que no escriba nombres de personas en ningún campo.
+3. Usa `parallel_chat_structured()` de ellmer, como el piloto de 04b, con esfuerzo de razonamiento alto (en 04b E usó bajo, pero ahí eran miles de notas). Antes de mandar estima el costo con el largo de las notas y se detiene si Opus pasaría su tope de USD 30.
+4. Guarda la propuesta tal cual en `data/processed/etiquetado_propuesta.csv` (07 la usa para contar cuántas corrigió el equipo) y anota el gasto en `bitacora_claude.csv` con `modo = "etiquetado"`.
+5. Escribe la propuesta en los cuatro archivos del equipo, solo en las filas vacías, y agrega la columna `revisado` al final. Una fila que el equipo ya empezó no se toca. Los guarda con `write_excel_csv()`, que es `write_csv()` con una marca al inicio para que Excel lea bien los acentos.
+6. Lo que ya tiene propuesta con la misma versión de instrucciones (`etiq_v1`) no se vuelve a mandar. Para probar con pocas notas: `Sys.setenv(ETIQ_N = "3")`.
+
+Resultado (2 de diciembre de 2026): las 100 notas tienen propuesta. Primero mandamos 3 de prueba y después las otras 97. Costó USD 1.39, con unos 2,560 tokens de entrada y 180 de salida por nota. E propone que reportan un hallazgo 26 de las 30 notas que sí se contaron, 3 de las 30 que descartó D y 4 de las 40 que descartó la regla de 03. Esas cifras son solo de E y no entran a ningún resultado: las que cuentan son las que revise el equipo.
+
+Límites, que también dice el reporte: ver la propuesta antes de leer la nota puede hacer que la aceptemos aunque tengamos dudas (sesgo de anclaje), y E y D son modelos de la misma empresa, así que pueden fallar en las mismas notas. Si eso pasa, D sale mejor de lo que es.
 
 ### 08_analisis_texto.R
 
@@ -1390,7 +1411,7 @@ Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados
 
 - El modelo C (04): `modelo_c_coeficientes.csv`, el peso de cada raíz de palabra.
 - Los modelos clásicos (04c): `ml_clasico_validacion_cruzada.csv`, `ml_clasico_comparacion.csv`, `ml_clasico_pesos_stack.csv` y `ml_clasico_importancia.csv`.
-- La validación (07): `validacion_modelo.csv`, `validacion_negativas.csv`, `validacion_modelo_c.csv`, `validacion_cifras.csv`, `validacion_binaria.csv`, `validacion_d_vs_a.csv`, `correccion_colectivos.csv`, `validacion_estados.csv`, `criterios_revision.csv`, `modelo_c_curva_roc.csv`, `figuras/estados_muestra_vs_plataforma.png` y `figuras/modelo_c_curva_roc.png`. `validacion_etiquetado_manual.csv` sale vacía hasta que el equipo llene los archivos de 07b.
+- La validación (07): `validacion_modelo.csv`, `validacion_negativas.csv`, `validacion_modelo_c.csv`, `validacion_cifras.csv`, `validacion_binaria.csv`, `validacion_d_vs_a.csv`, `correccion_colectivos.csv`, `validacion_estados.csv`, `criterios_revision.csv`, `modelo_c_curva_roc.csv`, `figuras/estados_muestra_vs_plataforma.png` y `figuras/modelo_c_curva_roc.png`. `validacion_etiquetado_manual.csv` sale vacía hasta que el equipo marque notas como revisadas (07b y 07c).
 - Duplicados (05): `revision_duplicados.csv` (los 15 hallazgos con más notas y los pares con cifras repetidas, para revisar a mano) y `antes_despues_duplicados.csv` (hallazgos por estado y fuente antes y después de los cambios del 1 de diciembre de 2026).
 - La revisión de la retroalimentación: `revision_retro.csv` (10) y `cambios_retro.md` (lo que cambió en cada bloque).
 - El análisis de texto (08):
@@ -1407,11 +1428,11 @@ Ningún mapa lleva coordenadas exactas: se usa el centroide o el contorno del mu
 ## Pendientes
 
 1. Costos (todavía no se hacen; los pidió la retroalimentación del 30 de noviembre de 2026). La idea es juntar lo que cuesta correr y mantener el proyecto:
-   - lo que ya está en las bitácoras: Claude (`data/processed/bitacora_claude.csv`, USD 11.66 hasta hoy: 5.00 de Sonnet y 6.67 de Opus) y X (`data/raw/x/bitacora_descargas.csv`);
+   - lo que ya está en las bitácoras: Claude (`data/processed/bitacora_claude.csv`, USD 13.05 al 2 de diciembre de 2026: 5.00 de Sonnet y 8.06 de Opus, de los que 1.39 son la propuesta de etiquetas de 07c) y X (`data/raw/x/bitacora_descargas.csv`);
    - cuánto costaría cada actualización mensual (solo lo nuevo de 01d, 01f, 04b, 05b y 05c);
    - el costo de usar Opus en lugar de Sonnet (el doble);
    - lo que no se paga en dinero pero cuesta: horas del equipo, la computadora para el LLM local y el etiquetado manual.
-2. Llenar los cuatro archivos de etiquetado manual (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`, ver 07b) y correr 07: mide cuántos hallazgos reales tiran la regla de 03 y el modelo D, la sensibilidad de D en notas del scraper (y con ella vuelve a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha. Después se puede borrar `etiquetado_manual.csv`, la plantilla anterior.
+2. Revisar las propuestas de los cuatro archivos de etiquetado (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`, ver 07b y 07c), marcar `revisado = si` y correr 07: mide cuántos hallazgos reales tiran la regla de 03 y el modelo D, la sensibilidad de D en notas del scraper (y con ella vuelve a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha. Después se puede borrar `etiquetado_manual.csv`, la plantilla anterior.
 6. Revisar a mano `outputs/revision_duplicados.csv`: los 15 hallazgos con más notas y los pares con cifras repetidas que no se juntaron (los de 1 o 2 cuerpos).
 7. 45 pistas de X quedaron sin veredicto del triage, porque al no encadenar las notas sin municipio cambiaron de posts. Se revisan la próxima vez que se corra 05b (con la API de Anthropic).
 3. Si se quiere mejorar el modelo C y los modelos clásicos: más notas etiquetadas, o entrenar con las etiquetas de D en los posts de X.

@@ -9,3 +9,5 @@ fecha_corrida,modo,modelo,esfuerzo,version_prompt,textos,con_respuesta,tokens_en
 2026-11-30 11:40:11,piloto,claude-opus-5-5,low,v1,20,20,36036,1743,0.179
 2026-11-30 11:46:49,prueba,claude-opus-5-5,low,v1,414,414,269676,34481,0.8842
 2026-11-30 11:56:57,todo,claude-opus-5-5,low,v1,3508,3508,1491067,262026,5.6024
+2026-12-02 13:08:38,etiquetado,claude-opus-5-5,high,etiq_v1,3,3,8799,445,0.0441
+2026-12-02 13:09:46,etiquetado,claude-opus-5-5,high,etiq_v1,97,97,247491,17780,1.3456
