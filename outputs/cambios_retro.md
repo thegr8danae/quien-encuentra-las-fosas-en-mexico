@@ -166,13 +166,13 @@ No alcanzaba el tiempo para etiquetar las 100 notas desde cero. Ahora el modelo 
 - 07 solo cuenta las filas con `revisado = si` y dice cuántas propuestas corrigió el equipo. Lo que E propone y nadie revisa no entra a ninguna cifra.
 - El reporte lo dice así, con dos límites: ver la propuesta antes de leer la nota puede hacer que la aceptemos aunque tengamos dudas (sesgo de anclaje), y E y D son de la misma empresa, así que pueden fallar en las mismas notas.
 - La frase del reporte sobre lo que costó leer todo con E ahora cuenta solo las corridas de 04b.
+- Borramos `data/raw/etiquetas/etiquetado_manual.csv`, la plantilla anterior, que 07 ya no leía.
 
 ## Pendiente
 
 - Revisar las propuestas de las 100 notas (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`): leer cada nota en su liga, corregir lo que esté mal, poner `si` en `revisado` y correr 07. Hasta entonces la sensibilidad de D en el scraper y lo que tiran los filtros siguen sin medirse.
 - Revisar a mano `outputs/revision_duplicados.csv`. El crematorio de Ciudad Juárez sigue saliendo como 3 hallazgos: dos dicen 386 cuerpos pero están a 49 días, y el de en medio dice 383. La regla de cifras iguales no los junta.
 - Las 45 pistas de X sin veredicto se revisan la próxima vez que se corra 05b, que usa la API.
-- `data/raw/etiquetas/etiquetado_manual.csv`, la plantilla anterior, sigue en la carpeta. 07 ya no la lee.
 
 ## Lo que decidimos no hacer
 
