@@ -6,8 +6,8 @@
 # Salida: data/raw/notas/notas_wp_<inicio>_a_<fin>.csv
 #         (una fila por nota; el texto va con HTML, se limpia en 02_limpieza.R)
 #
-# Para la actualización mensual, cambiar fecha_inicio y fecha_fin al mes
-# nuevo. Cada corrida deja un archivo aparte; 02_limpieza.R los junta.
+# En la actualización mensual, 00_actualizar_mes.R manda las fechas del mes.
+# Cada corrida deja un archivo aparte; 02_limpieza.R los junta.
 
 library(httr)
 library(jsonlite)

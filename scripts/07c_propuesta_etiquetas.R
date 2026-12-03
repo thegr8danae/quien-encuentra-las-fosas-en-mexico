@@ -148,6 +148,7 @@ if (gastado + estimado > tope_usd) {
 # Una nota que falle sale vacía y se vuelve a mandar en la siguiente corrida.
 resultados <- NULL
 if (nrow(pendientes) > 0) {
+  if (Sys.getenv("ANTHROPIC_API_KEY") == "") stop("Falta ANTHROPIC_API_KEY en .Renviron (ver README).", call. = FALSE)
   chat <- chat_anthropic(model = modelo_claude, system_prompt = instrucciones, echo = "none",
                          params = params(reasoning_effort = esfuerzo, max_tokens = 16000))
   prompts <- as.list(paste0("Fecha de publicación: ", pendientes$fecha, "\n\n",

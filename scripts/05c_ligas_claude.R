@@ -1,8 +1,8 @@
 # 05c_ligas_claude.R
 # Revisa con Claude Sonnet 5.5 las ligas de las notas de los siete medios
 # antes de publicarlas en el mapa. Regla del README: "Tampoco ligas cuya
-# dirección traiga el nombre de una víctima". Es una revisión que el equipo
-# iba a hacer a mano.
+# dirección traiga el nombre de una víctima". Así no hay que revisarlas una
+# por una a mano.
 #
 # Para cada liga nueva (dirección y título de la nota), Claude contesta
 # nombre_victima: si trae el nombre de una víctima, de una persona

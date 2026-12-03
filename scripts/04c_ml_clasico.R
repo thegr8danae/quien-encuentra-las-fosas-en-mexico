@@ -1,4 +1,3 @@
-options(scipen = 999)
 # 04c_ml_clasico.R
 # Modelos clásicos de machine learning (sesión 20): árbol de decisión, random
 # forest, XGBoost y regresión logística regularizada, y un ensamble por
@@ -27,6 +26,8 @@ options(scipen = 999)
 #           outputs/ml_clasico_pesos_stack.csv   (qué modelos entraron al stack)
 #
 # Estado: LISTO.
+
+options(scipen = 999)
 
 # Librerías (todas al inicio, como pide la sesión 20)
 library(tidyverse)

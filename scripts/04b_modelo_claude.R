@@ -7,8 +7,8 @@
 #   - fecha_hallazgo, si el texto la dice.
 # Hay dos modelos con las mismas instrucciones (variable de entorno CLAUDE_MODELO):
 #   D  Claude Sonnet 5.5. Es la columna final porque le ganó a A.
-#   E  Claude Opus 5.5, el modelo más grande. Se compara con D en 07 y solo lo
-#      reemplaza si le gana con la misma regla (quién, respuesta y negativas).
+#   E  Claude Opus 5.5, el modelo más grande. Se compara con D en 07 con la
+#      misma regla (quién, respuesta y negativas); no le ganó, así que D se queda.
 # Se comparan con A, B y C en 07 (la regla está en explicacion_general.md, en 04b).
 #
 # Modos (variable de entorno CLAUDE_MODO):
@@ -21,9 +21,8 @@
 # de nuevo (ellmer guarda el estado en archivo_lote).
 #
 # Lo que ya tiene respuesta con la misma version_prompt no se vuelve a mandar.
-# Privacidad: se manda el texto de la nota, que ya es público (lo aprobó el
-# equipo), pero solo se guardan categorías, números y fechas: nunca nombres
-# ni texto.
+# Privacidad: se manda el texto de la nota, que ya es público, pero solo se
+# guardan categorías, números y fechas: nunca nombres ni texto.
 #
 # Entrada: data/processed/notas_extraidas.csv (de 03) y prueba_modelo.csv (de
 #          la corrida anterior de 04, para saber qué textos son de la prueba)
@@ -63,7 +62,7 @@ modelos_claude <- tribble(
 )
 descuento_lote <- 0.5
 # Tope de gasto de ESTE modelo en USD (suma de sus corridas en la bitácora).
-# El equipo fijó USD 30 para Opus. Se cambia sin editar: CLAUDE_TOPE_USD.
+# Por defecto son USD 30 por modelo. Se cambia sin editar: CLAUDE_TOPE_USD.
 tope_usd <- as.numeric(Sys.getenv("CLAUDE_TOPE_USD", "30"))
 
 elegido <- modelos_claude[modelos_claude$letra == letra_modelo, ]
@@ -227,6 +226,9 @@ if (nrow(corridas_clasificar) > 0 && nrow(pendientes) > 0) {
 # el esfuerzo de razonamiento; max_tokens es el tope de la respuesta (con lo
 # que piensa). El piloto usa parallel_chat_structured(): varias llamadas a la
 # vez, con respuesta inmediata. "prueba" y "todo" usan el lote.
+if (nrow(pendientes) > 0 && Sys.getenv("ANTHROPIC_API_KEY") == "") {
+  stop("Falta ANTHROPIC_API_KEY en .Renviron (ver README).", call. = FALSE)
+}
 chat <- chat_anthropic(model = modelo_claude, system_prompt = instrucciones, echo = "none",
                        params = params(reasoning_effort = esfuerzo, max_tokens = 4000))
 

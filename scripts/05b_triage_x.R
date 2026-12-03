@@ -1,7 +1,6 @@
 # 05b_triage_x.R
 # Revisión con Claude Sonnet 5.5 de las pistas que solo vienen de X
-# (verificacion == "solo_x" en hallazgos.csv). Reemplaza la revisión a mano
-# que iba a hacer el equipo.
+# (verificacion == "solo_x" en hallazgos.csv), en lugar de revisarlas a mano.
 #
 # Para cada pista, el modelo lee:
 #   - sus posts (ya sin nombres, ligas ni menciones: los limpió 01d);
@@ -157,6 +156,9 @@ for (i in seq_len(nrow(pendientes))) {
 }
 
 # ---- Mandar al modelo ----
+if (length(prompts) > 0 && Sys.getenv("ANTHROPIC_API_KEY") == "") {
+  stop("Falta ANTHROPIC_API_KEY en .Renviron (ver README).", call. = FALSE)
+}
 chat <- chat_anthropic(model = modelo_claude, system_prompt = instrucciones, echo = "none",
                        params = params(reasoning_effort = esfuerzo, max_tokens = 4000))
 if (length(prompts) == 0) {

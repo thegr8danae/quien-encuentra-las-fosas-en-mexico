@@ -91,7 +91,7 @@ Lo que va abajo de "Qué decir" sigue las notas del orador de cada diapositiva, 
 **En pantalla:** ocho pruebas con el resultado de D y de E, y por qué nos quedamos con D.
 
 **Qué decir:**
-> Opus, el modelo E, es más grande y más caro, así que esperábamos que le ganara a Sonnet. No pasó. En la diapositiva 7, D saca 84 y E 78, pero esa diferencia es una sola nota: en la exactitud balanceada cada «no» vale 5.6 puntos porque solo hay 9. En esa nota la fiscalía encontró el sitio y los colectivos llegaron después a ayudar; E lo contó como hallazgo conjunto.
+> Opus, el modelo E, es más grande y más caro, así que esperábamos que le ganara a Sonnet. No pasó. En la diapositiva 7, D saca 84 y E 78, pero esa diferencia es una sola nota: en la exactitud balanceada cada "no" vale 5.6 puntos porque solo hay 9. En esa nota la fiscalía encontró el sitio y los colectivos llegaron después a ayudar; E lo contó como hallazgo conjunto.
 >
 > En las demás pruebas, E gana en cuatro, D en dos y empatan en dos. Con pruebas tan chicas, una o dos notas cambian el ganador, y además la etiqueta es del hallazgo completo, no de lo que dice cada nota. Nos quedamos con D porque la regla pedía que E ganara en las tres pruebas y empató en la respuesta, porque cuesta el doble y porque en casi 4 mil textos los dos contestan casi lo mismo.
 
@@ -177,7 +177,7 @@ Lo que va abajo de "Qué decir" sigue las notas del orador de cada diapositiva, 
 
 | Pregunta | Respuesta corta |
 |---|---|
-| ¿Por qué necesitan un modelo y no lo hacen a mano? | Son casi 4,000 notas y posts, y cada mes llegan más. El dato que buscamos (quién encontró, qué hizo la autoridad) viene escrito en el texto, no en una columna. El modelo lo lee siempre con las mismas reglas y lo comparamos contra 123 notas que sí etiquetamos a mano. |
+| ¿Por qué necesitan un modelo y no lo hacen a mano? | Son casi 4,000 notas y posts, y cada mes llegan más. El dato que buscamos (quién encontró, qué hizo la autoridad) viene escrito en el texto, no en una columna. El modelo lo lee siempre con las mismas reglas y lo comparamos contra 123 notas cuya etiqueta sale de la base que revisamos a mano. |
 | ¿Qué predice el modelo C? | Una sola cosa: si el hallazgo lo hizo un colectivo, sí o no. Convierte cada nota en el peso de unas 500 palabras (TF-IDF, sin días, meses ni nombres propios) y da una probabilidad. En la prueba saca 0.56 de exactitud balanceada y 0.65 de AUC: ordena mejor que el azar, pero no acierta más que contestar siempre que sí. Lo presentamos como un resultado negativo. Medimos exactitud balanceada porque 8 de cada 10 notas etiquetadas son de colectivos, y un modelo que dice "sí" a todo ya acertaría mucho. |
 | Si Opus es más grande, ¿por qué no lo usaron? | La regla que fijamos antes pedía que ganara en quién, respuesta y negativas, y empató en la respuesta. Gana en cuatro de ocho pruebas y pierde en dos, cuesta el doble (6.67 contra 3.13 dólares) y en 3,942 textos contesta lo mismo que Sonnet en el 92% de quién y el 89% de la respuesta. |
 | ¿Por qué no sumaron fosas antes? | La regex contaba de más: un sitio que se excava durante semanas sale en muchas notas con la cifra acumulada. Ahora Claude lee la cifra de cada nota y usamos la regla de la Plataforma (menor y mayor cifra; una fosa si no lo dicen). |

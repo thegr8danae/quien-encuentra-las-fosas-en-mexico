@@ -67,7 +67,7 @@ palabras_vacias_extra <- c("ser", "haber", "estar", "tener", "hacer", "decir",
 #   - aviso de republicación: "Este material puede ser libremente reproducido,
 #     siempre y cuando se respete el crédito... sobre las lógicas de la
 #     desaparición" -> "reproducido", "lógica". (udpipe lematizaba "respete"
-#     como "respeter"; ahora se corrige a "respetar" y cuenta como esa palabra.)
+#     como "respeter"; correcciones_lemas.csv lo cambia a "respetar".)
 #   - créditos y biografías: "Foto de portada", "Laboratorio de Estudios...",
 #     "divulgación científica"
 #   - hashtags: "#MediosAliados", "#AlianzaTerritorial"; "alio" es un error del
@@ -75,7 +75,7 @@ palabras_vacias_extra <- c("ser", "haber", "estar", "tener", "hacer", "decir",
 palabras_plantilla <- c("reproducido", "lógica", "portada", "estudios",
                         "divulgación", "mediosaliados", "alianzaterritorial", "alio")
 
-# Por ética: palabras que pueden ser un nombre de pila ("Dolores") o que van
+# Por ética: palabras que pueden ser un nombre de pila o que van
 # justo antes de un nombre ("doña"). Se quitan aunque udpipe las marque como
 # sustantivo.
 palabras_nombre <- c("dolores", "doña")
@@ -249,8 +249,8 @@ ggsave(file.path(dir_figuras, "texto_02_bigramas.png"), grafica_bigramas,
 # ---- 3. TF-IDF por medio ----
 # Como en la sesión 13: cada medio es un "documento". bind_tf_idf() da peso
 # alto a las palabras frecuentes en un medio y raras en los demás.
-# Antes se quedaban arriba palabras de una sola nota larga ("software") y
-# algunos nombres. Ahora:
+# Para que no queden arriba palabras de una sola nota larga ("software") ni
+# nombres propios:
 #   1. una palabra solo cuenta en un medio si sale en 5 notas o más de él;
 #   2. de las 25 con más peso en cada medio se quitan las que parecen nombre
 #      propio (ver mayusculas()), y se quedan las 10 primeras.

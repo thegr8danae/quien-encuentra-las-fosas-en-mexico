@@ -87,8 +87,6 @@ mas_frecuente <- function(x, ignorar) {
   names(conteo)[which.max(conteo)]
 }
 
-# Recibe: un vector de números ya ordenado por fecha (puede traer NA).
-# Regresa: el último que no es NA: la cifra acumulada más reciente. NA si no hay.
 # Recibe: fechas ya ordenadas de un mismo lugar y la ventana en días.
 # Regresa: el número de grupo de cada fecha. A diferencia de la cadena, el
 #          grupo se mide desde su PRIMERA fecha: si una fecha queda a más de
@@ -108,6 +106,8 @@ ventana_fija <- function(fechas, dias) {
   grupo
 }
 
+# Recibe: un vector de números ya ordenado por fecha (puede traer NA).
+# Regresa: el último que no es NA: la cifra acumulada más reciente. NA si no hay.
 ultimo_valor <- function(x) {
   x <- x[!is.na(x)]
   if (length(x) == 0) return(NA_integer_)

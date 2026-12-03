@@ -18,7 +18,7 @@ reto-fosas/
 ├── reto-fosas.Rproj
 ├── README.md
 ├── explicacion_general.md    qué hace cada archivo, paso por paso
-├── .Renviron                 llaves de API (no se sube; se crea con usethis::edit_r_environ("project"))
+├── .Renviron                 llaves de API (no viene con el proyecto; se crea con usethis::edit_r_environ("project"))
 ├── data/
 │   ├── raw/
 │   │   ├── reportajes/       base verificada de hallazgos 2024-2026 y sus anexos
@@ -53,13 +53,11 @@ reto-fosas/
 │   ├── 07c_propuesta_etiquetas.R   propuesta de etiqueta del modelo E para esas notas (la revisa el equipo)
 │   ├── 08_analisis_texto.R   lematización, frecuencias, TF-IDF y tópicos LDA
 │   ├── 08b_numero_topicos.R  métricas y estabilidad para el número de tópicos (no es mensual)
-│   ├── 09_figuras_presentacion.R imágenes de la presentación (outputs/figuras/ppt_*.png)
-│   └── 10_revision_retro.R   revisa las cifras de la retroalimentación del 1 de diciembre de 2026
+│   └── 09_figuras_presentacion.R portada y mapa de calor de la presentación (outputs/figuras/ppt_*.png)
 ├── reporte/
 │   ├── reporte.qmd           el reporte con el mapa de calor (sale reporte.html)
 │   ├── estilos.scss          colores y cajas del reporte
-│   ├── guion_presentacion.md lo que decimos en cada diapositiva
-│   └── cambios_presentacion.md  textos que cambian en la presentación de 14 diapositivas
+│   └── guion_presentacion.md lo que decimos en cada diapositiva de la presentación
 └── outputs/
     └── figuras/
 ```
@@ -78,6 +76,8 @@ reto-fosas/
 | data/raw/inegi/inegi_cnpje2025_forense_2024.csv | Cuerpos no identificados en servicios forenses por estado | 2024 | INEGI, CNPJE 2025 |
 
 El catálogo de municipios del INEGI (con su centroide), el contorno de los municipios y el de los estados los baja `01c_descarga_inegi.R` a data/raw/inegi/.
+
+En GitHub, de `data/raw/` solo está `correcciones_lemas.csv` (ver `.gitignore`): los demás archivos de esta tabla vienen en la carpeta del proyecto que entregamos.
 
 ## Cómo correrlo
 
@@ -121,8 +121,8 @@ Usamos Claude Sonnet 5.5 (`claude-sonnet-5-5`, modelo D) y, para compararlo, Cla
   - `05c_ligas_claude.R` revisa si las ligas de las notas traen el nombre de una víctima antes de publicarlas.
   - `01f_privacidad_x.R` hace una segunda revisión de privacidad de los posts de X.
   - `07c_propuesta_etiquetas.R` usa E para proponer la etiqueta de las 100 notas de 07b; el equipo la revisa y 07 solo cuenta las filas revisadas. Costó USD 1.39.
-- Privacidad: mandamos el texto de notas y posts, que ya son públicos (lo aprobó el equipo). De las respuestas solo guardamos categorías, números y fechas, nunca nombres ni texto.
-- Gasto: cada corrida anota tokens y USD en `data/processed/bitacora_claude.csv`. 04b no manda nada si la corrida haría que ese modelo pase de su tope (`CLAUDE_TOPE_USD`, USD 30 por omisión; el equipo fijó USD 30 para Opus). La primera corrida completa (piloto, prueba, unas 4,000 notas y posts, 1,400 pistas, 860 ligas y 4,500 posts) costó menos de USD 10. Cada mes solo se manda lo nuevo.
+- Privacidad: mandamos el texto de notas y posts, que ya son públicos. De las respuestas solo guardamos categorías, números y fechas, nunca nombres ni texto.
+- Gasto: cada corrida anota tokens y USD en `data/processed/bitacora_claude.csv`. 04b no manda nada si la corrida haría que ese modelo pase de su tope (`CLAUDE_TOPE_USD`, USD 30 por omisión, el tope que pidió el profesor para Opus). La primera corrida completa (piloto, prueba, unas 4,000 notas y posts, 1,400 pistas, 860 ligas y 4,500 posts) costó menos de USD 10. Cada mes solo se manda lo nuevo.
 - Para correrlo a mano: `Sys.setenv(CLAUDE_MODO = "piloto")` (20 textos), `"prueba"` (los textos con etiqueta hecha a mano) o `"todo"`; `TRIAGE_MODO = "piloto"` o `"todo"`. Si un lote se corta (por ejemplo, sin internet), se vuelve a correr el script y recoge los resultados sin pagar otra vez.
 
 ## Verificación de la base de reportajes

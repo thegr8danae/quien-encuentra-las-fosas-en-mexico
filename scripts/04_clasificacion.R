@@ -15,15 +15,14 @@
 #                                                   del modelo C; sin texto)
 #           data/processed/prueba_modelo_c_x.csv   (lo mismo en posts de X: prueba aparte)
 #
-# Tres modelos para comparar:
+# Tres modelos para comparar (la columna final usa D, que viene de 04b):
 #   A. Diccionario con regex (stringr): palabras de colectivo, autoridad o
 #      vecinos CERCA de un verbo de hallazgo, y frases de lo que hizo la autoridad.
 #   B. LLM con salida JSON (ellmer, sesiones 07-08). Corre en esta computadora
 #      con Ollama (modelo gemma3:4b, unos 3 GB), así que no necesita llave de
 #      API y el texto de las notas no sale de la máquina. En una computadora
 #      sin Ollama el script sigue: B queda vacío y se usa A.
-#      (Antes se usaba gemma4:e4b, pero ocupa cerca de 10 GB de memoria y la
-#      computadora se quedaba sin memoria; se cambió por uno más chico.)
+#      Usamos uno chico porque gemma4:e4b ocupa cerca de 10 GB de memoria.
 #   C. Modelo supervisado de aprendizaje automático, como en las sesiones 14 y
 #      15: el texto se convierte en una matriz TF-IDF (textrecipes) y una
 #      regresión logística con glmnet (tidymodels) aprende de las notas
@@ -229,8 +228,7 @@ clasificar_llm <- function(texto) {
   chat  <- chat_ollama(model = modelo_llm, system_prompt = instrucciones,
                        params = params(temperature = 0),
                        api_args = list(think = FALSE), echo = "none")
-  # Si falla, se escribe el error (antes se callaba y no se notaba que el LLM
-  # no estaba funcionando) y la nota queda sin respuesta de B.
+  # Si falla, se escribe el error y la nota queda sin respuesta de B.
   r <- tryCatch(chat$chat_structured(texto, type = tipo_respuesta),
                 error = function(e) {
                   message("  LLM: ", str_sub(conditionMessage(e), 1, 150))
@@ -286,7 +284,7 @@ notas <- bind_cols(notas, clasificar_regex(notas$texto_min))
 
 # ---- Modelo D: respuestas de Claude (04b) ----
 # 04b corre antes que 04 y guarda sus respuestas por medio e id. Aquí solo se
-# unen; también pasan a 05 las cifras que leyó Claude (idea 2): si la nota
+# unen; también pasan a 05 las cifras que leyó Claude: si la nota
 # cuenta un hallazgo, fosas, cuerpos, si la cifra es acumulada y la fecha.
 columnas_d <- c("quien_d", "respuesta_d", "cuenta_hallazgo_d", "num_fosas_d",
                 "num_cuerpos_d", "cifra_acumulada_d", "fecha_hallazgo_d")
@@ -429,12 +427,12 @@ prueba_c      <- testing(particion)
 # repetidas de la sesión 15: en español rompería "ll" y "rr".)
 # Al final, step_downsample() balancea las clases como en la sesión 19: casi
 # 8 de cada 10 notas etiquetadas son de colectivos, y sin balancear el modelo
-# aprende a decir casi siempre "si" (solo reconocía 20% de los "no"). Quita
+# aprende a decir casi siempre "si" (solo reconoce 20% de los "no"). Quita
 # notas de "si" al azar hasta igualar a las de "no", solo al entrenar.
 # Vocabulario: las palabras vacías (stopwords) se quitan sin acentos, igual
 # que el texto; también se quitan los días y los meses, que no dicen nada de
-# quién encontró el sitio (antes "miercol" y "septiembr" pesaban mucho).
-# Para quitar nombres propios ("juan" pesaba a favor de colectivo) solo se
+# quién encontró el sitio (sin quitarlos, "miercol" y "septiembr" pesan mucho).
+# Para quitar nombres propios ("juan" pesa a favor de colectivo) solo se
 # dejan las raíces de las palabras que udpipe reconoció como sustantivo,
 # adjetivo o verbo en 08 (notas_lemas.csv): step_stopwords(keep = TRUE)
 # conserva solo las palabras de esa lista. Si 08 no se ha corrido, no se filtra.

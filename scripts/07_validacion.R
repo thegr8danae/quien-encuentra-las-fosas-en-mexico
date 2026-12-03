@@ -13,7 +13,7 @@
 #           data/raw/reportajes/hallazgos_reportajes_2024_2026.csv
 #           data/processed/pcdf_estatal_2024_2025.csv y pcdf_desde_2024.csv (01a)
 #           data/final/hallazgos_mapa.csv            (06: todos los hallazgos)
-# Salidas:  outputs/validacion_modelo.csv    precisión y recall por categoría (A y B)
+# Salidas:  outputs/validacion_modelo.csv    precisión y recall por categoría (A, B, D y E)
 #           outputs/validacion_modelo_c.csv  A, B y C en la pregunta sí/no "colectivo"
 #           outputs/validacion_estados.csv   hallazgos y fosas por estado contra la Plataforma
 #           outputs/figuras/estados_muestra_vs_plataforma.png
@@ -24,6 +24,8 @@
 #           outputs/validacion_binaria.csv   A, D y E en sí/no "colectivo", con intervalos
 #           outputs/validacion_d_vs_a.csv    D contra A: McNemar e intervalo de la diferencia
 #           outputs/correccion_colectivos.csv  % de colectivos del scraper corregido y descomposición
+#           outputs/validacion_cifras.csv, validacion_negativas.csv,
+#           comparacion_x_estado.csv y comparacion_x_tipo_fuente.csv
 #           (y todo en consola)
 #
 # 1. Modelo de texto (04 y 04b): exactitud, precisión y recall por categoría
@@ -244,8 +246,6 @@ print(validacion_negativas, n = Inf)
 #   sensitivity   de las notas de colectivo, cuántas encontró
 #   specificity   de las que no eran de colectivo, cuántas encontró
 #   precision     de las que marcó como colectivo, cuántas sí eran
-# Recibe: un archivo prueba_modelo_c*.csv. Regresa: la tabla con la etiqueta
-# real como factor ("si" primero, que es la clase que se busca).
 # Predicciones de los modelos clásicos (04c), una columna por modelo:
 # pivot_wider() pasa de una fila por nota y modelo a una fila por nota, con
 # prob_si_arbol, pred_arbol, prob_si_xgboost, pred_xgboost, etc.

@@ -1,6 +1,6 @@
 # 06_brecha.R
 # Une la base de reportajes con los hallazgos nuevos del scraper y arma el
-# panel entidad × mes para el mapa, con la brecha frente a las cifras oficiales.
+# panel por entidad y mes para el mapa, con la brecha frente a las cifras oficiales.
 #
 # Entradas:
 #   data/raw/reportajes/hallazgos_reportajes_2024_2026.csv (base verificada a mano)
@@ -26,9 +26,10 @@
 #     prensa sí registró fosas.
 #   - Ética: el mapa usa el centroide del municipio, nunca coordenadas exactas,
 #     y publica ligas de la base de reportajes (revisadas a mano) y las del
-#     scraper que Claude revisó (05c) y que no traen el nombre de una víctima. Las demás no se publican.
-#   - Fosas: fosas_bajo y fosas_alto siguen
-#     la regla de la Plataforma (05), para comparar fosas con fosas.
+#     scraper que Claude revisó (05c) y que no traen el nombre de una
+#     víctima. Las demás no se publican.
+#   - Fosas: fosas_bajo y fosas_alto siguen la regla de la Plataforma (05),
+#     para comparar fosas con fosas.
 #   - Cuerpos: no se pasan a data/final. La cifra de cuerpos de las notas no
 #     es confiable (mezcla cifras acumuladas de varios días o de toda una
 #     zona), así que se queda solo en data/processed/hallazgos.csv.
@@ -56,7 +57,7 @@ archivo_pcdf       <- here("data", "processed", "pcdf_estatal_2024_2025.csv")
 archivo_municipios <- here("data", "raw", "inegi", "municipios_inegi.csv")
 archivo_panel      <- here("data", "final", "panel_mes_entidad.csv")
 archivo_mapa       <- here("data", "final", "hallazgos_mapa.csv")
-archivo_ligas      <- here("data", "processed", "revision_ligas.csv")    # 09 (Claude)
+archivo_ligas      <- here("data", "processed", "revision_ligas.csv")    # 05c (Claude)
 archivo_triage     <- here("data", "processed", "triage_pistas_x.csv")   # 05b (Claude)
 version_claude     <- "v1"
 
@@ -249,7 +250,7 @@ stopifnot(
 
 write_csv(todos, archivo_mapa)
 
-# ---- Panel entidad × mes ----
+# ---- Panel por entidad y mes ----
 # Las cifras principales usan la base y los hallazgos confirmados por los
 # siete medios; los "solo_x" (fuente = "x") se cuentan aparte.
 cifras <- todos %>% filter(fuente != "x")
@@ -271,7 +272,7 @@ por_mes <- cifras %>%
             hallazgos_respuesta_negativa = sum(respuesta_autoridad %in% respuesta_negativa),
             .groups = "drop")
 
-# 2. Rejilla completa: los 32 estados × todos los meses desde enero de 2024
+# 2. Rejilla completa: los 32 estados por todos los meses desde enero de 2024
 #    hasta el mes actual. expand_grid() hace todas las combinaciones.
 meses <- seq(fecha_inicio, as.Date(format(Sys.Date(), "%Y-%m-01")), by = "month")
 rejilla <- expand_grid(cve_ent = estados$cve_ent, mes_inicio = meses) %>%
@@ -338,7 +339,7 @@ message("Hallazgos del scraper: ", nrow(nuevos), " | ya estaban en la base: ",
         nrow(nuevos) - nrow(nuevos_comun), " | nuevos: ", nrow(nuevos_comun))
 message("Hallazgos en el mapa (desde 2024): ", nrow(todos),
         " | sin municipio (no salen como punto): ", sum(is.na(todos$lon)))
-message("Panel: ", nrow(panel), " filas = ", n_distinct(panel$cve_ent), " estados × ",
+message("Panel: ", nrow(panel), " filas = ", n_distinct(panel$cve_ent), " estados x ",
         n_distinct(panel$periodo), " meses")
 
 # Hallazgos por año y fuente, y por verificación

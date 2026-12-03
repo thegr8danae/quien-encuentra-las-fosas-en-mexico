@@ -42,7 +42,7 @@ library(classInt)    # cortes de clase (jenks) para los mapas de calor
 library(here)
 
 # Los hallazgos que solo vienen de X (fuente = "x") no los confirmó ningún
-# medio: van aparte, en la sección "Nueva fuente: X", y no entran a las cifras.
+# medio: van aparte, en la sección "X como fuente extra", y no entran a las cifras.
 hallazgos_todos <- read_csv(here("data", "final", "hallazgos_mapa.csv"),
                             col_types = cols(cve_ent = col_character(), cve_mun = col_character()))
 hallazgos <- hallazgos_todos %>% filter(fuente != "x")
@@ -349,7 +349,7 @@ Contamos como respuesta negativa cuando la autoridad no llegó, negó o minimiz�
 </style>
 ```
 
-Cada municipio se pinta según cuántos hallazgos tuvo: entre más rojo, más hallazgos. Si das clic en uno, sale una tarjeta con sus datos (cuántos hallazgos hubo, cuántos hicieron los colectivos, las respuestas negativas, las fosas y las fechas del primero y el último).
+Cada municipio se pinta según cuántos hallazgos tuvo: entre más rojo, más hallazgos. Al dar clic en uno sale una tarjeta con sus datos (cuántos hallazgos hubo, cuántos hicieron los colectivos, las respuestas negativas, las fosas y las fechas del primero y el último).
 
 ::: {.callout-warning}
 ## Ojo: el mapa también mide dónde leemos
@@ -559,7 +559,7 @@ leaflet(height = 750, options = leafletOptions(minZoom = 5, maxBoundsViscosity =
   # ancho de la pantalla. setMaxBounds(): el borde que no se puede cruzar.
   # El borde deja aire al norte (lat2 = 43), al oeste (-128) y al este (-78):
   # las tarjetas se abren hacia arriba y miden unos 320 píxeles de ancho, y sin
-  # ese espacio la de Tijuana o la de Cancún salían cortadas.
+  # ese espacio la de Tijuana o la de Cancún saldrían cortadas.
   fitBounds(lng1 = -117.5, lat1 = 14.3, lng2 = -86.5, lat2 = 32.8) %>%
   setMaxBounds(lng1 = -128, lat1 = 12, lng2 = -78, lat2 = 43)
 ```
@@ -728,7 +728,7 @@ En la base que revisamos a mano, [`r pct_colect_base`%]{.grande} de los hallazgo
 
 Damos las dos cifras por separado porque no se miden igual. En la base, quién encontró el sitio lo anotamos nosotros leyendo cada reportaje. En las notas de los siete medios lo decide el modelo D. Cuando D dice que fue un colectivo, casi siempre acierta, pero se le escapan algunos: en nuestra prueba encontró `r sens_d`% de los colectivos (intervalo del 95%: `r sens_d_li`% a `r sens_d_ls`%). Por eso el `r pct_colect_scraper`% que observamos es un mínimo. Si lo corregimos por lo que se le escapa (dividirlo entre ese `r sens_d`%), llega a `r pct_colect_corr`% (intervalo: `r pct_colect_corr_li`% a `r pct_colect_corr_ls`%). Damos el rango entre las dos cifras, no una cifra nueva.
 
-Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Un detalle importante: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con las notas del scraper que estamos etiquetando (ver "Etiquetado de 100 notas del scraper" en la Metodología).
+Aun corregido, el scraper queda abajo de la base. De los `r pts_dif` puntos de diferencia, unos `r pts_modelo` los explica lo que el modelo deja pasar (intervalo: `r pts_modelo_li` a `r pts_modelo_ls`) y unos `r pts_fuente` la fuente: las notas de los siete medios cuentan otros hallazgos que la base, con más casos de la policía y de vecinos. Hay un pero: esa sensibilidad la medimos en notas de los siete medios sobre hallazgos que también están en la base, que son los casos mejor documentados. La vamos a volver a medir con las notas del scraper que estamos etiquetando (ver "Etiquetado de 100 notas del scraper" en la Metodología).
 
 Si juntamos las dos fuentes sale `r pct_colect`% (`r n_colect_base + n_colect_scraper` de `r n_total`), pero ese total cambia según cuántas notas bajemos de cada fuente, por eso no lo usamos como cifra principal.
 
@@ -1363,7 +1363,7 @@ Primero limpiamos las palabras: las llevamos a su lema y quitamos las que no dic
 
 LDA aprende dos cosas al mismo tiempo. La primera (beta) es qué tan probable es cada palabra dentro de cada tópico, y con ella se leen las palabras de la tabla. La segunda (gamma) es qué parte de cada nota corresponde a cada tópico; el tópico con más peso es el principal de la nota.
 
-Para escoger cuántos tópicos usar, entrenamos con el 80% de las notas y medimos la perplejidad en el 20% restante (entre más baja, mejor predice notas nuevas). Siempre bajó al subir el número, así que nos quedamos con `r k_final`, el máximo que probamos, porque con más ya no se podían leer ni nombrar. Los posts de X se acomodaron después en esos mismos tópicos con `posterior()`.
+Para escoger cuántos tópicos usar, entrenamos con el 80% de las notas y medimos la perplejidad en el 20% restante (entre más baja, mejor predice notas nuevas). Siempre bajó al subir el número, así que nos quedamos con `r k_final`, el máximo que probamos con la perplejidad, porque con más ya no se podían leer ni nombrar. Los posts de X se acomodaron después en esos mismos tópicos con `posterior()`.
 
 Hay que tomar en cuenta que LDA no entiende las palabras, solo ve cuáles salen juntas. Los nombres de los tópicos de la tabla los pusimos nosotros, leyendo sus palabras y sus notas más típicas.
 :::
@@ -1374,9 +1374,9 @@ Hay que tomar en cuenta que LDA no entiende las palabras, solo ve cuáles salen 
 
 ```{r}
 #| label: texto-interpretacion
-# Interpretación de cada tópico, escrita a mano el 1 de diciembre de 2026
+# Interpretación de cada tópico, escrita a mano
 # leyendo sus palabras (beta) y los títulos de sus notas más típicas (gamma
-# más alta). "firma" son sus 3 palabras principales ese día: si 08 se vuelve
+# más alta). "firma" son sus 3 palabras principales cuando la escribimos: si 08 se vuelve
 # a correr y cambian, la tabla avisa que hay que revisar la interpretación.
 interpretacion <- tibble::tribble(
   ~topic, ~firma, ~nombre, ~por_que,
@@ -1426,7 +1426,7 @@ topicos_sin_cambio <- all(interpretacion$firma == firma_actual$firma_hoy[match(i
 # Si los tópicos cambiaron desde que se escribió la interpretación, avisa.
 if (!topicos_sin_cambio) {
   cat("::: {.callout-warning}\n## Los tópicos cambiaron\n",
-      "Se volvió a correr 08 y las palabras de algunos tópicos ya no son las del 1 de diciembre de 2026. ",
+      "Se volvió a correr 08 y las palabras de algunos tópicos ya no son las que usamos para escribir esta tabla. ",
       "Hay que revisar los nombres y explicaciones de esta tabla.\n:::\n")
 }
 ```
@@ -1454,9 +1454,9 @@ interpretacion %>%
 ```
 
 ::: {.callout-note}
-## ¿Qué pasó con el caso de Concordia y por qué los tópicos se dividieron así?
+## El caso de Concordia y cómo se dividieron los tópicos
 
-Antes de corregir los lemas y de sumar las notas de noviembre de 2026, el caso de los mineros de Concordia tenía su propio tópico. A principios de 2026 desaparecieron trabajadores de una mina en Concordia, Sinaloa, y en febrero la FGR encontró cuerpos en fosas del mismo municipio. Revista Espejo lo cubrió casi a diario. Al volver a correr el modelo, esas notas se repartieron: la parte más grande quedó en el de madres buscadoras y familias (`r t_de("minero")`), donde "minero" está entre las palabras principales, y otra casi igual en el de crimen organizado y territorio (`r t_de("agua")`). Un tópico de caso existe mientras ese caso tenga muchas notas con palabras propias, y algunos tópicos cambian con los datos y con la semilla (ver "Cómo se eligió k").
+El caso de los mineros de Concordia no quedó en un tópico propio. A principios de 2026 desaparecieron trabajadores de una mina en Concordia, Sinaloa, y en febrero la FGR encontró cuerpos en fosas del mismo municipio. Revista Espejo lo cubrió casi a diario. Sus notas quedaron repartidas: la parte más grande quedó en el de madres buscadoras y familias (`r t_de("minero")`), donde "minero" está entre las palabras principales, y otra casi igual en el de crimen organizado y territorio (`r t_de("agua")`). Un tópico de caso existe mientras ese caso tenga muchas notas con palabras propias, y algunos tópicos cambian con los datos y con la semilla (ver "Cómo se eligió k").
 
 En general salieron dos tipos de tópicos. Unos son de caso: el `r t_de("rancho")` (Rancho Izaguirre) y el `r t_de("normalista")` (Ayotzinapa) se formaron porque un solo hecho tuvo muchas notas con vocabulario propio. Los demás tienen que ver con la forma de escribir de cada medio. Zeta Tijuana y La Voz de Michoacán escriben sobre todo nota roja (`r t_de("colonia")`), y con Proyecto Puente cuentan los hallazgos en campo (`r t_de("óseo")`). Revista Espejo escribe mucho de identificación forense (`r t_de("identificación")`) y Zona Docs desde la memoria (`r t_de("memoria")`). Esto nos confirma que la muestra no es neutral, porque lo que sabemos de cada estado depende mucho de qué medio lo cubre.
 :::
@@ -1812,7 +1812,7 @@ grafica_roc <- roc_c %>%
   geom_point(aes(text = texto), size = 2.2) +
   scale_color_manual(values = nombres_conjunto, name = NULL) +
   coord_equal() +
-  labs(x = "1 − especificidad (falsos colectivos)", y = "Sensibilidad (colectivos encontrados)")
+  labs(x = "1 - especificidad (falsos colectivos)", y = "Sensibilidad (colectivos encontrados)")
 interactiva(grafica_roc, alto = 480) %>%
   layout(legend = list(orientation = "h", x = 0, y = 1.1))
 ```
@@ -2028,7 +2028,7 @@ x_huecos <- solo_x %>%
   mutate(muestra = coalesce(muestra, 0L)) %>%
   filter(solidas >= 9, solidas > muestra) %>%
   arrange(desc(solidas)) %>%
-  # Nombres cortos: "Veracruz de Ignacio de la Llave" -> "Veracruz", "México" -> "Estado de México".
+  # Nombres cortos: "Veracruz de Ignacio de la Llave" queda como "Veracruz" y "México" como "Estado de México".
   mutate(estado = str_remove(estado, " de Ignacio de la Llave| de Zaragoza| de Ocampo"),
          estado = if_else(estado == "México", "Estado de México", estado))
 # Municipios con más hallazgos.
@@ -2038,7 +2038,7 @@ top_municipios <- hallazgos %>%
   head(5)
 ```
 
-Estos datos no sirven solo para describir el problema. Estas son pistas para revisar, no una lista de prioridades: cada una dice con cuántos hallazgos cuenta, y la muestra depende de dónde publican nuestros medios.
+Con estos datos también se pueden señalar lugares para revisar. Son pistas, no una lista de prioridades: cada una dice con cuántos hallazgos cuenta, y la muestra depende de dónde publican nuestros medios.
 
 **Para Global Fund for Women y quienes apoyan a los colectivos.** En `r juntar(paste0(estados_colect_alto$estado, " (", estados_colect_alto$hallazgos, " hallazgos, ", estados_colect_alto$pct_modelo, "% del modelo)"))` más del 70% de los hallazgos de la muestra los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$n, " hallazgos, ", neg_estado$pct_neg, "% con respuesta negativa)"))` una parte alta tuvo una respuesta negativa de la autoridad. Vale la pena preguntar a los colectivos de esos estados si les hace falta acompañamiento legal, medidas de seguridad, equipo o apoyo psicológico.
 
@@ -2118,7 +2118,7 @@ Estos datos no sirven solo para describir el problema. Estas son pistas para rev
 |---|---|---|---|---|
 | **Base de reportajes** (del equipo) | `r n_base` hallazgos verificados a mano, con quién encontró el sitio y qué hizo la autoridad. También es el conjunto de prueba de los modelos | 2024 a 2026 | Captura leyendo cada reportaje, con la liga a la nota | `data/raw/reportajes` |
 | **Siete medios**: A dónde van los desaparecidos, Pie de Página, Zona Docs, Zeta Tijuana, La Voz de Michoacán, Revista Espejo y Proyecto Puente | Las notas que el scraper lee cada mes | 2024 a la fecha | API pública de WordPress de cada medio | 01b |
-| **X** | Posts de una lista cerrada de `r nrow(read_csv(here("data", "raw", "x", "cuentas_x.csv"), show_col_types = FALSE))` cuentas: medios, instituciones y organizaciones o periodistas del tema | 2024 a la fecha | API de **twitterapi.io**, un proveedor externo de pago (no la API oficial de X). La llave va en `.Renviron` | 01d y 01e |
+| **X** | Posts de una lista cerrada de `r nrow(read_csv(here("data", "raw", "x", "cuentas_x.csv"), show_col_types = FALSE))` cuentas: medios, instituciones y organizaciones o periodistas del tema | 2024 a la fecha | API de twitterapi.io, un proveedor externo de pago (no la API oficial de X). La llave va en `.Renviron`, que no se sube al repositorio | 01d y 01e |
 | **Plataforma Ciudadana de Fosas** (Data Cívica, Artículo 19 y la Ibero) | Fosas por estado y año según fiscalías estatales, FGR y prensa | 2006 a 2025 | Descarga de su base abierta | 01a |
 | **INEGI** | Contornos y centroides de estados y municipios, y población del Censo 2020 | 2020 | Marco geoestadístico y censo | 01c |
 | **Contexto de opacidad** | Hechos sobre el registro nacional de fosas, la Comisión Nacional de Búsqueda y la ONU | 2023 a 2026 | Revisión de notas e informes | `data/raw/reportajes` |
@@ -2258,7 +2258,7 @@ Dos cosas que decidimos con reglas y con el modelo no tenían todavía una etiqu
 
 Para terminar a tiempo, no etiquetamos desde cero. El modelo E (Claude Opus 5.5, por la API de Anthropic) leyó cada nota y llenó una propuesta, que costó `r gasto_etiq` dólares. Después cada integrante lee la nota en su liga, corrige lo que esté mal y marca la fila como revisada. Solo cuentan las filas revisadas. Esto tiene dos límites. Uno: ver la propuesta antes de leer la nota puede hacer que la aceptemos aunque tengamos dudas (a esto se le llama sesgo de anclaje). Dos: E y D son modelos de la misma empresa y pueden equivocarse en las mismas notas; si eso pasa, D sale mejor de lo que es.
 
-`r if (etiq_lista) paste0("Llevamos ", de_etiq("propuestas_e_sin_cambios")$notas, " notas revisadas y corregimos ", de_etiq("propuestas_e_sin_cambios")$notas - de_etiq("propuestas_e_sin_cambios")$aciertos, " propuestas de E. Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: las propuestas ya están en los archivos y falta que el equipo las revise. Cuando lo haga, este recuadro mostrará cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
+`r if (etiq_lista) paste0("Llevamos ", de_etiq("propuestas_e_sin_cambios")$notas, " notas revisadas y corregimos ", de_etiq("propuestas_e_sin_cambios")$notas - de_etiq("propuestas_e_sin_cambios")$aciertos, " propuestas de E. Resultados: de las notas que tiró la regla de 03, ", round(100 * de_etiq("hallazgos_reales_que_tira_la_regla_03")$valor), "% sí reportaban un hallazgo (unas ", de_etiq("hallazgos_reales_que_tira_la_regla_03")$extrapolado, " notas si se lleva a todas las que tiró); de las que tiró D, ", round(100 * de_etiq("hallazgos_reales_que_tira_el_modelo_d")$valor), "% (unas ", de_etiq("hallazgos_reales_que_tira_el_modelo_d")$extrapolado, "). En notas del scraper, D encontró ", round(100 * de_etiq("sensibilidad_d_scraper")$valor), "% de los colectivos, y con esa cifra el % de colectivos del scraper corregido sería ", round(100 * de_etiq("pct_scraper_corregido_con_scraper")$valor), "%.") else "Por ahora está pendiente: las propuestas ya están en los archivos y falta revisarlas. Cuando terminemos, este recuadro va a mostrar cuántos hallazgos reales tira cada filtro, la sensibilidad de D en notas del scraper (con la que volveremos a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha."`
 :::
 
 ::: {.callout-caution}

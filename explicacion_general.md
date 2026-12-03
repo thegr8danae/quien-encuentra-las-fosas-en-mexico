@@ -2,8 +2,6 @@
 
 El proyecto reto-fosas va en una sola dirección: los datos entran crudos a data/raw, los scripts numerados los limpian y transforman en data/processed, y el reporte lee el resultado de data/final. Cada archivo hace una sola cosa, y aquí explicamos cuál.
 
-> Este archivo se actualiza cada vez que se termina un script: se agrega su explicación paso a paso en "Scripts que ya funcionan".
-
 ## Cómo fluye el proyecto
 
 ```
@@ -32,7 +30,7 @@ Desde noviembre de 2026 hay una segunda entrada de texto, los posts de X:
 - 01e quita cada mes los posts que sus autores borraron.
 - De 02 a 06 los posts siguen el mismo camino que las notas, pero llevan `fuente = "x"`. Si un hallazgo solo viene de X, queda aparte (`solo_x`).
 
-La Plataforma entra por 01a. El catálogo del INEGI (01c) sirve para encontrar municipios en el texto (03), para poner cada hallazgo en el centro de su municipio (06) y para pintar el mapa de calor por municipio (reporte). La base de reportajes es el conjunto de prueba y de entrenamiento del modelo (04) y se suma en 06. Siete scripts quedan fuera del dibujo: 04c entrena los modelos clásicos de machine learning, 07 revisa los resultados, 07b arma la muestra de 100 notas para etiquetar, 07c le pide al modelo E una propuesta de etiqueta para cada una, 08 hace el análisis de texto (palabras, TF-IDF y tópicos), 09 hace las imágenes de la presentación y 00 corre todo cada mes.
+La Plataforma entra por 01a. El catálogo del INEGI (01c) sirve para encontrar municipios en el texto (03), para poner cada hallazgo en el centro de su municipio (06) y para pintar el mapa de calor por municipio (reporte). La base de reportajes es el conjunto de prueba y de entrenamiento del modelo (04) y se suma en 06. Ocho scripts quedan fuera del dibujo: 04c entrena los modelos clásicos de machine learning, 07 revisa los resultados, 07b arma la muestra de 100 notas para etiquetar, 07c le pide al modelo E una propuesta de etiqueta para cada una, 08 hace el análisis de texto (palabras, TF-IDF y tópicos), 08b revisa el número de tópicos, 09 hace las imágenes de la presentación y 00 corre todo cada mes.
 
 ### Dónde está el NLP (procesamiento de lenguaje natural)
 
@@ -75,7 +73,7 @@ Para saber si un modelo acierta hace falta una etiqueta hecha a mano: alguien le
 | `tipo_sitio` | ¿Qué tipo de sitio es? | `fosa_clandestina`, `crematorio_clandestino`, `campo_exterminio`, `restos_superficie`, `otro` | La regex de 03 | Contar una fosa cuando la nota no dice cuántas (05) | Sí: columna `tipo_sitio` de la base (todavía no se compara) |
 | `habla_de_fosas` | ¿La nota de verdad trata de fosas o restos humanos? | sí o no | El filtro de 02 (5 términos) | Decidir qué notas entran al proyecto | Todavía no: es una de las columnas de la plantilla de 07b |
 
-Dos de estas Y no tenían ninguna etiqueta hecha a mano: `cuenta_hallazgo` y `habla_de_fosas`. Para ellas, 07b arma una plantilla con 100 notas al azar que el equipo etiqueta leyendo cada una, y 07 la evalúa cuando ya esté llena (ver 07b).
+Dos de estas Y no tenían ninguna etiqueta hecha a mano: `cuenta_hallazgo` y `habla_de_fosas`. Para ellas, 07b arma una muestra de 100 notas de tres grupos, 07c le pone a cada una la propuesta del modelo E y el equipo la revisa leyendo la nota. 07 cuenta solo las filas revisadas (ver 07b y 07c).
 
 ### Variables X
 
@@ -102,7 +100,7 @@ Sirven para unir tablas, separar la prueba o contar:
 
 ## Criterios de investigación
 
-Son las decisiones que definen qué cuenta como dato. La sección 6 de 07 las revisa con cifras y las guarda en `outputs/criterios_revision.csv`. Los números son de la corrida del 30 de noviembre de 2026.
+Son las decisiones que definen qué cuenta como dato. La sección 6 de 07 las revisa con cifras y las guarda en `outputs/criterios_revision.csv`. Los números son de la corrida del 1 de diciembre de 2026.
 
 | Criterio | Qué decidimos | Por qué | Cómo lo revisamos | Resultado |
 | --- | --- | --- | --- | --- |
@@ -141,9 +139,9 @@ Con 3 días salen 482 hallazgos del scraper. Si la ventana fuera de 2 días sald
 | reto-fosas.Rproj | Abre el proyecto en RStudio y fija la carpeta de trabajo en la raíz. Gracias a esto `here()` encuentra todas las rutas. |
 | README.md | Resumen del proyecto: pregunta, estructura de carpetas, datos incluidos, cómo correrlo y reglas del equipo. |
 | explicacion_general.md | Este documento. Se actualiza cada vez que se termina un script. |
-| reporte/guion_presentacion.md | Discurso de la presentación, diapositiva por diapositiva, con preguntas probables. Desde el 27 de noviembre de 2026 sigue las 18 diapositivas de la presentación final. |
-| .gitignore | Lista lo que no se sube a GitHub: llaves (.Renviron), historial de R, los archivos pesados de la Plataforma, las notas con texto completo (data/raw/notas/*.csv y data/processed/notas*.csv, que incluye notas_lemas.csv), data/processed/hallazgos.csv (trae ligas sin revisar) el modelo de udpipe (data/raw/udpipe/, 29 MB; 08 lo baja solo) y la plantilla de etiquetado manual (data/raw/etiquetas/, trae ligas). También `data/raw/x/ids_borrados.csv` (ids de posts de X borrados). Los posts de X caen en data/raw/notas/*.csv, así que tampoco se suben. Solo se publican cifras y ligas revisadas. |
-| .Renviron | No viene con el proyecto. Se crea con `usethis::edit_r_environ("project")` y guarda llaves de API. Hoy guarda dos llaves: `TWITTERAPI_IO_KEY` (twitterapi.io, para X: 01d y 01e) y `ANTHROPIC_API_KEY` (Claude Sonnet 5.5 y Opus 5.5: 01f, 04b, 05b y 05c; desde el 24 de noviembre de 2026). Nunca se comparte ni va en el código. |
+| reporte/guion_presentacion.md | Discurso de la presentación, diapositiva por diapositiva, con preguntas probables. Sigue las 17 diapositivas de la presentación final (`Presentación - Quién encuentra las fosas en México v2.pptx`), que está fuera de la carpeta del proyecto. |
+| .gitignore | Lista lo que no se sube a GitHub: las llaves (.Renviron), el historial de R, todo `data/raw/` menos `correcciones_lemas.csv` (ahí están los archivos pesados de la Plataforma, las notas y posts con texto completo, el modelo de udpipe de 29 MB que 08 baja solo, los archivos de etiquetado, que traen ligas, y los ids de posts de X borrados), `data/processed/notas*.csv` (texto completo, incluye notas_lemas.csv), `data/processed/hallazgos.csv` y `revision_ligas.csv` (ligas sin revisar), `outputs/hallazgos_mapa_sin_x.csv` y la biblioteca de renv. Solo se publican cifras y ligas revisadas. |
+| .Renviron | No viene con el proyecto. Se crea con `usethis::edit_r_environ("project")` y guarda llaves de API. Debe guardar dos llaves: `TWITTERAPI_IO_KEY` (twitterapi.io, para X: 01d y 01e) y `ANTHROPIC_API_KEY` (Claude Sonnet 5.5 y Opus 5.5: 01f, 04b, 05b, 05c y 07c; desde el 24 de noviembre de 2026). Nunca se comparte ni va en el código. |
 
 ## Datos
 
@@ -173,7 +171,7 @@ Todo lo que está en data/raw se trata como original: los scripts lo leen pero n
 | data/processed/pcdf_desde_2024.csv | Lo mismo pero por municipio. | Lo crea 01a | 07 (control) |
 | data/processed/notas.csv | Notas que sí hablan de fosas o restos, una por fila, con el texto sin HTML (`texto`) y en minúsculas sin acentos (`texto_min`). No se sube a GitHub. | Lo crea 02 | 03 |
 | data/processed/notas_extraidas.csv | Las mismas notas con estado, municipio, fecha, cifras, tipo de sitio y si cuentan un hallazgo. No se sube. | Lo crea 03 | 04 |
-| data/processed/notas_clasificadas.csv | Lo anterior más quién encontró y qué hizo la autoridad, según el modelo A (regex) y el B (LLM), y la probabilidad de que la nota sea de un colectivo según el modelo C (`prob_colectivo_c`, `colectivo_c`). No se sube. | Lo crea 04 | 05, 08 |
+| data/processed/notas_clasificadas.csv | Lo anterior más quién encontró y qué hizo la autoridad, según los modelos A (regex), B (LLM) y D (Claude, la columna final), y la probabilidad de que la nota sea de un colectivo según el modelo C (`prob_colectivo_c`, `colectivo_c`). No se sube. | Lo crea 04 | 05, 08 |
 | data/processed/prueba_modelo.csv | Para cada fila del conjunto de prueba: la etiqueta hecha a mano y lo que dijeron los modelos A y B. Sin texto. | Lo crea 04 | 07 |
 | data/processed/prueba_modelo_c.csv | Las 41 notas de prueba del modelo C: la etiqueta real (¿colectivo?), la probabilidad y la clase de C, y lo que dijeron A y B en la misma pregunta. Sin texto. | Lo crea 04 | 07 |
 | data/processed/prueba_modelo_c_x.csv | Lo mismo en posts de X (prueba aparte): los 46 posts de hallazgos que quedaron en la parte de prueba. Sin texto. | Lo crea 04 | 07 |
@@ -183,7 +181,7 @@ Todo lo que está en data/raw se trata como original: los scripts lo leen pero n
 | data/processed/notas_claude.csv | Respuestas del modelo D por medio e id: quién, respuesta, si cuenta un hallazgo, fosas, cuerpos, si la cifra es acumulada, fecha, versión de instrucciones y tokens. Sin texto ni nombres. | Lo crea 04b | 04, 07 |
 | data/processed/notas_opus.csv | Lo mismo que notas_claude.csv, pero del modelo E (Claude Opus 5.5). Las columnas terminan en `_e`. | Lo crea 04b con `CLAUDE_MODELO=E` | 07 |
 | data/processed/prueba_ml_clasico.csv | Las 41 notas de prueba del modelo C con la probabilidad y la clase de cada modelo clásico (árbol, random forest, XGBoost, glmnet y stacking). Sin texto. | Lo crea 04c | 07 |
-| data/processed/bitacora_claude.csv | Una fila por corrida con Claude: fecha, modo, modelo, textos, tokens y USD. | 01f, 04b, 05b, 05c | Control de gasto |
+| data/processed/bitacora_claude.csv | Una fila por corrida con Claude: fecha, modo, modelo, textos, tokens y USD. | 01f, 04b, 05b, 05c, 07c | Control de gasto |
 | data/processed/triage_pistas_x.csv | Veredicto y confianza de Claude para cada pista que solo viene de X, y si coincide con un hallazgo conocido. Sin texto. | Lo crea 05b | 06 |
 | data/processed/revision_ligas.csv | Cada liga de nota de medios: si trae el nombre de una víctima y si se puede publicar. | Lo crea 05c | 06 |
 | data/processed/revision_privacidad_x.csv | Cada post de X revisado: si tenía un nombre o era ficha y qué se hizo. Sin texto ni nombres. | Lo crea 01f | 01f (no repetir) |
@@ -192,7 +190,7 @@ Todo lo que está en data/raw se trata como original: los scripts lo leen pero n
 
 ## Scripts que ya funcionan
 
-Funcionan todos. Para correr el proyecto desde cero: 01a, 01b, 01c y 01d (descargas, una vez), luego 02 a 08 en orden (04b antes de 04, y 04c y 07b después de 04), y al final el reporte. Cada mes basta con correr 00; 07 y 08 se corren cuando se quiera actualizar la validación y el análisis de texto, y 09 cuando se quiera rehacer la presentación con datos nuevos.
+Funcionan todos. Para correr el proyecto desde cero: 01a, 01b, 01c y 01d (descargas, una vez), luego 02 a 08 en orden (04b antes de 04; 04c y 07b después de 04; 07c después de 07b), y al final el reporte. Cada mes basta con correr 00; 07 y 08 se corren cuando se quiera actualizar la validación y el análisis de texto, y 09 cuando se quiera rehacer la presentación con datos nuevos.
 
 ### 01a_descarga_pcdf.R
 
@@ -295,7 +293,7 @@ Mismo patrón que 01b: se pide con una URL y regresa un JSON.
   - 20 posts pasaron el filtro de 02 y 17 cuentan un hallazgo;
   - 18 tienen estado y 10 municipio;
   - salieron 9 hallazgos `solo_x`, en Tlaxcala, Tabasco, Hidalgo y Jalisco, entre otros.
-- Estimación que se aprobó antes de la descarga completa: entre 3,000 y 10,000 posts, entre USD 0.5 y 1.5.
+- Antes de la descarga completa estimamos entre 3,000 y 10,000 posts, por USD 0.5 a 1.5.
 
 #### Descarga completa (20 de noviembre de 2026)
 
@@ -317,7 +315,7 @@ Revisa que los posts de X guardados sigan existiendo y quita los que ya no. Si a
 1. Lee los ids de todos los `notas_x_*.csv`, como texto.
 2. Los pregunta de 50 en 50 con `GET /twitter/tweets?tweet_ids=...` de twitterapi.io. La API solo regresa los posts que siguen existiendo; `ids_que_existen()` reintenta con espera creciente si hay error 429 o 5xx.
 3. Borrados = revisados menos los que regresaron (`setdiff()`). Si una llamada falla, sus ids no se marcan como borrados, porque podría ser una falla de la API.
-4. Reescribe cada `notas_x_*.csv` sin los borrados. Es la **única excepción** a la regla de no sobrescribir `data/raw`: guardar un post que su autor borró va contra la privacidad y contra las reglas de uso de X.
+4. Reescribe cada `notas_x_*.csv` sin los borrados. Es la primera excepción a la regla de no sobrescribir `data/raw` (la otra es 01f): guardar un post que su autor borró va contra la privacidad y contra las reglas de uso de X.
 5. Agrega los ids quitados a `data/raw/x/ids_borrados.csv` con la fecha de revisión, sin texto. No se sube a GitHub.
 6. Revisión: revisados, borrados, sin revisar por fallas y costo aproximado. En la prueba revisó los 22 posts del piloto, no había borrados y costó USD 0.003.
 
@@ -496,7 +494,7 @@ Se quedó el modelo A (`modelo_final <- "A"`):
 
 #### Resultado del modelo C (1 de diciembre de 2026)
 
-Pregunta sí/no "¿lo encontró un colectivo?". Prueba en 41 notas, 32 de ellas de colectivos. Desde el 1 de diciembre de 2026 el vocabulario de C ya no trae días, meses ni nombres propios (antes "miercol" y "juan" estaban entre las raíces con más peso). Con el vocabulario anterior, C sacaba 0.72 de exactitud balanceada y 0.82 de AUC en la prueba:
+Pregunta sí/no "¿lo encontró un colectivo?". Prueba en 41 notas, 32 de ellas de colectivos. Desde el 1 de diciembre de 2026 el vocabulario de C ya no trae días, meses ni nombres propios (antes "miercol" y "juan" estaban entre las raíces con más peso). Con el vocabulario anterior, C sacaba 0.72 de exactitud balanceada y 0.82 de AUC en la prueba. Con el vocabulario nuevo sale así:
 
 | Modelo | Exactitud | Exactitud balanceada | Sensibilidad | Especificidad | Precisión | AUC |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -522,7 +520,7 @@ Cómo leer estos resultados:
 - Con el vocabulario anterior, la exactitud y el AUC de la validación cruzada salían iguales (0.757) por coincidencia: los 5 pliegues tenían valores distintos y sus promedios coincidían en tres decimales.
 - El balanceo con *downsampling* toma notas al azar, así que otra semilla da resultados algo distintos.
 - La mayoría de las etiquetas son aproximadas (`mismo_hallazgo`).
-- C solo contesta sí/no, mientras que A da las cinco categorías de quién y las siete de la respuesta de la autoridad. Por eso la columna final sigue siendo A. C queda como comparación y como base para cuando haya más notas etiquetadas.
+- C solo contesta sí/no, mientras que A da las cinco categorías de quién y las siete de la respuesta de la autoridad. Por eso C no puede ser la columna final (desde el 24 de noviembre de 2026 lo es D). C queda como comparación y como base para cuando haya más notas etiquetadas.
 - C marca como de colectivo 551 de las 864 notas que cuentan un hallazgo.
 
 #### Peso de cada palabra y `USAR_LLM` (20 de noviembre de 2026)
@@ -763,7 +761,7 @@ Lo que revisamos y cambiamos del código que salió:
 Junta en una fila las notas que cuentan el mismo hallazgo.
 
 1. Parámetros: entrada, salida y la regla de 3 días.
-2. Se queda con las notas que cuentan un hallazgo y tienen estado. Las que no tienen municipio llevan la clave "<estado>-sin-municipio" para juntarse por estado.
+2. Se queda con las notas que cuentan un hallazgo y tienen estado. Las que no tienen municipio llevan la clave "<estado>-sin-municipio" para juntarse por estado. Desde el 1 de diciembre de 2026 esas no se encadenan: cada grupo se mide desde su primera nota.
 3. Dentro de cada lugar, ordenadas por fecha, `lag()` trae la fecha de la nota anterior. Si pasaron más de 3 días empieza un hallazgo nuevo, y `cumsum()` los numera. Así un sitio que sale en la prensa cada 2 o 3 días queda en una sola fila.
 4. `summarise()` arma una fila por hallazgo:
    - la primera fecha;
@@ -833,8 +831,7 @@ Une la base de reportajes con los hallazgos nuevos y arma el panel para el mapa.
 
    `anti_join()` los quita. De 558 quedan 495 nuevos.
 4. Junta base y nuevos (`bind_rows()`), filtra desde 2024 y agrega nombres oficiales y el centroide del municipio (unidos por clave). Guarda `data/final/hallazgos_mapa.csv`.
-   - Las ligas solo se publican para la base revisada a mano.
-   - Las del scraper quedan vacías: nadie revisó si traen nombres.
+   - Las ligas de la base se publican; las del scraper, solo si 05c las marcó como publicables (paso 9).
 5. Panel:
    - Cuenta por estado y mes: hallazgos, fosas, cuerpos, hallazgos por colectivos y con respuesta negativa.
    - `expand_grid()` arma la rejilla completa de 32 estados × meses. Los meses sin hallazgos quedan en 0 ("ninguno en la muestra", no "cero fosas") y los porcentajes en NA.
@@ -944,9 +941,9 @@ Revisa que los resultados tengan sentido. No es parte de la corrida mensual.
 
 1. `leer_claude()` lee las respuestas de D (`notas_claude.csv`) o de E (`notas_opus.csv`). Los `for` de la sección 1 y de las negativas recorren ahora A, B, D y E.
 2. Sección 1b: `pivot_wider()` pone las predicciones de 04c en una columna por modelo (`pred_arbol`, `prob_si_arbol`...). `metricas_colectivo()` recorre A, B, C, D, E y los cinco clásicos, y calcula el AUC de todos los que dan probabilidad (C y los clásicos). Los nombres de las tablas salen de `nombres_modelos`.
-3. Sección 1c (nueva): fosas, cuerpos y fecha contra la base de reportajes, que también trae esas cifras hechas a mano. Compara la regex de 03, D y E en las notas con la misma liga que la base y, como referencia, en otras notas del mismo hallazgo. Fosas y cuerpos aciertan si dan el mismo número; la fecha, si queda a 3 días o menos. Guarda `outputs/validacion_cifras.csv`. En las notas del mismo hallazgo la fecha de la regex sale 100% por construcción: así se eligieron esas notas.
-4. Sección 1d (nueva): si el equipo ya llenó la plantilla de 07b, compara cada etiqueta con la regla de 03, A, D y E (`habla_de_fosas`, `cuenta_hallazgo`, quién, respuesta, fosas y cuerpos) y guarda `outputs/validacion_etiquetado_manual.csv`. Si la plantilla sigue vacía, solo lo avisa.
-5. Sección 6 (nueva): criterios de investigación. Periodo, cuántas notas deja pasar cada paso, qué tan útil es cada término del filtro de 02 y cuántos hallazgos salen con ventanas de 1, 2, 3, 5, 7 y 14 días. Guarda `outputs/criterios_revision.csv`. Los resultados y lo que concluimos están en "Criterios de investigación", al principio de este documento.
+3. Sección 1c: fosas, cuerpos y fecha contra la base de reportajes, que también trae esas cifras hechas a mano. Compara la regex de 03, D y E en las notas con la misma liga que la base y, como referencia, en otras notas del mismo hallazgo. Fosas y cuerpos aciertan si dan el mismo número; la fecha, si queda a 3 días o menos. Guarda `outputs/validacion_cifras.csv`. En las notas del mismo hallazgo la fecha de la regex sale 100% por construcción: así se eligieron esas notas.
+4. Sección 1d: con las filas que el equipo ya revisó (`revisado = si`) en los archivos de etiquetado de 07b y 07c, compara cada etiqueta con la regla de 03, A, D y E (`habla_de_fosas`, `cuenta_hallazgo`, quién, respuesta, fosas y cuerpos) y guarda `outputs/validacion_etiquetado_manual.csv`. Si no hay filas revisadas, solo lo avisa.
+5. Sección 6: criterios de investigación. Periodo, cuántas notas deja pasar cada paso, qué tan útil es cada término del filtro de 02 y cuántos hallazgos salen con ventanas de 1, 2, 3, 5, 7 y 14 días. Guarda `outputs/criterios_revision.csv`. Los resultados y lo que concluimos están en "Criterios de investigación", al principio de este documento.
 
 #### Etiquetado con propuesta de E (2 de diciembre de 2026)
 
@@ -966,7 +963,7 @@ Arma la muestra del etiquetado manual. La primera versión (30 de noviembre de 2
 5. La clave (id, archivo, grupo, medio e id de la nota) se guarda aparte en `data/processed/etiquetado_muestra.csv`. 07 la usa para saber el grupo de cada nota.
 6. Si los archivos ya existen, no los toca. Revisión: notas por archivo y grupo, por medio, NA y una muestra de 5 sin título ni liga.
 
-Salieron 26 notas de Zeta Tijuana, 23 de Revista Espejo, 20 de La Voz de Michoacán, 17 de Proyecto Puente, 8 de Zona Docs, 4 de A dónde van los desaparecidos y 2 de Pie de Página. La plantilla anterior (`etiquetado_manual.csv`) se borró el 2 de diciembre de 2026, porque 07 ya no la leía.
+Salieron 26 notas de Zeta Tijuana, 23 de Revista Espejo, 20 de La Voz de Michoacán, 17 de Proyecto Puente, 8 de Zona Docs, 4 de A dónde van los desaparecidos y 2 de Pie de Página.
 
 #### Cómo revisarla
 
@@ -1084,22 +1081,16 @@ Son 1,967 notas y un vocabulario de 5,641 palabras después del filtro. Los tóp
 
 ### 09_figuras_presentacion.R
 
-Hace las seis imágenes fijas de la presentación final (27 de noviembre de 2026). No cambia ningún dato: lee `data/final` y los mapas del INEGI y guarda PNG en `outputs/figuras/ppt_*.png`, de 1600 × 900 píxeles (16:9).
+Hace las dos imágenes fijas de la presentación. No cambia ningún dato: lee `hallazgos_mapa.csv` sin X (`filter(fuente != "x")`, porque las cifras de la presentación son de la muestra, como en el reporte) y los contornos del INEGI, y guarda PNG de 1600 x 900 píxeles (16:9) en `outputs/figuras/`.
 
-1. Parámetros. Tamaño (`ancho`, `alto`, `dpi`), los colores de fondo y los mismos colores del reporte: naranja para colectivos, violeta para autoridad, aguamarina para ciudadano, gris para "no lo dice" y rojo para las respuestas negativas.
-2. Leer datos. Lee `hallazgos_mapa.csv` con `filter(fuente != "x")`, porque las cifras de la presentación son de la muestra, como en el reporte, y `panel_mes_entidad.csv` para los meses. También los contornos de estados y municipios.
-3. `guardar()`. Es una función chica que recibe la gráfica y un nombre y la guarda con `ggsave()` en el tamaño de los parámetros. Así las seis salen iguales.
-4. Las seis figuras:
+1. Parámetros. Tamaño (`ancho`, `alto`, `dpi`) y los colores de fondo claro y oscuro.
+2. `guardar()`. Es una función chica que recibe la gráfica y un nombre y la guarda con `ggsave()` en el tamaño de los parámetros.
+3. Las dos figuras:
    - `ppt_portada.png`: el mapa oscuro de la portada, con un punto brillante por municipio. `coord_sf(xlim = c(-142, -86.4))` corre a México a la derecha para dejar espacio al título;
-   - `ppt_tendencia.png`: hallazgos por mes con su línea de tendencia (`geom_smooth(method = "lm")`, la misma regresión lineal del reporte), con fechas cada seis meses para que no se encimen;
-   - `ppt_quien.png`: quién encontró, de mayor a menor;
-   - `ppt_colectivos_estado.png`: % por colectivos en cada estado con 10 hallazgos o más;
-   - `ppt_autoridad.png`: la respuesta de la autoridad, con las negativas en rojo arriba;
    - `ppt_mapa_calor.png`: el mapa de calor por municipio, con cortes de Jenks y la paleta YlOrRd.
-5. Letra grande. `theme_minimal(base_size = 20)` y etiquetas de 21 a 22 puntos, para que se lean proyectadas. La primera versión usaba 15 y no se leía en la pantalla.
-6. Revisión. Cuenta los PNG guardados, su peso y cuántos hallazgos de la muestra se usaron, y recuerda que es una muestra, no un censo.
+4. Revisión. Cuenta los PNG guardados, su peso y cuántos hallazgos de la muestra se usaron, y recuerda que es una muestra, no un censo.
 
-La presentación misma no está en la carpeta: son 18 diapositivas con notas del orador, que se descargan como PowerPoint. Si los datos cambian, se corre 09 y se cambian las imágenes y las cifras de la presentación a mano, con `reporte/guion_presentacion.md` como guía.
+Las demás gráficas de la presentación las hicimos directo en PowerPoint. La presentación no está en la carpeta del proyecto: es la v2, de 17 diapositivas con notas del orador. Si los datos cambian, se corre 09 y se cambian las imágenes y las cifras de la presentación a mano, con `reporte/guion_presentacion.md` como guía.
 
 ### 08b_numero_topicos.R
 
@@ -1110,10 +1101,6 @@ Revisa si k = 12 tópicos tiene sustento (retroalimentación del 1 de diciembre 
 3. Estabilidad: entrena k = 12 con tres semillas a la vez (`makeCluster()` + `parLapply()`) y empareja cada tópico de la corrida de 08 con el tópico de cada otra corrida con el que comparte más de sus 10 palabras principales. Un tópico se repite si comparte 5 o más en las dos. Guarda `outputs/texto_10_estabilidad_k12.csv`.
 
 ldatuning ya no está en CRAN para R 4.6; se instaló de su archivo histórico (`ldatuning_1.0.2.tar.gz`) junto con su dependencia Rmpfr.
-
-### 10_revision_retro.R
-
-Revisa, con los datos que ya teníamos, las 34 cifras que citó el profesor en la retroalimentación del 1 de diciembre de 2026, antes de cambiar nada. Guarda `outputs/revision_retro.csv` con la cifra, el valor del profesor, el nuestro y si coincide. Las 34 coincidieron. En el modelo C, la exactitud y el AUC en validación cruzada valían las dos 0.757: el profesor citó la exactitud y el reporte el AUC, y las dos eran correctas. Si se vuelve a correr después de los cambios, las cifras de duplicados ya no coinciden, y es lo esperado.
 
 ### 00_actualizar_mes.R
 
@@ -1165,7 +1152,7 @@ Para que el reporte no se vea todo blanco:
 - Pestañas (`.panel-tabset`) para poner juntas la gráfica y su tabla.
 - Pasos ilustrados: unas tarjetas con íconos muestran los pasos del NLP y el camino "de la nota al mapa".
 - Gráficas interactivas con plotly: `ggplotly()`, como en la sesión 10. La función `interactiva()` del bloque de preparación recibe una gráfica de ggplot2 y su alto, y la regresa interactiva. Al pasar el mouse muestra la columna `text`, y quita la barra de botones de plotly.
-- Colores validados para daltonismo con el validador de la guía de visualización:
+- Colores revisados para que se distingan con daltonismo:
   - quién encontró: naranja = colectivo, aguamarina = ciudadano, violeta = autoridad y gris = no se dice, en ese orden para las barras apiladas;
   - modelos: A azul, B naranja y C aguamarina;
   - brecha: violeta = fiscalía y naranja = prensa;
@@ -1210,7 +1197,7 @@ Para que el reporte no se vea todo blanco:
 - Brecha fiscalía contra prensa en 2025, en dos pestañas:
   - una gráfica de "pesas": un punto violeta y uno naranja por estado, unidos por una línea; la etiqueta que sale al pasar el mouse avisa dónde la fiscalía dice 0 o no respondió;
   - la tabla.
-- X en las mismas gráficas, como serie aparte (20 de noviembre de 2026). X va siempre en aguamarina (`color_x`), que pasó el validador de daltonismo junto al azul de la muestra y junto al violeta y el naranja de fiscalía y prensa. Nunca se suma a las cifras de la muestra:
+- X en las mismas gráficas, como serie aparte (20 de noviembre de 2026). X va siempre en aguamarina (`color_x`), que pasó la revisión de daltonismo junto al azul de la muestra y junto al violeta y el naranja de fiscalía y prensa. Nunca se suma a las cifras de la muestra:
   - cifras clave: dos tarjetas nuevas, con los hallazgos que solo aparecen en X y los que X confirmó;
   - mapa grande: capa nueva "Solo X (sin confirmar)", apagada al abrir, con puntos oscuros y borde aguamarina para no confundirlos con los de "ciudadano";
   - mapas por estado: un tercer mapa con los `solo_x` por estado, en verdes (`colores = "BuGn"` en `mapa_estados()`);
@@ -1261,7 +1248,7 @@ Las atendimos punto por punto:
    - Rojo fuerte para las respuestas negativas y rojo claro para la tardía (acudió con retraso). Lo demás va en tonos apagados: azul grisáceo para "acudió y procesó" y gris claro para "no lo dice".
    - Las negativas van hasta arriba, con su cifra en negritas, y la leyenda va abajo para no encimarse.
    - Una frase destacada dice que 8% fueron negativas y 3% tardías.
-   - La paleta pasó el validador de daltonismo en todas las parejas. Las cifras escritas en cada barra son la segunda pista.
+   - La paleta pasó la revisión de daltonismo en todas las parejas. Las cifras escritas en cada barra son la segunda pista.
 8. Prensa contra fiscalía: ¿fosas o artículos? Revisamos la [nota metodológica de la Plataforma](https://plataformaciudadanadefosas.org/assets/Metodologia_PCDF_2025.pdf). Ninguna de las dos cifras cuenta artículos:
    - fiscalías y FGR: fosas clandestinas que reportan en solicitudes de transparencia (33 para 2025);
    - prensa: fosas reportadas en notas, con un rango bajo y alto porque los medios dan números distintos. Si la nota no dice cuántas, cuenta una. Solo entran hallazgos que publicaron dos o más medios;
@@ -1281,7 +1268,7 @@ Las atendimos punto por punto:
    - El T06 lo arma casi todo un caso de 2026: la desaparición de trabajadores de una mina en Concordia, Sinaloa, y el hallazgo de sus cuerpos en fosas de El Verde. Revista Espejo lo cubrió día a día, y las palabras *minero, mina, empresa* no salen en otras notas. El resto del T06 son notas de territorio (zona, agua, carretera).
    - Separamos los tópicos "de caso" (T06, T07 Rancho Izaguirre, T09 Ayotzinapa) de los que son "la voz de cada medio" (nota roja, forense, madres buscadoras, instituciones…).
 10. Los modelos A, B y C.
-    - Sección nueva (hoy se llama "Los cuatro modelos que probamos") con una tabla que compara qué es cada modelo, cómo decide, si aprende de ejemplos, qué predice, cómo se usa y cuánto acierta.
+    - Sección nueva (hoy se llama "Los modelos que probamos") con una tabla que compara qué es cada modelo, cómo decide, si aprende de ejemplos, qué predice, cómo se usa y cuánto acierta.
     - Dos tablas con las categorías de `quien_encontro` y `respuesta_autoridad`, que marcan cuáles son negativas.
     - Explica por qué las cifras usan A.
 11. Cómo leer el modelo C. La caja se reescribió en cuatro partes:
@@ -1309,9 +1296,9 @@ Las atendimos punto por punto:
 1. Modelo D:
    - la tabla "Los modelos A, B, C y D" suma la columna de D, con su resultado y las respuestas negativas que encontró cada modelo (`outputs/validacion_negativas.csv`);
    - el texto explica la regla con la que D se volvió la columna final;
-   - la comparación sí/no y la tabla de validación de Metodología incluyen D, en color vino (#a3324a). Pasó el validador de daltonismo junto al azul, naranja y aguamarina de A, B y C.
+   - la comparación sí/no y la tabla de validación de Metodología incluyen D, en color vino (#a3324a). Pasó la revisión de daltonismo junto al azul, naranja y aguamarina de A, B y C.
 2. Brecha:
-   - la tabla trae una columna nueva, "Fosas en la muestra (nuevo)", con la regla de la Plataforma;
+   - la tabla trae una columna nueva, "Fosas en la muestra", con la regla de la Plataforma;
    - un párrafo da el total de 2025;
    - la caja "¿Qué cuenta cada cifra?" lo explica.
 3. Mapa: cada hallazgo del scraper muestra la liga a su nota si 05c dijo que no trae nombres. Los puntos de X dicen qué opinó Claude de la pista.
@@ -1372,7 +1359,7 @@ Se atendieron seis puntos:
    Hay un párrafo para cada quien: Global Fund for Women y quienes apoyan a los colectivos, colectivos y organizaciones, medios, autoridades, y para seguir con el proyecto. `juntar()` arma listas en español ("a, b y c").
 4. "Por qué importa" más ordenado. Tres tarjetas con cifras (130 mil registros de personas desaparecidas tras la depuración de marzo de 2026, 72 mil cuerpos sin identificar según la ONU, y el registro de fosas que cubría 15 de 32 estados) y tres apartados: hay una crisis y no hay quien lleve la cuenta, las familias están llenando ese hueco, y lo que hicimos.
 5. Por qué necesitamos un modelo. Al principio de la sección de NLP hay un apartado nuevo, "¿Por qué necesitamos un modelo?". Tiene cuatro tarjetas en orden (la nota, el modelo la lee, sale una fila de datos, se juntan y se cuentan), una nota de ejemplo inventada y una tabla con lo que contesta el modelo.
-6. Presentación final. Son 18 diapositivas con notas del orador, que se descargan como PowerPoint. Las imágenes salen de `09_figuras_presentacion.R`. El guion (`reporte/guion_presentacion.md`) se rehízo para seguirlas una por una, en cuatro partes y unos 14 minutos.
+6. Presentación. Hicimos una versión de 18 diapositivas, con imágenes de 09, y rehicimos el guion para seguirla. No es la final: la rehicimos después (ver la retroalimentación del 1 de diciembre).
 
 ### Retroalimentación del 30 de noviembre de 2026
 
@@ -1388,13 +1375,13 @@ Pidió cinco cosas. Esto es lo que se usó y dónde quedó cada una:
 4. Un modelo clásico de machine learning con vibe coding, como en clase. Script nuevo `04c_ml_clasico.R` (árbol, random forest, XGBoost, glmnet y stacking), con el prompt que usamos y lo que corregimos en la sección de 04c. Ninguno le ganaba al modelo C; con el vocabulario del 1 de diciembre de 2026, ninguno acierta más que decir siempre "sí". En el reporte está en la pestaña "Modelos clásicos (sesión 20)".
 5. Correr el modelo con Opus 5.5, con un máximo de USD 30. 04b corre ahora el modelo E (Claude Opus 5.5) con un tope de gasto que detiene el script antes de pasarse. Costó USD 6.67. No cumplió la regla para reemplazar a D, así que queda como comparación (ver 04b).
 
-Otros cambios: el reporte se volvió a generar, y en el README se agregaron 04c, 07b, el modelo E y los paquetes nuevos (`ranger`, `xgboost` y `stacks`). La plantilla de etiquetado (`data/raw/etiquetas/`) quedó en `.gitignore` porque trae ligas. La presentación se rehízo en 14 diapositivas, para 15 minutos, con lo nuevo (de dónde salen los datos, de la nota al hallazgo, variables Y y X, los diez modelos, qué tan confiables son los resultados y las fiscalías que dijeron cero). Va como anexo, fuera del proyecto. El guion no se actualizó.
+Otros cambios: el reporte se volvió a generar, y en el README se agregaron 04c, 07b, el modelo E y los paquetes nuevos (`ranger`, `xgboost` y `stacks`). La plantilla de etiquetado (`data/raw/etiquetas/`) quedó en `.gitignore` porque trae ligas. La presentación se rehízo en 14 diapositivas, para 15 minutos, con lo nuevo (de dónde salen los datos, de la nota al hallazgo, variables Y y X, los diez modelos, qué tan confiables son los resultados y las fiscalías que no reportaron fosas). Va como anexo, fuera del proyecto.
 
 ### Retroalimentación del 1 de diciembre de 2026
 
-Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados, lemas y tópicos, y armar el etiquetado manual. Lo trabajamos en once bloques, cada uno con su commit en el repositorio local. El detalle, con las cifras de antes y después, está en `outputs/cambios_retro.md`. En resumen:
+Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados, lemas y tópicos, y armar el etiquetado manual. Lo trabajamos en once partes, cada una con su commit en el repositorio:
 
-1. Antes de cambiar nada, `10_revision_retro.R` revisó las 34 cifras de la retroalimentación. Todas coinciden.
+1. Antes de cambiar nada revisamos las 34 cifras que citó la retroalimentación. Todas coincidían.
 2. "Quién encontró" se da por fuente: 65% de colectivos en la base revisada y de 36% a 46% en las notas que leyó el modelo. El 47% queda solo como total mezclado.
 3. 07 calcula la métrica binaria de A, D y E con intervalos (bootstrap agrupado por hallazgo), compara D con A con McNemar y corrige el % de colectivos del scraper por la sensibilidad de D.
 4. Se cambió "le ganó en las tres", se agregaron advertencias de cobertura, el límite del modelo B, el segundo revisor y el modelo C sin días, meses ni nombres propios (ahora es un resultado negativo).
@@ -1403,7 +1390,7 @@ Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados
 7. `08b_numero_topicos.R` revisa si k = 12 tiene sustento.
 8. 07b arma 100 notas para etiquetar en cuatro archivos, y 07 ya tiene el código para evaluarlas.
 9. 05 y 06 tienen validaciones con `stopifnot()`.
-10. El guion tiene las frases nuevas y `reporte/cambios_presentacion.md` dice qué cambiar en cada diapositiva.
+10. Rehicimos la presentación: la versión final (v2) tiene 17 diapositivas y está fuera de la carpeta del proyecto. El guion la sigue una por una, en unos 14 minutos y 20 segundos.
 
 ### Archivos de outputs/
 
@@ -1413,7 +1400,6 @@ Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados
 - Los modelos clásicos (04c): `ml_clasico_validacion_cruzada.csv`, `ml_clasico_comparacion.csv`, `ml_clasico_pesos_stack.csv` y `ml_clasico_importancia.csv`.
 - La validación (07): `validacion_modelo.csv`, `validacion_negativas.csv`, `validacion_modelo_c.csv`, `validacion_cifras.csv`, `validacion_binaria.csv`, `validacion_d_vs_a.csv`, `correccion_colectivos.csv`, `validacion_estados.csv`, `criterios_revision.csv`, `modelo_c_curva_roc.csv`, `figuras/estados_muestra_vs_plataforma.png` y `figuras/modelo_c_curva_roc.png`. `validacion_etiquetado_manual.csv` sale vacía hasta que el equipo marque notas como revisadas (07b y 07c).
 - Duplicados (05): `revision_duplicados.csv` (los 15 hallazgos con más notas y los pares con cifras repetidas, para revisar a mano) y `antes_despues_duplicados.csv` (hallazgos por estado y fuente antes y después de los cambios del 1 de diciembre de 2026; esta tabla la armamos una sola vez al cambiar las reglas, comparando con la corrida anterior, y ningún script la vuelve a generar).
-- La revisión de la retroalimentación: `revision_retro.csv` (10) y `cambios_retro.md` (lo que cambió en cada bloque).
 - El análisis de texto (08):
   - `texto_palabras_por_topico.csv` y `texto_topicos_por_nota.csv`;
   - los datos de cada gráfica: `texto_01_palabras_frecuentes.csv`, `texto_02_bigramas.csv`, `texto_03_tfidf_por_medio.csv`, `texto_04_perplejidad.csv`, `texto_06_topicos_por_estado.csv` y `texto_07_topicos_por_anio.csv`;
@@ -1421,7 +1407,7 @@ Pidió separar la base revisada del scraper, medir mejor a D, revisar duplicados
   - las figuras fijas `figuras/texto_01…07_*.png`, por si se necesitan fuera del reporte;
   - de X, aparte: `texto_01b_palabras_frecuentes_x.csv`, `texto_02b_bigramas_x.csv`, `texto_08_topicos_por_fuente.csv` y `figuras/texto_08_topicos_por_fuente.png`.
 - Antes y después de X (07): `hallazgos_mapa_sin_x.csv`, `comparacion_x_estado.csv` y `comparacion_x_tipo_fuente.csv`.
-- La presentación (09): `figuras/ppt_portada.png`, `ppt_tendencia.png`, `ppt_quien.png`, `ppt_colectivos_estado.png`, `ppt_autoridad.png` y `ppt_mapa_calor.png`.
+- La presentación (09): `figuras/ppt_portada.png` y `ppt_mapa_calor.png`.
 
 Ningún mapa lleva coordenadas exactas: se usa el centroide o el contorno del municipio.
 
@@ -1433,8 +1419,7 @@ Ningún mapa lleva coordenadas exactas: se usa el centroide o el contorno del mu
    - el costo de usar Opus en lugar de Sonnet (el doble);
    - lo que no se paga en dinero pero cuesta: horas del equipo, la computadora para el LLM local y el etiquetado manual.
 2. Revisar las propuestas de los cuatro archivos de etiquetado (`data/raw/etiquetas/etiquetado_1.csv` a `_4.csv`, ver 07b y 07c), marcar `revisado = si` y correr 07: mide cuántos hallazgos reales tiran la regla de 03 y el modelo D, la sensibilidad de D en notas del scraper (y con ella vuelve a corregir el % de colectivos) y qué tanto coinciden fosas, cuerpos y fecha.
-6. Revisar a mano `outputs/revision_duplicados.csv`: los 15 hallazgos con más notas y los pares con cifras repetidas que no se juntaron (los de 1 o 2 cuerpos).
-7. 45 pistas de X quedaron sin veredicto del triage, porque al no encadenar las notas sin municipio cambiaron de posts. Se revisan la próxima vez que se corra 05b (con la API de Anthropic).
-3. Si se quiere mejorar el modelo C y los modelos clásicos: más notas etiquetadas, o entrenar con las etiquetas de D en los posts de X.
-4. Si se vuelve a correr 08, revisar la interpretación de los tópicos (el reporte avisa si cambian).
-5. El guion (`reporte/guion_presentacion.md`) sigue la presentación anterior de 18 diapositivas. La presentación nueva, de 14 diapositivas para exponer en 15 minutos, está fuera del proyecto como anexo (`Presentación - Quién encuentra las fosas en México.pptx`, junto a la carpeta del proyecto).
+3. Revisar a mano `outputs/revision_duplicados.csv`: los 15 hallazgos con más notas y los pares con cifras repetidas que no se juntaron (los de 1 o 2 cuerpos).
+4. 45 pistas de X quedaron sin veredicto del triage, porque al no encadenar las notas sin municipio cambiaron de posts. Se revisan la próxima vez que se corra 05b (con la API de Anthropic).
+5. Si se quiere mejorar el modelo C y los modelos clásicos: más notas etiquetadas, o entrenar con las etiquetas de D en los posts de X.
+6. Si se vuelve a correr 08, revisar la interpretación de los tópicos (el reporte avisa si cambian).
