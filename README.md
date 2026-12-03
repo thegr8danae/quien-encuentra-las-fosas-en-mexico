@@ -2,6 +2,8 @@
 
 Reto de Ciencia de Datos 2 con Global Fund for Women.
 
+📊 **Ver el reporte:** https://thegr8danae.github.io/quien-encuentra-las-fosas-en-mexico/
+
 Pregunta: ¿cuántos hallazgos de fosas y restos humanos se reportaron en México de 2024 a la fecha, dónde se concentran, qué proporción hicieron los colectivos de familias buscadoras y cómo respondieron las autoridades?
 
 La idea es un mapa como el de la Plataforma Ciudadana de Fosas o el de A dónde van los desaparecidos, pero con cuatro cosas que esos mapas no tienen:
