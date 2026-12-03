@@ -19,3 +19,4 @@ outputs/hallazgos_mapa_sin_x.csv
 # renv: la biblioteca local no se sube, solo renv.lock
 renv/library/
 renv/staging/
+.DS_Store
