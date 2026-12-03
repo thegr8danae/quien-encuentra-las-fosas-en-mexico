@@ -1365,7 +1365,7 @@ Se atendieron seis puntos:
    - Abajo del mapa hay una sección nueva, "Datos por municipio", con la misma información en una tabla de DT que se ordena y se busca.
 3. Recomendaciones. Sección nueva después de Conclusiones, con las cifras calculadas en el bloque `recomendaciones-datos`:
    - `neg_estado`: estados con 10 hallazgos o más y 15% o más de respuestas negativas;
-   - `fisc_cero`: fiscalías que dijeron cero fosas en 2025 donde la prensa sí registró;
+   - `fisc_cero`: fiscalías que no reportaron fosas en 2025 donde la prensa sí registró;
    - `x_huecos`: estados con 9 pistas sólidas de X o más, y más pistas que hallazgos en la muestra. Los nombres largos del INEGI se acortan ("Veracruz de Ignacio de la Llave" queda como "Veracruz") y "México" se escribe "Estado de México";
    - `top_municipios`: los cinco municipios con más hallazgos.
 

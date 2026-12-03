@@ -107,7 +107,7 @@ Numeración del PowerPoint actual, de 14 diapositivas. Las cifras son de la corr
 **Texto nuevo (pistas para revisar, no prioridades):**
 > - Volver a publicar el registro nacional de fosas, por municipio y al día.
 > - Preguntar a los colectivos qué apoyo les hace falta donde la autoridad respondió mal más seguido: Ciudad de México (19 hallazgos), Jalisco (27) y Tamaulipas (29).
-> - Usar las diferencias con las fiscalías para pedir información: 16 fiscalías dijeron cero fosas en 2025 donde la prensa sí registró.
+> - Usar las diferencias con las fiscalías para pedir información: 16 fiscalías no reportaron fosas en 2025 donde la prensa sí registró.
 > - Confirmar en medios las 1,152 pistas que solo aparecieron en X, empezando por Puebla (39 pistas sólidas contra 5 hallazgos en la muestra).
 
 **Lo que hay que tener en cuenta, agregar:**

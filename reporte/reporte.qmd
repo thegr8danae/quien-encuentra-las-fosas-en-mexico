@@ -2016,7 +2016,7 @@ neg_estado <- hallazgos %>%
             pct_col = round(100 * mean(quien_encontro %in% c("colectivo", "conjunto")))) %>%
   filter(n >= 10, pct_neg >= 15) %>%
   arrange(desc(pct_neg))
-# Fiscalías que dijeron cero fosas en 2025 mientras la prensa sí registró.
+# Fiscalías que no reportaron fosas en 2025 mientras la prensa sí registró.
 fisc_cero <- pcdf %>%
   filter(anio == 2025, fosas_fiscalia_estatal == 0, fosas_prensa_bajo > 0) %>%
   arrange(desc(fosas_prensa_bajo))
@@ -2042,7 +2042,7 @@ Estos datos no sirven solo para describir el problema. Estas son pistas para rev
 
 **Para Global Fund for Women y quienes apoyan a los colectivos.** En `r juntar(paste0(estados_colect_alto$estado, " (", estados_colect_alto$hallazgos, " hallazgos, ", estados_colect_alto$pct_modelo, "% del modelo)"))` más del 70% de los hallazgos de la muestra los hicieron colectivos. En `r juntar(paste0(neg_estado$estado, " (", neg_estado$n, " hallazgos, ", neg_estado$pct_neg, "% con respuesta negativa)"))` una parte alta tuvo una respuesta negativa de la autoridad. Vale la pena preguntar a los colectivos de esos estados si les hace falta acompañamiento legal, medidas de seguridad, equipo o apoyo psicológico.
 
-**Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales dijeron no haber encontrado fosas mientras la prensa sí registró, entre ellas `r juntar(paste0(head(fisc_cero$estado, 5), " (", head(fisc_cero$fosas_prensa_bajo, 5), " según la prensa)"))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
+**Para los colectivos y las organizaciones.** Los datos se pueden usar como evidencia. Para 2025, `r nrow(fisc_cero)` fiscalías estatales no reportaron fosas mientras la prensa sí registró, entre ellas `r juntar(paste0(head(fisc_cero$estado, 5), " (", head(fisc_cero$fosas_prensa_bajo, 5), " según la prensa)"))`. Esas diferencias son una buena base para solicitudes de transparencia o recursos de revisión. La tabla por municipio también ayuda a documentar cuántas veces la autoridad no llegó o minimizó un hallazgo en un lugar concreto.
 
 **Para los medios.** En `r juntar(paste0(x_huecos$estado, " (", x_huecos$solidas, " pistas contra ", x_huecos$muestra, " hallazgos)"))`, Claude encontró más pistas sólidas en X que hallazgos en toda nuestra muestra. Son lugares donde puede haber hallazgos que casi nadie está contando; hay que confirmarlos antes de contarlos. También ayudaría que las notas dijeran siempre quién encontró el sitio y qué hizo la autoridad: en el `r pct_resp_nd`% de los hallazgos la nota no dice nada sobre la autoridad.
 

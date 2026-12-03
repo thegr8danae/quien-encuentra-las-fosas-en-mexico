@@ -4,209 +4,172 @@ Reto de Ciencia de Datos 2 con Global Fund for Women.
 
 Equipo: Danae Jiménez Ramírez (A01660996), Mauricio Sepulveda Soto (A01773731), Salvador Gutiérrez Solorio (A01662403) y Oscar Verdugo Carranza (A01742141).
 
-Duración: unos 14 minutos más preguntas. Son 18 diapositivas en cuatro partes; cada parte la puede presentar una persona del equipo.
+Archivo: `Presentación - Quién encuentra las fosas en México v2.pptx`, en la carpeta de arriba del proyecto. Son 17 diapositivas en cuatro partes; cada parte la puede presentar una persona del equipo.
 
-El hilo de la presentación: hay una crisis y nadie lleva la cuenta, las familias están llenando ese hueco, por eso usamos texto y un modelo, y al final decimos qué encontramos y qué recomendamos.
+Duración: unos 14 minutos y 20 segundos, más preguntas. Queda poco margen para los 15 minutos. Si vamos atrasados, la diapositiva 9 (Sonnet contra Opus) y la 15 (fiscalías contra prensa) se pueden decir en 30 segundos cada una: basta con la idea del título.
 
-Las cifras son de la corrida del 24 de noviembre de 2026, con el modelo D (Claude Sonnet 5.5). Si se vuelve a correr el proyecto antes de presentar, hay que revisarlas contra el reporte (`reporte/reporte.html`) y contra las gráficas de `outputs/figuras/ppt_*.png`, que salen de `scripts/09_figuras_presentacion.R`. Cada vez que digamos un porcentaje hay que recordar que es de una muestra de lo que publicó la prensa, no de todas las fosas del país.
+| Parte | Diapositivas | Tiempo |
+|---|---|---|
+| 1. Por qué importa | 1 a 3 | 1:50 |
+| 2. Cómo lo hicimos | 4 a 10 | 6:10 |
+| 3. Lo que encontramos | 11 a 15 | 4:50 |
+| 4. Qué concluimos y qué recomendamos | 16 y 17 | 1:30 |
+| **Total** | **17** | **14:20** |
 
-Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus notas del orador, con un poco más de detalle. No hay que leerlo palabra por palabra.
+Las cifras son de la corrida del 1 de diciembre de 2026, con el modelo D (Claude Sonnet 5.5). Si se vuelve a correr el proyecto antes de presentar, hay que revisarlas contra el reporte (`reporte/reporte.html`). Cada vez que digamos un porcentaje hay que recordar que es de una muestra de lo que publicó la prensa, no de todas las fosas del país.
+
+Lo que va abajo de "Qué decir" sigue las notas del orador de cada diapositiva, a veces con un poco más de detalle. No hay que leerlo palabra por palabra.
 
 ---
 
-## Parte 1: Por qué importa (unos 3 minutos)
+## Parte 1: Por qué importa (1 minuto 50 segundos)
 
-### Diapositiva 1. Portada
+### Diapositiva 1. Portada (20 segundos)
 
 **En pantalla:** el mapa oscuro de México con un punto por municipio, el título y nuestros nombres.
 
 **Qué decir:**
-> Cada punto de este mapa es un municipio donde, desde enero de 2024, alguien encontró una fosa clandestina o restos humanos. Son 678 hallazgos en los 32 estados. Y en los que revisamos a mano, dos de cada tres no los encontró el Estado: los encontraron madres, padres y hermanos que buscan a sus familiares.
+> Somos el equipo de ¿Quién encuentra las fosas en México? Cada punto de este mapa es un municipio donde, desde 2024, se reportó al menos un hallazgo de fosas o restos humanos. El punto va en el centro del municipio, nunca en el lugar exacto.
 
-### Diapositiva 2. La pregunta
-
-**En pantalla:** la pregunta de investigación sobre fondo naranja.
-
-**Qué decir:**
-> Nuestra pregunta tiene cuatro partes: cuántos hallazgos de fosas y restos humanos se reportaron desde 2024, dónde se concentran, qué parte hicieron los colectivos de familias buscadoras y cómo respondió la autoridad.
-
-### Diapositiva 3. Hay una crisis y nadie lleva la cuenta
+### Diapositiva 2. No hay quien lleve la cuenta (45 segundos)
 
 **En pantalla:** tres cifras: 130 mil, 72 mil y 15 de 32.
 
 **Qué decir:**
-> Primero, el tamaño del problema. Después de la depuración que presentó el gobierno en marzo de 2026, el registro nacional sigue teniendo unas 130 mil personas desaparecidas o no localizadas. El Comité de la ONU contra la Desaparición Forzada cita cifras oficiales de unos 72 mil cuerpos sin identificar.
->
-> Y para las fosas no hay un registro público. La ley obliga a tenerlo, pero el último que publicó la Comisión Nacional de Búsqueda era de agosto de 2023, cubría solo 15 de los 32 estados, y en 2025 se quitó del portal.
+> La ley obliga a México a tener un registro nacional de fosas, pero hoy no se puede consultar: el último cubría 15 de los 32 estados y en 2025 lo quitaron del portal. Mientras tanto hay unas 130 mil personas desaparecidas y 72 mil cuerpos sin identificar, y los colectivos de familias buscan por su cuenta. Si queremos saber dónde aparecen las fosas y quién las encuentra, la información está en la prensa, no en una base oficial.
 
-### Diapositiva 4. Las cifras oficiales no cuadran
+### Diapositiva 3. Qué queríamos saber y para qué (45 segundos)
 
-**En pantalla:** 651, 433 a 481 y 32 fosas en 2025.
+**En pantalla:** cuatro preguntas (¿Cuántos?, ¿Dónde?, ¿Quién?, ¿Cómo respondió la autoridad?) y para qué sirve la respuesta.
 
 **Qué decir:**
-> Lo que sí hay son cifras sueltas que no coinciden. Para 2025, las fiscalías de los estados dicen 651 fosas, la FGR 32 y la prensa entre 433 y 481. Además, 16 fiscalías dijeron cero mientras la prensa sí encontró fosas en su estado. Veracruz ni siquiera respondió la solicitud, y Morelos dijo que no le correspondía.
->
-> Un cero de fiscalía no quiere decir que no haya fosas. Muchas veces quiere decir que no respondió.
+> Estas cuatro preguntas son el hilo de la presentación: al final regresamos a cada una con su respuesta. El reto pedía usar el texto como insumo de un modelo, y eso hacemos: leer notas de prensa para contestar estas preguntas.
 
 ---
 
-## Parte 2: Cómo lo hicimos (unos 3 minutos)
+## Parte 2: Cómo lo hicimos (6 minutos 10 segundos)
 
-### Diapositiva 5. Las familias están llenando ese hueco
+### Diapositiva 4. De dónde salen los datos (45 segundos)
 
-**En pantalla:** cuatro tarjetas: 262 hallazgos revisados a mano, 7 medios, 98 cuentas de X y 2 fuentes de comparación.
-
-**Qué decir:**
-> Mientras no haya un registro oficial, las familias llenan ese hueco: salen a buscar con palas y varillas, y muchas veces nos enteramos de un hallazgo solo porque las familias lo denuncian y un medio local lo publica. Por eso trabajamos con texto.
->
-> Juntamos cuatro cosas:
-> - una base de 262 hallazgos que revisamos a mano, leyendo cada reportaje;
-> - unas 2,000 notas de siete medios que tienen sus notas abiertas: Zeta Tijuana, La Voz de Michoacán, Proyecto Puente, Revista Espejo, Zona Docs, Pie de Página y A dónde van los desaparecidos;
-> - más de 4,600 posts de una lista cerrada de 98 cuentas de X;
-> - y para comparar y ubicar, la Plataforma Ciudadana de Fosas y el INEGI.
-
-### Diapositiva 6. ¿Por qué necesitamos un modelo?
-
-**En pantalla:** una nota de ejemplo (inventada) y la tabla con lo que contesta el modelo.
+**En pantalla:** cinco tarjetas: la base de reportajes, siete medios, X, la Plataforma Ciudadana de Fosas y el INEGI.
 
 **Qué decir:**
-> Las notas no traen una columna que diga quién encontró la fosa o qué hizo la autoridad. Eso viene escrito dentro del texto, y cada medio lo cuenta distinto. Para convertirlo en un dato alguien tiene que leer la nota y decidir.
->
-> Con casi 4,000 notas y posts, y más cada mes, hacerlo a mano no es posible. El modelo lee cada nota y contesta siempre las mismas preguntas: si reporta un hallazgo concreto, quién lo encontró, qué hizo la autoridad, cuántas fosas y cuántos cuerpos. En este ejemplo contesta: sí, un colectivo, llegó tarde, 2 fosas, y que la nota no dice cuántos cuerpos.
->
-> Después, las notas que cuentan el mismo hallazgo se juntan en una sola fila. Por eso contamos hallazgos y no notas. De esas filas salen el mapa y todos los porcentajes.
+> La base de reportajes es nuestro trabajo previo: 262 hallazgos verificados a mano. Las notas de los siete medios son las que lee el modelo. X lo agregamos para cubrir estados con poca prensa, pero lo que solo sale en X no entra a las cifras. La Plataforma Ciudadana de Fosas nos sirve para comparar.
 
-### Diapositiva 7. Probamos cuatro modelos
+### Diapositiva 5. De la nota al hallazgo (1 minuto)
 
-**En pantalla:** la tabla de los modelos A, B, C y D, con D resaltado.
+**En pantalla:** el embudo de 2,332 notas a 416 hallazgos nuevos y las cuatro etapas.
 
 **Qué decir:**
-> No sabíamos qué tipo de modelo iba a funcionar mejor, así que probamos cuatro:
-> - A, un diccionario de frases que escribimos nosotros;
-> - B, un modelo de lenguaje chico que corre en la computadora;
-> - C, una regresión logística que entrenamos con nuestras etiquetas;
-> - D, Claude Sonnet 5.5, un modelo de lenguaje grande.
+> Así se convierte una nota en un dato. De 2,332 notas, 1,967 de verdad hablan de fosas. Con reglas buscamos las que cuentan un hallazgo concreto, y el modelo quita las que no, como columnas de opinión o aniversarios. Al final juntamos las notas que cuentan el mismo hallazgo para no contarlo dos veces y quitamos los que ya estaban en la base. Con los 262 de la base, son 678 hallazgos.
+
+### Diapositiva 6. Qué predecimos (Y) y con qué (X) (45 segundos)
+
+**En pantalla:** una nota inventada y la fila de datos que sale de ella.
+
+**Qué decir:**
+> La variable X es siempre el texto. Las variables Y son las preguntas que le hacemos a cada nota: quién encontró el sitio, qué hizo la autoridad, si es un hallazgo concreto, cuántas fosas y cuerpos, dónde y cuándo. Para saber si el modelo acierta, lo comparamos con lo que etiquetamos a mano.
+
+### Diapositiva 7. Los modelos grandes (D y E) leen mejor que los demás (1 minuto)
+
+**En pantalla:** la exactitud balanceada de los diez modelos y tres puntos a la derecha.
+
+**Qué decir:**
+> Probamos modelos muy distintos: reglas escritas por nosotros, un modelo de lenguaje que corre en nuestra computadora, una regresión logística entrenada con nuestras etiquetas, los modelos de aprendizaje automático de clase y dos modelos grandes de Anthropic.
 >
-> Los comparamos contra 123 notas que etiquetamos a mano. Antes de correr D pusimos una regla: solo lo usaríamos si le ganaba al diccionario en quién encontró, en qué hizo la autoridad y en encontrar las respuestas negativas. D gana con claridad en la respuesta de la autoridad: 63% contra 50%, y esa diferencia difícilmente es suerte (p = 0.012). En quién encontró va adelante, 61% contra 53%, pero con 123 notas esa diferencia todavía puede ser suerte (p = 0.089). Y encontró 12 de las 31 respuestas negativas, contra 8 del diccionario. Por eso las cifras usan D.
+> Antes de correr D fijamos una regla: solo lo usaríamos si le ganaba al diccionario en quién encontró, en la respuesta de la autoridad y en las negativas. En la respuesta gana con claridad, 63% contra 50%, y esa diferencia difícilmente es suerte (p = 0.012). En quién encontró va adelante, 61% contra 53%, pero con una prueba tan chica todavía puede ser suerte (p = 0.089). En las negativas encontró 12 de 31, contra 8 del diccionario.
+
+### Diapositiva 8. Qué esperábamos de cada modelo (50 segundos)
+
+**En pantalla:** una tabla con lo que lee cada modelo, lo que esperábamos y lo que pasó.
+
+**Qué decir:**
+> Antes de ver resultados, cada modelo tenía una apuesta. Del diccionario esperábamos que fallara cuando la nota usa otras palabras, y así fue. El modelo local casi siempre contesta que la autoridad acudió, así que no encuentra lo negativo. La regresión logística parecía ir bien, con 72%, pero vimos que se apoyaba en palabras como "juan" o "miércoles"; al quitarle días, meses y nombres bajó a 56%. Los modelos de clase tampoco mejoraron: con 99 notas para entrenar no alcanza. Los que mejor leen son los que ya vienen entrenados, D y E.
+
+### Diapositiva 9. ¿Sonnet salió mejor que Opus? No exactamente (1 minuto)
+
+**En pantalla:** ocho pruebas con el resultado de D y de E, y por qué nos quedamos con D.
+
+**Qué decir:**
+> Opus, el modelo E, es más grande y más caro, así que esperábamos que le ganara a Sonnet. No pasó. En la diapositiva 7, D saca 84 y E 78, pero esa diferencia es una sola nota: en la exactitud balanceada cada «no» vale 5.6 puntos porque solo hay 9. En esa nota la fiscalía encontró el sitio y los colectivos llegaron después a ayudar; E lo contó como hallazgo conjunto.
 >
-> C solo contesta una pregunta de sí o no, si lo encontró un colectivo. Ahí saca 0.56 de exactitud balanceada y D saca 0.84. C es un resultado negativo: ordena mejor que el azar, pero no acierta más que contestar siempre que sí. Clasificar todo con D costó unos 3 dólares.
+> En las demás pruebas, E gana en cuatro, D en dos y empatan en dos. Con pruebas tan chicas, una o dos notas cambian el ganador, y además la etiqueta es del hallazgo completo, no de lo que dice cada nota. Nos quedamos con D porque la regla pedía que E ganara en las tres pruebas y empató en la respuesta, porque cuesta el doble y porque en casi 4 mil textos los dos contestan casi lo mismo.
+
+### Diapositiva 10. 8 de los 10 estados con más fosas según la prensa también están en nuestro top 10 (50 segundos)
+
+**En pantalla:** los dos rankings de estados, uno junto al otro, y cuatro razones para confiar en los resultados.
+
+**Qué decir:**
+> Antes de mostrar resultados, queremos que se vea por qué confiamos en ellos. A la izquierda están los 10 estados con más fosas según la prensa y los 10 con más hallazgos en nuestra muestra: 8 se repiten. Solo en nuestra lista salen Michoacán y la Ciudad de México; solo en la de la prensa, Colima y Chiapas.
+>
+> La correlación de Spearman mide qué tan parecido es el orden: 1 sería idéntico y 0 nada que ver. Con la base revisada da 0.81 contra la prensa, o sea que los estados con más fosas casi siempre también tienen más hallazgos en nuestra base. Michoacán y Baja California suben porque ahí están La Voz de Michoacán y Zeta Tijuana. Además, la base se revisó dos veces, las fosas cuadran con la prensa y los criterios no mueven mucho el resultado.
 
 ---
 
-## Parte 3: Lo que encontramos (unos 5 minutos)
+## Parte 3: Lo que encontramos (4 minutos 50 segundos)
 
-### Diapositiva 8. 678 hallazgos en 32 estados
+### Diapositiva 11. 678 hallazgos desde 2024, en los 32 estados (1 minuto)
 
-**En pantalla:** la gráfica de hallazgos por mes con su línea de tendencia.
-
-**Qué decir:**
-> En total reunimos 678 hallazgos desde enero de 2024: 262 de la base que revisamos a mano y 416 de las notas de los siete medios. La línea morada es la tendencia: sube unos 3 hallazgos por mes cada año, de 15 al mes en 2024 a 22 en 2025 y 2026. El mes con más hallazgos fue marzo de 2025.
->
-> Ojo con leerla: puede ser que haya más fosas, que haya más búsquedas o que se publiquen más notas. Con estos datos no podemos separar las tres cosas.
-
-### Diapositiva 9. El 61% en cinco estados
-
-**En pantalla:** el mapa de calor por municipio.
+**En pantalla:** el mapa de calor por municipio, el 61% de los cinco estados y los hallazgos por mes.
 
 **Qué decir:**
-> Los hallazgos se concentran en cinco estados: Baja California (139), Michoacán (98), Sonora (78), Sinaloa (69) y Guanajuato (30) suman el 61% de la muestra. Por municipio destacan Tijuana, Hermosillo, Ensenada, Culiacán y Reynosa.
+> Primera y segunda pregunta. 262 hallazgos vienen de la base y 416 de las notas. La línea morada es la tendencia: sube unos 3 hallazgos por mes cada año. Puede ser que haya más fosas, más búsquedas o más notas; con estos datos no podemos separar las tres cosas.
 >
-> Hay que leerlo con mucho cuidado: cuatro de esos cinco estados son sede de uno de nuestros siete medios (Zeta Tijuana, La Voz de Michoacán, Proyecto Puente y Revista Espejo). Además, solo 21 de los 416 hallazgos que salieron de las notas aparecen en dos o más medios. El mapa mide dónde hay fosas, pero también dónde leemos. Que un estado salga vacío no quiere decir que no tenga fosas. En el reporte, cada municipio del mapa tiene una tarjeta con sus datos al darle clic, y abajo hay una tabla con todos los municipios.
+> El 61% está en cinco estados: Baja California, Michoacán, Sonora, Sinaloa y Guanajuato. Pero cuatro de ellos son sede de nuestros medios (Zeta Tijuana, La Voz de Michoacán, Proyecto Puente y Revista Espejo), y solo 21 de los 416 hallazgos de las notas salen en dos o más medios. El mapa también mide dónde leemos: un estado sin hallazgos no es un estado sin fosas. Aparte quedan 1,152 pistas que solo aparecieron en X y nadie ha confirmado.
 
-### Diapositiva 10. 65% en la base: quién las encuentra
+### Diapositiva 12. Las familias encuentran más que la autoridad (1 minuto)
 
-**En pantalla:** las dos cifras por fuente (65% en la base revisada; 36% a 46% en las notas del modelo) y la gráfica de quién encontró los hallazgos, separada por fuente.
+**En pantalla:** quién encontró el sitio, separado por fuente, y el porcentaje de colectivos por estado.
 
 **Qué decir:**
-> Esta es la respuesta central, y la damos separada por fuente. En la base que revisamos a mano, el 65% de los hallazgos los hicieron colectivos de familias buscadoras, solos o junto con la autoridad, contra 19% de la autoridad por su cuenta. En las notas que leyó el modelo son entre 36% y 46%: el modelo deja pasar algunos colectivos (encuentra 8 de cada 10), así que 36% es un mínimo y 46% es lo que sale si corregimos por lo que se le escapa.
+> Tercera pregunta, y la damos separada por fuente. En la base que revisamos a mano, el 65% de los hallazgos los hicieron colectivos de familias, solos o junto con la autoridad, contra 19% de la autoridad por su cuenta. En las notas que leyó el modelo son entre 36% y 46%, porque el modelo deja pasar algunos colectivos. Juntas dan 47%, pero ese total depende de cuántas notas bajemos de cada fuente.
 >
-> Si juntamos todo da 47%, pero ese número depende de cuántas notas bajemos de cada fuente, así que no lo usamos como cifra principal. Aun con la corrección, el scraper queda abajo de la base: de los 29 puntos de diferencia, unos 10 los explica el modelo y unos 20 que las notas cuentan otros hallazgos, con más casos de la policía y de vecinos.
->
-> Buscar es obligación de las fiscalías y de las comisiones de búsqueda, pero en buena parte del país lo están haciendo las familias.
+> Por estado, entre paréntesis va cuántos hallazgos tiene y qué parte viene del modelo. Ojo con Michoacán: el 88% de sus 98 hallazgos viene del modelo, y ahí la cifra dice más de la mezcla de fuentes que de quién busca. Solo comparamos estados con 10 hallazgos o más.
 
-### Diapositiva 11. Dónde cargan las familias con la búsqueda
+### Diapositiva 13. Al menos 52 hallazgos en los que la autoridad respondió mal (1 minuto)
 
-**En pantalla:** el porcentaje de hallazgos hechos por colectivos en cada estado.
+**En pantalla:** los tipos de respuesta negativa, la llegada tarde en otro tono de rojo y tres tarjetas.
 
 **Qué decir:**
-> Por estado cambia mucho, pero hay que ver de dónde viene cada cifra. En Tamaulipas, Baja California Sur, Jalisco, Sonora y Zacatecas, siete de cada diez hallazgos o más los hicieron colectivos. En Michoacán son menos de uno de cada cinco, pero ahí el 88% de sus 98 hallazgos viene del modelo: en su base revisada los colectivos son el 58% y en lo que leyó el modelo, el 12%. Ese 17% dice más de la mezcla de fuentes que de quién busca en Michoacán. Solo comparamos estados con 10 hallazgos o más.
+> Cuarta pregunta. En 52 hallazgos, el 8%, la autoridad respondió mal: lo más común es que minimice o niegue el hallazgo, por ejemplo diciendo que no era una fosa. En otros 13 llegó tarde.
+>
+> Ese 8% es un piso. En la prueba, el modelo encontró 12 de 31 respuestas negativas, y cuando marca una casi siempre acierta. Si corregimos solo lo que leyó el modelo, porque la base ya la leímos nosotros, la estimación sube a cerca de 13%. Es una estimación, no una cifra exacta: el intervalo va de 8% a 20%. Y que la nota diga que la autoridad acudió no quiere decir que lo hiciera bien; en el 16% la nota no dice nada de la autoridad.
 
-### Diapositiva 12. 8%: qué hace la autoridad
+### Diapositiva 14. Tres cifras que miden cosas distintas (50 segundos)
 
-**En pantalla:** la cifra 8% en rojo y la gráfica de la respuesta de la autoridad.
+**En pantalla:** 651 de las fiscalías estatales, 32 de la FGR, 433 a 481 de la prensa y 493 a 501 de nuestra muestra.
 
 **Qué decir:**
-> En tres de cada cuatro hallazgos la nota dice que la autoridad llegó y procesó el sitio. Pero en el 8% respondió mal: no llegó, dijo que no era una fosa o lo minimizó, dejó que el colectivo procesara solo el lugar, o amenazó a las buscadoras. En otro 2% llegó tarde.
->
-> Ese 8% hay que leerlo como un mínimo. En el 16% de los casos la nota no dice nada de la autoridad, lo negativo casi nunca cabe en una nota corta, y además el modelo deja pasar negativas: en nuestra prueba encontró 12 de 31, el 39%.
+> Para 2025 hay tres cifras públicas y no miden lo mismo. Las fiscalías estatales reportan 651 fosas, pero solo 16 dieron cifras, y cinco estados juntan tres cuartas partes; Sonora sola tiene 204. La FGR reporta 32, en 6 estados, y en Sonora reporta cero. La prensa, según la Plataforma, registra entre 433 y 481, y es un mínimo, porque cuando la nota no dice cuántas fosas cuenta una. Nosotros, con la misma regla y otros medios, llegamos a 493 a 501. Estas cifras no se pueden sumar, porque una misma fosa puede estar en más de una fuente.
 
-### Diapositiva 13. Contamos fosas con la misma regla que la Plataforma
+### Diapositiva 15. ¿Por qué las fiscalías cuentan más que la prensa? (1 minuto)
 
-**En pantalla:** 651 de las fiscalías, 433 a 481 de la prensa según la Plataforma, 493 a 501 de nuestra muestra y 32 de la FGR.
+**En pantalla:** la diferencia entre fiscalía y prensa por estado en 2025, por qué una fiscalía puede ver más y las fuentes.
 
 **Qué decir:**
-> Una pregunta que nos hicieron fue si la prensa y la fiscalía cuentan fosas o notas. Revisamos la nota metodológica de la Plataforma: las dos cuentan fosas. Nosotros contábamos hallazgos, así que le pedimos al modelo que leyera cuántas fosas dice cada nota, y las contamos con la misma regla que la Plataforma: la menor y la mayor cifra que dan las notas de un hallazgo, y una fosa cuando no dicen cuántas.
+> Porque unos cuantos estados cargan el total: Sonora reporta 136 fosas más que la prensa, y con Chihuahua, Baja California Sur, Jalisco y Sinaloa suma tres cuartas partes de lo que cuentan las fiscalías. En 16 estados pasa lo contrario: la prensa registró fosas y la fiscalía no reportó ninguna. No sabemos en todos por qué; sí sabemos que Veracruz no respondió la solicitud, Morelos dijo que el tema no le correspondía, Baja California reservó sus datos e Hidalgo no da respuestas útiles desde 2023.
 >
-> En 2025 nos salen entre 493 y 501 fosas, muy cerca de la cifra de prensa de la Plataforma, aunque usamos otros medios. Las fiscalías reportan más en total, pero 16 de ellas dijeron cero en estados donde la prensa sí registró fosas.
-
-### Diapositiva 14. La prensa no cuenta todo igual
-
-**En pantalla:** dos tarjetas: temas de caso y temas de cada medio.
-
-**Qué decir:**
-> Además de clasificar, usamos modelado de tópicos (LDA) para ver de qué hablan 1,967 notas sin decirle al modelo qué buscar. Es aprendizaje no supervisado: agrupa palabras que suelen salir juntas. Salieron dos tipos de temas.
->
-> Unos son de caso: un solo hecho con tantas notas y palabras tan propias que el modelo le dio su propio tema, como Rancho Izaguirre o Ayotzinapa. Los otros reflejan la forma de escribir de cada medio: nota roja en Michoacán y Baja California, hallazgos en campo en Sonora y Chihuahua, y memoria en Zona Docs, de Jalisco.
->
-> Eso nos confirma que la muestra no es neutral: lo que sabemos de cada estado depende mucho de qué medio lo cubre.
-
-### Diapositiva 15. X nos dio pistas donde casi no hay prensa
-
-**En pantalla:** 1,152 posibles hallazgos, 238 pistas sólidas y 72 hallazgos que también salieron en X.
-
-**Qué decir:**
-> Como siete medios no cubren todo el país, también leímos posts de 98 cuentas de X: medios, comisiones de búsqueda y organizaciones, nunca cuentas de familias. Salieron 1,152 posibles hallazgos que solo aparecieron en X. No los sumamos a las cifras porque ningún medio los ha confirmado, pero Claude los revisó y marcó 238 como pistas sólidas.
->
-> Lo interesante es dónde están: en Puebla, Jalisco, Veracruz, Tabasco, el Estado de México y Colima hay más pistas sólidas en X que hallazgos en toda nuestra muestra.
+> Una fiscalía puede ver más porque no todo hallazgo se publica, porque la prensa cuenta una fosa cuando no sabe cuántas y porque cada fiscalía registra con sus criterios. Aun así, en Sonora los colectivos dicen que son más de 204. Un cero de fiscalía no es cero fosas.
 
 ---
 
-## Parte 4: Qué concluimos y qué recomendamos (unos 3 minutos)
+## Parte 4: Qué concluimos y qué recomendamos (1 minuto 30 segundos)
 
-### Diapositiva 16. Lo que encontramos
+### Diapositiva 16. Las respuestas a nuestras preguntas (45 segundos)
 
 **En pantalla:** cuatro tarjetas: ¿Cuántos?, ¿Dónde?, ¿Quién? y ¿Cómo respondió la autoridad?
 
 **Qué decir:**
-> Regresamos a la pregunta.
-> - ¿Cuántos? 678 hallazgos desde 2024 y, en 2025, entre 493 y 501 fosas. La tendencia sube, aunque puede ser más fosas, más búsquedas o más notas.
-> - ¿Dónde? Sobre todo en el noroeste, Michoacán y Guanajuato, pero cuatro de esos cinco estados son sede de nuestros medios; X empieza a mostrar huecos.
-> - ¿Quién? En la base revisada, los colectivos de familias hicieron el 65%; en las notas que leyó el modelo, entre 36% y 46%. En las dos fuentes hacen más que la autoridad sola.
-> - ¿Cómo respondió la autoridad? Casi siempre la nota dice que llegó, pero al menos en el 8% no lo hizo, lo minimizó o amenazó a las buscadoras.
->
-> Y lo más importante: sin un registro oficial, el texto de la prensa sí se puede convertir en datos.
+> Regresamos a las cuatro preguntas. Cuántos: 678 hallazgos, y la tendencia sube, aunque no sabemos si son más fosas, más búsquedas o más notas. Dónde: sobre todo en cinco estados, pero cuatro son sede de nuestros medios. Quién: en la base revisada, dos de cada tres los hicieron colectivos de familias. Cómo respondió la autoridad: al menos en el 8% respondió mal, y probablemente más. Además encontramos algo que no preguntamos: las cifras oficiales miden cosas distintas y no se pueden comparar directo.
 
-### Diapositiva 17. Para qué sirven estos datos
+### Diapositiva 17. Qué sigue (45 segundos)
 
-**En pantalla:** cuatro tarjetas de recomendaciones.
+**En pantalla:** cuatro recomendaciones y los límites del trabajo.
 
 **Qué decir:**
-> Estos datos no sirven solo para describir el problema. Son pistas para revisar, no una lista de prioridades, y cada una dice con cuántos hallazgos cuenta.
-> - A quienes apoyan a los colectivos, como Global Fund for Women: en Ciudad de México (19 hallazgos, 26% con respuesta negativa), Jalisco (27, 22%) y Tamaulipas (29, 17%) la autoridad respondió mal más seguido. Vale la pena preguntar a los colectivos de esos estados si les hace falta apoyo legal, seguridad o equipo.
-> - A los colectivos y organizaciones les dan evidencia para pedir información por transparencia: 16 fiscalías dijeron cero fosas en 2025 donde la prensa sí registró, como Baja California (23 según la prensa) y Guanajuato (20).
-> - A los medios les señalan estados donde X tiene más pistas que nuestra muestra, como Puebla (39 pistas contra 5 hallazgos) y Veracruz (26 contra 14); primero hay que confirmarlas.
-> - A las autoridades: hace falta volver a publicar el registro nacional de fosas. Los municipios con más hallazgos, como Tijuana (55), Hermosillo (37) y Ensenada (30), son un punto de partida para revisar la capacidad forense.
+> Cerramos con pistas, no con prioridades, y cada una dice con cuántos hallazgos cuenta: volver a publicar el registro nacional de fosas; preguntar a los colectivos de Ciudad de México, Jalisco y Tamaulipas qué apoyo les falta; usar las diferencias con las fiscalías para pedir información, porque 16 no reportaron fosas en 2025 donde la prensa sí registró; y confirmar las pistas de X, empezando por Puebla.
 >
-> Como el reporte se actualiza solo cada mes y clasificar las notas nuevas cuesta centavos, puede funcionar como un monitor permanente.
-
-### Diapositiva 18. Gracias
-
-**En pantalla:** la nota de ética y nuestros nombres.
-
-**Qué decir:**
-> Antes de cerrar, una aclaración de ética. No guardamos ni mostramos nombres de víctimas, fichas de búsqueda ni ubicaciones exactas; cada punto del mapa está en el centro de su municipio. Antes de publicar una liga revisamos que no trajera el nombre de una víctima: 59 se quedaron fuera. Y en los posts de X, una segunda revisión tapó 108 nombres que la primera limpieza había dejado. De X solo leímos cuentas de medios, instituciones y organizaciones.
->
-> Todo lo que mostramos es una muestra de lo que publicó la prensa, no un censo. Gracias.
+> Y con honestidad sobre los límites: es una muestra de la prensa, el modelo se equivoca, lo negativo casi no sale en las notas y las cifras por estado mezclan dos fuentes. El reporte se actualiza solo cada mes y clasificar las notas nuevas cuesta centavos, así que puede seguir funcionando como monitor. Gracias.
 
 ---
 
@@ -216,11 +179,14 @@ Lo que va abajo de "Qué decir" es lo mismo que trae cada diapositiva en sus not
 |---|---|
 | ¿Por qué necesitan un modelo y no lo hacen a mano? | Son casi 4,000 notas y posts, y cada mes llegan más. El dato que buscamos (quién encontró, qué hizo la autoridad) viene escrito en el texto, no en una columna. El modelo lo lee siempre con las mismas reglas y lo comparamos contra 123 notas que sí etiquetamos a mano. |
 | ¿Qué predice el modelo C? | Una sola cosa: si el hallazgo lo hizo un colectivo, sí o no. Convierte cada nota en el peso de unas 500 palabras (TF-IDF, sin días, meses ni nombres propios) y da una probabilidad. En la prueba saca 0.56 de exactitud balanceada y 0.65 de AUC: ordena mejor que el azar, pero no acierta más que contestar siempre que sí. Lo presentamos como un resultado negativo. Medimos exactitud balanceada porque 8 de cada 10 notas etiquetadas son de colectivos, y un modelo que dice "sí" a todo ya acertaría mucho. |
+| Si Opus es más grande, ¿por qué no lo usaron? | La regla que fijamos antes pedía que ganara en quién, respuesta y negativas, y empató en la respuesta. Gana en cuatro de ocho pruebas y pierde en dos, cuesta el doble (6.67 contra 3.13 dólares) y en 3,942 textos contesta lo mismo que Sonnet en el 92% de quién y el 89% de la respuesta. |
 | ¿Por qué no sumaron fosas antes? | La regex contaba de más: un sitio que se excava durante semanas sale en muchas notas con la cifra acumulada. Ahora Claude lee la cifra de cada nota y usamos la regla de la Plataforma (menor y mayor cifra; una fosa si no lo dicen). |
 | ¿Es representativa la muestra? | No es un censo. Cubre mejor los estados de nuestros siete medios. Por eso siempre decimos "de la muestra" y agregamos X para los estados con menos información. |
+| ¿De dónde sale el 13% de respuestas negativas? | Es una estimación. El modelo encuentra 12 de 31 negativas (39%) y acierta en 12 de las 15 que marca (80%). Corregimos con eso solo los hallazgos que leyó el modelo, porque los de la base ya los leímos nosotros, y repetimos la cuenta sorteando hallazgos de la prueba (bootstrap): sale cerca de 13%, con un intervalo de 8% a 20%. |
 | ¿Por qué Claude y no el modelo local? | El modelo local casi siempre dice "acudió" y no encuentra las respuestas negativas. Claude gana con claridad en la respuesta de la autoridad (p = 0.012) y va adelante en quién encontró y en las negativas, aunque en quién encontró la diferencia no es significativa con 123 notas (p = 0.089). Además, el modelo local lee solo 250 palabras con instrucciones cortas, así que la comparación no es pareja. La regla para cambiar de modelo la fijamos antes de correrlo. |
-| ¿Cuánto costó y qué se le manda a Claude? | Unos 5 dólares en total: clasificación, revisión de pistas, ligas y privacidad. Se manda el texto de notas y posts, que ya son públicos; solo guardamos categorías, números y fechas, nunca nombres. |
+| ¿Cuánto costó y qué se le manda a Claude? | Unos 13 dólares en total: clasificar todo con Sonnet, la segunda opinión de Opus, la revisión de pistas, ligas y privacidad, y la propuesta de etiquetas de 100 notas. Se manda el texto de notas y posts, que ya son públicos; solo guardamos categorías, números y fechas, nunca nombres. |
 | ¿Cómo bajan los datos de X? | Posts de una lista cerrada de 98 cuentas, con twitterapi.io (un proveedor externo, no la API oficial). Lo que solo viene de X no entra a las cifras hasta que lo confirma un medio. |
 | ¿Por qué 12 tópicos? | Probamos 4, 6, 8, 10 y 12 y medimos la perplejidad en notas que el modelo no vio; bajó siempre. También revisamos tres métricas de ldatuning de 4 a 20 tópicos, y piden más tópicos (17 a 20). Nos quedamos con 12 porque se pueden leer y nombrar. Con otras semillas se repiten 7 de los 12, así que los otros 5 se leen con cuidado. |
 | ¿Qué cuenta la Plataforma, notas o fosas? | Fosas. Las fiscalías por transparencia, y la prensa con un rango bajo y alto, solo si lo publicaron dos medios o más. Lo verificamos en su nota metodológica. |
-| ¿De dónde salen las recomendaciones? | De los mismos datos del reporte: los estados con más respuestas negativas, las fiscalías que dijeron cero, los estados donde X tiene más pistas que la muestra y los municipios con más hallazgos. Se recalculan solas cada mes. |
+| ¿Una fiscalía con cero es una fiscalía que dijo "cero fosas"? | No siempre. En los datos de la Plataforma no se distingue si la fiscalía dijo cero o si no dio la cifra. Sabemos que Veracruz no respondió, Morelos se declaró incompetente y Baja California reservó sus datos. Por eso decimos que "no reportaron fosas". |
+| ¿De dónde salen las recomendaciones? | De los mismos datos del reporte: los estados con más respuestas negativas, las fiscalías que no reportaron fosas, los estados donde X tiene más pistas que la muestra y los municipios con más hallazgos. Se recalculan solas cada mes. |
